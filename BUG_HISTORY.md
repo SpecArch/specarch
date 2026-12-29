@@ -2816,3 +2816,53 @@ shows it. The cases `document-questions-question-no-kind`,
 `document-requirements-question-no-kind` and
 `document-html-internal-decider-problems` and the test
 `TestQuestionWithNoKindGivesItsPriority` pin it.
+
+## BUG-112 — generate sql and seed: a MariaDB text loses its backslash
+
+- Reported: 2026-12-30, found while fixing BUG-102
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-112`
+
+The generated SQL wrote a backslash of a text once for MariaDB. MariaDB reads
+it as an escape, so `front\desk` became `frontdesk`, and `back\new` got a line
+feed. The check of the enum refused `front\desk` and accepted `frontdesk`. A
+default and a check constraint had the same fault. The engine refused
+`seed.sql` when a list of labels held a quote, because the text was not JSON.
+It refused the whole migration when a text ended in a backslash.
+
+Expected: the database holds and compares each text as the design writes it.
+
+To repeat: `bash scripts/test-enum-checks.sh mariadb` on the commit before the
+fix.
+
+Fix: each backslash is written twice on MariaDB. A file with one takes the mode
+`NO_BACKSLASH_ESCAPES` out of its session and gives the mode back. A project on
+an older snapshot gets its checks and constraints with such a text again in a
+contract migration, and its defaults again. ADR-269 gives the reasons. The
+cases `generate-sql-text-mariadb` and `generate-sql-text-mariadb-upgrade` and
+the tests `TestQuote`, `TestDifferBackslash`, `TestDifferBackslashConstraint`,
+`TestConditionBackslash` and `TestLiterals` pin it.
+
+## BUG-113 — generate sql: an enum column on SQL Server is too narrow for a value with an emoji
+
+- Reported: 2026-12-30, found while fixing BUG-102
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-113`
+
+The width of an enum column was the number of characters of the longest value.
+SQL Server counts byte-pairs, and a letter outside the basic plane, such as an
+emoji, is two of them. So a value of two emoji did not fit in `NVARCHAR(2)`,
+and the engine refused it with Msg 2628.
+
+Expected: the column holds each value of the enum.
+
+To repeat, on an amd64 host whose user accepted the licence of SQL Server:
+`ACCEPT_SQLSERVER_LICENCE=yes bash scripts/test-enum-checks.sh sqlserver` on
+the commit before the fix.
+
+Fix: the width on SQL Server is the number of byte-pairs. A project on an older
+snapshot gets the wider column in an expand migration, and a view over it is
+made again. ADR-269 gives the reasons. The cases
+`generate-sql-enum-width-sqlserver` and
+`generate-sql-enum-width-sqlserver-upgrade` and the test `TestDifferEmojiWidth`
+pin it.

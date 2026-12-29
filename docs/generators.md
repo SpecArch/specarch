@@ -705,6 +705,27 @@ the contract file, with a warning at the entry. The step fails while a row holds
 a warning only: the server gave it a name of its own, so a person sets it
 again in a migration written by hand.
 
+MariaDB reads a backslash in a text as an escape, so `'back\new'` holds a line
+feed. Each backslash is therefore written twice, `'back\\new'`, in a migration
+and in `seed.sql` (ADR-269). A session in the mode `NO_BACKSLASH_ESCAPES` reads
+both. So a file with a backslash in a statement takes that mode out of the
+session at its start, and gives the session its mode back at its end. When a
+statement in between fails, the client stops and its session ends.
+`snapshot.yaml` records `backslashText: true` when an entity holds such a text.
+With a snapshot that does not record it, the next migration writes each enum
+check and check constraint with such a text again in the contract file. It
+also sets each such default again. A warning stands at each entry. The rows
+that hold the changed text stay, and a person corrects them before the
+contract file runs.
+
+SQL Server counts the width of an `NVARCHAR` column in byte-pairs, and a
+letter outside the basic plane, such as an emoji, is two of them. The width of
+an enum column there is the number of byte-pairs of its longest value.
+`snapshot.yaml` records `bytePairWidth: true` when that number is not the
+number of characters. With a snapshot that does not record it, the next expand
+file makes the column wider, with a warning at the field, and makes a view over
+it again.
+
 An entity with a `namespace` has its table in it, and each statement names the
 table in full, as `lending.loans` (ADR-265). The names of its constraints,
 indexes and policies stay without it. A view stands in the namespace of the

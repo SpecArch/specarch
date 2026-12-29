@@ -18,6 +18,7 @@ import (
 	"strings"
 	"time"
 	"unicode"
+	"unicode/utf16"
 	"unicode/utf8"
 
 	"go.yaml.in/yaml/v3"
@@ -129,9 +130,13 @@ type gen struct {
 	previousEnumCheck string // the enum check that snapshot records
 	// previousHasEnumCheck tells an empty recorded check from no record.
 	previousHasEnumCheck bool
-	// previousUnicodeText says that the last migration wrote text with a
-	// letter outside ASCII as SQL Server reads each letter of it.
-	previousUnicodeText bool
+	// previousKeptText says that the last migration wrote each text so that
+	// the engine reads every letter of it (textRecords).
+	previousKeptText bool
+	// bytePairs says that a letter outside the basic plane counts as two in
+	// the width of a column, and previousBytePairs that it did so in the last
+	// migration.
+	bytePairs, previousBytePairs bool
 	// previousValueChecks are the checks that snapshot records of the enums
 	// whose row has no check of the values, by the pointer of the field.
 	previousValueChecks map[string]any
@@ -184,7 +189,6 @@ func (g *gen) generate(r *Request) Response {
 		return g.next(r, previous, last, snapshot)
 	}
 	var b strings.Builder
-	b.WriteString(g.header(r))
 	for _, stmt := range g.createNamespaces(g.namespaces(), nil) {
 		b.WriteString("\n" + stmt + "\n")
 	}
@@ -208,7 +212,7 @@ func (g *gen) generate(r *Request) Response {
 	for _, v := range views {
 		b.WriteString("\n" + v + ";\n")
 	}
-	return Response{Files: []File{{Path: "0001_expand.sql", Content: b.String()}, {Path: SnapshotName, Content: snapshot}}, Diagnostics: []Diagnostic{}}
+	return Response{Files: []File{{Path: "0001_expand.sql", Content: g.header(r) + ReadBackslashes(g.dialect, b.String())}, {Path: SnapshotName, Content: snapshot}}, Diagnostics: []Diagnostic{}}
 }
 
 // prepare reads the target's dialect and idioms and writes out the value
@@ -232,6 +236,7 @@ func prepare(r *Request) (*gen, *Response) {
 	if g.dialect == "" {
 		g.dialect = "postgresql"
 	}
+	g.bytePairs = g.dialect == "sqlserver"
 	g.owned = ownership.Of(g.impl.Content)
 	if !Dialects[g.dialect] {
 		return nil, g.failed("/", "%s is not a SQL dialect specarch-gen-sql writes; it writes postgresql, sqlserver, oracle and mariadb", g.dialect)
@@ -285,7 +290,6 @@ func (g *gen) next(r *Request, previous string, last int, snapshot string) Respo
 		}
 		last++
 		var b strings.Builder
-		b.WriteString(g.header(r))
 		for _, stmt := range stmts {
 			if strings.HasPrefix(stmt, "-- ") && !strings.Contains(stmt, "\n") {
 				b.WriteString("\n" + stmt + "\n") // a comment on its own is no statement
@@ -293,7 +297,7 @@ func (g *gen) next(r *Request, previous string, last int, snapshot string) Respo
 			}
 			b.WriteString("\n" + stmt + ";\n")
 		}
-		files = append(files, File{Path: fmt.Sprintf("%04d_%s.sql", last, kind), Content: b.String()})
+		files = append(files, File{Path: fmt.Sprintf("%04d_%s.sql", last, kind), Content: g.header(r) + ReadBackslashes(g.dialect, b.String())})
 	}
 	write("expand", s.expand)
 	write("contract", s.contract)
@@ -404,8 +408,13 @@ func (g *gen) snapshot() string {
 	if recordsEnumCheck(g.dialect) && g.hasEnumColumn() {
 		s["enumCheck"] = g.enumCheckPattern() // the check that the tables have
 	}
-	if g.dialect == "sqlserver" && entitiesHoldUnicode(entities) {
-		s["unicodeText"] = true // only when there is such text, so a schema without any keeps its snapshot
+	if key := textRecords[g.dialect]; key != "" && g.entitiesHoldSpecialText(entities) {
+		s[key] = true // only when there is such text, so a schema without any keeps its snapshot
+	}
+	for _, e := range entities {
+		if g.bytePairs && g.holdsWideEnum(obj0(e)) {
+			s["bytePairWidth"] = true // only when there is such an enum, so a schema without any keeps its snapshot
+		}
 	}
 	if checks := g.valueChecks(); len(checks) > 0 {
 		s["valueChecks"] = checks // only when there is such an enum, so a schema without any keeps its snapshot
@@ -1110,7 +1119,7 @@ func (g *gen) renderRow(field map[string]any, column string) (typ, check string,
 	}
 	repl := map[string]string{
 		"{maxLength}": text(field["maxLength"]), "{precision}": text(field["precision"]), "{scale}": scale,
-		"{longestValue}": strconv.Itoa(longestValue(values)), "{column}": column, "{values}": strings.Join(quoted, ", "),
+		"{longestValue}": strconv.Itoa(longestValue(values, g.bytePairs)), "{column}": column, "{values}": strings.Join(quoted, ", "),
 	}
 	if strings.Contains(typ, "{items}") {
 		items, _ := obj(field["items"])
@@ -1130,13 +1139,34 @@ func (g *gen) renderRow(field map[string]any, column string) (typ, check string,
 	return typ, check, true
 }
 
-// longestValue is the number of characters of the longest of the values.
-func longestValue(values []string) int {
+// longestValue is the width of the longest of the values: its number of
+// characters, or its number of byte-pairs, which NVARCHAR(n) of SQL Server
+// counts. A letter outside the basic plane, such as an emoji, is two of them.
+func longestValue(values []string, bytePairs bool) int {
 	longest := 0
 	for _, v := range values {
-		longest = max(longest, len([]rune(v)))
+		n := utf8.RuneCountInString(v)
+		if bytePairs {
+			n = len(utf16.Encode([]rune(v)))
+		}
+		longest = max(longest, n)
 	}
 	return longest
+}
+
+// holdsWideEnum reports whether an entity has an enum whose longest value has
+// more byte-pairs than the longest has characters.
+func (g *gen) holdsWideEnum(entity map[string]any) bool {
+	for _, f := range obj0(entity["properties"]) {
+		if g.isWideEnum(g.enumValues(obj0(f))) {
+			return true
+		}
+	}
+	return false
+}
+
+func (g *gen) isWideEnum(values []string) bool {
+	return longestValue(values, true) != longestValue(values, false)
 }
 
 // enumValues are the values of an enum field, by $ref or inline.
@@ -1173,11 +1203,30 @@ func (g *gen) literal(v any) string {
 // outside ASCII gets the prefix. Every code page has ASCII, and an N literal
 // makes SQL Server convert a VARCHAR column it is compared with, which the
 // condition of a filtered index refuses. So ASCII text stays plain (ADR-267).
+// MariaDB reads a backslash and the letter after it as one other letter, so a
+// backslash is written twice there (ADR-269).
 func Quote(dialect, s string) string {
-	if dialect == "sqlserver" && !isASCII(s) {
+	switch {
+	case dialect == "sqlserver" && !isASCII(s):
 		return "N" + plainQuote(s)
+	case dialect == "mariadb":
+		return plainQuote(strings.ReplaceAll(s, `\`, `\\`))
 	}
 	return plainQuote(s)
+}
+
+// ReadBackslashes is the statements of a file for a dialect. On MariaDB a
+// session with NO_BACKSLASH_ESCAPES reads a doubled backslash as two, so a file
+// with a backslash in a statement takes that mode out of the session first and
+// gives the session its mode back at the end (ADR-269).
+func ReadBackslashes(dialect, statements string) string {
+	if dialect != "mariadb" || !slices.ContainsFunc(strings.Split(statements, "\n"), func(line string) bool {
+		return strings.Contains(line, `\`) && !strings.HasPrefix(strings.TrimSpace(line), "-- ")
+	}) {
+		return statements
+	}
+	return "\nSET @sql_mode_before = @@SESSION.sql_mode;\nSET SESSION sql_mode = REPLACE(@@SESSION.sql_mode, 'NO_BACKSLASH_ESCAPES', '');\n" +
+		statements + "\nSET SESSION sql_mode = @sql_mode_before;\n"
 }
 
 func plainQuote(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }
@@ -1193,17 +1242,34 @@ func isASCII(s string) bool {
 	return true
 }
 
-// entitiesHoldUnicode reports whether the SQL of the snapshot's entities holds
-// text with a letter outside ASCII.
-func entitiesHoldUnicode(entities map[string]any) bool {
+// textRecords are the snapshot keys that say that the last migration wrote
+// each special text of the dialect so that the engine reads every letter.
+var textRecords = map[string]string{"sqlserver": "unicodeText", "mariadb": "backslashText"}
+
+// special reports whether the dialect reads a plain literal of the text as
+// another text: one with a letter outside ASCII on SQL Server, and one with a
+// backslash on MariaDB.
+func (g *gen) special(s string) bool {
+	switch g.dialect {
+	case "sqlserver":
+		return !isASCII(s)
+	case "mariadb":
+		return strings.Contains(s, `\`)
+	}
+	return false
+}
+
+// entitiesHoldSpecialText reports whether the SQL of the snapshot's entities
+// holds special text.
+func (g *gen) entitiesHoldSpecialText(entities map[string]any) bool {
 	for _, e := range entities {
 		for part, v := range obj0(e) {
-			if part != "constraints" && holdsUnicode(v) {
+			if part != "constraints" && g.holdsSpecialText(v) {
 				return true
 			}
 		}
 		for _, c := range obj0(obj0(e)["constraints"]) {
-			if constraintHoldsUnicode(obj0(c)) {
+			if g.constraintHoldsSpecialText(obj0(c)) {
 				return true
 			}
 		}
@@ -1211,15 +1277,15 @@ func entitiesHoldUnicode(entities map[string]any) bool {
 	return false
 }
 
-func holdsUnicode(v any) bool {
+func (g *gen) holdsSpecialText(v any) bool {
 	switch x := v.(type) {
 	case string:
-		return !isASCII(x)
+		return g.special(x)
 	case []any:
-		return slices.ContainsFunc(x, holdsUnicode)
+		return slices.ContainsFunc(x, g.holdsSpecialText)
 	case map[string]any:
 		for _, e := range x {
-			if holdsUnicode(e) {
+			if g.holdsSpecialText(e) {
 				return true
 			}
 		}
@@ -1227,19 +1293,19 @@ func holdsUnicode(v any) bool {
 	return false
 }
 
-// constraintHoldsUnicode reads the parsed text of a constraint's expression
+// constraintHoldsSpecialText reads the parsed text of a constraint's expression
 // and condition, since they can write a letter as an escape, \u03a9.
-func constraintHoldsUnicode(con map[string]any) bool {
+func (g *gen) constraintHoldsSpecialText(con map[string]any) bool {
 	for _, k := range []string{"expression", "where"} {
-		if n, errs := expr.Parse(text(con[k])); len(errs) == 0 && nodeHoldsUnicode(n) {
+		if n, errs := expr.Parse(text(con[k])); len(errs) == 0 && g.nodeHoldsSpecialText(n) {
 			return true
 		}
 	}
 	return false
 }
 
-func nodeHoldsUnicode(n *expr.Node) bool {
-	return n != nil && (n.Op == expr.OpText && !isASCII(n.Text) || slices.ContainsFunc(n.Args, nodeHoldsUnicode))
+func (g *gen) nodeHoldsSpecialText(n *expr.Node) bool {
+	return n != nil && (n.Op == expr.OpText && g.special(n.Text) || slices.ContainsFunc(n.Args, g.nodeHoldsSpecialText))
 }
 
 // tableName is the entity's table without its namespace, which the names

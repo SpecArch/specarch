@@ -482,6 +482,8 @@ func (g *gen) write(r *Request) string {
 		b.WriteString("-- " + r.Draft + "\n")
 	}
 	b.WriteString(g.marks(mark.File))
+	head := b.String()
+	b.Reset()
 	for _, e := range g.order {
 		t := g.tables[e]
 		b.WriteString("\n")
@@ -513,7 +515,7 @@ func (g *gen) write(r *Request) string {
 			fmt.Fprintf(&b, "\n%s-- %s: no rows; %s.\n", g.marks("/entities/"+mark.Escape(e)), e, g.out[e])
 		}
 	}
-	return b.String()
+	return head + gensql.ReadBackslashes(g.dialect, b.String())
 }
 
 func contains(list []string, s string) bool {

@@ -1415,8 +1415,11 @@ Acceptance criteria:
 - An enum value that is not of the type of its field is an error at the field.
 - On SQL Server, each text of the generated SQL keeps each of its letters, also a letter outside the code page of the database. This applies to an enum check, a default, a check constraint, the condition of a unique constraint and the seed data.
 - A SQL Server project with such text and an older snapshot gets the check, the constraint and the index again in a contract migration. A warning stands at each entry, and at a default that a person sets again.
+- On MariaDB, each text of the generated SQL keeps each of its backslashes, in each mode of the server. This applies to an enum check, a default, a check constraint and the seed data.
+- A MariaDB project with such a text and an older snapshot gets the check and the constraint again in a contract migration. It gets the default again too. A warning stands at each entry.
+- On SQL Server, the column of an enum of strings holds the longest value of the enum, also a value with an emoji. A project with an older snapshot gets the wider column in an expand migration. A warning stands at the field.
 
-**Insight:** A database that accepts a value that the design does not allow gives that value to each reader of the table (ADR-266, ADR-267, ADR-268).
+**Insight:** A database that accepts a value that the design does not allow gives that value to each reader of the table (ADR-266, ADR-267, ADR-268, ADR-269).
 
 ### SA-146
 

@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1313 design tests, 710 golden and 603 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1317 design tests, 714 golden and 603 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1313 design tests, 710 golden and 603 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1309 |
+| system | 1313 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -4583,6 +4583,22 @@ Scenario: golden; level: system; verifies SA-38.
 - When: generate sql is run with --unapproved
 - Then: 0002_expand.sql makes no column narrower: it writes the nullable column with the width that it had, and drops the check of both columns; 0003_contract.sql gives each column the width of its longest value now, and adds its check; it exits 0
 
+#### generate-sql-enum-width-sqlserver
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: an enum whose longest value is two emoji, another enum with an emoji whose longest value has letters of the basic plane only, and a view of the table; the sql target set to sqlserver
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql gives the first column four byte-pairs, two for each emoji, and the other one the number of letters of its longest value; the snapshot records bytePairWidth; it exits 0
+
+#### generate-sql-enum-width-sqlserver-upgrade
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: the specification of generate-sql-enum-width-sqlserver; its first migration and snapshot in the output folder, whose column counts each emoji as one and whose snapshot does not record bytePairWidth; the sql target set to sqlserver without destructive
+- When: generate sql is run with --unapproved
+- Then: 0002_expand.sql makes the column four byte-pairs wide, with the view dropped before and created after; no contract file is written; the column has a warning, and the other enum gets no step; it exits 0
+
 #### generate-sql-estate-reference
 
 Scenario: golden; level: system; verifies SA-65.
@@ -4774,6 +4790,22 @@ Scenario: golden; level: system; verifies SA-91.
 - Given: the specification of model-tenant-rules with an implementation file in Go with a PostgreSQL sql target; specarch-gen-sql built from this repository on PATH
 - When: generate sql is run with --unapproved
 - Then: it writes the loans table with row security and the member's own policy beside the staff policy from the derived rule, the organisation table with each role's own policy, and the shared country table with no row security, and exits 0
+
+#### generate-sql-text-mariadb
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: an enum column with a default, a text default and a check constraint, each with a backslash in its text; another enum column, default and check constraint without one; the sql target set to mariadb
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql writes each backslash of a text twice, between a statement that takes NO_BACKSLASH_ESCAPES out of the session's mode and one that gives the mode back; each other text stays; the snapshot records backslashText; it exits 0
+
+#### generate-sql-text-mariadb-upgrade
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: the specification of generate-sql-text-mariadb with one more value in the enum; its first migration and snapshot in the output folder, whose texts have each backslash once and whose snapshot does not record backslashText; the sql target set to mariadb with destructive true
+- When: generate sql is run with --unapproved
+- Then: 0002_expand.sql sets the default of the text column again and writes the enum check over the old texts, the old values with each backslash twice and the new value; 0003_contract.sql writes the enum check and the check constraint with a backslash again and sets the default of the enum column after its check; each of them has a warning; the texts without a backslash get no step; it exits 0
 
 #### generate-sql-text-sqlserver
 
@@ -10623,7 +10655,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-773 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+776 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -11024,6 +11056,9 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-161 | acceptance 8 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 9 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 10 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 11 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 12 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 13 | golden | SA-161 names no harm |
 | requirement SA-146 | acceptance 1 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 2 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 3 | golden | SA-146 names no harm |

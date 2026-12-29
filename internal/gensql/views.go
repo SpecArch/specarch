@@ -286,6 +286,9 @@ func (g *gen) staleViews(prev, cur map[string]any) (drop []string, create []stri
 		if !reflect.DeepEqual(pe[entity], ce[entity]) || text(pm["#/entities/"+entity]) != text(cm["#/entities/"+entity]) {
 			return true
 		}
+		if g.bytePairs && !g.previousBytePairs && g.holdsWideEnum(obj0(ce[entity])) {
+			return true // the column gets wider, and the view keeps the old width
+		}
 		// An enum's values set its column's width and check, so a view
 		// over a field of the enum is made again when the enum changes.
 		for _, f := range obj0(obj0(ce[entity])["properties"]) {

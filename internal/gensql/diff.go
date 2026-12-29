@@ -3,6 +3,7 @@ package gensql
 import (
 	"fmt"
 	"reflect"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -54,7 +55,8 @@ func (g *gen) diff(prevText string) *steps {
 	}
 	g.previous = text(prev["typeRendering"])
 	g.previousEnumCheck, g.previousHasEnumCheck = text(prev["enumCheck"]), prev["enumCheck"] != nil
-	g.previousUnicodeText = prev["unicodeText"] == true
+	g.previousKeptText = prev[textRecords[g.dialect]] == true
+	g.previousBytePairs = prev["bytePairWidth"] == true
 	g.previousValueChecks = obj0(prev["valueChecks"])
 	s := &steps{}
 	pe, ce := obj0(prev["entities"]), obj0(cur["entities"])
@@ -228,18 +230,18 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 			}
 		}
 	}
-	// The text of a constraint that an older generator wrote for SQL Server
-	// may have lost letters. The constraint with every letter can refuse a
+	// The text of a constraint that an older generator wrote for SQL Server or
+	// MariaDB may have lost letters. The constraint with every letter can refuse a
 	// row that the table took, so it is a contract step.
 	for _, c := range sortedKeys(cc) {
 		con := obj0(cc[c])
-		if pc[c] == nil || !reflect.DeepEqual(pc[c], cc[c]) || !g.unprefixed() || !constraintHoldsUnicode(con) {
+		if pc[c] == nil || !reflect.DeepEqual(pc[c], cc[c]) || !g.wrotePlainText() || !g.constraintHoldsSpecialText(con) {
 			continue
 		}
 		s.contract = append(s.contract, g.dropConstraint(t, c, text(con["kind"]), g.filteredUnique(con, pp, preq)))
 		s.contract = append(s.contract, addConstraint(c)...)
 		s.destructive = append(s.destructive, "write "+c+" of "+ft+" with every letter of its text")
-		g.warn(at+"/constraints/"+c, "the last migration's snapshot is of a specarch-gen-sql that wrote text for sqlserver without the N prefix, so the server may have changed a letter in %s; this migration writes the constraint again in the contract file, and that step fails while the table holds rows that the constraint refuses, so correct those rows first", c)
+		g.warn(at+"/constraints/"+c, "%s %s; this migration writes the constraint again in the contract file, and that step fails while the table holds rows that the constraint refuses, so correct those rows first", g.lostTextReason(), c)
 	}
 
 	var fks []string
@@ -289,10 +291,17 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 		s.add("ALTER TABLE " + ft + " ALTER COLUMN " + col + " SET DEFAULT " + now)
 		g.warn(at+"/properties/"+f, "the last migration's snapshot is of type-rendering %s, whose currentTime on mariadb is CURRENT_TIMESTAMP, so a row whose %s it filled holds '2006-01-02 15:04:05' in the session's time zone rather than the instant's UTC text; this migration sets the default to %s, and the rows written before it are converted in a migration a person writes", orUnknown(g.previous), col, now)
 	}
-	if d, ok := cur["default"].(string); ok && g.lostLetters(d) {
-		g.warn(at+"/properties/"+f, "the last migration's snapshot is of a specarch-gen-sql that wrote text for sqlserver without the N prefix, so the server may have changed a letter in the default of %s; the server gave that default a name of its own, so no migration changes it here; set it to %s in a migration of your own, and correct the rows that took it", col, g.quote(d))
+	newDefault := ""
+	if d, ok := cur["default"].(string); ok && g.lostLetters(d) && g.dialect == "mariadb" {
+		newDefault = g.setDefault(ft, col, g.quote(d))
+		g.warn(at+"/properties/"+f, "%s the default of %s; this migration sets the default again, and a person corrects the rows that took it", g.lostTextReason(), col)
+	} else if ok && g.lostLetters(d) {
+		g.warn(at+"/properties/"+f, "%s the default of %s; the server gave that default a name of its own, so no migration changes it here; set it to %s in a migration of your own, and correct the rows that took it", g.lostTextReason(), col, g.quote(d))
 	}
 	if text(cur["atRest"]) == "encrypted" {
+		if newDefault != "" {
+			s.add(newDefault)
+		}
 		return // the ciphertext type does not follow the field's width
 	}
 	prevNullable, curNullable := !prevReq || nullType(prev), !curReq || nullType(specField)
@@ -305,7 +314,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 		delete(prevShape, "$ref")
 		prevShape["type"] = "string"
 	}
-	oldTyp, oldCheck, ok1 := g.render(prevShape, col)
+	oldTyp, oldCheck, ok1 := g.renderBefore(prevShape, col)
 	newTyp, newCheck, ok2 := g.render(specField, col)
 	if !ok1 || !ok2 {
 		return // a missing row is reported by the table
@@ -315,6 +324,9 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 	_, isTyped := g.typedEnumOf(specField, newTyp, col)
 	expandFrom, contractFrom := len(s.expand), len(s.contract)
 	oldRow, newRow := g.rowOf(prevShape), g.rowOf(specField)
+	if g.bytePairs && !g.previousBytePairs && g.isWideEnum(g.enumValues(prevShape)) && oldTyp != newTyp {
+		g.warn(at+"/properties/"+f, "the last migration's snapshot is of a specarch-gen-sql that counted a letter outside the basic plane, such as an emoji, as one in the width of a column, and sqlserver counts it as two, so %s is %s and cannot hold the longest value of its enum; this migration makes it %s", col, oldTyp, newTyp)
+	}
 	expandTyp := newTyp // the type of the column after the expand file
 	if oldTyp != newTyp {
 		switch {
@@ -370,7 +382,8 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 			recorded = now
 		}
 		// An older generator wrote the values for SQL Server without the N
-		// prefix, so its check may hold another letter.
+		// prefix, and for MariaDB with one backslash, so its check may hold
+		// another letter.
 		lost = newCheck != "" && strings.Contains(recorded, "{values}") && g.lostLetters(oldValues...)
 		switch {
 		case lost:
@@ -399,10 +412,17 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 				values := quoted(oldValues, g.quote)
 				if lost {
 					// The rows hold the old values as the server read them
-					// without the prefix, and the service writes each letter.
-					values = quoted(oldValues, plainQuote)
+					// from the plain text, and the service writes each letter.
+					// A plain text whose backslash takes its closing quote
+					// was never read.
+					values = nil
 					for _, v := range oldValues {
-						if !isASCII(v) {
+						if g.dialect != "mariadb" || !takesQuote.MatchString(v) {
+							values = append(values, plainQuote(v))
+						}
+					}
+					for _, v := range oldValues {
+						if g.special(v) {
 							values = append(values, g.quote(v))
 						}
 					}
@@ -424,7 +444,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 			}
 			if lost {
 				what += ", with every letter of each value"
-				g.warn(at+"/properties/"+f, "the last migration's snapshot is of a specarch-gen-sql that wrote text for sqlserver without the N prefix, so the server may have changed a letter in the check of %s; this migration writes the check again in the contract file, and that step fails while a row holds a value that the new check refuses, so correct those rows first", col)
+				g.warn(at+"/properties/"+f, "%s the check of %s; this migration writes the check again in the contract file, and that step fails while a row holds a value that the new check refuses, so correct those rows first", g.lostTextReason(), col)
 			}
 			if enumShrank(prevShape, specField, g) {
 				what += ", and allow fewer values in it"
@@ -446,7 +466,29 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 			}
 		}
 	}
+	// The old check of an enum refuses the default with every letter, so the
+	// default waits for the new check.
+	switch {
+	case newDefault == "":
+	case lost:
+		s.contract = append(s.contract, newDefault)
+	default:
+		s.add(newDefault)
+	}
 	nullability()
+}
+
+// takesQuote finds a backslash that MariaDB reads as an escape of the quote
+// after it, or of the closing quote of the text.
+var takesQuote = regexp.MustCompile(`(^|[^\\])(\\\\)*\\('|$)`)
+
+// renderBefore is render as the last migration wrote the width of an enum.
+func (g *gen) renderBefore(field map[string]any, column string) (typ, check string, ok bool) {
+	now := g.bytePairs
+	g.bytePairs = now && g.previousBytePairs
+	typ, check, ok = g.render(field, column)
+	g.bytePairs = now
+	return typ, check, ok
 }
 
 // rowOf is the render pattern of the row that renders a field.
@@ -460,7 +502,7 @@ func (g *gen) rowOf(field map[string]any) string {
 // as wide as its longest value where the row says so, whatever its maxLength.
 func (g *gen) wider(row string, prev, cur map[string]any) bool {
 	if strings.Contains(row, "{longestValue}") {
-		return longestValue(g.enumValues(cur)) >= longestValue(g.enumValues(prev))
+		return longestValue(g.enumValues(cur), g.bytePairs) >= longestValue(g.enumValues(prev), g.bytePairs && g.previousBytePairs)
 	}
 	n := func(m map[string]any, k string) int {
 		var v int
@@ -525,15 +567,26 @@ func newValues(old, cur []string) []string {
 	return out
 }
 
-// lostLetters reports whether SQL Server may have changed a letter of texts
+// lostLetters reports whether the engine may have changed a letter of texts
 // that the last migration wrote.
 func (g *gen) lostLetters(texts ...string) bool {
-	return g.unprefixed() && slices.ContainsFunc(texts, func(s string) bool { return !isASCII(s) })
+	return g.wrotePlainText() && slices.ContainsFunc(texts, g.special)
 }
 
-// unprefixed reports whether the last migration is of an older generator,
-// which wrote every text for SQL Server without the N prefix.
-func (g *gen) unprefixed() bool { return g.dialect == "sqlserver" && !g.previousUnicodeText }
+// wrotePlainText reports whether the last migration is of an older generator,
+// which wrote every text for SQL Server without the N prefix and a backslash
+// for MariaDB once.
+func (g *gen) wrotePlainText() bool { return textRecords[g.dialect] != "" && !g.previousKeptText }
+
+// lostTextReason says why the engine may hold another text than the design. The
+// name of what holds the text follows it.
+func (g *gen) lostTextReason() string {
+	how := "without the N prefix, so the server may have changed a letter in"
+	if g.dialect == "mariadb" {
+		how = "with a backslash written once, so the server may have dropped the backslash or changed the letter after it in"
+	}
+	return "the last migration's snapshot is of a specarch-gen-sql that wrote text for " + g.dialect + " " + how
+}
 
 // enumShrank reports whether an enum lost a value.
 func enumShrank(prev, cur map[string]any, g *gen) bool {

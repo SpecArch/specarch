@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: gaps
+level: system
+scenario: red
+covers: [exit 1]
+given: "two specifications, each with one open question and no kind. The first question has a priority. The second question has a priority and a certainty"
+when: "gaps --next is run on both"
+then: "the line of each question gives in parentheses only the keys that the question has: (must) and (should, suspected). Each missing key is an error, and it exits 1"
+verifies: [SA-107]

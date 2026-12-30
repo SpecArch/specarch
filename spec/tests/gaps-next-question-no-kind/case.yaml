@@ -1,0 +1,33 @@
+arguments: [gaps, --next, project, suspected]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:23:5: error: /questions/Q-1: schema: kind is missing; add it here [schema@specarch.yaml#/questions/Q-1]
+  suspected/specarch.yaml:23:5: error: /questions/Q-1: schema: kind is missing; add it here [schema@specarch.yaml#/questions/Q-1]
+
+  Next question in Lending (project/specarch.yaml), ranked first of 1 open question: Q-1 (must)
+
+  How long does the list of loans keep a loan that ended?
+
+  - Decided by: clerk
+  - Blocks: #/requirements/CASE-1
+  - Holds up: intent document, techspec document, requirements document, testplan document, traceability document, html document, brd document, books document and code generation
+  - Why it is asked: not written; say from what it blocks what the question is about and why it must be decided now
+  - Options: none written; offer two to five, each with what choosing it leads to
+  - Record the answer: specarch decide Q-1 --by clerk --answer "<answer>" project
+  - Source: the root file declares no source of kind interview; declare an interview under sources for the answer to cite, and add --source with its key
+
+  Put it to clerk alone: say what it is about and what it blocks, explain every option and its consequences before naming any by its number, then recommend one and why; specarch help asking.
+
+  Next question in Lending (suspected/specarch.yaml), ranked first of 1 open question: Q-1 (should, suspected)
+
+  Does the list show a loan that another desk made?
+
+  - Decided by: clerk
+  - Blocks: #/requirements/CASE-1
+  - Holds up: intent document, techspec document, requirements document, testplan document, traceability document, html document, brd document, books document and code generation
+  - Why it is asked: not written; say from what it blocks what the question is about and why it must be decided now
+  - Options: none written; offer two to five, each with what choosing it leads to
+  - Record the answer: specarch decide Q-1 --by clerk --answer "<answer>" suspected
+  - Source: the root file declares no source of kind interview; declare an interview under sources for the answer to cite, and add --source with its key
+
+  Put it to clerk alone: say what it is about and what it blocks, explain every option and its consequences before naming any by its number, then recommend one and why; specarch help asking.

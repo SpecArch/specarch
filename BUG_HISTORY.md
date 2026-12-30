@@ -3530,3 +3530,26 @@ it.
 A project that ran the older generator over a unique field that became optional
 still has the unique constraint. `docs/generators.md` has a query that finds it
 and the two statements that replace it.
+## BUG-124 — extract database: the reason for an index leaves out three things that make it not plain
+
+- Reported: 2026-12-30, found while fixing BUG-107
+- Closed: 2026-12-31, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-124`
+
+`specarch extract database` gave one general reason for each index that is not
+plain. It said that the index "has an expression, a condition, an order,
+included columns or a method other than btree". An index with a collation, as
+`(label COLLATE "C")`, an operator class, as `(label text_pattern_ops)`, or a
+storage parameter, as `WITH (fillfactor='70')`, can have none of them.
+
+Expected: the reason names what the index has.
+
+To repeat: `go test ./cmd/specarch -run
+TestConformance/extract-database-index-not-plain` on the commit before the fix.
+
+Fix: the reader reads the parts of the definition, and the reason names each
+thing that the index has, such as "this one has a collation and an order". The
+new names are a collation, an operator class, a storage parameter and `NULLS
+NOT DISTINCT`. When the reader cannot read the definition, the reason says so.
+The case `extract-database-index-not-plain` and the test `TestNotPlainReason`
+pin it.

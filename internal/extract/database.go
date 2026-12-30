@@ -501,7 +501,7 @@ func (d *dbReader) table(t dumpTable, name string) {
 		case ix.Unique:
 			d.gap(qualified, at, "index %s of %s, %s: a unique index without a constraint; the meta-model says uniqueness only as a unique constraint", ix.Name, qualified, ix.Definition)
 		case !plain:
-			d.gap(qualified, at, "index %s of %s, %s: an index under a mapping holds plain fields, and this one has an expression, a condition, an order, included columns or a method other than btree", ix.Name, qualified, ix.Definition)
+			d.gap(qualified, at, "index %s of %s, %s: an index under a mapping holds plain fields, and %s", ix.Name, qualified, ix.Definition, notPlainReason(ix.Definition, qualified))
 		case !held:
 			d.gap(qualified, at, "index %s of %s, %s: a column of it is left out", ix.Name, qualified, ix.Definition)
 		case !derived && !constraintName.MatchString(ix.Name):
@@ -615,6 +615,101 @@ func plainIndexColumns(def, table string) ([]string, bool) {
 		cols[i] = unquoted(c)
 	}
 	return cols, true
+}
+
+// The parts of an index definition that indexSkeleton has made simple. They
+// stand in the order in which PostgreSQL prints them: the method, the
+// elements, the included columns, NULLS NOT DISTINCT, the storage parameters
+// and the condition. An element is a column or an expression, then its
+// collation, its operator class with its own parameters, and its order.
+var (
+	indexParts = regexp.MustCompile(`(?s)^CREATE INDEX ` + sqlName + ` ON (?:ONLY )?` + sqlName + `\.` + sqlName +
+		` USING (` + sqlName + `) \(((?:[^()]|\(\))+)\)( INCLUDE \([^()]+\))?( NULLS NOT DISTINCT)?( WITH \([^()]+\))?( WHERE .+)?$`)
+	indexElement = regexp.MustCompile(`^(?:` + sqlName + `|((?:(?:` + sqlName + `\.)?(?:[A-Z_]+|` + sqlName + `))?\(\)))` +
+		`( COLLATE (?:` + sqlName + `\.)?` + sqlName + `)?( (?:` + sqlName + `\.)?` + sqlName + `(?: \(\))?)?( DESC)?( NULLS (?:FIRST|LAST))?$`)
+)
+
+// notPlainReason says what an index that plainIndexColumns does not read as
+// plain has: each thing, in the order of the definition. PostgreSQL prints
+// each of them only when it is not the default. A definition of another form,
+// or of another table, gets that as its reason, never a guess.
+func notPlainReason(def, table string) string {
+	unread := "the reader cannot read this definition as an index of " + table
+	m := indexParts.FindStringSubmatch(indexSkeleton(def))
+	if m == nil {
+		return unread
+	}
+	var expression, collation, class, order bool
+	for _, element := range strings.Split(m[2], ", ") {
+		e := indexElement.FindStringSubmatch(element)
+		if e == nil {
+			return unread
+		}
+		expression = expression || e[1] != ""
+		collation = collation || e[2] != ""
+		class = class || e[3] != ""
+		order = order || e[4] != "" || e[5] != ""
+	}
+	var has []string
+	for _, part := range []struct {
+		there bool
+		name  string
+	}{
+		{m[1] != "btree", "a method other than btree"},
+		{expression, "an expression"},
+		{collation, "a collation"},
+		{class, "an operator class"},
+		{order, "an order"},
+		{m[3] != "", "included columns"},
+		{m[4] != "", "NULLS NOT DISTINCT"},
+		{m[5] != "", "a storage parameter"},
+		{m[6] != "", "a condition"},
+	} {
+		if part.there {
+			has = append(has, part.name)
+		}
+	}
+	if len(has) == 0 {
+		return unread
+	}
+	return "this one has " + joinAnd(has)
+}
+
+// indexSkeleton is a definition without the text that can hold anything: each
+// name in double quotes becomes "q", each string becomes 'q', and what stands
+// in parentheses inside other parentheses is left out. PostgreSQL doubles a
+// quote inside either and prints a backslash as it is, so only a quote that is
+// not doubled ends one.
+func indexSkeleton(def string) string {
+	var out strings.Builder
+	depth := 0
+	for i := 0; i < len(def); i++ {
+		c := def[i]
+		text, keep := string(c), depth < 2
+		switch c {
+		case '"', '\'':
+			for i++; i < len(def); i++ {
+				if def[i] != c {
+					continue
+				}
+				if i+1 == len(def) || def[i+1] != c {
+					break
+				}
+				i++
+			}
+			text += "q" + text
+		case '(':
+			depth++
+			keep = depth <= 2
+		case ')':
+			keep = depth <= 2
+			depth--
+		}
+		if keep {
+			out.WriteString(text)
+		}
+	}
+	return out.String()
 }
 
 // unquoted is the name that a sqlName stands for.

@@ -51,7 +51,7 @@ The sources this build reads:
   expression is the one that the type-rendering idiom names for
   PostgreSQL, on a field of the format it fits. Any other expression
   is a could question. A plain index is a btree of plain columns with
-  no condition, and it is physical design. The catalogue prints some
+  nothing else, and it is physical design. The catalogue prints some
   names in double quotes, such as `"Sales".orders`. The reader takes
   such a name without the quotes. With
   `--implementation-out`, the reader writes it under the entity's
@@ -59,7 +59,21 @@ The sources this build reads:
   mapping (ADR-121). Without it, and for any other index, it is a
   could question. An index of a column that the reader left out is one
   too. So is an index that the mapping must name, when its name is not
-  in snake_case. The question gives the reason.
+  in snake_case. The question gives the reason. For an index that is
+  not plain, the reason names each thing that the index has:
+
+  - a method other than btree
+  - an expression
+  - a collation
+  - an operator class
+  - an order
+  - included columns
+  - `NULLS NOT DISTINCT`
+  - a storage parameter
+  - a condition
+
+  When the reader cannot read the definition of the index, the reason
+  says so.
 
   The mapping also holds the name of the table. Without the mapping,
   `specarch generate sql` makes the name from the entity, such as

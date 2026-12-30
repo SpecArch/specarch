@@ -66,10 +66,16 @@ decisions:
       writes an implementation fragment there. That is a file that holds
       only mappings: every table's as its target, and its plain btree
       indexes, each with a citation of the catalogue. Without the option, a
-      plain index is a could question that names it. These stay could
-      questions: an index of an expression, and an index with a condition,
-      an order or another method. So does a unique index without a
-      constraint.
+      plain index is a could question that names it. An index
+      that has one of these things is not plain, and stays a could question:
+
+      - a method other than btree, or an expression;
+      - a collation, an operator class or an order;
+      - included columns or `NULLS NOT DISTINCT`;
+      - a storage parameter or a condition.
+
+      The question names each of these things that the index has. A unique
+      index without a constraint also stays a could question.
 
       PostgreSQL prints a name in double quotes when it has a capital
       letter, a space or another such character. It does so for some

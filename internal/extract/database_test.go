@@ -36,3 +36,51 @@ func TestPlainIndexColumns(t *testing.T) {
 		}
 	}
 }
+
+// TestNotPlainReason reads definitions as PostgreSQL 18 prints them: the
+// reason names each thing that the index has and no other, also when a name
+// or a string holds the words of another part (BUG-124). A definition of
+// another form or of another table gets that as its reason.
+func TestNotPlainReason(t *testing.T) {
+	const notes, odd = "public.notes", "odd.T"
+	const unread = "the reader cannot read this definition as an index of "
+	for _, c := range []struct{ def, table, want string }{
+		{`CREATE INDEX notes_collation ON public.notes USING btree (label COLLATE "C")`, notes, "this one has a collation"},
+		{`CREATE INDEX notes_operator_class ON public.notes USING btree (label text_pattern_ops)`, notes, "this one has an operator class"},
+		{`CREATE INDEX notes_parameter ON public.notes USING btree (label) WITH (fillfactor='70')`, notes, "this one has a storage parameter"},
+		{`CREATE INDEX notes_condition ON public.notes USING btree (label) WHERE (shelf <> ''::text)`, notes, "this one has a condition"},
+		{`CREATE INDEX notes_expression ON public.notes USING btree (lower(label))`, notes, "this one has an expression"},
+		{`CREATE INDEX notes_included ON public.notes USING btree (label) INCLUDE (shelf)`, notes, "this one has included columns"},
+		{`CREATE INDEX notes_method ON public.notes USING gin (tags)`, notes, "this one has a method other than btree"},
+		{`CREATE INDEX notes_nulls ON public.notes USING btree (label) NULLS NOT DISTINCT`, notes, "this one has NULLS NOT DISTINCT"},
+		{`CREATE INDEX notes_order ON ONLY public.notes USING btree (written_on DESC)`, notes, "this one has an order"},
+		{`CREATE INDEX notes_all ON public.notes USING btree (lower(label) COLLATE "C" text_pattern_ops DESC, shelf) INCLUDE (written_on) WITH (fillfactor='70') WHERE (shelf <> 'a) WITH (b'::text)`, notes,
+			"this one has an expression, a collation, an operator class, an order, included columns, a storage parameter and a condition"},
+		{`CREATE INDEX i01 ON odd."T" USING btree ("a() DESC" COLLATE odd."My Coll" odd.my_ops NULLS FIRST)`, odd, "this one has a collation, an operator class and an order"},
+		{`CREATE INDEX i02 ON odd."T" USING gist (b gist_trgm_ops (siglen='32'))`, odd, "this one has a method other than btree and an operator class"},
+		{`CREATE INDEX i03 ON odd."T" USING btree (EXTRACT(year FROM d))`, odd, "this one has an expression"},
+		{`CREATE INDEX i04 ON odd."T" USING btree (((b || '\ '')" ('::text)))`, odd, "this one has an expression"},
+		{`CREATE INDEX i05 ON odd."T" USING btree (COALESCE(b, 'x)'::text) DESC NULLS LAST)`, odd, "this one has an expression and an order"},
+		{`CREATE INDEX i06 ON odd."T" USING btree (odd."F x"(b))`, odd, "this one has an expression"},
+		{`CREATE INDEX i07 ON odd."T" USING btree (b) WHERE ok`, odd, "this one has a condition"},
+		{`CREATE INDEX i11 ON odd."T" USING brin (d) WITH (pages_per_range='4')`, odd, "this one has a method other than btree and a storage parameter"},
+		{`CREATE INDEX i13 ON odd."T" USING btree (TRIM(BOTH 'x'::text FROM b), GREATEST(b, 'c'::text), NULLIF(b, ''::text))`, odd, "this one has an expression"},
+		{`CREATE INDEX i15 ON odd."T" USING btree (b) NULLS NOT DISTINCT WITH (deduplicate_items=off) WHERE (b ~~ 'x%'::text)`, odd, "this one has NULLS NOT DISTINCT, a storage parameter and a condition"},
+		{"CREATE INDEX i17 ON odd.\"T\" USING btree (((id)::bigint), (ARRAY[b]), (\nCASE\n    WHEN ok THEN 1\n    ELSE 2\nEND))", odd, "this one has an expression"},
+		{`CREATE INDEX i18 ON odd."T" USING btree (b DESC NULLS LAST, id NULLS FIRST)`, odd, "this one has an order"},
+		{`CREATE INDEX a ON odd."T" USING btree (id, b COLLATE "C")`, odd, "this one has a collation"},
+		{`CREATE INDEX a ON odd."T" USING btree (b)`, notes, unread + notes},
+		{`CREATE INDEX a ON odd."T" USING btree (b) TABLESPACE fast`, odd, unread + odd},
+		{`CREATE INDEX a ON odd."T" USING btree (b + 1)`, odd, unread + odd},
+		{`CREATE INDEX a ON odd."T" USING btree (lower(b)`, odd, unread + odd},
+		{`CREATE INDEX a ON odd."T" USING btree ("b)`, odd, unread + odd},
+		{``, odd, unread + odd},
+	} {
+		if got := notPlainReason(c.def, c.table); got != c.want {
+			t.Errorf("notPlainReason(%s, %s) = %q; want %q", c.def, c.table, got, c.want)
+		}
+		if _, plain := plainIndexColumns(c.def, c.table); plain {
+			t.Errorf("plainIndexColumns(%s, %s) reads a plain index, so its reason is never given", c.def, c.table)
+		}
+	}
+}

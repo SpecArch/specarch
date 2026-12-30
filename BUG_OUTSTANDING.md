@@ -34,24 +34,6 @@ glob option. `react/no-danger` with `customComponentNames` failed with
 chose to leave minimatch as it is until those three plug-ins take minimatch 11.
 Then move the lock to it and close this entry.
 
-## BUG-124 — extract database: the reason for an index leaves out three things that make it not plain
-
-- Reported: 2026-12-30, found while fixing BUG-107
-
-`specarch extract database` says that an index which is not plain "has an
-expression, a condition, an order, included columns or a method other than
-btree". Such an index can have none of them. An index with a collation, as
-`(label COLLATE "C")`, an operator class, as `(label text_pattern_ops)`, or a
-storage parameter, as `WITH (fillfactor='70')`, is not plain either, and gets
-the same reason. The text is in `table` in
-`internal/extract/database.go`.
-
-Expected: the reason names what the index has.
-
-To repeat: dump a database with
-`CREATE INDEX notes_by_label ON notes (label text_pattern_ops);` and run
-`specarch extract database` on the dump.
-
 ## BUG-126 — gaps --next and document: a question with no decidedBy gives an empty name
 
 - Reported: 2026-12-30, found while fixing BUG-111

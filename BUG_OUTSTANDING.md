@@ -2,7 +2,7 @@
 
 Open bugs, one entry per bug, each as `BUG-NNN — <title>` with what was
 seen, what was expected and how to repeat it. The next free number is
-BUG-122. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
+BUG-123. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
 message, the entry moves to `BUG_HISTORY.md` with the fixing commit.
 
 ## BUG-072 — Open Dependabot alert for minimatch in the library lending example's web lock
@@ -133,3 +133,24 @@ Expected: the column keeps its default after each migration file.
 To repeat: in a MariaDB project with a first migration, take a field with a
 `default` out of `required` and run `specarch generate sql`. The next
 migration holds `MODIFY <column> <type> NULL` with no `DEFAULT`.
+
+## BUG-122 — generate sql: Oracle refuses the table of a date, a time or base64 with a default
+
+- Reported: 2026-12-30, found while fixing BUG-117
+
+On Oracle, the default of a field that has no enum is the text of the design.
+Oracle does not read that text as a value of the column, so it refuses the
+table. A run on Oracle Database Free 23.9 gives:
+
+| Field | Default in the migration | Oracle |
+| --- | --- | --- |
+| format `date` | `DATE DEFAULT '2026-07-01'` | ORA-01861 |
+| format `time` | `INTERVAL DAY(0) TO SECOND(0) DEFAULT '09:00:00'` | ORA-01867 |
+| format `byte` | `BLOB DEFAULT 'AQI='` | ORA-01465 |
+| format `duration` | `INTERVAL DAY TO SECOND DEFAULT 'P7D'` | accepted, 7 days |
+
+Expected: a literal of the column, as the default of an enum of the same type
+has (ADR-268) and as the default of a date-time has (ADR-270).
+
+To repeat: give a `date` field without an enum a default, run
+`specarch generate sql` for Oracle, and run the expand file.

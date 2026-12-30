@@ -109,7 +109,7 @@ func TestDifferTextWidth(t *testing.T) {
 	if !inOrder(e, dropNickname, nicknameColumn+"NVARCHAR(80) NULL;", addNickname) || strings.Count(e, "members_nickname_once") != 2 {
 		t.Errorf("the index is dropped, the column gets wider, the index comes back: %v\n%s", resp.Diagnostics, e)
 	}
-	if file(resp, "0003_contract.sql") != "" || messages(resp, "one byte-pair for each character") != 1 {
+	if file(resp, "0003_contract.sql") != "" || messages(resp, "one byte-pair for each character") != 1 || messages(resp, "gives each such column two, except a column with a warning of its own") != 1 {
 		t.Errorf("one expand file and one warning: %v", resp.Diagnostics)
 	}
 	if next := Generate(widthRequest(t, file(resp, SnapshotName), nil)); len(next.Files) != 1 {
@@ -209,6 +209,78 @@ func TestDifferTextWidthMax(t *testing.T) {
 		}
 		if n := messages(resp, "and sqlserver refuses that change while"); n != map[bool]int{true: 1}[c.at != ""] || messages(resp, c.at) == 0 && c.at != "" {
 			t.Errorf("%s: want the warning %q: %v", name, c.at, resp.Diagnostics)
+		}
+	}
+}
+
+// TestDifferTextWidthFromMax gives a text without a maxLength one, in the
+// contract file. SQL Server refuses that under a check, a default or an index
+// (Msg 5074), and the expand file drops and adds the checks and the indexes
+// before it, so those of the design now count. A change to NVARCHAR(MAX) comes
+// before both, so there the checks of the last migration count.
+func TestDifferTextWidthFromMax(t *testing.T) {
+	type edit = func(member map[string]any)
+	state := func(length string, edits ...edit) func(*Request, map[string]any) {
+		return func(r *Request, member map[string]any) {
+			r.Implementations[0].Settings = map[string]any{"destructive": true}
+			setNickname(member, "maxLength", json.Number(length))
+			if length == "" {
+				delete(obj0(obj0(member["properties"])["nickname"]), "maxLength")
+			}
+			delete(obj0(member["constraints"]), "members_nickname_once")
+			for _, e := range edits {
+				e(member)
+			}
+		}
+	}
+	constraint := func(name string, con map[string]any) edit {
+		return func(member map[string]any) { obj0(member["constraints"])[name] = con }
+	}
+	check := constraint("members_nickname_set", map[string]any{"kind": "check", "expression": `nickname != "x"`})
+	otherCheck := constraint("members_nickname_set", map[string]any{"kind": "check", "expression": `fullName != "x"`})
+	filter := constraint("members_name_once", map[string]any{"kind": "unique", "fields": []any{"fullName"}, "where": `nickname == "x"`})
+	unique := constraint("members_nickname_once", map[string]any{"kind": "unique", "fields": []any{"nickname"}})
+	withDefault := func(member map[string]any) { setNickname(member, "default", "none") }
+	const (
+		narrower = "NVARCHAR(200) NULL;"
+		byCheck  = "while the check members_nickname_set reads it"
+		byFilter = "while the unique constraint members_name_once reads it"
+		byUnique = "while the unique constraint members_nickname_once reads it"
+	)
+	for name, c := range map[string]struct {
+		from, to func(*Request, map[string]any)
+		file     string // the file that changes the column
+		step     string // the new type, or empty when nothing changes it
+		what     string // what the problem at the field names
+		refused  bool   // whether that problem is an error
+	}{
+		"nothing reads it":                 {state(""), state("100"), "0002_contract.sql", narrower, "", false},
+		"a new check":                      {state(""), state("100", check), "", "", byCheck, false},
+		"a check that stays":               {state("", check), state("100", check), "", "", byCheck, false},
+		"a check that gets to read it":     {state("", otherCheck), state("100", check), "", "", byCheck, false},
+		"a check that goes":                {state("", check), state("100"), "0003_contract.sql", narrower, "", false},
+		"a check that reads it no more":    {state("", check), state("100", otherCheck), "0003_contract.sql", narrower, "", false},
+		"a default":                        {state("", withDefault), state("100", withDefault), "", "", "while the column has a default", false},
+		"a condition that stays":           {state("", filter), state("100", filter), "", "", byFilter, true},
+		"a new condition":                  {state(""), state("100", filter), "", "", byFilter, true},
+		"a condition that goes":            {state("", filter), state("100"), "0003_contract.sql", narrower, "", false},
+		"a new unique constraint":          {state(""), state("100", unique), "", "", byUnique, true},
+		"a check and a unique constraint":  {state("", check), state("100", check, unique), "", "", byUnique, true},
+		"from 2500 with a condition":       {state("2500", filter), state("100", filter), "", "", byFilter, true},
+		"to no length with a new check":    {state("100"), state("", check), "0002_expand.sql", "NVARCHAR(MAX) NULL;", "", false},
+		"to no length, and the check goes": {state("100", check), state(""), "", "", byCheck, false},
+		"to no length with a condition":    {state("100", filter), state("", filter), "0002_expand.sql", "NVARCHAR(MAX) NULL;", "", false},
+	} {
+		resp := Generate(widthRequest(t, widthSnapshot(t, false, c.from), c.to))
+		sql := file(resp, "0002_expand.sql") + file(resp, "0002_contract.sql") + file(resp, "0003_contract.sql")
+		if c.step == "" && strings.Contains(sql, nicknameColumn) || c.step != "" && !strings.Contains(file(resp, c.file), nicknameColumn+c.step) {
+			t.Errorf("%s: want %q in %q: %v\n%s", name, c.step, c.file, resp.Diagnostics, sql)
+		}
+		if n := messages(resp, "and sqlserver refuses "); n != map[bool]int{true: 1}[c.what != ""] || c.what != "" && messages(resp, c.what) != 1 {
+			t.Errorf("%s: want one problem that says %q: %v", name, c.what, resp.Diagnostics)
+		}
+		if n := len(errorsOf(resp)); n != map[bool]int{true: 1}[c.refused] {
+			t.Errorf("%s: %d errors: %v", name, n, resp.Diagnostics)
 		}
 	}
 }

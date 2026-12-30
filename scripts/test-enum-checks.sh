@@ -15,7 +15,8 @@
 # The projects of generate-sql-enum-width-sqlserver have an enum whose longest
 # value is two emoji, each of them two byte-pairs in the width of the column.
 # The projects of generate-sql-text-width-sqlserver have text columns, and each
-# is tried with a text of maxLength emoji.
+# is tried with a text of maxLength emoji. A text of that project then gets a
+# maxLength, and what stops such a change on the engine is tried too.
 # For mariadb the projects of generate-sql-text-mariadb are run, which hold a
 # backslash in an enum, a default, a check and the seed rows. They run in the
 # server's mode, and in NO_BACKSLASH_ESCAPES too.
@@ -375,6 +376,51 @@ sqlserver_texts() {
 	texts
 	# The column has a default, so no migration changes it; the warning says so.
 	member refuse "motto of 3000 emoji in the older column" motto "$(emoji 3000)"
+	sqlserver_shorter
+}
+
+# story accept|refuse WHAT TYPE BEFORE makes a table with a text column and what
+# BEFORE adds to it, and changes the column to TYPE.
+story() {
+	local want=$1 what=$2 type=$3 before=$4 out got
+	count=$((count + 1))
+	out=$(printf 'CREATE TABLE story%d (id INT NOT NULL, story %s NULL);\nGO\n%s\nGO\n' "$count" "$([ "$type" = "NVARCHAR(MAX)" ] && echo "NVARCHAR(200)" || echo "NVARCHAR(MAX)")" "${before//TABLE_NAME/story$count}" | sql sqlserver 2>&1) || { fail "sqlserver: $what: the table: $out"; return; }
+	out=$(printf 'ALTER TABLE story%d ALTER COLUMN story %s NULL;\nGO\n' "$count" "$type" | sql sqlserver 2>&1) && got=accept || got=refuse
+	echo "sqlserver: a story to $type with $what: $got: $(grep -E 'Msg |dependent' <<<"$out" | tr '\n' ' ')"
+	[ "$got" = "$want" ] || fail "sqlserver: a story to $type with $what: the generator takes it as $want: $out"
+}
+
+# sqlserver_shorter tries what the generator says of a change to and from
+# NVARCHAR(MAX), and applies the migrations of a text that gets a maxLength
+# while the check over it goes.
+sqlserver_shorter() {
+	local type file project=$work/texts-shorter/project
+	echo "== sqlserver: a text that gets a maxLength, or loses it"
+	database sqlserver texts_shorter || { fail "sqlserver: no database"; return; }
+	for type in "NVARCHAR(200)" "NVARCHAR(MAX)"; do
+		story accept "nothing over it" "$type" ""
+		story refuse "a check" "$type" "ALTER TABLE TABLE_NAME ADD CONSTRAINT TABLE_NAME_set CHECK (story <> 'x');"
+		story refuse "a default" "$type" "ALTER TABLE TABLE_NAME ADD DEFAULT 'none' FOR story;"
+		story refuse "a condition of an index" "$type" "CREATE UNIQUE INDEX TABLE_NAME_once ON TABLE_NAME (id) WHERE story = 'x';"
+	done
+	if printf 'CREATE TABLE story_key (story NVARCHAR(MAX) NULL);\nCREATE UNIQUE INDEX story_key_once ON story_key (story);\nGO\n' | sql sqlserver; then
+		fail "sqlserver: an index takes a column of NVARCHAR(MAX)"
+	else
+		echo "sqlserver: no index takes a column of NVARCHAR(MAX)"
+	fi
+
+	mkdir -p "$work/texts-shorter"
+	cp -R spec/tests/generate-sql-text-width-sqlserver/project "$work/texts-shorter/"
+	chmod -R u+w "$work/texts-shorter"
+	edited "$project/implementation/go/case.go.specarch-implementation.yaml" 's/dialect: sqlserver/&, settings: { destructive: true }/'
+	edited "$project/specarch.yaml" "s/^( *)member_nickname_once: .*/&\\
+\\1member_story_set: { kind: check, expression: 'story != \"x\"', message: A story is not x. }/"
+	generate "$work/texts-shorter" || { fail "sqlserver: generate the long story"; return; }
+	edited "$project/specarch.yaml" '/member_story_set:/d; s/(story: .*maxLength:) 3000/\1 100/'
+	generate "$work/texts-shorter" || { fail "sqlserver: generate the shorter story"; return; }
+	for file in "$work/texts-shorter"/migrations/0*.sql; do apply sqlserver "$file" || return; done
+	holds "the contract file makes the story shorter" "(SELECT max_length FROM sys.columns WHERE object_id = OBJECT_ID('member') AND name = 'story') = 400"
+	member accept "story of 100 emoji" story "$(emoji 100)"
 }
 
 # A backslash of MariaDB by its number, so that no escape takes part.
@@ -424,7 +470,7 @@ restored() {
 # edited FILE SCRIPT changes a file with sed, and says when nothing changed.
 edited() {
 	sed -E "$2" "$1" >"$1.new"
-	cmp -s "$1" "$1.new" && fail "mariadb: $2 changes nothing in $(basename "$1")"
+	cmp -s "$1" "$1.new" && fail "$2 changes nothing in $(basename "$1")"
 	mv "$1.new" "$1"
 }
 

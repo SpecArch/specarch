@@ -24,6 +24,16 @@ type notHeld struct {
 	// source is the key of the source the citation names, for a reader
 	// that writes more than one source; "" for the reader's own key.
 	source string
+	// should is the should question to write in place of the could question,
+	// for what an output waits for; nil for any other.
+	should *heldQuestion
+}
+
+// heldQuestion is what a question on a thing not held asks, why, and what it
+// cites.
+type heldQuestion struct {
+	question, why string
+	cites         []*yaml.Node
 }
 
 // notHeldWhy is the why of every could question a reader asks for what it
@@ -39,8 +49,9 @@ func oneQuestions(q *yaml.Node) questionsFor {
 	return func([]string) *yaml.Node { return q }
 }
 
-// askNotHeld writes each thing not held as a could question after the
-// questions the reader asked, numbered on from *next, and prints its line.
+// askNotHeld writes each thing not held as a could question, or as the should
+// question it gives, after the questions the reader asked, numbered on from
+// *next, and prints its line.
 func askNotHeld(res *Result, into questionsFor, next *int, key string, items []notHeld) {
 	for _, h := range items {
 		questions := into(h.blocks)
@@ -50,20 +61,25 @@ func askNotHeld(res *Result, into questionsFor, next *int, key string, items []n
 		}
 		*next++
 		id := fmt.Sprintf("Q-%d", *next)
-		source := key
-		if h.source != "" {
-			source = h.source
+		priority, asks := "should", h.should
+		if asks == nil {
+			source := key
+			if h.source != "" {
+				source = h.source
+			}
+			priority, asks = "could", &heldQuestion{notHeldQuestion(h.text), notHeldWhy,
+				[]*yaml.Node{citation(source, h.clause, notHeldSays(strings.TrimPrefix(h.text, h.clause+": ")))}}
 		}
 		set(questions, id, mapping(
-			"question", notHeldQuestion(h.text),
+			"question", asks.question,
 			"kind", "decision",
-			"priority", "could",
+			"priority", priority,
 			"blocks", h.blocks,
 			"decidedBy", owner,
-			"why", notHeldWhy,
-			"cites", []*yaml.Node{citation(source, h.clause, notHeldSays(strings.TrimPrefix(h.text, h.clause+": ")))},
+			"why", asks.why,
+			"cites", asks.cites,
 		))
-		res.say("not held: %s; could question %s", h.text, id)
+		res.say("not held: %s; %s question %s", h.text, priority, id)
 	}
 }
 
@@ -108,7 +124,7 @@ func askedBy(questions *yaml.Node, ptr string) (string, string) {
 	return "", ""
 }
 
-// couldCount is how many could questions askNotHeld will write.
+// couldCount is how many questions askNotHeld will write.
 func couldCount(into questionsFor, items []notHeld) int {
 	n := 0
 	for _, h := range items {

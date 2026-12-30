@@ -276,15 +276,17 @@ func (g *goReader) schemasNotHeld() {
 	}
 }
 
-// namesNotHeld says once, when no fragment is written, that the tree does not
-// hold the names of its tables, as extract database does.
+// namesNotHeld asks once, when no fragment is written, for the names of the
+// tables that the tree does not hold, as extract database does.
 func (g *goReader) namesNotHeld() {
 	if g.fragment {
 		return
 	}
 	var named []namedTable
 	for _, t := range g.tables {
-		named = append(named, namedTable{t.schema, t.name, t.entity, t.clause()})
+		clause := t.clause()
+		named = append(named, namedTable{t.schema, t.name, t.entity, clause,
+			g.at(clause, fmt.Sprintf("Declares %s.%s with NewModelDBTable.", t.schema, t.name))})
 	}
 	if h, ok := tableNamesNotHeld("go", named); ok {
 		h.text = h.clause + ": " + h.text

@@ -1392,10 +1392,10 @@ Acceptance criteria:
 - The generator refuses a changed namespace of a table that exists, and a mapping that names another namespace. generate sql also refuses a mapping that names a schema for an entity with no namespace.
 - The scripts, the seed data, the sqlc queries and the dxlib tables name the table with its namespace. specarch check finds the table in its schema.
 - The entity diagram, the technical specification and the html page show the full name.
-- extract database writes the schema of a table as the namespace of its entity, and the mapping names the table alone. generate sql accepts that output for public and for each schema in snake_case. A schema whose name is not in snake_case stays in the mapping and gets one must question. generate sql stops with exit status 1 for it, until a person writes the namespace at the entity and removes the schema from the mapping.
+- extract database writes the schema of a table as the namespace of its entity. With --implementation-out, the mapping names the table alone, and generate sql accepts that output for public and for each schema in snake_case. A schema whose name is not in snake_case stays in the mapping and gets one must question. generate sql stops with exit status 1 for it, until a person writes the namespace at the entity and removes the schema from the mapping.
 - extract go writes the schema of a table that NewModelDBTable declares as the namespace of its entity, as extract database does. The schema public gives none. A schema whose name is not in snake_case gives none and gets one must question.
-- extract go and extract database write the same target for the mapping of one table. generate sql on the output of extract go gives each table the name in the code. It stops with exit status 1 for a schema whose name is not in snake_case.
-- A run of extract go or extract database without a mapping asks one could question. It stands at each entity whose table generate sql would name otherwise.
+- With --implementation-out, extract go and extract database write the same target for the mapping of one table. generate sql on that output of extract go gives each table the name in the code. It stops with exit status 1 for a schema whose name is not in snake_case.
+- A run of extract go or extract database without --implementation-out asks one should question. It stands at each entity whose table generate sql would name otherwise, and gives the name of each such table. generate sql stops with exit status 1 while the question is open. With --unapproved it writes the other names in a draft that names the question.
 - An entity without a namespace, whose mapping names no schema, gives the same output as before.
 - Both validator builds print the same lines.
 

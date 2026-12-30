@@ -78,7 +78,9 @@ Every reader shares these rules:
   the tree. It cites where the source says it (its file and line when the
   reader knows the line). So it reaches the problems file with every other
   problem. A thing a `must` question already asks for gets no second
-  question; its line names that question.
+  question; its line names that question. The names of tables that an
+  implementation file must map are a `should` question, because the generated
+  SQL waits for them (ADR-265).
 - Every pointer a question blocks resolves in the tree the reader writes. A
   reader asks at the place an element would have had and may then leave the
   element out. So as it writes the tree, it cuts each pointer. The pointer

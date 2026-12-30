@@ -65,13 +65,13 @@ They never run the project.
 |---|---|---|
 | `documents` | one Markdown, PDF, Word (`.docx`), PowerPoint (`.pptx`), Excel (`.xlsx`) or email (`.eml`) file | read as it is, no conversion: a citation names the section number, page, slide, cell range or attachment of the file (ADR-212); a scanned PDF gives a question per page, so read the text copy. English is read by default and Indonesian with `--language id`; for another language give `--vocabulary <file>` ([`docs/vocabularies.md`](docs/vocabularies.md)) and `--language <tag>`. `--given-outside` marks a document given to parties outside, such as a published manual |
 | `openapi` | one OpenAPI 3.0 or 3.1 file, YAML or JSON | nothing more |
-| `go` | Go source folders of one module | `--implementation <file>` naming the project's permission check, so that each route gets its permission; without it, each route's permission is a question. `--implementation-out <file>` writes the mapping of each table that dxlib's `NewModelDBTable` declares, and each handler as a mapping |
+| `go` | Go source folders of one module | `--implementation <file>` naming the project's permission check, so that each route gets its permission; without it, each route's permission is a question. `--implementation-out <file>` writes the mapping of each table that dxlib's `NewModelDBTable` declares, and each handler as a mapping; without it, a should question asks for the names of tables that `generate sql` would name otherwise |
 | `javascript` | a dump from `specarch facts javascript <folder> <dump>` | nothing more; the TypeScript compiler is built into `specarch` |
 | `swift` | a dump from `specarch facts swift <folder> <dump>` | a Swift toolchain; the first run builds the reader and fetches SwiftSyntax |
 | `dart` | a dump from `specarch facts dart <folder> <dump>` | the Dart SDK; the first run fetches the analyzer package |
 | `pages` | the root folder of a Next.js or Nuxt router (`app`, `pages` or `server`) | `--facts <dump>`, a JavaScript dump of a folder that holds the router's folder, to read the files' code; without it, the files' places and schema files only |
 | `workflows` | one BPMN 2.0 XML file | for definitions in a format of the project's own, a workflow table from `tools/workflows/dump-workflows.sh` and `--table` |
-| `database` | a PostgreSQL catalogue dump | `tools/catalogue/dump-catalogue.sh`, which applies the migrations to a disposable PostgreSQL under Podman. Each table's schema becomes the entity's `namespace`. A schema whose name is not in snake_case gets a must question, and `generate sql` stops with exit status 1 until a person answers it. `--implementation-out <file>` writes each table's mapping and plain indexes |
+| `database` | a PostgreSQL catalogue dump | `tools/catalogue/dump-catalogue.sh`, which applies the migrations to a disposable PostgreSQL under Podman. Each table's schema becomes the entity's `namespace`. A schema whose name is not in snake_case gets a must question, and `generate sql` stops with exit status 1 until a person answers it. `--implementation-out <file>` writes each table's mapping and plain indexes; without it, a should question asks for the names of tables that `generate sql` would name otherwise |
 | `router` | a route table | `tools/routes/dump-routes.sh` around a route printer the project writes, a small program that builds the router as the server does and prints its routes as JSON |
 | `permissions` | a permission table | `tools/permissions/dump-permissions.sh` around the project's permission printer; `--routes <route table>` also writes each route with its permission |
 | `gateway` | a gateway table | `tools/gateways/dump-gateway.sh` around the project's printer |
@@ -161,7 +161,7 @@ Then one reader per source, each into a tree of its own:
     specarch extract openapi --out trees/openapi docs/openapi.yaml
     specarch extract database --implementation-out trees/database-mappings.yaml --out trees/database dumps/catalogue.json
     specarch extract router --out trees/router dumps/routes.json
-    specarch extract go --implementation checks.specarch-implementation.yaml --out trees/go code
+    specarch extract go --implementation checks.specarch-implementation.yaml --implementation-out trees/go-mappings.yaml --out trees/go code
     specarch extract permissions --out trees/permissions dumps/permissions.json
     specarch extract pages --facts dumps/web.json --out trees/pages web/app
     specarch extract workflows --out trees/workflows workflows/write-off.bpmn

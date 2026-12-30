@@ -99,6 +99,16 @@ decisions:
         why: |
           A reader writes a fragment only into a file that a person names, so
           that it never writes over a fragment that a person edited.
+      - option: Ask a could question for the names of the tables
+        why: |
+          Nothing waits for a could question. An approved specification
+          could then give a table a wrong name with exit status 0.
+      - option: Stop the draft too when a tree does not hold the names of its tables
+        why: |
+          `--unapproved` lets each open question through (ADR-066, ADR-086),
+          and this would be the one exception. A person would get no draft
+          of the SQL before a second run of the reader. The draft names the
+          open question.
       - option: Convert a schema name to snake_case in extract database, as `sales` for `Sales`, and warn
         why: |
           `specarch generate sql` then creates the schema `sales`, which is
@@ -132,8 +142,16 @@ decisions:
       The tree without the mappings does not hold the name of a table. Then
       `specarch generate sql` makes the name of the table from the name of
       the entity, as `desk.desk_loans` for the table `desk.loans`. So each
-      of the two readers asks one could question at such entities when it
-      writes no mapping.
+      of the two readers asks one should question at such entities when it
+      writes no mapping. The question gives the name of each table.
+      `specarch generate sql` stops with exit status 1 while it is open. With
+      `--unapproved` it still writes the other names, in a file marked
+      `Draft` that names the question. The owner chose this on 2026-12-30:
+      "Stop the normal run, let the draft run go on". The question also holds
+      each other output that reads these entities, such as OpenAPI. A second
+      run of the reader with `--implementation-out` does not ask it. A mapping
+      alone does not close a question. So a person who adds the mappings by
+      hand also answers the question with a decision record.
       A file on a meta-model before 1.0.0 has no `namespace`.
     weighs: [QG-1, QG-3]
     satisfies: [SA-160]

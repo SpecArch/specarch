@@ -61,12 +61,18 @@ commands:
         The mapping also holds the name of the table. Without the mapping,
         `specarch generate sql` makes the name from the entity, such as
         `desk.desk_loans` for the table `desk.loans`. So a run without
-        `--implementation-out` asks one could question at the entities whose
-        tables get another name. It gives the first of these tables, the
-        name that the table would get, and the option to use.
-        Without a mapping, `specarch generate sql` also writes a table with
-        no schema when its schema cannot be a namespace, and does not stop.
-        The must question about the namespace then says so.
+        `--implementation-out` asks one should question at the entities
+        whose tables get another name. For each of these tables, it gives
+        the name in the source and the name that the table would get. It
+        also gives the option to use. `specarch generate sql` stops with
+        exit status 1 while the question is open. With `--unapproved` it
+        writes a draft with the other names, and the draft names the
+        question. A run with the option does not ask it. A person who writes
+        the mappings by hand also answers the question with a decision
+        record.
+        Without a mapping, the draft also has a table with no schema when
+        its schema cannot be a namespace. The must question about the
+        namespace then says so.
 
         A partition reads as the table that it is a partition of. The reader
         follows partitionOf to the table that is no partition. The partition
@@ -1191,8 +1197,8 @@ commands:
         the reader writes the mapping of each table into the fragment, also
         when it follows no handler. The mapping has the target that extract
         database writes for the same table, and cites the declaration.
-        Without the option, the reader asks the could question that extract
-        database asks about the name of a table. The fields of the table are a
+        Without the option, the reader asks the should question that extract
+        database asks about the names of tables. The fields of the table are a
         literal map of `ModelDBField`. Each column is a property named in
         camelCase. Its type is the column type that dxlib's data type makes
         on PostgreSQL, written as extract database writes that type.

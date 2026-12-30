@@ -3,6 +3,8 @@ package extract
 import (
 	"fmt"
 
+	"go.yaml.in/yaml/v3"
+
 	"github.com/SpecArch/specarch/internal/gensql"
 )
 
@@ -16,6 +18,7 @@ import (
 // source says it.
 type namedTable struct {
 	schema, name, entity, clause string
+	cite                         *yaml.Node
 }
 
 // mappedTable is the table as the mapping of its entity names it: alone,
@@ -41,36 +44,48 @@ func namespaceWhy(schema string, mapped bool) string {
 }
 
 // tableNamesNotHeld is what a reader that writes no implementation fragment
-// says about the tables whose names the entities do not give: generate sql
+// asks about the tables whose names the entities do not give: generate sql
 // makes a name from the entity's own, such as desk.desk_loans for desk.loans.
-// It is one thing, at each such entity, since one run with the fragment gives
-// every name. ok is false when each entity gives the name of its table.
+// It is one should question, at each such entity, since one run with the
+// fragment gives every name, and the SQL waits for it. It gives the name of
+// each table and the name that generate sql makes. ok is false when each
+// entity gives the name of its table.
 func tableNamesNotHeld(source string, tables []namedTable) (h notHeld, ok bool) {
-	var first, derived string
+	var names, maps []string
+	var cites []*yaml.Node
 	for _, t := range tables {
-		namespace, qualified := "", t.name
+		namespace, declared := "", t.name
 		if holdsNamespace(t.schema) {
 			namespace = t.schema
 		}
 		if t.schema != "public" {
-			qualified = t.schema + "." + t.name
+			declared = t.schema + "." + t.name
 		}
 		made := gensql.TableName(t.entity, namespace, "")
-		if made == qualified {
+		if made == declared {
 			continue
 		}
-		if first == "" {
-			first, derived, h.clause = t.schema+"."+t.name, made, t.clause
+		if h.clause == "" {
+			h.clause = t.clause
 		}
 		h.blocks = append(h.blocks, "#/entities/"+t.entity)
+		names = append(names, declared)
+		maps = append(maps, fmt.Sprintf("%s to %s (not %s)", t.entity, declared, made))
+		cites = append(cites, t.cite)
 	}
-	if first == "" {
+	if len(names) == 0 {
 		return h, false
 	}
-	others := ""
-	if n := len(h.blocks) - 1; n > 0 {
-		others = fmt.Sprintf("; the same holds for %s", plural(n, "other table"))
+	option := fmt.Sprintf("specarch extract %s with --implementation-out", source)
+	entities, held, mappings := "each of these entities to its table", "the names of the tables "+joinAnd(names)+" are", "the mappings"
+	if len(names) == 1 {
+		entities, held, mappings = "this entity to its table", "the name of the table "+names[0]+" is", "the mapping"
 	}
-	h.text = fmt.Sprintf("table %s: its name is physical design, which an implementation file holds under the entity's mapping, and without the mapping specarch generate sql names the table %s%s; run specarch extract %s with --implementation-out to write the mapping", first, derived, others, source)
+	h.text = fmt.Sprintf("%s physical design, which an implementation file holds; run %s to write %s", held, option, mappings)
+	h.should = &heldQuestion{
+		question: fmt.Sprintf("Does an implementation file map %s: %s?", entities, joinAnd(maps)),
+		why:      fmt.Sprintf("The name of a table is physical design, so the mapping of its entity holds it. Without the mapping, specarch generate sql makes the name from the name of the entity, which is not the name in the source. A run of %s writes %s.", option, mappings),
+		cites:    cites,
+	}
 	return h, true
 }

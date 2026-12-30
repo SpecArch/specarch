@@ -359,8 +359,8 @@ func (d *dbReader) schemasNotHeld(tables []dumpTable) {
 	}
 }
 
-// namesNotHeld says once, when no fragment is written, that the tree does not
-// hold the names of its tables, where generate sql would make another.
+// namesNotHeld asks once, when no fragment is written, for the names of the
+// tables that the tree does not hold, where generate sql would make another.
 func (d *dbReader) namesNotHeld(tables []dumpTable) {
 	if d.mappings != nil {
 		return
@@ -369,7 +369,9 @@ func (d *dbReader) namesNotHeld(tables []dumpTable) {
 	for _, t := range tables {
 		qualified := t.Schema + "." + t.Name
 		if entity, ok := d.entities[qualified]; ok {
-			named = append(named, namedTable{t.Schema, t.Name, entity, d.clause + " " + qualified})
+			clause := d.clause + " " + qualified
+			named = append(named, namedTable{t.Schema, t.Name, entity, clause,
+				citation(d.key, clause, fmt.Sprintf("The catalogue lists the table %s.", qualified))})
 		}
 	}
 	if h, ok := tableNamesNotHeld("database", named); ok {

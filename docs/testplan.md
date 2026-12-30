@@ -2991,7 +2991,7 @@ Scenario: golden; level: system; verifies SA-44, SA-160.
 
 - Given: a repository holding a Go module on dxlib that declares with NewModelDBTable a table in the schema Sales and two in old__crm, two names that are not in snake_case, one in stock_room and one in public
 - When: extract go is run on the module
-- Then: it writes the namespace stock_room at the entity of its table and no namespace at the four others, asks one must question for each of the schemas Sales and old__crm, not for each table, which blocks the namespace of all its entities and cites each declaration, asks nothing of the namespace for public, prints a line for each of the two schemas, and exits 0
+- Then: it writes the namespace stock_room at the entity of its table and no namespace at the four others, asks one must question for each of the schemas Sales and old__crm, not for each table, which blocks the namespace of all its entities and cites each declaration, asks nothing of the namespace for public, asks one should question for the names of the four tables that generate sql would name otherwise, which gives each name and cites each declaration, prints a line for each of the two schemas and one for the names, and exits 0
 
 #### extract-go-dxlib-session
 

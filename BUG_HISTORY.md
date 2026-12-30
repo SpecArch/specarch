@@ -3320,25 +3320,40 @@ tests pin it, on two small graphs and on 1000 random ones.
 - Fixed by: the commit on `main` whose message says `Fixes BUG-123`
 
 `specarch extract go` gives a dxlib table outside `public` an entity whose name
-holds the schema, such as `DeskLoans` for `desk.loans`. It wrote no mapping of
+holds the schema, such as `DeskLoans` for `desk.loans`. It writes no mapping of
 the table, with or without `--implementation-out`. So `specarch generate sql`
-made the name of the table from the name of the entity, and wrote
-`CREATE TABLE desk.desk_loans`. For a schema whose name is not in snake_case,
-it wrote a table with no schema and ended with exit status 0. On the output
-of `specarch extract database`, it stops with exit status 1.
+makes the name of the table from the name of the entity, and writes
+`CREATE TABLE desk.desk_loans`. `specarch extract database` without
+`--implementation-out` gives the same result. A merge with the mappings of
+`extract database --implementation-out` gives the right name.
 
-Expected: the output of `extract go` says that the table is `loans`, and gives
-the same target as `extract database`.
+Expected: the output of `extract go` says that the table is `loans`.
 
-To repeat: `go test ./cmd/specarch -run
-'TestConformance/extract-go-dxlib-table-mappings|TestExtract'` on the commit
-before the fix.
+To repeat: run `specarch extract go` on a module that declares the table
+`desk.loans`, add an implementation file with an `sql` target, and run
+`specarch generate sql --unapproved`.
+
+Also, for a schema whose name is not in snake_case, `generate sql --unapproved`
+on the output of `extract go` wrote a table with no schema and ended with exit
+status 0. On the output of `extract database --implementation-out`, it stops
+with exit status 1.
 
 Fix: with `--implementation-out`, `extract go` writes the mapping of each table
 that `NewModelDBTable` declares. One function gives the target to both readers.
 A schema whose name is not in snake_case stays in the target, so
 `specarch generate sql` stops for it. Without `--implementation-out`, each of
-the two readers asks one could question at the entities whose tables would get
-another name. The cases `extract-go-dxlib-table-mappings`,
-`extract-go-dxlib-tables-seeds` and `extract-go-dxlib-schema-not-snake-case`
-and three tests in `cmd/specarch/extract_test.go` pin it.
+the two readers asks one should question at the entities whose tables would get
+another name. The question gives the name of each such table, and
+`specarch generate sql` stops with exit status 1 while it is open.
+
+The steps above do not use `--implementation-out`. With `--unapproved` they
+still write `desk.desk_loans`, and a table with no schema for a schema whose
+name is not in snake_case, with exit status 0. The file is marked `Draft` and
+names the open question. The owner accepted this for a draft (ADR-265). Without
+`--unapproved`, the same steps stop with exit status 1. With
+`--implementation-out` and its mappings in the implementation file, they write
+`desk.loans`.
+
+The cases `extract-go-dxlib-table-mappings`, `extract-go-dxlib-tables-seeds`
+and `extract-go-dxlib-schema-not-snake-case` and four tests in
+`cmd/specarch/extract_test.go` pin it.

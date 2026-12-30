@@ -396,8 +396,16 @@ file holds each entity one time.
 
 Without `--implementation-out`, neither reader gives the name of a table.
 `specarch generate sql` then makes the name from the entity, such as
-`desk.desk_loans` for the table `desk.loans`. One could question says so, at
-each entity whose table gets another name.
+`desk.desk_loans` for the table `desk.loans`. One should question, at each
+entity whose table gets another name, gives the name of each such table.
+`specarch generate sql` stops with exit status 1 while the question is open.
+With `--unapproved` it writes the other names in a draft. To close the
+question, do one of these:
+
+- Run the reader again with `--implementation-out` and copy the mappings. The
+  reader then does not ask the question.
+- Write the mappings by hand, and answer the question with a decision record.
+  The mappings alone leave it open.
 
 An element of the design that no mapping names is not built, and has the
 question of section 3.2 saying so.

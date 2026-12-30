@@ -1649,3 +1649,53 @@ func TestMappedSchemaCheckNames(t *testing.T) {
 		}
 	}
 }
+
+// TestDifferUnchangedNumbers makes a later migration of a table with a field
+// whose shape holds a number: a list whose items have a width, or a default
+// with a zero at its end. The field did not change, so only the enum beside
+// it gets its step. A change of the items or of the default is refused.
+func TestDifferUnchangedNumbers(t *testing.T) {
+	list := func(items map[string]any) map[string]any {
+		return map[string]any{"type": "array", "items": items}
+	}
+	str := func(width string) map[string]any {
+		return map[string]any{"type": "string", "maxLength": json.Number(width)}
+	}
+	decimal := func(scale string) map[string]any {
+		return map[string]any{"type": "string", "format": "decimal", "precision": json.Number("9"), "scale": json.Number(scale)}
+	}
+	double := func(value string) map[string]any {
+		return map[string]any{"type": "number", "format": "double", "default": json.Number(value)}
+	}
+	for _, dialect := range []string{"postgresql", "mariadb", "sqlserver", "oracle"} {
+		for _, c := range []struct {
+			name       string
+			field, now map[string]any
+			refused    string
+		}{
+			{"a list of strings", list(str("20")), list(str("30")), "the type of labels changed"},
+			{"a list of strings that becomes one of integers", list(str("20")), list(map[string]any{"type": "integer", "format": "int32"}), "the type of labels changed"},
+			{"a list of lists", list(list(str("20"))), list(list(str("30"))), "the type of labels changed"},
+			{"a list of decimals", list(decimal("2")), list(decimal("3")), "the type of labels changed"},
+			{"a default", double("1.50"), double("1.25"), "the default of labels changed"},
+		} {
+			with := func(field map[string]any) func(*Request) {
+				return func(r *Request) {
+					bookProps(r.Specification["entities"].(map[string]any))["labels"] = field
+				}
+			}
+			first := textRun(t, dialect, "", with(c.field), "free")
+			snap := file(first, SnapshotName)
+			if e := errorsOf(first); len(e) > 0 || snap == "" {
+				t.Fatalf("%s: %s: no first migration: %v", dialect, c.name, e)
+			}
+			same := textRun(t, dialect, snap, with(c.field), "free", "held")
+			if e, sql := errorsOf(same), file(same, "0002_expand.sql"); len(e) > 0 || !strings.Contains(sql, "'held'") || strings.Contains(sql, "labels") {
+				t.Errorf("%s: %s: an unchanged field gets no step and stops none: %v\n%s", dialect, c.name, e, sql)
+			}
+			if e := fmt.Sprint(errorsOf(textRun(t, dialect, snap, with(c.now), "free", "held"))); !strings.Contains(e, c.refused) {
+				t.Errorf("%s: %s: a changed field is refused with %q, got %s", dialect, c.name, c.refused, e)
+			}
+		}
+	}
+}

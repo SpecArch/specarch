@@ -3,6 +3,7 @@ package diagram
 import (
 	"fmt"
 	"math"
+	"math/rand"
 	"strings"
 	"testing"
 )
@@ -467,6 +468,73 @@ func TestConnectorRulesUnderPressure(t *testing.T) {
 			g := d.graph(approx, dir, Fit{})
 			for _, problem := range connectorProblems(d, g, dir) {
 				t.Errorf("%s (%s): %s", name, dir, problem)
+			}
+		}
+	}
+}
+
+// swaps is the diagrams where the edges of one channel take each other's
+// places across it. Each edge leaves where the next one arrives, round to
+// the first, so no order of one track for each edge keeps them apart.
+var swaps = map[string]string{
+	"two edges":   "flowchart TD\n  c --> f\n  e --> b\n  e --> a\n  b --> f\n  d --> f\n  b --> a\n",
+	"three edges": "flowchart TD\n  a --> e\n  a --> f\n  e --> c\n  b --> d\n  e --> a\n  e --> f\n  b --> e\n  f --> e\n  d --> b\n  b --> f\n",
+}
+
+// Two edges that take each other's places in a channel do not share a
+// line (point 5, rule 3), and neither do three.
+func TestSwappedEdgesShareNoLine(t *testing.T) {
+	for name, src := range swaps {
+		d, err := Parse(src)
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		for _, dir := range []string{"TD", "LR"} {
+			for _, problem := range connectorProblems(d, d.graph(approx, dir, Fit{}), dir) {
+				t.Errorf("%s (%s): %s", name, dir, problem)
+			}
+		}
+	}
+}
+
+// randomGraph is the source of one graph for one seed: 5 to 13 nodes with
+// names of different lengths, and some edges with a label.
+func randomGraph(seed int64) string {
+	r := rand.New(rand.NewSource(seed))
+	nodes := 5 + r.Intn(9)
+	var b strings.Builder
+	b.WriteString("flowchart TD\n")
+	for i := 0; i < nodes; i++ {
+		fmt.Fprintf(&b, "  n%d[\"%s\"]\n", i, strings.Repeat("node ", 1+r.Intn(4)))
+	}
+	used := map[[2]int]bool{}
+	for i := nodes + r.Intn(2*nodes); i > 0; i-- {
+		from, to := r.Intn(nodes), r.Intn(nodes)
+		if from == to || used[[2]int{from, to}] {
+			continue
+		}
+		used[[2]int{from, to}] = true
+		label := ""
+		if r.Intn(5) == 0 {
+			label = "|\"a label\"|"
+		}
+		fmt.Fprintf(&b, "  n%d -->%s n%d\n", from, label, to)
+	}
+	return b.String()
+}
+
+// The connector rules hold on graphs that no person chose: the same 1000
+// on each run, dense enough that many edges take each other's places.
+func TestConnectorRulesOnRandomGraphs(t *testing.T) {
+	for seed := int64(0); seed < 1000; seed++ {
+		src := randomGraph(seed)
+		d, err := Parse(src)
+		if err != nil {
+			t.Fatalf("seed %d: %v\n%s", seed, err, src)
+		}
+		for _, dir := range []string{"TD", "LR"} {
+			for _, problem := range connectorProblems(d, d.graph(approx, dir, Fit{}), dir) {
+				t.Errorf("seed %d (%s): %s", seed, dir, problem)
 			}
 		}
 	}

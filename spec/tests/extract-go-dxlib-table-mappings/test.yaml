@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: extract
+level: system
+scenario: golden
+given: "the module of extract-go-dxlib-schema-not-snake-case, which declares five tables with NewModelDBTable and registers no operation"
+when: "extract go is run on the module with --implementation-out naming a new file"
+then: "it writes the implementation fragment with one mapping per table, which cites the declaration. The mapping names the table alone for the schemas stock_room and public, and with its schema for Sales and old__crm. It counts the five mappings, asks no could question about the names of the tables, and exits 0"
+verifies: [SA-44, SA-160]

@@ -5,8 +5,11 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
+
+	"go.yaml.in/yaml/v3"
 )
 
 // TestExtractedDatabaseGeneratesSQL reads the catalogue of a database with
@@ -45,7 +48,7 @@ func TestExtractedDatabaseGeneratesSQL(t *testing.T) {
 			t.Errorf("without --implementation-out, %s lacks namespace: %s\n%s", file, namespace, without)
 		}
 	}
-	implement(t)
+	implement(t, "database.mappings.yaml")
 	runs("generate", "sql", "--unapproved", "spec")
 	written, err := os.ReadFile("migrations/0001_expand.sql")
 	if err != nil {
@@ -75,7 +78,7 @@ func TestExtractedDatabaseGeneratesSQL(t *testing.T) {
 func TestExtractedDatabaseSchemaNotSnakeCase(t *testing.T) {
 	runs := extractedCase(t, "extract-database-schema-not-snake-case")
 	runs("extract", "database", "--implementation-out", "database.mappings.yaml", "--out", "spec", "service/catalogue.json")
-	implement(t)
+	implement(t, "database.mappings.yaml")
 	refused := func(when string, tables ...string) {
 		t.Helper()
 		var stdout, stderr bytes.Buffer
@@ -121,7 +124,7 @@ func TestExtractedDatabaseSchemaNotSnakeCase(t *testing.T) {
 func TestCheckReadsQuotedIndexNames(t *testing.T) {
 	runs := extractedCase(t, "extract-database-index-quoted-names")
 	runs("extract", "database", "--implementation-out", "database.mappings.yaml", "--out", "spec", "service/catalogue.json")
-	implement(t)
+	implement(t, "database.mappings.yaml")
 	check := func() string {
 		var stdout, stderr bytes.Buffer
 		run([]string{"check", "spec", "service/catalogue.json"}, &stdout, &stderr)
@@ -155,13 +158,7 @@ func TestCheckReadsQuotedIndexNames(t *testing.T) {
 // namespace of its entity, and the merge of the two trees keeps one question
 // for each schema that no namespace can hold.
 func TestExtractGoAndDatabaseAskOneNamespace(t *testing.T) {
-	module, err := filepath.Abs("../../spec/tests/extract-go-dxlib-schema-not-snake-case/testdata/service")
-	if err != nil {
-		t.Fatal(err)
-	}
-	runs := extractedCase(t, "extract-database-schema-not-snake-case")
-	copyTree(t, module, "module")
-	makeRepository(t, ".", &caseRepository{Folder: "module", Commits: [][]string{{"."}}})
+	runs := extractedModule(t)
 	runs("extract", "database", "--out", "trees/database", "service/catalogue.json")
 	runs("extract", "go", "--source-key", "module", "--out", "trees/go", "module")
 	out := runs("merge", "--out", "merged", "trees/database", "trees/go")
@@ -180,6 +177,142 @@ func TestExtractGoAndDatabaseAskOneNamespace(t *testing.T) {
 	if !strings.Contains(string(shelves), "\n    namespace: stock_room\n") {
 		t.Errorf("the merged entity lacks namespace: stock_room\n%s", shelves)
 	}
+}
+
+// TestExtractGoAndDatabaseNameOneTable reads the same tables from a dxlib
+// module and from the catalogue: the mapping of each entity both trees hold
+// names the same table, and so does the mapping of each table that only the
+// module declares (BUG-123).
+func TestExtractGoAndDatabaseNameOneTable(t *testing.T) {
+	runs := extractedModule(t)
+	runs("extract", "database", "--implementation-out", "database.mappings.yaml", "--out", "trees/database", "service/catalogue.json")
+	runs("extract", "go", "--implementation-out", "go.mappings.yaml", "--out", "trees/go", "module")
+	database, module := mappedTargets(t, "database.mappings.yaml"), mappedTargets(t, "go.mappings.yaml")
+	want := map[string]string{
+		"#/entities/SalesOrders": "table Sales.orders", "#/entities/OldCrmContacts": "table old__crm.contacts",
+		"#/entities/OldCrmVisits": "table old__crm.visits", "#/entities/StockRoomShelves": "table shelves",
+		"#/entities/Settings": "table settings",
+	}
+	if !reflect.DeepEqual(module, want) {
+		t.Errorf("extract go maps %v, want %v", module, want)
+	}
+	if len(database) != 3 {
+		t.Errorf("extract database maps %v, want the three tables of the dump", database)
+	}
+	for entity, target := range database {
+		if module[entity] != target {
+			t.Errorf("%s: extract go maps %q and extract database %q", entity, module[entity], target)
+		}
+	}
+}
+
+// TestExtractedGoGeneratesSQL generates the SQL from the output of extract go
+// alone. It stops for each table whose schema no namespace can hold, as for
+// the output of extract database, and writes nothing. When a person has
+// written the namespaces and has taken the schemas out of the mappings, each
+// table has the name that the module declares (BUG-123).
+func TestExtractedGoGeneratesSQL(t *testing.T) {
+	runs := extractedModule(t)
+	runs("extract", "go", "--implementation-out", "go.mappings.yaml", "--out", "spec", "module")
+	implement(t, "go.mappings.yaml")
+	tables := []string{"Sales.orders", "old__crm.contacts", "old__crm.visits"}
+	var stdout, stderr bytes.Buffer
+	if status := run([]string{"generate", "sql", "--unapproved", "spec"}, &stdout, &stderr); status != 1 {
+		t.Errorf("generate sql: status %d, want 1\n%s%s", status, stdout.String(), stderr.String())
+	}
+	for _, table := range tables {
+		if out := stdout.String() + stderr.String(); !strings.Contains(out, "its mapping names the table "+table) {
+			t.Errorf("generate sql does not name the table %s\n%s", table, out)
+		}
+	}
+	if _, err := os.Stat("migrations"); !os.IsNotExist(err) {
+		t.Fatalf("generate sql wrote migrations, or their folder cannot be read: %v", err)
+	}
+	for name, namespace := range map[string]string{"sales-orders": "sales", "old-crm-contacts": "old_crm", "old-crm-visits": "old_crm"} {
+		replaceIn(t, filepath.Join("spec", "design", "entities", name+".yaml"), "\n    type: object\n", "\n    type: object\n    namespace: "+namespace+"\n")
+	}
+	for _, table := range tables {
+		_, name, _ := strings.Cut(table, ".")
+		replaceIn(t, implementationFile, "target: table "+table+"\n", "target: table "+name+"\n")
+	}
+	runs("generate", "sql", "--unapproved", "spec")
+	written, err := os.ReadFile("migrations/0001_expand.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		"CREATE TABLE sales.orders (", "CREATE TABLE old_crm.contacts (", "CREATE TABLE old_crm.visits (",
+		"CREATE TABLE stock_room.shelves (", "CREATE TABLE settings (",
+	} {
+		if !strings.Contains(string(written), want) {
+			t.Errorf("the migration lacks %q\n%s", want, written)
+		}
+	}
+}
+
+// TestExtractWithoutMappingsNamesTheTable runs both readers without
+// --implementation-out: the tree cannot hold the name of a table that
+// generate sql would name otherwise, so one could question gives the name,
+// at each such entity. A run that writes the mappings asks nothing (BUG-123).
+func TestExtractWithoutMappingsNamesTheTable(t *testing.T) {
+	runs := extractedModule(t)
+	for _, reader := range []struct{ source, path, others string }{
+		{"database", "service/catalogue.json", "2 other tables"},
+		{"go", "module", "3 other tables"},
+	} {
+		without := runs("extract", reader.source, "--out", "without/"+reader.source, reader.path)
+		want := "table Sales.orders: its name is physical design, which an implementation file holds under the entity's mapping, and without the mapping specarch generate sql names the table sales_orders; the same holds for " + reader.others + "; run specarch extract " + reader.source + " with --implementation-out to write the mapping; could question Q-"
+		if strings.Count(without, want) != 1 {
+			t.Errorf("extract %s does not say once: %s\n%s", reader.source, want, without)
+		}
+		questions, err := os.ReadFile("without/" + reader.source + "/design/questions.yaml")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(string(questions), "table Sales.orders: its name is physical design") {
+			t.Errorf("extract %s asks no question about the name of the table\n%s", reader.source, questions)
+		}
+		with := runs("extract", reader.source, "--implementation-out", reader.source+".mappings.yaml", "--out", "with/"+reader.source, reader.path)
+		if strings.Contains(with, "its name is physical design") {
+			t.Errorf("extract %s asks about the name of a table that its mappings hold\n%s", reader.source, with)
+		}
+	}
+}
+
+// extractedModule is extractedCase for the catalogue of
+// extract-database-schema-not-snake-case, with the dxlib module that declares
+// its tables and two more beside it, in the folder module.
+func extractedModule(t *testing.T) func(args ...string) string {
+	t.Helper()
+	source, err := filepath.Abs("../../spec/tests/extract-go-dxlib-schema-not-snake-case/testdata/service")
+	if err != nil {
+		t.Fatal(err)
+	}
+	runs := extractedCase(t, "extract-database-schema-not-snake-case")
+	copyTree(t, source, "module")
+	makeRepository(t, ".", &caseRepository{Folder: "module", Commits: [][]string{{"."}}})
+	return runs
+}
+
+// mappedTargets is the target of each mapping in a fragment, none when the
+// reader wrote no fragment.
+func mappedTargets(t *testing.T, fragment string) map[string]string {
+	t.Helper()
+	content, err := os.ReadFile(fragment)
+	if err != nil {
+		t.Errorf("the fragment cannot be read: %v", err)
+	}
+	var doc struct {
+		Mappings map[string]struct{ Target string }
+	}
+	if err := yaml.Unmarshal(content, &doc); err != nil {
+		t.Fatal(err)
+	}
+	targets := map[string]string{}
+	for at, m := range doc.Mappings {
+		targets[at] = m.Target
+	}
+	return targets
 }
 
 // extractedCase copies the repository of a conformance case into a temporary
@@ -210,12 +343,12 @@ func extractedCase(t *testing.T, name string) func(args ...string) string {
 // implementationFile is the implementation file implement writes.
 const implementationFile = "spec/implementation/go/database.go.specarch-implementation.yaml"
 
-// implement puts the mappings that extract database wrote into an
+// implement puts the mappings that a reader wrote into the fragment into an
 // implementation file as they are, and lists its stage in the root file, as
 // any author does.
-func implement(t *testing.T) {
+func implement(t *testing.T, fragment string) {
 	t.Helper()
-	mappings, err := os.ReadFile("database.mappings.yaml")
+	mappings, err := os.ReadFile(fragment)
 	if err != nil {
 		t.Fatal(err)
 	}

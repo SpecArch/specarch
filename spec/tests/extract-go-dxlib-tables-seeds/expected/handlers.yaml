@@ -1,9 +1,25 @@
 # The mappings that specarch extract go read from the Go source under . at
-# commit de0d49b00149d9c35633d90f9050a5f98ce9cf7a. They are each operation's
-# handler and, for each handler followed, its logic step by step and its
-# source, function by function. They go under mappings in an implementation
-# file of the specification. Each cites the source code.
+# commit de0d49b00149d9c35633d90f9050a5f98ce9cf7a. They are the table of each
+# entity. They are also each operation's handler and, for each handler
+# followed, its logic step by step and its source, function by function. They
+# go under mappings in an implementation file of the specification. Each cites
+# the source code.
 mappings:
+  '#/entities/Branches':
+    target: table branches
+    origin: stated
+    cites:
+      - {source: code, clause: 'db/model.go:33', says: NewModelDBTable declares table public.branches.}
+  '#/entities/DeskArchive':
+    target: table archive
+    origin: stated
+    cites:
+      - {source: code, clause: 'db/model.go:42', says: NewModelDBTable declares table desk.archive.}
+  '#/entities/DeskLoans':
+    target: table loans
+    origin: stated
+    cites:
+      - {source: code, clause: 'db/model.go:17', says: NewModelDBTable declares table desk.loans.}
   '#/paths/~1branches~1list/post':
     target: dxlib's RequestSearchPagingList of the table public.branches
     description: The handler is dxlib's own paging list, whose logic is dxlib's; its whitelists are cited at the operation.

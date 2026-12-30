@@ -1,0 +1,10 @@
+entities:
+  OldCrmVisits:
+    type: object
+    properties:
+      id: {type: string, format: int64, readOnly: true}
+    required: [id]
+    primaryKey: [id]
+    origin: stated
+    cites:
+      - {source: code, clause: 'db/model.go:31', says: NewModelDBTable declares table old__crm.visits with the columns id (its key).}

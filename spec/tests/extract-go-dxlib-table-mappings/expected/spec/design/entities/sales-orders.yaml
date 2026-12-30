@@ -1,0 +1,11 @@
+entities:
+  SalesOrders:
+    type: object
+    properties:
+      id: {type: string, format: int64, readOnly: true}
+      placedOn: {type: string, format: date}
+    required: [id, placedOn]
+    primaryKey: [id]
+    origin: stated
+    cites:
+      - {source: code, clause: 'db/model.go:18', says: NewModelDBTable declares table Sales.orders with the columns id (its key) and placed_on.}

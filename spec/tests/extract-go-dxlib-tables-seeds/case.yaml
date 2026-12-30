@@ -28,6 +28,7 @@ standardOutput: |
   not held: seed/seed.go:25: grant of LOANS.READ to "Branch_Manager": the role's name is not kebab-case, which a role name is; left out; could question Q-48
   handlers: followed 1 of 3 handlers into 1 function, to 3 calls deep, left 0 calls not followed, and asked 1 question on what they do, not counted in the questions written above: the handler of each operation, where it is a function literal, a function of the same package or one of another package of the module, and each function of the module its steps call
   wrote 1 handler record into the implementation fragment, with 1 function
+  wrote 3 table mappings into the implementation fragment
   derived 0 draft tests under tests, as specarch derive writes them: the success of each subject the design gives one, and each chosen case no test covers
   not derived: 2 draft tests for operation postBranchesList, held up by Q-15, Q-22, Q-23; the validator warns for them until the questions are answered
   not derived: 2 draft tests for operation postLoansList, held up by Q-24, Q-25; the validator warns for them until the questions are answered

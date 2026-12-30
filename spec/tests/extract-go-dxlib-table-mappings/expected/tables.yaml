@@ -1,0 +1,30 @@
+# The mappings that specarch extract go read from the Go source under . at
+# commit 601bfa2b3c1af347b6953c3d5de5c7d3ebaa9b02. They are the table of each
+# entity. They go under mappings in an implementation file of the
+# specification. Each cites the source code.
+mappings:
+  '#/entities/OldCrmContacts':
+    target: table old__crm.contacts
+    origin: stated
+    cites:
+      - {source: code, clause: 'db/model.go:23', says: NewModelDBTable declares table old__crm.contacts.}
+  '#/entities/OldCrmVisits':
+    target: table old__crm.visits
+    origin: stated
+    cites:
+      - {source: code, clause: 'db/model.go:31', says: NewModelDBTable declares table old__crm.visits.}
+  '#/entities/SalesOrders':
+    target: table Sales.orders
+    origin: stated
+    cites:
+      - {source: code, clause: 'db/model.go:18', says: NewModelDBTable declares table Sales.orders.}
+  '#/entities/Settings':
+    target: table settings
+    origin: stated
+    cites:
+      - {source: code, clause: 'db/model.go:35', says: NewModelDBTable declares table public.settings.}
+  '#/entities/StockRoomShelves':
+    target: table shelves
+    origin: stated
+    cites:
+      - {source: code, clause: 'db/model.go:27', says: NewModelDBTable declares table stock_room.shelves.}

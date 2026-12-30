@@ -9,6 +9,7 @@ entities:
     properties:
       code: { type: string, maxLength: 8 }
       name: { type: string, maxLength: 100 }
+      place: { $ref: "#/schemas/Place" }
     required: [code, name]
     primaryKey: [code]
   Copy:
@@ -17,7 +18,7 @@ entities:
       id: { type: integer, format: int64, minimum: 1, maximum: 9007199254740991 }
       branchCode: { type: string, maxLength: 8 }
       title: { type: string, maxLength: 200 }
-      label: { type: [string, "null"], maxLength: 4 }
+      label: { type: [string, "null"], maxLength: 4, enum: [new, used] }
       reference: { type: string, format: uuid, generatedDefault: identifier, readOnly: true }
     required: [id, branchCode, title, reference]
     primaryKey: [id]
@@ -25,6 +26,14 @@ entities:
       branch: { target: Branch, kind: many-to-one, via: branchCode, onDelete: restrict }
     constraints:
       copies_title_given: { kind: check, expression: "title != \"\"", message: A copy has a title. }
+schemas:
+  Place:
+    description: Where a branch is in its building.
+    type: object
+    properties:
+      floor: { type: string, maxLength: 10 }
+      room: { type: string, maxLength: 10 }
+    required: [floor, room]
 tests:
   a-copy-has-a-title: { level: system, entity: Copy, constraint: copies_title_given, scenario: golden, given: a copy with a title, when: it is saved, then: it is kept }
   a-copy-with-no-title: { level: system, entity: Copy, constraint: copies_title_given, scenario: red, given: a copy with no title, when: it is saved, then: it is refused }

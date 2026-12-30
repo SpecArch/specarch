@@ -1599,3 +1599,53 @@ func TestVersionBefore(t *testing.T) {
 		}
 	}
 }
+
+// TestMappedSchemaCheckNames gives a table whose mapping names its schema
+// checks named after the table alone, as check reads them (BUG-109): the
+// check of a value list, of a value kept in columns, and of the soft delete,
+// which only Oracle writes, since its boolean is a number.
+func TestMappedSchemaCheckNames(t *testing.T) {
+	for _, dialect := range []string{"postgresql", "oracle"} {
+		for _, target := range []string{"table loans", "table lending.loans"} {
+			r := request(t, dialect)
+			for _, role := range r.Specification["roles"].(map[string]any) {
+				delete(role.(map[string]any), "rowPolicies") // Oracle has none, and warns
+			}
+			r.Implementations[0].Content["mappings"].(map[string]any)["#/entities/Loan"] = map[string]any{"target": target}
+			loan := r.Specification["entities"].(map[string]any)["Loan"].(map[string]any)
+			loan["deletion"] = "soft"
+			props := loan["properties"].(map[string]any)
+			props["shape"] = map[string]any{"type": "string", "enum": []any{"new", "used"}}
+			props["place"] = map[string]any{"$ref": "#/schemas/Place"}
+			schemas, _ := r.Specification["schemas"].(map[string]any)
+			if schemas == nil {
+				schemas = map[string]any{}
+				r.Specification["schemas"] = schemas
+			}
+			part := map[string]any{"type": "string", "maxLength": json.Number("10")}
+			schemas["Place"] = map[string]any{"type": "object", "properties": map[string]any{"floor": part, "room": part}, "required": []any{"floor", "room"}}
+
+			tables, _, diags := Schema(r)
+			if len(diags) > 0 {
+				t.Fatalf("%s, %s: %v", dialect, target, diags)
+			}
+			i := slices.IndexFunc(tables, func(t Table) bool { return t.Entity == "Loan" })
+			got := map[string]bool{}
+			for _, c := range tables[i].Keys.Checks {
+				got[c.Name] = true
+				if strings.Contains(c.Name, ".") {
+					t.Errorf("%s, %s: the check %s holds the schema", dialect, target, c.Name)
+				}
+			}
+			want := []string{"ck_loans_shape", "ck_loans_place"}
+			if dialect == "oracle" {
+				want = append(want, "ck_loans_is_deleted")
+			}
+			for _, name := range want {
+				if !got[name] {
+					t.Errorf("%s, %s: no check %s among %v", dialect, target, name, got)
+				}
+			}
+		}
+	}
+}

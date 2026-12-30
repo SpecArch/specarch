@@ -1,7 +1,7 @@
 {
     "catalogue": "postgresql",
     "path": "migrations",
-    "commit": "cd23fe47c2f75ac8e7d1b785be8fe5c7213c9a5e",
+    "commit": "ce66ed23b799879c2c8b9749573ee326f5ef0f15",
     "enums": [],
     "views": [],
     "tables": [
@@ -75,9 +75,40 @@
                     "notNull": true,
                     "identity": null,
                     "generated": null
+                },
+                {
+                    "name": "place_floor",
+                    "type": "character varying(10)",
+                    "comment": null,
+                    "default": null,
+                    "notNull": false,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "place_room",
+                    "type": "character varying(10)",
+                    "comment": null,
+                    "default": null,
+                    "notNull": false,
+                    "identity": null,
+                    "generated": null
                 }
             ],
             "constraints": [
+                {
+                    "kind": "check",
+                    "name": "ck_branches_place",
+                    "columns": [
+                        "place_floor",
+                        "place_room"
+                    ],
+                    "onDelete": null,
+                    "definition": "CHECK ((((place_floor IS NULL) AND (place_room IS NULL)) OR ((place_floor IS NOT NULL) AND (place_room IS NOT NULL))))",
+                    "referencesTable": null,
+                    "referencesSchema": null,
+                    "referencesColumns": null
+                },
                 {
                     "kind": "primary",
                     "name": "branches_pkey",
@@ -160,6 +191,18 @@
                 }
             ],
             "constraints": [
+                {
+                    "kind": "check",
+                    "name": "ck_copies_label",
+                    "columns": [
+                        "label"
+                    ],
+                    "onDelete": null,
+                    "definition": "CHECK ((label = ANY (ARRAY['new'::bpchar, 'used'::bpchar])))",
+                    "referencesTable": null,
+                    "referencesSchema": null,
+                    "referencesColumns": null
+                },
                 {
                     "kind": "foreign",
                     "name": "copies_branch_code_fkey",

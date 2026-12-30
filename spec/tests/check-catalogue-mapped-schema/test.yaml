@@ -2,7 +2,7 @@
 command: check
 level: system
 scenario: golden
-given: "the branches and copies of check-succeeds, with no namespace, whose mappings name the tables shelving.branches and public.copies and list a plain index of each with no name; a catalogue dump with each table in its schema and the two indexes under their derived names"
+given: "the branches and copies of check-succeeds, with no namespace, whose mappings name the tables shelving.branches and public.copies and list a plain index of each with no name; a copy's label is one of a list of values, and a branch has an optional place of two required parts; a catalogue dump with each table in its schema, and the two indexes and the two checks under their derived names"
 when: "check is run on the dump"
-then: "it derives the name of each index from the table's own name, without the schema, finds both indexes, and exits 0"
+then: "it derives the name of each index and each check from the table's own name, without the schema, finds all four, and exits 0"
 verifies: [SA-160]

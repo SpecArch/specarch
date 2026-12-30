@@ -1,0 +1,17 @@
+# The layout entries specarch extract go read from the Go source under service
+# at commit 1aec83b1ca0a3c2bed9c8ef2460924bb58476a73, each with the entries of
+# the same module its files import under dependsOn; they replace the dependsOn
+# of the same keys under layout in the implementation file.
+layout:
+  .:
+    description: The root package, which counts the loans.
+    dependsOn: [internal/store]
+  cmd/shelf:
+    description: The command.
+    dependsOn: [., internal/store]
+  internal/labels:
+    description: The texts of the report.
+    dependsOn: []
+  internal/store:
+    description: The store.
+    dependsOn: []

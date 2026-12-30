@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: extract
+level: system
+scenario: golden
+given: "a Go module in a folder of a repository, whose root package imports the store, with a command that imports the root package and the store, and a tool that imports the root package, the labels and the store; the layout of the implementation file names the root package with the key ., the command, the labels and the store, and not the tool"
+when: "extract go is run on the module with --implementation naming the file and --implementation-out naming a new file"
+then: "the implementation fragment holds the four entries: the command depends on . and the store, the entry . depends on the store alone, since it does not take the imports of the tool, and the labels and the store depend on nothing; it says how many entries and dependencies it read, and exits 0"
+verifies: [SA-44]

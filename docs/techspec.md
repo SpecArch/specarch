@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: technical specification
 
-Version 1.9.0 of the specification: 158 requirements, 5 entities, 33 commands, 7 algorithms, 1320 tests, 253 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
+Version 1.9.0 of the specification: 158 requirements, 5 entities, 33 commands, 7 algorithms, 1321 tests, 253 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -10,7 +10,7 @@ Version 1.9.0 of the specification: 158 requirements, 5 entities, 33 commands, 7
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
-**Problem:** warning: diagram_budget: the component diagram has 79 nodes (budget 9) and 122 arrows (budget 12); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@implementation/go/specarch.go.specarch-implementation.yaml#/layout]
+**Problem:** warning: diagram_budget: the component diagram has 79 nodes (budget 9) and 124 arrows (budget 12); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@implementation/go/specarch.go.specarch-implementation.yaml#/layout]
 
 ## 1. Introduction and goals
 
@@ -741,6 +741,8 @@ flowchart LR
   package_internal_diff --> package_internal_source
   package_internal_approval --> package_internal_source
   package_internal_generate --> package_internal_diagram
+  package_internal_generate --> package_internal_gensql
+  package_internal_generate --> package_internal_problems
   package_internal_generate --> package_internal_semver
   package_internal_generate --> package_internal_source
   package_internal_generate --> package_internal_spec
@@ -25652,6 +25654,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | gaps-next-json | command gaps | system | red | a specification with two must questions and a could question | gaps --next is run with --json | the output object holds next with one entry for the specification: its root file, title and three open questions, and the question ranked first as fields, with the outputs it holds up, the decide command as arguments and a recommendation of null; it exits 1 |
 | gaps-next-json-intent | command gaps | system | golden | a specification with requirements, an open must question and no problem | gaps --next --json is run | next holds the intent with rule problem_missing, pointer /problem, the question and the keys, beside the open question as before |
 | gaps-next-none | command gaps | system | golden | a specification with no open question | gaps --next is run | it prints that the specification has no open question and exits 0 |
+| gaps-next-question-no-kind | command gaps | system | red | two specifications, each with one open question and no kind. The first question has a priority. The second question has a priority and a certainty | gaps --next is run on both | the line of each question gives in parentheses only the keys that the question has: (must) and (should, suspected). Each missing key is an error, and it exits 1 |
 | gaps-next-ranks-by-blocks | command gaps | system | red | a specification with an error, a requirement without its priority, two must questions on design entities that hold up the same outputs, Q-2 blocking one entity and Q-4 two, and a could question blocking three entries | gaps --next is run | it prints the error as a problem line, then Q-4, which blocks more entries, before Q-2, which has the lower ID, and the could question last, with the decide line citing the one interview source, and exits 1 |
 | gaps-next-ranks-by-outputs | command gaps | system | red | a specification with two must questions, Q-2 blocking two design entities and holding up four outputs, Q-5 blocking one key of a requirement and holding up seven, a could question, and two interview sources | gaps --next is run | it prints Q-5, which holds up more outputs, before Q-2, which blocks more entries and has the lower ID, with who decides, what it blocks, what it holds up, its options and Insight, the decide line without --source and a line naming the two interview sources to choose from, and exits 1 |
 | gaps-next-should-before-could | command gaps | system | red | a specification with a could question Q-1 blocking three entries and a should question Q-2 blocking one | gaps --next is run | it prints Q-2, the should question, before the could question that blocks more and has the lower ID, and exits 1 |
@@ -27166,7 +27169,7 @@ What satisfies and what verifies each requirement. An empty cell is a gap.
 | SA-104 | commands try; decisions ADR-199 | tests try-decision-table; tests try-decision-table-unreached; tests validate-decision-table; tests validate-decision-table-refused |
 | SA-105 | decisions ADR-200 | tests derive-integration-contract; tests derive-integration-contract-per-call; tests document-techspec-integration; tests validate-integration-contract; tests validate-integration-contract-null; tests validate-integration-contract-refused |
 | SA-106 | commands try; decisions ADR-207 | tests try-mapping; tests try-mapping-both-names; tests try-mapping-inputs; tests try-mapping-json; tests try-mapping-others-fail; tests try-mapping-succeeds; tests validate-mapping-examples; tests validate-mapping-examples-wrong |
-| SA-107 | commands gaps; decisions ADR-209; decisions ADR-255 | tests gaps-next-consequences; tests gaps-next-json; tests gaps-next-none; tests gaps-next-ranks-by-blocks; tests gaps-next-ranks-by-outputs; tests gaps-next-should-before-could; tests gaps-next-unknown-option; tests gaps-next-usage-error |
+| SA-107 | commands gaps; decisions ADR-209; decisions ADR-255 | tests gaps-next-consequences; tests gaps-next-json; tests gaps-next-none; tests gaps-next-question-no-kind; tests gaps-next-ranks-by-blocks; tests gaps-next-ranks-by-outputs; tests gaps-next-should-before-could; tests gaps-next-unknown-option; tests gaps-next-usage-error |
 | SA-108 | commands init; decisions ADR-210 | tests derive-lean-profile; tests init-dry-run; tests init-lean-profile; tests init-refuses-existing; tests init-usage-error; tests init-writes-specification; tests validate-profile-absent-missing-tests; tests validate-profile-full-missing-tests; tests validate-profile-lean-missing-tests; tests validate-profile-lean-permission-missing |
 | SA-109 | enums Rule; decisions ADR-211 | tests derive-processes; tests document-operations-processes; tests document-techspec-processes; tests extract-systemd-not-a-unit; tests extract-systemd-reads-units; tests extract-systemd-stop-signal-not-held; tests merge-systemd-and-settings; tests validate-processes-must-question; tests validate-processes-refused; tests validate-processes-should-question; tests validate-processes-valid |
 | SA-110 | commands extract; decisions ADR-212 | tests extract-documents-email; tests extract-documents-email-forwarded; tests extract-documents-excel; tests extract-documents-not-markdown; tests extract-documents-pdf; tests extract-documents-pdf-does-not-parse; tests extract-documents-pdf-encrypted; tests extract-documents-pdf-markdown-twin; tests extract-documents-pdf-no-text; tests extract-documents-pdf-tagged; tests extract-documents-pdf-untagged; tests extract-documents-powerpoint; tests extract-documents-word |

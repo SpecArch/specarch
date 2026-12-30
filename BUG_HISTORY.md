@@ -2894,6 +2894,27 @@ shows it. The cases `document-questions-question-no-kind`,
 `document-html-internal-decider-problems` and the test
 `TestQuestionWithNoKindGivesItsPriority` pin it.
 
+## BUG-111 — gaps --next: a question with no kind gives the text (must, )
+
+- Reported: 2026-12-30, found while fixing BUG-110
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-111`
+
+`specarch gaps --next` gives the priority and the kind of the question in
+parentheses. For a question with no `kind`, it wrote `(must, )`, with nothing
+after the comma. For a question with a `certainty` too, it wrote
+`(should, , suspected)`. The missing key has its own error.
+
+Expected: only the keys that the question has, `(must)`.
+
+To repeat: `go test ./cmd/specarch -run
+TestConformance/gaps-next-question-no-kind` on the commit before the fix.
+
+Fix: `gaps --next` makes the parentheses with the same function as the
+documents and the problems file. With none of the three keys there are no
+parentheses. The case `gaps-next-question-no-kind` and the test
+`TestNextTextParentheses` pin it.
+
 ## BUG-112 — generate sql and seed: a MariaDB text loses its backslash
 
 - Reported: 2026-12-30, found while fixing BUG-102

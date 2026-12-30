@@ -2,7 +2,7 @@
 
 Open bugs, one entry per bug, each as `BUG-NNN — <title>` with what was
 seen, what was expected and how to repeat it. The next free number is
-BUG-126. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
+BUG-127. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
 message, the entry moves to `BUG_HISTORY.md` with the fixing commit.
 
 ## BUG-072 — Open Dependabot alert for minimatch in the library lending example's web lock
@@ -33,22 +33,6 @@ glob option. `react/no-danger` with `customComponentNames` failed with
 (`eslint-plugin-react/lib/rules/no-danger.js:83`). On 2026-11-04, the owner
 chose to leave minimatch as it is until those three plug-ins take minimatch 11.
 Then move the lock to it and close this entry.
-
-## BUG-111 — gaps --next: a question with no kind gives the text (must, )
-
-- Reported: 2026-12-30, found while fixing BUG-110
-
-`specarch gaps --next` writes the priority and the kind of the question in
-parentheses. For a question with no `kind`, it writes `(must, )`, with nothing
-after the comma. For a question with a `certainty` too, it writes
-`(must, , suspected)`. `NextText` in `internal/generate/next.go` makes this
-text itself. The documents do not have this fault.
-
-Expected: only the keys that the question has, `(must)`.
-
-To repeat: `specarch gaps --next
-spec/tests/document-questions-question-no-kind/project`. The first line of the
-question ends with `Q-1 (must, )`.
 
 ## BUG-114 — generate sql: a MariaDB column loses its default when a migration writes its type again
 
@@ -152,3 +136,22 @@ the keyword.
 To repeat: give an entity `namespace: user` and its mapping
 `target: table order`, and run `specarch generate sql`. Then run the migration
 on PostgreSQL.
+
+## BUG-126 — gaps --next and document questions: a question with no decidedBy gives an empty name
+
+- Reported: 2026-12-30, found while fixing BUG-111
+
+`specarch gaps --next` names the person who decides in three lines. For a
+question with no `decidedBy`, it writes `- Decided by: ` with nothing after the
+colon, `Put it to  alone` with no name, and the command
+`specarch decide Q-1 --by ''`. `NextText` and `NextOf` in
+`internal/generate/next.go` make this text. `specarch document questions`
+writes the same empty `- Decided by: ` (`internal/generate/questions.go`). The
+missing key has its own error.
+
+Expected: the lines say that no person is named, and the command has a place
+for the name, as it has `<answer>` for the answer.
+
+To repeat: take `decidedBy` out of `Q-1` in
+`spec/tests/gaps-next-question-no-kind/project/specarch.yaml` and run
+`specarch gaps --next` on that folder.

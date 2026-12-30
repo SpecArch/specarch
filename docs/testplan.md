@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1320 design tests, 716 golden and 604 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1321 design tests, 716 golden and 605 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1320 design tests, 716 golden and 604 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1316 |
+| system | 1317 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -3900,6 +3900,14 @@ Scenario: golden; level: system; verifies SA-107.
 - Given: a specification with no open question
 - When: gaps --next is run
 - Then: it prints that the specification has no open question and exits 0
+
+#### gaps-next-question-no-kind
+
+Scenario: red; level: system; covers exit 1; verifies SA-107.
+
+- Given: two specifications, each with one open question and no kind. The first question has a priority. The second question has a priority and a certainty
+- When: gaps --next is run on both
+- Then: the line of each question gives in parentheses only the keys that the question has: (must) and (should, suspected). Each missing key is an error, and it exits 1
 
 #### gaps-next-ranks-by-blocks
 

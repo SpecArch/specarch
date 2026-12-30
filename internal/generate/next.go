@@ -6,6 +6,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/SpecArch/specarch/internal/problems"
 	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
 	"github.com/SpecArch/specarch/internal/validate"
@@ -304,11 +305,10 @@ func NextText(n Next) string {
 		fmt.Fprintf(&b, "%s (%s) has no open question.\n", n.Title, n.Specification)
 		return b.String()
 	}
-	label := fmt.Sprintf("%s (%s, %s", q.ID, q.Priority, q.Kind)
-	if q.Certainty != "" {
-		label += ", " + q.Certainty
+	label := q.ID
+	if given := problems.InParentheses(q.Priority, q.Kind, q.Certainty); given != "" {
+		label += " " + given
 	}
-	label += ")"
 	fmt.Fprintf(&b, "Next question in %s (%s), ranked first of %s: %s\n\n", n.Title, n.Specification, countText(n.OpenQuestions, "open question", "open questions"), label)
 	fmt.Fprintf(&b, "%s\n\n", q.Question)
 	if q.Kind == "material" {

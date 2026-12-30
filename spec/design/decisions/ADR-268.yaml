@@ -29,7 +29,8 @@ decisions:
       6. Some checks cannot hold the values. Then the migration has no check,
          and a warning at the field says why. Examples are a BLOB on Oracle, a
          duration in months or years, and an encrypted field. Another is a
-         fraction of a second that the column does not hold.
+         fraction of a second that the column does not hold. An encrypted
+         enum of plain strings gets the same warning.
       7. A value that is not of the type of the field, such as `2026-02-30`
          for a date, is an error at the field. No column can hold it.
       8. The snapshot records each such check under `valueChecks`. A field

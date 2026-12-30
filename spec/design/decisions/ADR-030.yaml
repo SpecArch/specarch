@@ -14,14 +14,16 @@ decisions:
       schema now. It sorts each change into one of three groups.
 
       - NNNN_expand.sql gets a new table and a new nullable column or one
-        with a default. It gets a new or changed constraint and a new
-        foreign key. It gets a wider text column, or more precision at the
+        with a default. It gets a new or changed entry of `constraints` and
+        a new foreign key. It gets a wider text column, or more precision at the
         same scale. It gets a new enum value, and a NOT NULL column made
         nullable. A dropped constraint or foreign key also goes there, since
         it cannot fail on the data.
       - The next NNNN_contract.sql gets a dropped table or column, a
         narrower column, and a removed enum value. It also gets a nullable
-        column made NOT NULL. These go there only when the sql target's
+        column made NOT NULL, and the check of a field that becomes an enum.
+        The version that runs can still write NULL, or a value outside the
+        list. These go there only when the sql target's
         settings say destructive: true. Without it, the generator reports
         each one.
       - The generator refuses a changed type, key, default or table name,

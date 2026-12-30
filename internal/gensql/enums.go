@@ -416,7 +416,7 @@ func orInteger(format string) string {
 func (g *gen) typedEnumProblems(at, f string, field map[string]any, typ string) {
 	at += "/properties/" + f
 	if text(field["atRest"]) == "encrypted" {
-		if s := typerows.ShapeOf(field); s.Enum && !g.stringEnum(field) {
+		if typerows.ShapeOf(field).Enum {
 			g.warn(at, "%s has an enum and is encrypted at rest, so the database cannot check its values: the column holds the ciphertext; the code that writes %s checks each value", f, f)
 		}
 		return

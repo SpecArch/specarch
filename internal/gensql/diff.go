@@ -450,6 +450,13 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 			if compares {
 				g.warn(at+"/properties/"+f, "the last migration's snapshot is of type-rendering %s, whose check of %s on %s %s; this migration writes the check again in the contract file, and that step fails while a row holds a value that the new check refuses, so correct those rows first", orUnknown(g.previous), col, g.dialect, differs)
 			}
+		case newCheck != "" && len(oldValues) == 0 && len(g.enumValues(specField)) > 0:
+			// The field was no enum, so the version that runs can write a value
+			// outside the list. A check of the old row holds until then.
+			if drop != "" {
+				s.contract = append(s.contract, drop)
+			}
+			s.remove(add(newCheck), "allow only the values of the enum in "+col+" of "+ft)
 		default:
 			if drop != "" {
 				s.add(drop)

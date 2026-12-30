@@ -2919,3 +2919,43 @@ A project that generated its migration before the fix keeps the column too
 narrow. Its snapshot holds the longer value already and not the width of the
 column, so no later migration changes it. A person writes the step by hand:
 `ALTER TABLE <table> ALTER COLUMN <column> TYPE VARCHAR(<longest>)[]`.
+
+## BUG-120 — generate sql: an encrypted enum of plain strings gets no check and no warning
+
+- Reported: 2026-12-30, found while fixing BUG-104
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-120`
+
+A field that is encrypted at rest holds the ciphertext, so the database cannot
+check the values of its enum. An enum of integers or dates got a warning that
+says so. An enum of plain strings, in the field or by reference, got no check
+and no message.
+
+Expected: the same warning at the field, on each dialect.
+
+To repeat: `go test ./internal/gensql -run TestStringEnumEncrypted` on the
+commit before the fix.
+
+Fix: each encrypted enum gets the warning. The test `TestStringEnumEncrypted`
+pins it.
+
+## BUG-121 — generate sql: a string field that becomes an enum gets its check in the expand file
+
+- Reported: 2026-12-30, found while fixing BUG-104
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-121`
+
+When a plain string field got an enum, the expand file held the check of its
+values. The version that runs can still write a value outside the list, so the
+database refused it, and the step failed while a row held such a value. An
+integer or a date that becomes an enum had its check in the contract file
+already (ADR-268).
+
+Expected: the check is a contract step that needs `destructive: true`
+(ADR-030).
+
+To repeat: `go test ./internal/gensql -run TestDifferStringEnumNew` on the
+commit before the fix.
+
+Fix: the check is in the contract file. The test `TestDifferStringEnumNew`
+pins it.

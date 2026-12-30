@@ -1,6 +1,7 @@
 entities:
   DeskArchive:
     type: object
+    namespace: desk
     origin: stated
     cites:
       - {source: code, clause: 'db/model.go:42', says: NewModelDBTable declares table desk.archive.}

@@ -113,6 +113,38 @@ func TestExtractedDatabaseSchemaNotSnakeCase(t *testing.T) {
 	}
 }
 
+// TestExtractGoAndDatabaseAskOneNamespace reads the same schemas from a
+// dxlib module and from the catalogue: a schema in snake_case is the
+// namespace of its entity, and the merge of the two trees keeps one question
+// for each schema that no namespace can hold.
+func TestExtractGoAndDatabaseAskOneNamespace(t *testing.T) {
+	module, err := filepath.Abs("../../spec/tests/extract-go-dxlib-schema-not-snake-case/testdata/service")
+	if err != nil {
+		t.Fatal(err)
+	}
+	runs := extractedCase(t, "extract-database-schema-not-snake-case")
+	copyTree(t, module, "module")
+	makeRepository(t, ".", &caseRepository{Folder: "module", Commits: [][]string{{"."}}})
+	runs("extract", "database", "--out", "trees/database", "service/catalogue.json")
+	runs("extract", "go", "--source-key", "module", "--out", "trees/go", "module")
+	out := runs("merge", "--out", "merged", "trees/database", "trees/go")
+	for _, want := range []string{
+		"on #/entities/SalesOrders/namespace, is left out; Q-1 of trees/database asks it",
+		"on #/entities/OldCrmContacts/namespace, #/entities/OldCrmVisits/namespace, is left out; Q-2 of trees/database asks it",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("the merge lacks %q\n%s", want, out)
+		}
+	}
+	shelves, err := os.ReadFile("merged/design/entities/stock-room-shelves.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(shelves), "\n    namespace: stock_room\n") {
+		t.Errorf("the merged entity lacks namespace: stock_room\n%s", shelves)
+	}
+}
+
 // extractedCase copies the repository of a conformance case into a temporary
 // folder, makes it the working folder, and returns a function that runs
 // specarch there with the SQL generator and fails the test unless it exits 0.

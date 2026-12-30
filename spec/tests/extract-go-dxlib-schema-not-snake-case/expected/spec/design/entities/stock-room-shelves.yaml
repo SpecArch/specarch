@@ -1,0 +1,11 @@
+entities:
+  StockRoomShelves:
+    type: object
+    namespace: stock_room
+    properties:
+      id: {type: string, format: int64, readOnly: true}
+    required: [id]
+    primaryKey: [id]
+    origin: stated
+    cites:
+      - {source: code, clause: 'db/model.go:27', says: NewModelDBTable declares table stock_room.shelves with the columns id (its key).}

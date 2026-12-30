@@ -1,0 +1,72 @@
+questions:
+  # specarch-problem: question: open_question: (must, decision) Does the database hold table Sales.orders? It is declared at db/model.go:18, and no catalogue of the running database was read with it. Decided by system-owner. Answer with a decision record that names Q-1 under answers. [Q-1]
+  Q-1:
+    question: Does the database hold table Sales.orders? It is declared at db/model.go:18, and no catalogue of the running database was read with it.
+    kind: decision
+    priority: must
+    blocks: ['#/entities/SalesOrders']
+    decidedBy: system-owner
+    why: Syntax shows a declaration and not what the database holds; the catalogue dump after every migration says it, and merging it answers this.
+    cites:
+      - {source: code, clause: 'db/model.go:18', says: Declares Sales.orders with NewModelDBTable.}
+  # specarch-problem: question: open_question: (must, decision) Does the database hold table old__crm.contacts? It is declared at db/model.go:23, and no catalogue of the running database was read with it. Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
+  Q-2:
+    question: Does the database hold table old__crm.contacts? It is declared at db/model.go:23, and no catalogue of the running database was read with it.
+    kind: decision
+    priority: must
+    blocks: ['#/entities/OldCrmContacts']
+    decidedBy: system-owner
+    why: Syntax shows a declaration and not what the database holds; the catalogue dump after every migration says it, and merging it answers this.
+    cites:
+      - {source: code, clause: 'db/model.go:23', says: Declares old__crm.contacts with NewModelDBTable.}
+  # specarch-problem: question: open_question: (must, decision) Does the database hold table stock_room.shelves? It is declared at db/model.go:27, and no catalogue of the running database was read with it. Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
+  Q-3:
+    question: Does the database hold table stock_room.shelves? It is declared at db/model.go:27, and no catalogue of the running database was read with it.
+    kind: decision
+    priority: must
+    blocks: ['#/entities/StockRoomShelves']
+    decidedBy: system-owner
+    why: Syntax shows a declaration and not what the database holds; the catalogue dump after every migration says it, and merging it answers this.
+    cites:
+      - {source: code, clause: 'db/model.go:27', says: Declares stock_room.shelves with NewModelDBTable.}
+  # specarch-problem: question: open_question: (must, decision) Does the database hold table old__crm.visits? It is declared at db/model.go:31, and no catalogue of the running database was read with it. Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
+  Q-4:
+    question: Does the database hold table old__crm.visits? It is declared at db/model.go:31, and no catalogue of the running database was read with it.
+    kind: decision
+    priority: must
+    blocks: ['#/entities/OldCrmVisits']
+    decidedBy: system-owner
+    why: Syntax shows a declaration and not what the database holds; the catalogue dump after every migration says it, and merging it answers this.
+    cites:
+      - {source: code, clause: 'db/model.go:31', says: Declares old__crm.visits with NewModelDBTable.}
+  # specarch-problem: question: open_question: (must, decision) Does the database hold table public.settings? It is declared at db/model.go:35, and no catalogue of the running database was read with it. Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
+  Q-5:
+    question: Does the database hold table public.settings? It is declared at db/model.go:35, and no catalogue of the running database was read with it.
+    kind: decision
+    priority: must
+    blocks: ['#/entities/Settings']
+    decidedBy: system-owner
+    why: Syntax shows a declaration and not what the database holds; the catalogue dump after every migration says it, and merging it answers this.
+    cites:
+      - {source: code, clause: 'db/model.go:35', says: Declares public.settings with NewModelDBTable.}
+  # specarch-problem: question: open_question: (must, decision) In which namespace, a name in snake_case, do the tables of the schema Sales stand? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
+  Q-6:
+    question: In which namespace, a name in snake_case, do the tables of the schema Sales stand?
+    kind: decision
+    priority: must
+    blocks: ['#/entities/SalesOrders/namespace']
+    decidedBy: system-owner
+    why: An entity names the schema of its table as its namespace, in snake_case, and Sales is not in snake_case. Until the entity has a namespace, specarch generate sql cannot write the table in its schema.
+    cites:
+      - {source: code, clause: 'db/model.go:18', says: Declares Sales.orders with NewModelDBTable.}
+  # specarch-problem: question: open_question: (must, decision) In which namespace, a name in snake_case, do the tables of the schema old__crm stand? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
+  Q-7:
+    question: In which namespace, a name in snake_case, do the tables of the schema old__crm stand?
+    kind: decision
+    priority: must
+    blocks: ['#/entities/OldCrmContacts/namespace', '#/entities/OldCrmVisits/namespace']
+    decidedBy: system-owner
+    why: An entity names the schema of its table as its namespace, in snake_case, and old__crm is not in snake_case. Until the entity has a namespace, specarch generate sql cannot write the table in its schema.
+    cites:
+      - {source: code, clause: 'db/model.go:23', says: Declares old__crm.contacts with NewModelDBTable.}
+      - {source: code, clause: 'db/model.go:31', says: Declares old__crm.visits with NewModelDBTable.}

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: extract
+level: system
+scenario: golden
+given: "a repository holding a Go module on dxlib that declares with NewModelDBTable a table in the schema Sales and two in old__crm, two names that are not in snake_case, one in stock_room and one in public"
+when: "extract go is run on the module"
+then: "it writes the namespace stock_room at the entity of its table and no namespace at the four others, asks one must question for each of the schemas Sales and old__crm, not for each table, which blocks the namespace of all its entities and cites each declaration, asks nothing of the namespace for public, prints a line for each of the two schemas, and exits 0"
+verifies: [SA-44, SA-160]

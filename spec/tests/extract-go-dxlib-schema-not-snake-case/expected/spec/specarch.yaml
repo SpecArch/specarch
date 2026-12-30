@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/SpecArch/specarch/v1.9.0/schema/specarch-design-1.0.schema.json
+specarch: "1.0.0"
+# specarch-problem: warning: delivery_mode_missing: the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests [delivery_mode_missing@specarch.yaml#/info]
+info:
+  title: Go source of .
+  version: 0.1.0
+  description: |
+    The Go source under . at commit 601bfa2b3c1af347b6953c3d5de5c7d3ebaa9b02. The standard library's parser read it, by its syntax alone. Every operation cites the line that registers it. What the source does not say as a literal, or through a call that the reader knows, is a question. So is what the meta-model cannot hold.
+  tracksOrigin: true
+stages: [requirements, design]
+sources:
+  code:
+    kind: code
+    title: The code repository
+    edition: 601bfa2b3c1af347b6953c3d5de5c7d3ebaa9b02
+    url: ../testdata/service
+    clauses:
+      - {clause: db/model.go, title: 'Go source, read by its syntax'}
+    reading: parsed

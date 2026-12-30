@@ -1,6 +1,7 @@
 entities:
   DeskLoans:
     type: object
+    namespace: desk
     properties:
       id: {type: string, format: int64, readOnly: true}
       memberId: {type: string, format: int64}

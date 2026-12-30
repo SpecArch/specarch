@@ -329,13 +329,16 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 	} else if ok && g.lostLetters(d) {
 		g.warn(at+"/properties/"+f, "%s the default of %s; the server gave that default a name of its own, so no migration changes it here; set it to %s in a migration of your own, and correct the rows that took it", g.lostTextReason(), col, g.quote(d))
 	}
+	prevNullable, curNullable := !prevReq || nullType(prev), !curReq || nullType(specField)
 	if text(cur["atRest"]) == "encrypted" {
+		if prevNullable != curNullable {
+			g.diffEncryptedNullable(s, t, at, f, specField, curNullable)
+		}
 		if newDefault != "" {
 			s.add(newDefault)
 		}
 		return // the ciphertext type does not follow the field's width
 	}
-	prevNullable, curNullable := !prevReq || nullType(prev), !curReq || nullType(specField)
 	prevShape := withValues(prev, prevEnums)
 	oldTyp, oldCheck, ok1 := g.renderBefore(prevShape, col)
 	newTyp, newCheck, ok2 := g.render(specField, col)
@@ -553,6 +556,41 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 	default:
 		s.add(newDefault)
 	}
+}
+
+// diffEncryptedNullable writes whether the column of an encrypted field, and the
+// hash beside it, can be NULL now. NOT NULL fails while a row holds NULL, so it
+// is a step of the contract file.
+func (g *gen) diffEncryptedNullable(s *steps, t tableRef, at, f string, field map[string]any, nullable bool) {
+	enc := names(g.rendering("encrypted-column", "column", g.dialect))
+	ft, col := t.full(), snake(f)
+	set := func(c, typ, def string) {
+		if nullable {
+			s.add(g.setNullable(ft, c, typ, def, true))
+			return
+		}
+		s.remove(g.setNullable(ft, c, typ, def, false), "make "+c+" of "+ft+" NOT NULL")
+	}
+	set(col, enc["ciphertext"], g.columnDefault(field, enc["ciphertext"], col))
+	if text(field["lookup"]) != "hash" {
+		return
+	}
+	hash := col + names(g.rendering("encrypted-column", "column", "any"))["hashSuffix"]
+	if g.dialect == "sqlserver" && !nullable {
+		// Only a unique constraint reads the hash: a plain index is over the
+		// ciphertext, and no condition can read an encrypted field.
+		var over []string
+		constraints := obj0(obj0(obj0(g.spec["entities"])[strings.TrimPrefix(at, "/entities/")])["constraints"])
+		for _, c := range sortedKeys(constraints) {
+			if con := obj0(constraints[c]); text(con["kind"]) == "unique" && slices.Contains(texts(list(con["fields"])), f) {
+				over = append(over, c)
+			}
+		}
+		if len(over) > 0 {
+			g.warn(at+"/properties/"+f, "the contract file makes %s NOT NULL, and sqlserver refuses that step while a unique constraint reads the column (Msg 5074), here %s; drop each one before the contract file runs, and add it again after it, in the form that a first migration gives it", hash, strings.Join(over, " and "))
+		}
+	}
+	set(hash, enc["hash"], "")
 }
 
 // takesQuote finds a backslash that MariaDB reads as an escape of the quote

@@ -3357,3 +3357,49 @@ names the open question. The owner accepted this for a draft (ADR-265). Without
 The cases `extract-go-dxlib-table-mappings`, `extract-go-dxlib-tables-seeds`
 and `extract-go-dxlib-schema-not-snake-case` and four tests in
 `cmd/specarch/extract_test.go` pin it.
+
+## BUG-135 — generate sql writes nothing when an encrypted field becomes required
+
+- Reported: 2026-12-30, found while fixing another bug of the SQL generator
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-135`
+
+A text field with `atRest: encrypted` goes from optional to required. `specarch
+generate sql` wrote no migration file and gave no message. Only `snapshot.yaml`
+changed, so no later run wrote the step, and the column stayed nullable. A field
+that goes from required to optional had the same fault: the column stayed `NOT
+NULL`, and the engine refused a row without the value. With `lookup: hash`, the
+hash column beside it had the fault too. All four dialects were affected.
+
+The generator stopped at an encrypted field before it compared whether the
+column can be NULL, because the type of the ciphertext does not follow the
+width of the field.
+
+Expected: a step for each of these changes, or a message at the field
+(ADR-030).
+
+To repeat: `go test ./internal/gensql -run TestDifferEncryptedNullable` on the
+commit before the fix.
+
+Fix: the contract file makes the column and its hash column `NOT NULL`, and the
+expand file makes them nullable. Without `destructive: true`, the change to
+required is an error of the `sql` target that names the column. SQL Server
+refuses `NOT NULL` on a hash column that a unique constraint reads (Msg 5074),
+so a warning at the field names each one to drop first and to add again. The
+test pins this on each dialect.
+
+A project that ran the older generator over such a change does not get the step,
+since its snapshot has the new rule already. Write it by hand. For a required
+field `note` of the table `books`, first fill each row that holds NULL. Then:
+
+| Dialect | Statement |
+|---|---|
+| PostgreSQL | `ALTER TABLE books ALTER COLUMN note SET NOT NULL;` |
+| SQL Server | `ALTER TABLE books ALTER COLUMN note VARBINARY(MAX) NOT NULL;` |
+| Oracle | `ALTER TABLE books MODIFY (note NOT NULL);` |
+| MariaDB | `ALTER TABLE books MODIFY note LONGBLOB NOT NULL;` |
+
+Where the field has `lookup: hash`, do the same for `note_hash`, whose type is
+`CHAR(64)`. On MariaDB, name the default of the column too, since a `MODIFY`
+without it drops the default. For an optional field, write `DROP NOT NULL` on
+PostgreSQL and `NULL` in place of `NOT NULL` on the others.

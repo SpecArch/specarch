@@ -628,6 +628,17 @@ the next `NNNN_expand.sql`. What can lose data is the next
 refused with what to do by hand. Examples are a new type, key, default or
 generated default, and a new required column without either.
 
+A field that is encrypted at rest follows the same rule. When it becomes
+required, the contract file makes its column `NOT NULL`, and also the hash
+column of a field looked up by hash. When it becomes optional, the expand file
+lets both hold NULL. On SQL Server, a warning at the field names each unique
+constraint that reads the hash column. SQL Server refuses `NOT NULL` there while
+one of them stands. So drop them before the contract file runs, and add them
+again after it. A migration folder of an older generator can have no step for
+such a change, though its `snapshot.yaml` says that the field is required. No
+later migration looks for it. So compare the columns of the encrypted fields
+with the design, and write the missing step in a migration of your own.
+
 The check of an enum of plain strings accepts only the values as the design
 writes them, so another case and a trailing space are refused on each dialect.
 PostgreSQL and Oracle compare so with a plain `IN`. MariaDB and SQL Server

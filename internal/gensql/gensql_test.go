@@ -1041,15 +1041,15 @@ func TestDifferEncryptedNullable(t *testing.T) {
 		}
 		return field
 	}
-	column := func(field map[string]any, required, unique, destructive bool) func(*Request) {
+	column := func(field map[string]any, required bool, uniques []string, destructive bool) func(*Request) {
 		return func(r *Request) {
 			b := book(r.Specification["entities"].(map[string]any))
 			b["properties"].(map[string]any)["note"] = field
 			if required {
 				b["required"] = append(slices.Clone(b["required"].([]any)), "note")
 			}
-			if unique {
-				b["constraints"].(map[string]any)["book_note_unique"] = map[string]any{"kind": "unique", "fields": []any{"note"}}
+			for _, c := range uniques {
+				b["constraints"].(map[string]any)[c] = map[string]any{"kind": "unique", "fields": []any{"note"}}
 			}
 			r.Implementations[0].Settings = map[string]any{"destructive": destructive}
 		}
@@ -1080,15 +1080,17 @@ func TestDifferEncryptedNullable(t *testing.T) {
 			filled += " DEFAULT 'none'" // a MODIFY without it drops the default
 		}
 		for _, c := range []struct {
-			name         string
-			field        map[string]any
-			typ          string // of the column of the value
-			hash, unique bool
+			name    string
+			field   map[string]any
+			typ     string // of the column of the value
+			hash    bool
+			uniques []string // the unique constraints over the field
 		}{
-			{"encrypted", encrypted(), cipher, false, false},
-			{"with a default", encrypted("default", "none"), filled, false, false},
-			{"looked up by hash", encrypted("lookup", "hash"), cipher, true, false},
-			{"looked up by a unique hash", encrypted("lookup", "hash"), cipher, true, true},
+			{"encrypted", encrypted(), cipher, false, nil},
+			{"with a default", encrypted("default", "none"), filled, false, nil},
+			{"looked up by hash", encrypted("lookup", "hash"), cipher, true, nil},
+			{"looked up by a unique hash", encrypted("lookup", "hash"), cipher, true, []string{"book_note_unique"}},
+			{"looked up by two unique hashes", encrypted("lookup", "hash"), cipher, true, []string{"book_note_again", "book_note_unique"}},
 		} {
 			required, optional := form("note", c.typ)
 			if c.hash {
@@ -1096,11 +1098,11 @@ func TestDifferEncryptedNullable(t *testing.T) {
 				required, optional = required+"\n"+r, optional+"\n"+o
 			}
 			run := func(was, is, destructive bool) (resp Response, expand, contract string) {
-				first := textRun(t, dialect, "", column(c.field, was, c.unique, true), "open")
+				first := textRun(t, dialect, "", column(c.field, was, c.uniques, true), "open")
 				if errs := errorsOf(first); len(errs) > 0 {
 					t.Fatalf("%s, %s: no first migration: %v", dialect, c.name, errs)
 				}
-				resp = textRun(t, dialect, file(first, SnapshotName), column(c.field, is, c.unique, destructive), "open")
+				resp = textRun(t, dialect, file(first, SnapshotName), column(c.field, is, c.uniques, destructive), "open")
 				files := map[string][]string{}
 				for _, f := range resp.Files {
 					_, kind, _ := strings.Cut(strings.TrimSuffix(f.Path, ".sql"), "_")
@@ -1120,11 +1122,12 @@ func TestDifferEncryptedNullable(t *testing.T) {
 
 			resp, expand, contract := run(false, true, true)
 			check("made required", resp, expand, "", contract, required)
-			// SQL Server refuses NOT NULL on a column that an index reads.
+			// SQL Server refuses NOT NULL on a column that an index reads, so
+			// one warning names each constraint.
 			says := bookWarnings(resp)
-			if dialect == "sqlserver" && c.unique {
-				if strings.Count(says, "\n") != 1 || !strings.HasPrefix(says, "warning: ") || !strings.Contains(says, "note_hash") || !strings.Contains(says, "the unique constraint book_note_unique") {
-					t.Errorf("%s, %s, made required: want one warning that names the constraint, got %q", dialect, c.name, says)
+			if dialect == "sqlserver" && len(c.uniques) > 0 {
+				if strings.Count(says, "\n") != 1 || !strings.HasPrefix(says, "warning: ") || !strings.Contains(says, "note_hash") || !strings.Contains(says, "here "+strings.Join(c.uniques, " and ")+";") {
+					t.Errorf("%s, %s, made required: want one warning that names %v, got %q", dialect, c.name, c.uniques, says)
 				}
 			} else if says != "" {
 				t.Errorf("%s, %s, made required: want no message, got %q", dialect, c.name, says)
@@ -1136,13 +1139,14 @@ func TestDifferEncryptedNullable(t *testing.T) {
 			resp, expand, contract = run(true, true, true)
 			check("not changed", resp, expand, "", contract, "")
 
-			// Without destructive, the change is reported and nothing is written.
+			// Without destructive, an error of the target names the column, and
+			// nothing is written.
 			resp, _, _ = run(false, true, false)
 			reported := ""
 			for _, d := range errorsOf(resp) {
-				reported += d.Message + "\n"
+				reported += d.Path + ": " + d.Message + "\n"
 			}
-			if len(resp.Files) > 0 || !strings.Contains(reported, "make note of books NOT NULL") || c.hash != strings.Contains(reported, "make note_hash of books NOT NULL") {
+			if len(resp.Files) > 0 || !strings.Contains(reported, "/: the change would make note of books NOT NULL") || c.hash != strings.Contains(reported, "/: the change would make note_hash of books NOT NULL") {
 				t.Errorf("%s, %s, made required without destructive: %d files and %q", dialect, c.name, len(resp.Files), reported)
 			}
 		}

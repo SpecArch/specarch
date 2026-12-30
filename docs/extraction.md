@@ -500,7 +500,9 @@ changes `extract.yaml` first.
 14. Built. Go on dxlib's tables, seeds and configuration. `extract go`
     writes each table `NewModelDBTable` declares with a literal schema and
     name as an entity. It is the one `extract database` writes for it,
-    with the schema as its `namespace` (ADR-265). Its
+    with the schema as its `namespace` (ADR-265). With
+    `--implementation-out` it writes the table's mapping, with the target
+    that `extract database` writes. Its
     column types are dxlib's data types as the catalogue writes them. It
     leaves the field keys the catalogue reads to `extract database`. dxlib's
     table constructors give a paging list endpoint its search, order and

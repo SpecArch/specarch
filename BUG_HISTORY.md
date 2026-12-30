@@ -3312,3 +3312,33 @@ Fix: one of these edges changes track between the two ranks, at a place 12 units
 clear of each other line. Its first part is before the other edges and its
 second part is after them. A graph with no such edges keeps its drawing. The two
 tests pin it, on two small graphs and on 1000 random ones.
+
+## BUG-123 — extract go: generate sql repeats the namespace in the name of a table
+
+- Reported: 2026-12-30, found while fixing BUG-106
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-123`
+
+`specarch extract go` gives a dxlib table outside `public` an entity whose name
+holds the schema, such as `DeskLoans` for `desk.loans`. It wrote no mapping of
+the table, with or without `--implementation-out`. So `specarch generate sql`
+made the name of the table from the name of the entity, and wrote
+`CREATE TABLE desk.desk_loans`. For a schema whose name is not in snake_case,
+it wrote a table with no schema and ended with exit status 0. On the output
+of `specarch extract database`, it stops with exit status 1.
+
+Expected: the output of `extract go` says that the table is `loans`, and gives
+the same target as `extract database`.
+
+To repeat: `go test ./cmd/specarch -run
+'TestConformance/extract-go-dxlib-table-mappings|TestExtract'` on the commit
+before the fix.
+
+Fix: with `--implementation-out`, `extract go` writes the mapping of each table
+that `NewModelDBTable` declares. One function gives the target to both readers.
+A schema whose name is not in snake_case stays in the target, so
+`specarch generate sql` stops for it. Without `--implementation-out`, each of
+the two readers asks one could question at the entities whose tables would get
+another name. The cases `extract-go-dxlib-table-mappings`,
+`extract-go-dxlib-tables-seeds` and `extract-go-dxlib-schema-not-snake-case`
+and three tests in `cmd/specarch/extract_test.go` pin it.

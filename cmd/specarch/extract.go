@@ -172,7 +172,7 @@ func runExtract(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "specarch extract %s takes no --implementation; only go, swift, javascript, dart and pages read the permission checks an implementation file names, and pages the name of its schema file\n", source)
 		return 2
 	case implementationOut != "" && source != "database" && source != "go" && source != "gateway":
-		fmt.Fprintf(stderr, "specarch extract %s takes no --implementation-out; only database writes an implementation fragment, the mappings of its tables and their indexes, go, the mappings of its operations' handlers with their logic and source, and gateway, the servers of the services its table resolved in one environment\n", source)
+		fmt.Fprintf(stderr, "specarch extract %s takes no --implementation-out; only database writes an implementation fragment, the mappings of its tables and their indexes, go, the mappings of its tables and of its operations' handlers with their logic and source, and gateway, the servers of the services its table resolved in one environment\n", source)
 		return 2
 	case implementationOut != "" && !strings.HasSuffix(implementationOut, ".yaml"):
 		fmt.Fprintf(stderr, "specarch extract %s: --implementation-out %s is not a YAML file's name; name a new file ending in .yaml\n", source, implementationOut)

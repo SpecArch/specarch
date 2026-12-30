@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1324 design tests, 719 golden and 605 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1325 design tests, 720 golden and 605 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1324 design tests, 719 golden and 605 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1320 |
+| system | 1321 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -3000,6 +3000,14 @@ Scenario: golden; level: system; verifies SA-77, SA-44.
 - Given: a repository holding a Go module on dxlib with a plain JSON POST /startSession that declares a0, a1 and a2 and answers i, b0, b1 and b2, a POST /addEntry of type EndPointTypeHTTPEndToEndEncryptionV4, a POST /sync of type EndPointTypeHTTPEndToEndEncryptionV3, and a function that sets dxlib's V4 hooks to functions that open dxlib's datablock, one through a helper, and seal with it, and its V3 hooks to functions that pass the body through
 - When: extract go is run on the module
 - Then: it writes the handshake session with keyAgreement x25519, signature ed25519 and cipher aes-256-cbc, inferred, established by startSession and citing the registration and both V4 hooks, names it on addEntry, asks a could question that the V4 type is the implementation file's setting targets.openapi.settings.envelopes, a should question on the lifetime and uses, and a must question on sync naming each V3 hook and that it does not call the datablock; it exits 0
+
+#### extract-go-dxlib-table-mappings
+
+Scenario: golden; level: system; verifies SA-44, SA-160.
+
+- Given: the module of extract-go-dxlib-schema-not-snake-case, which declares five tables with NewModelDBTable and registers no operation
+- When: extract go is run on the module with --implementation-out naming a new file
+- Then: it writes the implementation fragment with one mapping per table, which cites the declaration. The mapping names the table alone for the schemas stock_room and public, and with its schema for Sales and old__crm. It counts the five mappings, asks no could question about the names of the tables, and exits 0
 
 #### extract-go-dxlib-tables-seeds
 
@@ -10711,7 +10719,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-781 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+783 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -11104,6 +11112,8 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-160 | acceptance 8 | golden | SA-160 names no harm |
 | requirement SA-160 | acceptance 9 | golden | SA-160 names no harm |
 | requirement SA-160 | acceptance 10 | golden | SA-160 names no harm |
+| requirement SA-160 | acceptance 11 | golden | SA-160 names no harm |
+| requirement SA-160 | acceptance 12 | golden | SA-160 names no harm |
 | requirement SA-161 | acceptance 1 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 2 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 3 | golden | SA-161 names no harm |

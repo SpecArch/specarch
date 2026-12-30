@@ -835,6 +835,8 @@ requirements:
       - The entity diagram, the technical specification and the html page show the full name.
       - extract database writes the schema of a table as the namespace of its entity, and the mapping names the table alone. generate sql accepts that output for public and for each schema in snake_case. A schema whose name is not in snake_case stays in the mapping and gets one must question. generate sql stops with exit status 1 for it, until a person writes the namespace at the entity and removes the schema from the mapping.
       - extract go writes the schema of a table that NewModelDBTable declares as the namespace of its entity, as extract database does. The schema public gives none. A schema whose name is not in snake_case gives none and gets one must question.
+      - extract go and extract database write the same target for the mapping of one table. generate sql on the output of extract go gives each table the name in the code. It stops with exit status 1 for a schema whose name is not in snake_case.
+      - A run of extract go or extract database without a mapping asks one could question. It stands at each entity whose table generate sql would name otherwise.
       - An entity without a namespace, whose mapping names no schema, gives the same output as before.
       - Both validator builds print the same lines.
     verification: test

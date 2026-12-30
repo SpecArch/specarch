@@ -363,8 +363,9 @@ validator warns `handler_source` when a record's source no longer matches
 the cited file at the function's lines. It reads the file from the
 specification's root through the code source's `url`.
 `specarch extract go --implementation-out` writes the records into a
-fragment, and given `--implementation` prints how each handler's steps
-changed since the file's record.
+fragment, after the mapping of each table that the code declares. Given
+`--implementation`, it prints how each handler's steps changed since the
+file's record.
 
 Another stakeholder may own an element, such as a table another team keeps
 or a route another service answers behind the same gateway. Its mapping

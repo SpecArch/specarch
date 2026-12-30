@@ -146,7 +146,7 @@ func Go(paths []string, out, key, implementation string, writeImplementation boo
 	}
 	res := &Result{Tree: newTree()}
 	commitLine(res, r)
-	g := &goReader{r: r, key: key, res: res, questions: &yaml.Node{Kind: yaml.MappingNode}, fset: gotoken.NewFileSet(),
+	g := &goReader{r: r, key: key, res: res, fragment: writeImplementation, questions: &yaml.Node{Kind: yaml.MappingNode}, fset: gotoken.NewFileSet(),
 		funcs: map[string]map[string]*ast.FuncDecl{}, funcFile: map[*ast.FuncDecl]*goFile{}, consts: map[string]map[string]*goConst{}, lists: map[string]map[string]*goList{}, rt: &routeState{}, faultAt: map[string]*goFault{}}
 	if err := g.parse(); err != nil {
 		return nil, err
@@ -247,14 +247,15 @@ func Go(paths []string, out, key, implementation string, writeImplementation boo
 		res.say("role names: the seeds write their roles in upper snake case, so each is read by its kebab-case name and the tree says info.roleNames %s", rule)
 	}
 	res.Tree.put("specarch.yaml", root)
-	g.sayHandlers(writeImplementation)
+	g.sayHandlers()
+	g.writeMappings()
 	g.writeLayout(writeImplementation)
 	return res, nil
 }
 
-// sayHandlers counts the handlers followed and, when the fragment is
-// written, puts their records into it (ADR-144).
-func (g *goReader) sayHandlers(writeImplementation bool) {
+// sayHandlers counts the handlers followed, and their records when the
+// fragment is written (ADR-144).
+func (g *goReader) sayHandlers() {
 	if len(g.handlers) == 0 {
 		return
 	}
@@ -272,18 +273,42 @@ func (g *goReader) sayHandlers(writeImplementation bool) {
 	}
 	g.res.say("handlers: followed %d of %s into %s, to %d calls deep, left %s not followed, and asked %s on what they do, not counted in the questions written above: the handler of each operation, where it is a function literal, a function of the same package or one of another package of the module, and each function of the module its steps call", followed, plural(len(g.handlers), "handler"), plural(functions, "function"), handlerDepth, plural(stopped, "call"), plural(g.handlerQuestions, "question"))
 	g.compareHandlers()
-	if !writeImplementation {
+	if g.fragment {
+		g.res.say("wrote %s into the implementation fragment, with %s", plural(followed, "handler record"), plural(functions, "function"))
+	}
+}
+
+// writeMappings puts the mappings into the implementation fragment, when it
+// is written: the table of each entity (ADR-265), then the handler of each
+// operation with its record (ADR-144).
+func (g *goReader) writeMappings() {
+	if !g.fragment || len(g.tables)+len(g.handlers) == 0 {
 		return
 	}
-	g.res.Implementation = mapping("mappings", g.handlerMappings())
-	g.res.ImplementationNote = fmt.Sprintf("The mappings that specarch extract go read from the Go source under %s at commit %s. They are each operation's handler and, for each handler followed, its logic step by step and its source, function by function. They go under mappings in an implementation file of the specification. Each cites the source %s.", strings.Join(g.r.Paths, ", "), g.r.Commit, g.key)
-	g.res.say("wrote %s into the implementation fragment, with %s", plural(followed, "handler record"), plural(functions, "function"))
+	maps := g.tableMappings()
+	what := ""
+	if len(g.tables) > 0 {
+		what = "They are the table of each entity"
+		g.res.say("wrote %s into the implementation fragment", plural(len(g.tables), "table mapping"))
+	}
+	if len(g.handlers) > 0 {
+		maps.Content = append(maps.Content, g.handlerMappings().Content...)
+		if what == "" {
+			what = "They are "
+		} else {
+			what += ". They are also "
+		}
+		what += "each operation's handler and, for each handler followed, its logic step by step and its source, function by function"
+	}
+	g.res.Implementation = mapping("mappings", maps)
+	g.res.ImplementationNote = fmt.Sprintf("The mappings that specarch extract go read from the Go source under %s at commit %s. %s. They go under mappings in an implementation file of the specification. Each cites the source %s.", strings.Join(g.r.Paths, ", "), g.r.Commit, what, g.key)
 }
 
 type goReader struct {
 	r         *Read
 	key       string
 	res       *Result
+	fragment  bool // the implementation fragment is written
 	fset      *gotoken.FileSet
 	files     []*goFile
 	modPath   string                              // the module path go.mod names, "" when none is read

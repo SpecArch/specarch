@@ -34,24 +34,6 @@ glob option. `react/no-danger` with `customComponentNames` failed with
 chose to leave minimatch as it is until those three plug-ins take minimatch 11.
 Then move the lock to it and close this entry.
 
-## BUG-123 — extract go: generate sql repeats the namespace in the name of a table
-
-- Reported: 2026-12-30, found while fixing BUG-106
-
-`specarch extract go` gives a dxlib table outside `public` an entity whose name
-holds the schema, such as `DeskLoans` for `desk.loans`. It writes no mapping of
-the table, with or without `--implementation-out`. So `specarch generate sql`
-makes the name of the table from the name of the entity, and writes
-`CREATE TABLE desk.desk_loans`. `specarch extract database` without
-`--implementation-out` gives the same result. A merge with the mappings of
-`extract database --implementation-out` gives the right name.
-
-Expected: the output of `extract go` says that the table is `loans`.
-
-To repeat: run `specarch extract go` on a module that declares the table
-`desk.loans`, add an implementation file with an `sql` target, and run
-`specarch generate sql --unapproved`.
-
 ## BUG-124 — extract database: the reason for an index leaves out three things that make it not plain
 
 - Reported: 2026-12-30, found while fixing BUG-107

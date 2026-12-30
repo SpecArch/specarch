@@ -102,6 +102,9 @@ type goTable struct {
 	node    *yaml.Node
 }
 
+// clause is where the source declares the table.
+func (t *goTable) clause() string { return fmt.Sprintf("%s:%d", t.file.path, t.line) }
+
 // dxTable is one table a dxlib table constructor makes for the API, with
 // its whitelists.
 type dxTable struct {
@@ -232,6 +235,7 @@ func (g *goReader) readTables() {
 		return
 	}
 	g.schemasNotHeld()
+	g.namesNotHeld()
 	g.res.say("dxlib: counted %s and %s: every call by that name in a file that imports dxlib's models package, and every call of dxlib's tables package that makes a table the API serves", plural(calls["NewModelDBTable"], "NewModelDBTable call"), plural(calls["table"], "table constructor"))
 }
 
@@ -256,7 +260,7 @@ func (g *goReader) schemasNotHeld() {
 		var cites []*yaml.Node
 		first := ""
 		for _, t := range tables[s] {
-			clause := fmt.Sprintf("%s:%d", t.file.path, t.line)
+			clause := t.clause()
 			if first == "" {
 				first = clause
 			}
@@ -268,8 +272,38 @@ func (g *goReader) schemasNotHeld() {
 			clause: first, blocks: blocks[:1], asked: blocks[0],
 		})
 		g.question("must", fmt.Sprintf("In which namespace, a name in snake_case, do the tables of the schema %s stand?", s), blocks,
-			fmt.Sprintf("An entity names the schema of its table as its namespace, in snake_case, and %s is not in snake_case. Until the entity has a namespace, specarch generate sql cannot write the table in its schema.", s), cites...)
+			fmt.Sprintf("An entity names the schema of its table as its namespace, in snake_case, and %s is not in snake_case. specarch generate sql refuses the mapping until the entity has a namespace and the mapping names the table alone.", s), cites...)
 	}
+}
+
+// namesNotHeld says once, when no fragment is written, that the tree does not
+// hold the names of its tables, as extract database does.
+func (g *goReader) namesNotHeld() {
+	if g.fragment {
+		return
+	}
+	var named []namedTable
+	for _, t := range g.tables {
+		named = append(named, namedTable{t.schema, t.name, t.entity, t.clause()})
+	}
+	if h, ok := tableNamesNotHeld("go", named); ok {
+		h.text = h.clause + ": " + h.text
+		g.notHeld = append(g.notHeld, h)
+	}
+}
+
+// tableMappings is one mapping per table that NewModelDBTable declares, with
+// the target that extract database writes for the same table.
+func (g *goReader) tableMappings() *yaml.Node {
+	maps := mapping()
+	for _, t := range g.tables {
+		set(maps, "#/entities/"+t.entity, mapping(
+			"target", "table "+mappedTable(t.schema, t.name),
+			"origin", "stated",
+			"cites", []*yaml.Node{g.at(t.clause(), fmt.Sprintf("NewModelDBTable declares table %s.%s.", t.schema, t.name))},
+		))
+	}
+	return maps
 }
 
 // schemaName is the name of the schema a NewModelDBTable call's first

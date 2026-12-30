@@ -271,6 +271,7 @@ func (d *dbReader) read() {
 		}
 	}
 	d.schemasNotHeld(tables)
+	d.namesNotHeld(tables)
 	columns, constraints, checks, uniques, foreign, indexes := 0, 0, 0, 0, 0, 0
 	for _, t := range tables {
 		columns += len(t.Columns)
@@ -355,6 +356,24 @@ func (d *dbReader) schemasNotHeld(tables []dumpTable) {
 			blocks[s],
 			fmt.Sprintf("An entity names the schema of its table as its namespace, in snake_case, and %s is not in snake_case. specarch generate sql refuses the mapping until the entity has a namespace and the mapping names the table alone.", s),
 		)
+	}
+}
+
+// namesNotHeld says once, when no fragment is written, that the tree does not
+// hold the names of its tables, where generate sql would make another.
+func (d *dbReader) namesNotHeld(tables []dumpTable) {
+	if d.mappings != nil {
+		return
+	}
+	var named []namedTable
+	for _, t := range tables {
+		qualified := t.Schema + "." + t.Name
+		if entity, ok := d.entities[qualified]; ok {
+			named = append(named, namedTable{t.Schema, t.Name, entity, d.clause + " " + qualified})
+		}
+	}
+	if h, ok := tableNamesNotHeld("database", named); ok {
+		d.notHeld = append(d.notHeld, h)
 	}
 }
 
@@ -463,12 +482,7 @@ func (d *dbReader) table(t dumpTable, name string) {
 			d.gap(qualified, at, "exclusion constraint %s of %s, %s: the meta-model has no exclusion constraint", k.Name, qualified, k.Definition)
 		}
 	}
-	// The mapping names the table alone, since the entity names its schema
-	// (ADR-265); the schema stays in it only where the entity cannot.
-	named := t.Name
-	if t.Schema != "public" && !holdsNamespace(t.Schema) {
-		named = qualified
-	}
+	named := mappedTable(t.Schema, t.Name)
 	var indexes []*yaml.Node
 	var indexSays []string
 	for _, ix := range t.Indexes {

@@ -61,6 +61,13 @@ The sources this build reads:
   too. So is an index that the mapping must name, when its name is not
   in snake_case. The question gives the reason.
 
+  The mapping also holds the name of the table. Without the mapping,
+  `specarch generate sql` makes the name from the entity, such as
+  `desk.desk_loans` for the table `desk.loans`. So a run without
+  `--implementation-out` asks one could question at the entities whose
+  tables get another name. It gives the first of these tables, the
+  name that the table would get, and the option to use.
+
   A partition reads as the table that it is a partition of. The reader
   follows partitionOf to the table that is no partition. The partition
   gets no entity, and the table's entity cites it. One could question
@@ -1180,7 +1187,12 @@ The sources this build reads:
   of the entity, and the schema `public` gives none (ADR-265). A
   schema whose name is not in snake_case cannot be a namespace. One
   must question for each such schema asks for the name, and it blocks
-  the namespace of each of its entities. The fields of the table are a
+  the namespace of each of its entities. With `--implementation-out`,
+  the reader writes the mapping of each table into the fragment, also
+  when it follows no handler. The mapping has the target that extract
+  database writes for the same table, and cites the declaration.
+  Without the option, the reader asks the could question that extract
+  database asks about the name of a table. The fields of the table are a
   literal map of `ModelDBField`. Each column is a property named in
   camelCase. Its type is the column type that dxlib's data type makes
   on PostgreSQL, written as extract database writes that type.
@@ -2228,7 +2240,7 @@ Every reader follows these rules:
 - `--entity <entity>`: For tables, the entity every file given is a register of, in PascalCase, in place of the name each file's sheet or file name gives.
 - `--template <template>`: For tables: the register's template. It is a CSV, TSV or Excel file that holds the header row alone. Or it is a workbook that holds that sheet and, beside it, the instructions as a table of fields. Its columns are the fields, stated. Its sheet names the register when --entity is not given.
 - `--instructions <instructions>`: For tables: the register's instructions. It is a CSV, TSV or Excel file that holds a table of fields (Field, Type, Required, Sensitivity, Description and Values). Its rows state each column's type, whether it is required, its sensitivity, its description and its allowed values.
-- `--implementation-out <implementation-out>`: For database, go and gateway: a new YAML file into which the reader writes what it knows of the implementation. It is an implementation fragment, not a whole implementation file. For gateway, it holds the deployment of the environment that the table's addresses were resolved in. It has a server per forwarded service and the value of each setting (ADR-142). For database, it holds each entity's table as its target and its plain indexes, each citing the catalogue (ADR-121). The target names the table alone, since the entity names its schema as its namespace (ADR-265). It names the schema too only where that name is not in snake_case. For such a target, generate sql stops with exit status 1 until a person answers the question about the namespace. For go, it holds each operation's handler as its target. Under handler, it holds the record of what the handler does, function by function, with its steps and its source at the commit read (ADR-144). The mappings go into an implementation file of the specification under mappings.
+- `--implementation-out <implementation-out>`: For database, go and gateway: a new YAML file into which the reader writes what it knows of the implementation. It is an implementation fragment, not a whole implementation file. For gateway, it holds the deployment of the environment that the table's addresses were resolved in. It has a server per forwarded service and the value of each setting (ADR-142). For database, it holds each entity's table as its target and its plain indexes, each citing the catalogue (ADR-121). The target names the table alone, since the entity names its schema as its namespace (ADR-265). It names the schema too only where that name is not in snake_case. For such a target, generate sql stops with exit status 1 until a person answers the question about the namespace. For go, it holds the table of each entity as extract database writes it, without its indexes, citing the declaration. It also holds each operation's handler as its target. Under handler, it holds the record of what the handler does, function by function, with its steps and its source at the commit read (ADR-144). The mappings go into an implementation file of the specification under mappings.
 - `--table`: For workflows: read the file as a workflow table (ADR-118), in place of BPMN 2.0 XML. tools/workflows/dump-workflows.sh wrote it around the project's printer, for definitions in a format of the project's own.
 - `--source-key <source-key>`: The key of the source in the written tree. When it is not given, it is code for the code readers, and the file's name in kebab-case for documents and openapi.
 - `--dry-run`: Read the source and write nothing. Print each file of --out and the implementation fragment that it would write, as would write <path>. The derived tests and the problem marks are included.
@@ -2268,7 +2280,8 @@ and indexes written into the fragment; for go, one line counting the
 handlers followed, the functions reached, the calls not followed
 and the questions the handler walk asked, which the line counting
 what was written leaves out since it comes before the walk,
-with --implementation-out one counting the handler records written,
+with --implementation-out one counting the handler records written
+and one counting the mappings of tables written,
 and with --implementation one counting the handlers unchanged,
 changed, not recorded and recorded for an operation the source does
 not register, then per changed handler its functions' lines and

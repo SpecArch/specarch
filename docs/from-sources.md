@@ -388,6 +388,17 @@ with exit status 1 until you answer the question. To answer it, write
 table and gets no mapping. The mapping has no key for partitioning, so the
 partitions stay a could question at the entity (ADR-128).
 
+`specarch extract go --implementation-out <file>` writes the mapping of each
+table that `NewModelDBTable` of dxlib declares, with the same target. It
+writes no index. When the two fragments map one entity, keep the mapping of
+`extract database`, because it also holds the indexes. An implementation
+file holds each entity one time.
+
+Without `--implementation-out`, neither reader gives the name of a table.
+`specarch generate sql` then makes the name from the entity, such as
+`desk.desk_loans` for the table `desk.loans`. One could question says so, at
+each entity whose table gets another name.
+
 An element of the design that no mapping names is not built, and has the
 question of section 3.2 saying so.
 

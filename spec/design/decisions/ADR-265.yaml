@@ -91,6 +91,14 @@ decisions:
           A user needs a password or a decision to have none, and a quota.
           The design holds neither, and a secret never stands in a
           generated file.
+      - option: Write the name of the table at the entity, as a key of the design
+        why: |
+          The name of a table is the choice of one stack (point 3). The
+          mapping holds it already, so the name would have two places.
+      - option: Write the mappings of a reader also when no fragment is asked for
+        why: |
+          A reader writes a fragment only into a file that a person names, so
+          that it never writes over a fragment that a person edited.
       - option: Convert a schema name to snake_case in extract database, as `sales` for `Sales`, and warn
         why: |
           `specarch generate sql` then creates the schema `sales`, which is
@@ -118,10 +126,14 @@ decisions:
       renames the schema in the database.
       `specarch extract go` writes the same `namespace` for a table that
       `NewModelDBTable` of dxlib declares. It asks the same question for a
-      schema whose name is not in snake_case. It writes no mapping of a
-      table. The mapping comes from `specarch extract database`. Without it,
+      schema whose name is not in snake_case. With `--implementation-out` it
+      writes the same target of the mapping. So `specarch generate sql`
+      gives each table the name in the code, and stops for the same schemas.
+      The tree without the mappings does not hold the name of a table. Then
       `specarch generate sql` makes the name of the table from the name of
-      the entity, as `desk.desk_loans` for the table `desk.loans`.
+      the entity, as `desk.desk_loans` for the table `desk.loans`. So each
+      of the two readers asks one could question at such entities when it
+      writes no mapping.
       A file on a meta-model before 1.0.0 has no `namespace`.
     weighs: [QG-1, QG-3]
     satisfies: [SA-160]

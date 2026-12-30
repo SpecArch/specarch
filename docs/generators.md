@@ -637,7 +637,10 @@ check also refuses a value that ends in a space. The column is as wide as
 the longest value of the enum. A space after that value does not fit.
 PostgreSQL, MariaDB and SQL Server cut the space and store the value of the
 enum. Oracle refuses the row. A list of enum values has no check of its words on any dialect,
-so the code that writes the list checks each of them.
+so the code that writes the list checks each of them. On PostgreSQL such a list
+is an array, `VARCHAR(8)[]`, and each item is as wide as the longest value. When
+the enum gets a longer value, the next expand file makes the column wider. When
+the enum loses its longest value, the contract file makes it narrower.
 
 On MariaDB and SQL Server, `snapshot.yaml` records the check of an enum
 column under `enumCheck`. A snapshot without it has the plain `IN`. A check

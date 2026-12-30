@@ -2890,3 +2890,32 @@ commit before the fix.
 Fix: the step that makes the column wider keeps `NULL` when the column was
 nullable. The tests `TestDifferWiderAndRequired` and
 `TestDifferBackslashDefaultLast` pin it.
+
+## BUG-116 — generate sql: a PostgreSQL list of enum values keeps its old width when the enum gets a longer value
+
+- Reported: 2026-12-30, found while fixing BUG-103
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-116`
+
+On PostgreSQL, a list of enum values is an array whose items are as wide as
+the longest value of the enum. For `states`, a list of `LoanStatus` with the
+values `open` and `lost`, the column is `VARCHAR(4)[]`. When the enum got the
+value `returned`, no migration changed the column, and no message said so. The
+database then refused the new value. The generator read the old width of the
+list from the enum of today, so it saw no change.
+
+Expected: the expand file makes the column `VARCHAR(8)[]`. A narrower list is
+a contract step that needs `destructive: true` (ADR-030).
+
+To repeat: `go test ./internal/gensql -run TestDifferEnumList` on the commit
+before the fix.
+
+Fix: the generator reads the old width of a list from the values that the
+snapshot records, and compares the widths of the items. A view over a list of
+lists of the enum is made again too, because PostgreSQL refuses to change a
+column that a view reads. The test `TestDifferEnumList` pins it.
+
+A project that generated its migration before the fix keeps the column too
+narrow. Its snapshot holds the longer value already and not the width of the
+column, so no later migration changes it. A person writes the step by hand:
+`ALTER TABLE <table> ALTER COLUMN <column> TYPE VARCHAR(<longest>)[]`.

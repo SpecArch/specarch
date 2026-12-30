@@ -290,10 +290,11 @@ func (g *gen) staleViews(prev, cur map[string]any) (drop []string, create []stri
 			return true // the column gets wider, and the view keeps the old width
 		}
 		// An enum's values set its column's width and check, so a view
-		// over a field of the enum is made again when the enum changes.
+		// over a field of the enum, or over a list of it, is made again when
+		// the enum changes.
 		for _, f := range obj0(obj0(ce[entity])["properties"]) {
-			for _, ref := range []string{text(obj0(f)["$ref"]), text(obj0(obj0(f)["items"])["$ref"])} {
-				if e, ok := strings.CutPrefix(ref, "#/enums/"); ok && !reflect.DeepEqual(pn[e], cn[e]) {
+			for field := obj0(f); len(field) > 0; field = obj0(field["items"]) {
+				if e, ok := strings.CutPrefix(text(field["$ref"]), "#/enums/"); ok && !reflect.DeepEqual(pn[e], cn[e]) {
 					return true
 				}
 			}

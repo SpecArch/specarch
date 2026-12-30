@@ -305,15 +305,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 		return // the ciphertext type does not follow the field's width
 	}
 	prevNullable, curNullable := !prevReq || nullType(prev), !curReq || nullType(specField)
-	prevShape := map[string]any{}
-	for k, v := range prev {
-		prevShape[k] = v
-	}
-	if r := text(prev["$ref"]); strings.HasPrefix(r, "#/enums/") {
-		prevShape["enum"] = obj0(prevEnums[strings.TrimPrefix(r, "#/enums/")])["enum"]
-		delete(prevShape, "$ref")
-		prevShape["type"] = "string"
-	}
+	prevShape := withValues(prev, prevEnums)
 	oldTyp, oldCheck, ok1 := g.renderBefore(prevShape, col)
 	newTyp, newCheck, ok2 := g.render(specField, col)
 	if !ok1 || !ok2 {
@@ -488,6 +480,25 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 // after it, or of the closing quote of the text.
 var takesQuote = regexp.MustCompile(`(^|[^\\])(\\\\)*\\('|$)`)
 
+// withValues is a field with the values of its enum in place of the reference
+// to it, also in the items of a list. A field of the last snapshot takes the
+// values that the enum had then.
+func withValues(field, enums map[string]any) map[string]any {
+	out := map[string]any{}
+	for k, v := range field {
+		out[k] = v
+	}
+	if name, ok := strings.CutPrefix(text(field["$ref"]), "#/enums/"); ok {
+		out["enum"] = obj0(enums[name])["enum"]
+		delete(out, "$ref")
+		out["type"] = "string"
+	}
+	if items, ok := obj(field["items"]); ok {
+		out["items"] = withValues(items, enums)
+	}
+	return out
+}
+
 // renderBefore is render as the last migration wrote the width of an enum.
 func (g *gen) renderBefore(field map[string]any, column string) (typ, check string, ok bool) {
 	now := g.bytePairs
@@ -506,7 +517,12 @@ func (g *gen) rowOf(field map[string]any) string {
 // wider reports whether a field holds at least what it held: a longer
 // maxLength, or more precision at the same scale. The column of an enum is
 // as wide as its longest value where the row says so, whatever its maxLength.
+// A list whose row writes the type of its items is as wide as they are.
 func (g *gen) wider(row string, prev, cur map[string]any) bool {
+	if strings.Contains(row, "{items}") {
+		items := obj0(cur["items"])
+		return g.wider(g.rowOf(items), obj0(prev["items"]), items)
+	}
 	if strings.Contains(row, "{longestValue}") {
 		return longestValue(g.enumValues(cur), g.bytePairs) >= longestValue(g.enumValues(prev), g.bytePairs && g.previousBytePairs)
 	}

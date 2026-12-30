@@ -70,13 +70,16 @@ questions:
     cites:
       - {source: code, clause: 'db/model.go:23', says: Declares old__crm.contacts with NewModelDBTable.}
       - {source: code, clause: 'db/model.go:31', says: Declares old__crm.visits with NewModelDBTable.}
-  # specarch-problem: question: open_question: (could, decision) Not held: db/model.go:18: table Sales.orders: its name is physical design, which an implementation file holds under the entity's mapping, and without the mapping specarch generate sql names the table sales_orders; the same holds for 3 other tables; run specarch extract go with --implementation-out to write the mapping. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
+  # specarch-problem: question: open_question: (should, decision) Does an implementation file map each of these entities to its table: SalesOrders to Sales.orders (not sales_orders), OldCrmContacts to old__crm.contacts (not old_crm_contacts), StockRoomShelves to stock_room.shelves (not stock_room.stock_room_shelves) and OldCrmVisits to old__crm.visits (not old_crm_visits)? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
   Q-8:
-    question: 'Not held: db/model.go:18: table Sales.orders: its name is physical design, which an implementation file holds under the entity''s mapping, and without the mapping specarch generate sql names the table sales_orders; the same holds for 3 other tables; run specarch extract go with --implementation-out to write the mapping. Does the specification need it, written another way or described by hand?'
+    question: 'Does an implementation file map each of these entities to its table: SalesOrders to Sales.orders (not sales_orders), OldCrmContacts to old__crm.contacts (not old_crm_contacts), StockRoomShelves to stock_room.shelves (not stock_room.stock_room_shelves) and OldCrmVisits to old__crm.visits (not old_crm_visits)?'
     kind: decision
-    priority: could
+    priority: should
     blocks: ['#/entities/SalesOrders', '#/entities/OldCrmContacts', '#/entities/StockRoomShelves', '#/entities/OldCrmVisits']
     decidedBy: system-owner
-    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The name of a table is physical design, so the mapping of its entity holds it. Without the mapping, specarch generate sql makes the name from the name of the entity, which is not the name in the source. A run of specarch extract go with --implementation-out writes the mappings.
     cites:
-      - {source: code, clause: 'db/model.go:18', says: 'Not held: table Sales.orders: its name is physical design, which an implementation file holds under the entity''s mapping, and without the mapping specarch generate sql names the table sales_orders; the same holds for 3 other tables; run specarch extract go with --implementation-out to write the mapping.'}
+      - {source: code, clause: 'db/model.go:18', says: Declares Sales.orders with NewModelDBTable.}
+      - {source: code, clause: 'db/model.go:23', says: Declares old__crm.contacts with NewModelDBTable.}
+      - {source: code, clause: 'db/model.go:27', says: Declares stock_room.shelves with NewModelDBTable.}
+      - {source: code, clause: 'db/model.go:31', says: Declares old__crm.visits with NewModelDBTable.}

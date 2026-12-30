@@ -2,10 +2,12 @@ package main
 
 import (
 	"bytes"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -156,7 +158,8 @@ func TestCheckReadsQuotedIndexNames(t *testing.T) {
 // TestExtractGoAndDatabaseAskOneNamespace reads the same schemas from a
 // dxlib module and from the catalogue: a schema in snake_case is the
 // namespace of its entity, and the merge of the two trees keeps one question
-// for each schema that no namespace can hold.
+// for each schema that no namespace can hold. It also keeps the question for
+// the names of the tables.
 func TestExtractGoAndDatabaseAskOneNamespace(t *testing.T) {
 	runs := extractedModule(t)
 	runs("extract", "database", "--out", "trees/database", "service/catalogue.json")
@@ -176,6 +179,24 @@ func TestExtractGoAndDatabaseAskOneNamespace(t *testing.T) {
 	}
 	if !strings.Contains(string(shelves), "\n    namespace: stock_room\n") {
 		t.Errorf("the merged entity lacks namespace: stock_room\n%s", shelves)
+	}
+	// Neither tree gives the names of the tables, so the merge keeps a should
+	// question at each entity whose table would get another name (BUG-123).
+	runs("merge", "--out", "merged-go-first", "trees/go", "trees/database")
+	for _, tree := range []string{"merged", "merged-go-first"} {
+		held := map[string]bool{}
+		for id, question := range nameQuestions(t, tree+"/design/questions.yaml") {
+			if question.Priority != "should" {
+				t.Errorf("%s: %s is a %s question, want should", tree, id, question.Priority)
+			}
+			for _, at := range question.Blocks {
+				held[at] = true
+			}
+		}
+		want := []string{"#/entities/OldCrmContacts", "#/entities/OldCrmVisits", "#/entities/SalesOrders", "#/entities/StockRoomShelves"}
+		if got := slices.Sorted(maps.Keys(held)); !slices.Equal(got, want) {
+			t.Errorf("%s asks for the names of the tables at %v, want %v", tree, got, want)
+		}
 	}
 }
 
@@ -252,33 +273,139 @@ func TestExtractedGoGeneratesSQL(t *testing.T) {
 
 // TestExtractWithoutMappingsNamesTheTable runs both readers without
 // --implementation-out: the tree cannot hold the name of a table that
-// generate sql would name otherwise, so one could question gives the name,
-// at each such entity. A run that writes the mappings asks nothing (BUG-123).
+// generate sql would name otherwise, so one should question gives the name of
+// each such table, at its entity. generate sql stops for that question alone.
+// With --unapproved it writes a draft that names the question. A run that
+// writes the mappings asks nothing (BUG-123).
 func TestExtractWithoutMappingsNamesTheTable(t *testing.T) {
-	runs := extractedModule(t)
-	for _, reader := range []struct{ source, path, others string }{
-		{"database", "service/catalogue.json", "2 other tables"},
-		{"go", "module", "3 other tables"},
+	for _, reader := range []struct {
+		source, path  string
+		asked, tables []string
+	}{
+		{"database", "service/catalogue.json",
+			[]string{"SalesOrders to Sales.orders (not sales_orders)", "OldCrmContacts to old__crm.contacts (not old_crm_contacts)", "OldCrmVisits to old__crm.visits (not old_crm_visits)"},
+			[]string{"sales_orders", "old_crm_contacts", "old_crm_visits"}},
+		{"go", "module",
+			[]string{"SalesOrders to Sales.orders (not sales_orders)", "OldCrmContacts to old__crm.contacts (not old_crm_contacts)", "OldCrmVisits to old__crm.visits (not old_crm_visits)", "StockRoomShelves to stock_room.shelves (not stock_room.stock_room_shelves)"},
+			[]string{"sales_orders", "old_crm_contacts", "old_crm_visits", "stock_room.stock_room_shelves", "settings"}},
 	} {
-		without := runs("extract", reader.source, "--out", "without/"+reader.source, reader.path)
-		want := "table Sales.orders: its name is physical design, which an implementation file holds under the entity's mapping, and without the mapping specarch generate sql names the table sales_orders; the same holds for " + reader.others + "; run specarch extract " + reader.source + " with --implementation-out to write the mapping; could question Q-"
-		if strings.Count(without, want) != 1 {
-			t.Errorf("extract %s does not say once: %s\n%s", reader.source, want, without)
-		}
-		questions, err := os.ReadFile("without/" + reader.source + "/design/questions.yaml")
-		if err != nil {
-			t.Fatal(err)
-		}
-		if !strings.Contains(string(questions), "table Sales.orders: its name is physical design") {
-			t.Errorf("extract %s asks no question about the name of the table\n%s", reader.source, questions)
-		}
-		if why := "Without a mapping of the table, specarch generate sql writes the table with no schema until the entity has a namespace."; strings.Count(string(questions), why) != 2 {
-			t.Errorf("extract %s does not say at each of the two schemas: %s\n%s", reader.source, why, questions)
-		}
-		with := runs("extract", reader.source, "--implementation-out", reader.source+".mappings.yaml", "--out", "with/"+reader.source, reader.path)
-		if strings.Contains(with, "its name is physical design") {
-			t.Errorf("extract %s asks about the name of a table that its mappings hold\n%s", reader.source, with)
-		}
+		t.Run(reader.source, func(t *testing.T) {
+			runs := extractedModule(t)
+			without := runs("extract", reader.source, "--out", "spec", reader.path)
+			const file = "spec/design/questions.yaml"
+			id, question := nameQuestion(t, file)
+			for _, asked := range reader.asked {
+				entity, _, _ := strings.Cut(asked, " ")
+				if !strings.Contains(question.Question, asked) || !slices.Contains(question.Blocks, "#/entities/"+entity) {
+					t.Errorf("%s does not ask at %s for the table %s\n%+v", id, entity, asked, question)
+				}
+			}
+			if question.Priority != "should" || len(question.Blocks) != len(reader.asked) || len(question.Cites) != len(reader.asked) {
+				t.Errorf("%s is not one should question that blocks and cites the %d tables\n%+v", id, len(reader.asked), question)
+			}
+			option := "run specarch extract " + reader.source + " with --implementation-out to write the mappings; should question " + id + "\n"
+			if strings.Count(without, option) != 1 {
+				t.Errorf("extract %s does not say once: %s\n%s", reader.source, option, without)
+			}
+			questions, err := os.ReadFile(file)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if why := "Without a mapping of the table, specarch generate sql writes the table with no schema until the entity has a namespace."; strings.Count(string(questions), why) != 2 {
+				t.Errorf("extract %s does not say at each of the two schemas: %s\n%s", reader.source, why, questions)
+			}
+
+			// The other questions hold the SQL too, so only this one stays.
+			keepQuestion(t, file, id)
+			implement(t, "")
+			var stdout, stderr bytes.Buffer
+			status := run([]string{"generate", "sql", "spec"}, &stdout, &stderr)
+			if want := "1 open question of spec blocks what sql reads (" + id + ")"; status != 1 || !strings.Contains(stderr.String(), want) {
+				t.Errorf("generate sql: status %d, want 1 and %q\n%s%s", status, want, stdout.String(), stderr.String())
+			}
+			if _, err := os.Stat("migrations"); !os.IsNotExist(err) {
+				t.Errorf("generate sql wrote migrations, or their folder cannot be read: %v", err)
+			}
+			runs("generate", "sql", "--unapproved", "spec")
+			written, err := os.ReadFile("migrations/0001_expand.sql")
+			if err != nil {
+				t.Fatal(err)
+			}
+			wants := []string{"Draft: open question " + id + " blocks what sql reads"}
+			for _, table := range reader.tables {
+				wants = append(wants, "CREATE TABLE "+table+" (")
+			}
+			for _, want := range wants {
+				if !strings.Contains(string(written), want) {
+					t.Errorf("the draft lacks %q\n%s", want, written)
+				}
+			}
+
+			with := runs("extract", reader.source, "--implementation-out", "with.mappings.yaml", "--out", "with", reader.path)
+			if strings.Contains(with, "physical design") {
+				t.Errorf("extract %s asks about the name of a table that its mappings hold\n%s", reader.source, with)
+			}
+		})
+	}
+}
+
+// askedQuestion is what a test reads of a question in a tree.
+type askedQuestion struct {
+	Question, Priority string
+	Blocks             []string
+	Cites              []struct{ Clause string }
+}
+
+// nameQuestions is every question of a file that asks for the names of
+// tables, by its id.
+func nameQuestions(t *testing.T, file string) map[string]askedQuestion {
+	t.Helper()
+	content, err := os.ReadFile(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc struct{ Questions map[string]askedQuestion }
+	if err := yaml.Unmarshal(content, &doc); err != nil {
+		t.Fatal(err)
+	}
+	maps.DeleteFunc(doc.Questions, func(_ string, q askedQuestion) bool {
+		return !strings.HasPrefix(q.Question, "Does an implementation file map ")
+	})
+	return doc.Questions
+}
+
+// nameQuestion is the one question of a file that asks for the names of
+// tables.
+func nameQuestion(t *testing.T, file string) (string, askedQuestion) {
+	t.Helper()
+	found := nameQuestions(t, file)
+	if len(found) != 1 {
+		t.Fatalf("%s holds %d questions on the names of tables, want 1\n%+v", file, len(found), found)
+	}
+	for id, question := range found {
+		return id, question
+	}
+	return "", askedQuestion{}
+}
+
+// keepQuestion takes every question but one out of a file.
+func keepQuestion(t *testing.T, file, id string) {
+	t.Helper()
+	content, err := os.ReadFile(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc struct{ Questions map[string]yaml.Node }
+	if err := yaml.Unmarshal(content, &doc); err != nil {
+		t.Fatal(err)
+	}
+	maps.DeleteFunc(doc.Questions, func(other string, _ yaml.Node) bool { return other != id })
+	kept, err := yaml.Marshal(map[string]any{"questions": doc.Questions})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(file, kept, 0o644); err != nil {
+		t.Fatal(err)
 	}
 }
 
@@ -348,12 +475,15 @@ const implementationFile = "spec/implementation/go/database.go.specarch-implemen
 
 // implement puts the mappings that a reader wrote into the fragment into an
 // implementation file as they are, and lists its stage in the root file, as
-// any author does.
+// any author does. No fragment, "", gives a file with no mapping.
 func implement(t *testing.T, fragment string) {
 	t.Helper()
-	mappings, err := os.ReadFile(fragment)
-	if err != nil {
-		t.Fatal(err)
+	var mappings []byte
+	if fragment != "" {
+		var err error
+		if mappings, err = os.ReadFile(fragment); err != nil {
+			t.Fatal(err)
+		}
 	}
 	const head = `specarchImplementation: "1.0.0"
 info: { title: Database in Go, version: 0.1.0 }

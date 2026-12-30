@@ -12,5 +12,5 @@ standardOutput: |
   wrote 5 entities, 0 roles and 0 settings: one entity per table NewModelDBTable declares with a literal schema and name, one role per role the seeds grant something, and one setting per name the source reads or a configuration file holds
   not held: db/model.go:18: schema Sales: a namespace is a name in snake_case, and this one is not; left out of 1 entity; must question Q-6
   not held: db/model.go:23: schema old__crm: a namespace is a name in snake_case, and this one is not; left out of 2 entities; must question Q-7
-  not held: db/model.go:18: table Sales.orders: its name is physical design, which an implementation file holds under the entity's mapping, and without the mapping specarch generate sql names the table sales_orders; the same holds for 3 other tables; run specarch extract go with --implementation-out to write the mapping; could question Q-8
+  not held: db/model.go:18: the names of the tables Sales.orders, old__crm.contacts, stock_room.shelves and old__crm.visits are physical design, which an implementation file holds; run specarch extract go with --implementation-out to write the mappings; should question Q-8
   derived 0 draft tests under tests, as specarch derive writes them: the success of each subject the design gives one, and each chosen case no test covers

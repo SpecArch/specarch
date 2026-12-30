@@ -2867,3 +2867,26 @@ made again. ADR-269 gives the reasons. The cases
 `generate-sql-enum-width-sqlserver` and
 `generate-sql-enum-width-sqlserver-upgrade` and the test `TestDifferEmojiWidth`
 pin it.
+
+## BUG-115 — generate sql: a column that gets wider and required is NOT NULL in the expand file
+
+- Reported: 2026-12-30, found while fixing BUG-103
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-115`
+
+On MariaDB and SQL Server, a change of the width of a column writes the type
+and `NULL` or `NOT NULL` in one statement. When a field got a longer
+`maxLength` and became required in one run, the expand file held `NOT NULL`
+already. That step stops while a row holds NULL. An enum that got a longer
+value and became required had the same fault. PostgreSQL and Oracle write the
+two changes in two statements and were right.
+
+Expected: the expand file makes the column wider and keeps it nullable. Only
+the contract file has `NOT NULL`, as ADR-030 says.
+
+To repeat: `go test ./internal/gensql -run TestDifferWiderAndRequired` on the
+commit before the fix.
+
+Fix: the step that makes the column wider keeps `NULL` when the column was
+nullable. The tests `TestDifferWiderAndRequired` and
+`TestDifferBackslashDefaultLast` pin it.

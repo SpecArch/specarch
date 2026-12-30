@@ -335,7 +335,10 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 			g.cannot(at+"/properties/"+f, "%s moves from %s to %s on %s, a change of column type the engine does not make in place; write it by hand", f, oldTyp, newTyp, g.dialect)
 			return
 		case g.wider(newRow, prevShape, specField):
-			s.add(g.alterType(ft, col, newTyp, curNullable))
+			// MariaDB and SQL Server write NULL or NOT NULL with the type. NOT
+			// NULL fails while a row holds NULL, so a column that was nullable
+			// stays so until the contract file.
+			s.add(g.alterType(ft, col, newTyp, prevNullable || curNullable))
 		default:
 			expandTyp, contractAgain = oldTyp, true
 			s.remove(g.alterType(ft, col, newTyp, curNullable), "narrow "+col+" of "+ft+" to "+newTyp)

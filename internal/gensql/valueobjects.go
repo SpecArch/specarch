@@ -208,7 +208,7 @@ func (f *flat) presence(col string, all, presence []string) {
 	if len(all) == 1 {
 		return // one column, set whenever the value is: NULL in it is the value's absence
 	}
-	name := "ck_" + f.table + "_" + col
+	name := checkName(f.table, col)
 	if f.constraints[name] != nil {
 		f.g.problem(f.at+"/constraints/"+name, "%s is the name of the check that an optional value is wholly absent or has its required parts; rename the constraint", name)
 		return

@@ -2846,6 +2846,29 @@ Fix: the name is made of the table's own name, as point 2 of ADR-265 says. The
 case `check-catalogue-mapped-schema` pins it, for `public` and for another
 schema.
 
+## BUG-109 — check: the derived name of a check constraint holds the schema that the mapping names
+
+- Reported: 2026-12-30, found while fixing BUG-108
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-109`
+
+A type row, an optional value kept in several columns or a soft delete gives a
+check with a derived name, `ck_<table>_<column>`. When the entity had no
+`namespace` and its mapping named the schema, as `table public.copies`, the
+schema went into the name too. So `specarch check` looked for
+`ck_public.copies_label` and reported `check_not_in_database`. It also
+reported the real check as `check_not_specified`.
+
+Expected: `check` finds `ck_copies_label`.
+
+To repeat: `go test ./cmd/specarch -run TestConformance/check-catalogue` on
+the commit before the fix.
+
+Fix: the name is made of the table's own name, as point 2 of ADR-265 says. The
+case `check-catalogue-mapped-schema` pins it for a list of values and for an
+optional value. The test `TestMappedSchemaCheckNames` also pins it for the
+soft delete.
+
 ## BUG-110 — document: an open question with no kind gives the text (must, )
 
 - Reported: 2026-12-29, found while fixing BUG-100

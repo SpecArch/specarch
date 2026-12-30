@@ -177,9 +177,9 @@ Scenario: red; level: system; covers usage error, exit 2; verifies SA-96.
 
 Scenario: golden; level: system; verifies SA-160.
 
-- Given: the branches and copies of check-succeeds, with no namespace, whose mappings name the tables shelving.branches and public.copies and list a plain index of each with no name; a catalogue dump with each table in its schema and the two indexes under their derived names
+- Given: the branches and copies of check-succeeds, with no namespace, whose mappings name the tables shelving.branches and public.copies and list a plain index of each with no name; a copy's label is one of a list of values, and a branch has an optional place of two required parts; a catalogue dump with each table in its schema, and the two indexes and the two checks under their derived names
 - When: check is run on the dump
-- Then: it derives the name of each index from the table's own name, without the schema, finds both indexes, and exits 0
+- Then: it derives the name of each index and each check from the table's own name, without the schema, finds all four, and exits 0
 
 #### check-catalogue-namespace
 

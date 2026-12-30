@@ -692,8 +692,9 @@ func (g *gen) table(entity string, e map[string]any) table {
 		t.columns = append(t.columns, columnLine(name, typ, g.defaults["false"], false))
 		t.schema = append(t.schema, Column{Name: name, Type: typ, Role: RoleDeleted, Definition: field})
 		if check != "" {
-			t.constraints = append(t.constraints, fmt.Sprintf("CONSTRAINT ck_%s_%s CHECK (%s)", t.name, name, check))
-			t.keys.Checks = append(t.keys.Checks, Check{Name: "ck_" + t.name + "_" + name, Expression: check})
+			ck := checkName(t.name, name)
+			t.constraints = append(t.constraints, fmt.Sprintf("CONSTRAINT %s CHECK (%s)", ck, check))
+			t.keys.Checks = append(t.keys.Checks, Check{Name: ck, Expression: check})
 		}
 	}
 	g.addConstraints(&t, at, props, cols, pk, obj0(e["constraints"]))
@@ -736,13 +737,24 @@ func (g *gen) createIndex(ix plainIndex, t tableRef) string {
 	return fmt.Sprintf("CREATE INDEX %s ON %s (%s)", g.indexToCreate(t, ix.Name), t.full(), strings.Join(ix.Columns, ", "))
 }
 
+// ownName is a table's own name, also where the mapping names its schema:
+// the names made of it hold no dot (ADR-265).
+func ownName(tableName string) string {
+	return tableName[strings.LastIndex(tableName, ".")+1:]
+}
+
+// checkName is the derived name of the check of a column, or of a value kept
+// in several.
+func checkName(tableName, column string) string {
+	return "ck_" + ownName(tableName) + "_" + column
+}
+
 // plainIndexes are the indexes the entity's mapping lists, each named
 // ix_<table>_<columns> unless the mapping names it (ADR-121). <table> is the
 // table's own name, also where the mapping names its schema (ADR-265).
 func (g *gen) plainIndexes(entity, tableName string, props map[string]any) []plainIndex {
 	var out []plainIndex
 	at := "/entities/" + entity
-	ownName := tableName[strings.LastIndex(tableName, ".")+1:]
 	for i, ix := range list(obj0(obj0(g.impl.Content["mappings"])["#/entities/"+entity])["indexes"]) {
 		var cols []string
 		ok := true
@@ -763,7 +775,7 @@ func (g *gen) plainIndexes(entity, tableName string, props map[string]any) []pla
 		}
 		name := text(obj0(ix)["name"])
 		if name == "" {
-			name = "ix_" + ownName + "_" + strings.Join(cols, "_")
+			name = "ix_" + ownName(tableName) + "_" + strings.Join(cols, "_")
 		}
 		out = append(out, plainIndex{name, cols})
 	}
@@ -1062,8 +1074,8 @@ func (g *gen) fieldColumn(tableName, at, f string, field map[string]any, require
 		fc.lines = append(fc.lines, columnLine(fc.hash, names(g.rendering("encrypted-column", "column", g.dialect))["hash"], "", fc.nullable))
 	}
 	if check != "" {
-		fc.check = fmt.Sprintf("CONSTRAINT ck_%s_%s CHECK (%s)", tableName, fc.name, check)
-		fc.checkName, fc.checkExpression = "ck_"+tableName+"_"+fc.name, check
+		fc.checkName, fc.checkExpression = checkName(tableName, fc.name), check
+		fc.check = fmt.Sprintf("CONSTRAINT %s CHECK (%s)", fc.checkName, check)
 	}
 	return fc, true
 }

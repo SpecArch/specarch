@@ -7619,7 +7619,7 @@ Scenario: red; level: system; covers exit 1.
 
 #### validate-enum-value-type
 
-Scenario: red; level: system; covers exit 1.
+Scenario: red; level: system; covers exit 1; verifies SA-161.
 
 - Given: enums whose values are not of the type or the format of their fields, beside enums whose values are, in an entity, a list and a parameter
 - When: validate is run

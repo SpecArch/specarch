@@ -6,3 +6,4 @@ covers: [exit 1]
 given: "enums whose values are not of the type or the format of their fields, beside enums whose values are, in an entity, a list and a parameter"
 when: validate is run
 then: it reports enum_value at each wrong value, says nothing of the others, and exits 1
+verifies: [SA-161]

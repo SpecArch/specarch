@@ -1412,7 +1412,7 @@ Acceptance criteria:
 - An enum of integers, numbers or booleans has a check of its values on each SQL dialect. An enum of strings with a format such as date or uuid has one too. A value that a client writes in another form, such as an instant with another offset, passes.
 - Where a dialect cannot check such an enum, the migration has no check, and a warning at the field says why.
 - A project whose snapshot does not record such a check gets it in a contract migration. A warning stands at the field.
-- An enum value that is not of the type of its field is an error at the field.
+- An enum value that is not of the type of its field is an error of `specarch validate` at the value.
 - On each SQL dialect, the default of a date-time is the instant of the design, in the form of each other value of its column.
 - On SQL Server, each text of the generated SQL keeps each of its letters, also a letter outside the code page of the database. This applies to an enum check, a default, a check constraint, the condition of a unique constraint and the seed data.
 - A SQL Server project with such text and an older snapshot gets the check, the constraint and the index again in a contract migration. A warning stands at each entry, and at a default that a person sets again.

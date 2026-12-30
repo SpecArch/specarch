@@ -94,7 +94,7 @@ libraries:
     version: 14.4.0
     licence: BSD-3-Clause
     purpose: "Parses Dart source with parseString in the Dart reader of specarch extract, readers/dart (ADR-092); not linked into specarch. Pinned exactly in readers/dart/pubspec.yaml, with its tree in pubspec.lock: _fe_analyzer_shared 108.0.0, async 2.13.1, collection 1.19.1, convert 3.1.2, crypto 3.0.7, file 7.0.1, glob 2.2.0, meta 1.19.0, package_config 3.0.0, path 1.9.1, pub_semver 2.2.1, source_span 1.10.2, string_scanner 1.4.1, term_glyph 1.2.2, typed_data 1.4.0 and watcher 1.2.1 (BSD-3-Clause), and yaml 3.1.4 (MIT). The Go build refuses a dump another version made. SBOM scan on 2026-10-09: syft 1.54.0, grype 0.120.0 and osv-scanner 2.6.0 found no vulnerability."
-# specarch-problem: warning: diagram_budget: the component diagram has 78 nodes (budget 9) and 120 arrows (budget 12); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@implementation/go/specarch.go.specarch-implementation.yaml#/layout]
+# specarch-problem: warning: diagram_budget: the component diagram has 79 nodes (budget 9) and 122 arrows (budget 12); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@implementation/go/specarch.go.specarch-implementation.yaml#/layout]
 layout:
   cmd/specarch:
     description: The command line. Argument handling, finding the specifications under folders, running plug-ins, printing the diagnostics and the exit status.
@@ -134,7 +134,7 @@ layout:
     dependsOn: [internal/gensql]
   internal/gensql:
     description: The SQL migrations in four dialects, each column through the type-rendering idiom, with check expressions translated per dialect, the views after the tables, and a snapshot of the schema; an entity or view another stakeholder owns gets no statement, and the snapshot lists it as owned. Schema answers the tables and columns it writes, with their keys, constraints and listed indexes, for the queries generator, the scripts generator and specarch check, and Condition writes an expression over an entity's fields, such as a guard's precondition, as a check constraint is written.
-    dependsOn: [internal/expr, internal/mark, internal/ownership, internal/typerows, internal/xref]
+    dependsOn: [internal/enumvalue, internal/expr, internal/mark, internal/ownership, internal/typerows, internal/xref]
   cmd/specarch-gen-seed:
     description: The plug-in behind generate seed. Reads the request on standard input, answers seed.sql on standard output, and never touches the disk or a database.
     implements: ["#/commands/generate"]
@@ -166,6 +166,8 @@ layout:
     description: "The diagram style every drawing of specarch shares (ADR-261): the role colours of the light and the dark skin, the type roles, the tags, the zones and the legend; the layout and the router of a Mermaid block (rounded routes with spread ports, a track each, hops and masked labels); the drawing written as SVG; the contrast test of a written SVG; and the diagram_budget count."
   internal/typerows:
     description: Matches a field to a row of a type rendering, for the validator and the generators alike.
+  internal/enumvalue:
+    description: Says why a value of an enum is not of the type or the format of its field, for the validator and the SQL generator alike (ADR-268).
   cmd/specarch-gen-openapi:
     description: The plug-in behind generate openapi. Reads the request on standard input, answers the OpenAPI document on standard output, and never touches the disk.
     implements: ["#/commands/generate"]
@@ -276,7 +278,7 @@ layout:
   internal/validate:
     description: Schema validation with plain messages, the interface boundary, cross-references across the tree, fail-closed access, concrete integers, expressions, worked examples, tests and their derived cases with the rank of each and the cases left out, the life-cycle links and traceability warnings with the requirements another stakeholder owns exempt, the audience of what an element for everyone names, the open questions and what they cover, origin, implementation references, the records beside the specification, and the positions, resolved references and layout problems specarch model prints.
     implements: ["#/entities/Diagnostic", "#/enums/Rule", "#/enums/Severity", "#/algorithms/referenceResolves", "#/algorithms/permissionGranted", "#/algorithms/workedExampleHolds"]
-    dependsOn: [idioms, internal/expr, internal/semver, internal/source, internal/spec, internal/typerows, schema]
+    dependsOn: [idioms, internal/enumvalue, internal/expr, internal/semver, internal/source, internal/spec, internal/typerows, schema]
 
 mappings:
   "#/entities/Diagnostic": { target: validate.Diagnostic, description: "A struct; `String()` prints the one-line form." }

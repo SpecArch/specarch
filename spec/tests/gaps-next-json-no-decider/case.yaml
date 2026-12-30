@@ -70,7 +70,7 @@ standardOutput: |
             "decide",
             "Q-1",
             "--by",
-            "",
+            "\u003cstakeholder\u003e",
             "--answer",
             "\u003canswer\u003e",
             "project"

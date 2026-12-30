@@ -50,7 +50,7 @@ func TestNextTextNoDecider(t *testing.T) {
 		{"material", "- Needed from: no role named (decidedBy missing)\n", "\nFind out who must provide it and write that role under decidedBy of Q-1. Then put it to that role alone: say"},
 	} {
 		t.Run(c.kind, func(t *testing.T) {
-			root := parsed(t, "questions:\n  Q-1: { question: Which form is it?, kind: "+c.kind+", priority: must, blocks: [\"#/entities/Loan\"] }\n")
+			root := parsed(t, "questions:\n  Q-1: { question: \"Which form is it?\", kind: "+c.kind+", priority: must, blocks: [\"#/entities/Loan\"] }\n")
 			n := NextOf(root, "spec/specarch.yaml", nil, nil)
 			if n.Question.DecidedBy != "" {
 				t.Errorf("decidedBy is %q, want it empty as the question has none", n.Question.DecidedBy)
@@ -73,10 +73,10 @@ func TestNextTextNoDecider(t *testing.T) {
 // place of the role.
 func TestTakersNoDecider(t *testing.T) {
 	root := parsed(t, `questions:
-  Q-1: { question: A?, kind: decision, priority: must }
-  Q-2: { question: B?, kind: decision, priority: must, decidedBy: owner }
-  Q-3: { question: C?, kind: decision, priority: must, decidedBy: clerk }
-  Q-4: { question: D?, kind: material, priority: must }
+  Q-1: { question: "A?", kind: decision, priority: must }
+  Q-2: { question: "B?", kind: decision, priority: must, decidedBy: owner }
+  Q-3: { question: "C?", kind: decision, priority: must, decidedBy: clerk }
+  Q-4: { question: "D?", kind: material, priority: must }
 `)
 	want := "Decisions to take: clerk 1, owner 1, no role named (decidedBy missing) 1. Material to provide: no role named (decidedBy missing) 1."
 	if got := takers(questionsOf(root)); got != want {

@@ -3688,8 +3688,9 @@ documents wrote `Decided by .`. The missing key has its own error.
 Expected: each place says that no person is named. The command has a place for
 the name, as it has `<answer>` for the answer.
 
-To repeat: `go test ./internal/generate ./cmd/specarch -run
-'NoDecider|TestConformance/.*no-decider'` on the commit before the fix.
+To repeat: put the code of `internal/generate` from before the fix under the
+tests of today, and run `go test ./internal/generate ./cmd/specarch -run
+'NoDecider|TestConformance/.*no-decider'`.
 
 Fix: a line that names the role says `no role named (decidedBy missing)`, as
 the progress document does. A paragraph says `No role is named to answer it

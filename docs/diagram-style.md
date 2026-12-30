@@ -370,7 +370,8 @@ lays out (flowchart, state, entity):
 5. **No edge behind a node.** A track that would pass through a node is
    moved round it. The nodes that no arrow touches stand in a grid under
    the rest of the graph. The grid starts 24 units below the lowest node,
-   line and label. It keeps room in each cell for the loops of its node.
+   line and label, rounded up to the 4px grid of point 6. It keeps room in
+   each cell for the loops of its node.
 6. **No mask on a node.** No mask touches a node or a line. The router
    does not move a label: the room the layout keeps for it (rule 2, and
    for a loop's label the room beside its node) holds it clear.

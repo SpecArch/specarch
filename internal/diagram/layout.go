@@ -935,7 +935,9 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 	{
 		blockY := 0.0
 		if hasLinked {
-			blockY = bottom + 24
+			// The end of a loop's label can be off the 4-unit grid; a frame
+			// that starts here is not.
+			blockY = grid(bottom) + 24
 		}
 		limit := math.Max(right, fit.Width)
 		if limit == 0 {

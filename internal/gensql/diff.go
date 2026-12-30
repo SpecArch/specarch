@@ -58,6 +58,7 @@ func (g *gen) diff(prevText string) *steps {
 	g.previousKeptText = prev[textRecords[g.dialect]] == true
 	g.previousBytePairs = prev["bytePairWidth"] == true
 	g.previousValueChecks = obj0(prev["valueChecks"])
+	g.previousInstants = prev["instantDefaults"] == true
 	s := &steps{}
 	pe, ce := obj0(prev["entities"]), obj0(cur["entities"])
 	pm, cm := obj0(prev["mappings"]), obj0(cur["mappings"])
@@ -312,8 +313,20 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 		return // a missing row is reported by the table
 	}
 	recordedValues := text(g.previousValueChecks[valueCheckKey(strings.TrimPrefix(at, "/entities/"), f)])
-	_, wasTyped := g.typedEnumOf(prevShape, oldTyp, col)
-	_, isTyped := g.typedEnumOf(specField, newTyp, col)
+	was, wasTyped := g.typedEnumOf(prevShape, oldTyp, col)
+	is, isTyped := g.typedEnumOf(specField, newTyp, col)
+	if l, _ := g.instantDefault(specField, newTyp); l != "" && l != g.literal(specField["default"]) && !g.previousInstants {
+		value := text(specField["default"])
+		// An older generator wrote the default as the design does, but for a
+		// value of an enum whose check the snapshot records. An enum that is
+		// new or gets its first check sets its own default (diffTypedEnum).
+		has := recordedValues != "" && was.literals[value] != ""
+		gets := recordedValues == "" && is.check != "" && is.literals[value] != ""
+		if !has && !gets {
+			newDefault = g.setDefault(ft, col, l)
+			g.warn(at+"/properties/"+f, "the last migration's snapshot does not say that the default of %s is written as an instant of %s, so the table can have the text of the design; this migration sets the default again, and a person corrects the rows that took it", col, g.dialect)
+		}
+	}
 	expandFrom, contractFrom := len(s.expand), len(s.contract)
 	oldRow, newRow := g.rowOf(prevShape), g.rowOf(specField)
 	if g.bytePairs && !g.previousBytePairs && g.isWideEnum(g.enumValues(prevShape)) && oldTyp != newTyp {
@@ -348,6 +361,12 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 	if wasTyped || isTyped || recordedValues != "" {
 		nullability()
 		g.diffTypedEnum(s, t, at, f, prevShape, specField, recordedValues, newCheck, expandFrom, contractFrom)
+		if newDefault != "" {
+			s.add(newDefault)
+			if contractAgain && g.dialect == "mariadb" {
+				s.contract = append(s.contract, newDefault)
+			}
+		}
 		return
 	}
 	// The check of an enum on MariaDB and SQL Server compares the words as
@@ -478,7 +497,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 	if newDefault != "" && !lost {
 		s.add(newDefault)
 	}
-	if newDefault != "" && (lost || contractAgain) {
+	if newDefault != "" && (lost || contractAgain && g.dialect == "mariadb") {
 		s.contract = append(s.contract, newDefault)
 	}
 }

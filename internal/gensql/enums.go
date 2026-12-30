@@ -346,24 +346,73 @@ func (w enumWriter) instant(v string) (sql, wrong, cannot string) {
 	if err != nil {
 		return "", "is not a date-time with its offset, such as 2026-01-31T09:00:00Z", ""
 	}
-	at = at.UTC()
 	if w.column == "instant" || w.column == "text" {
 		if cannot := w.tooFine("date-time", v); cannot != "" {
 			return "", "", cannot
 		}
 	}
-	switch {
-	case w.dialect == "postgresql" && w.column == "instant":
-		return "TIMESTAMP WITH TIME ZONE " + Quote(w.dialect, at.Format("2006-01-02 15:04:05.999999999+00")), "", ""
-	case w.dialect == "oracle" && w.column == "instant":
-		return "TIMESTAMP " + Quote(w.dialect, at.Format("2006-01-02 15:04:05.999999999 +00:00")), "", ""
-	case w.dialect == "sqlserver" && w.column == "instant":
-		return Quote(w.dialect, at.Format("2006-01-02T15:04:05.999999999Z")), "", ""
-	case w.dialect == "mariadb" && w.column == "text":
-		// The column is UTC text with nine fractional digits (type-rendering).
-		return Quote(w.dialect, at.Format("2006-01-02T15:04:05.000000000Z")), "", ""
+	if l := instantText(w.dialect, w.column, at); l != "" {
+		return l, "", ""
 	}
 	return "", "", fmt.Sprintf("the form of an instant in a %s column on %s is not one that this version writes", w.typ, w.dialect)
+}
+
+// instantText is an instant as a literal of a column, or "" for a column whose
+// form of an instant this version does not write.
+func instantText(dialect, column string, at time.Time) string {
+	at = at.UTC()
+	switch {
+	case dialect == "postgresql" && column == "instant":
+		return "TIMESTAMP WITH TIME ZONE " + Quote(dialect, at.Format("2006-01-02 15:04:05.999999999+00"))
+	case dialect == "oracle" && column == "instant":
+		return "TIMESTAMP " + Quote(dialect, at.Format("2006-01-02 15:04:05.999999999 +00:00"))
+	case dialect == "sqlserver" && column == "instant":
+		return Quote(dialect, at.Format("2006-01-02T15:04:05.999999999Z"))
+	case dialect == "mariadb" && column == "text":
+		// The column is UTC text with nine fractional digits (type-rendering).
+		return Quote(dialect, at.Format("2006-01-02T15:04:05.000000000Z"))
+	}
+	return ""
+}
+
+// instantDefault is the default of a date-time as a literal of its column of
+// type typ, on the dialects where the text of the design is another value: an
+// Oracle session reads a text by its own settings, and MariaDB compares the
+// text of an instant (ADR-270). It is "" where the text of the design stays,
+// and wrong says that the default is no date-time.
+func (g *gen) instantDefault(field map[string]any, typ string) (literal string, wrong bool) {
+	v := field["default"]
+	if v == nil || typerows.ShapeOf(field).Format != "date-time" || g.dialect != "oracle" && g.dialect != "mariadb" ||
+		text(field["atRest"]) == "encrypted" || g.stringEnum(field) || instantText(g.dialect, columnKind(typ), time.Time{}) == "" {
+		return "", false
+	}
+	at, err := time.Parse(time.RFC3339Nano, text(v))
+	if err != nil {
+		return "", true
+	}
+	return instantText(g.dialect, columnKind(typ), at), false
+}
+
+// writesInstantDefaults reports whether an entity has a default that
+// instantDefault changes and that no recorded check of an enum shows.
+func (g *gen) writesInstantDefaults() bool {
+	for _, e := range obj0(g.spec["entities"]) {
+		for f, v := range obj0(obj0(e)["properties"]) {
+			field := obj0(v)
+			typ, _, ok := g.render(field, snake(f))
+			if !ok {
+				continue
+			}
+			l, _ := g.instantDefault(field, typ)
+			if l == "" || l == g.literal(field["default"]) {
+				continue
+			}
+			if e, _ := g.typedEnumOf(field, typ, snake(f)); e.check == "" || e.literals[text(field["default"])] == "" {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // daysAndSeconds writes a duration for Oracle's INTERVAL DAY TO SECOND, whose
@@ -477,7 +526,7 @@ func (g *gen) diffTypedEnum(s *steps, t tableRef, at, f string, prev, cur map[st
 
 	// The default of a table without the check can have a form that the
 	// check refuses, such as an instant on MariaDB without its nine digits.
-	if v := cur["default"]; v != nil && recorded == "" && is.check != "" {
+	if v := cur["default"]; v != nil && recorded == "" && is.check != "" && !(g.previousInstants && typerows.ShapeOf(cur).Format == "date-time") {
 		if l := is.literals[text(v)]; l != "" && l != g.literal(v) && g.dialect != "sqlserver" {
 			s.add(g.setDefault(ft, col, l))
 		}

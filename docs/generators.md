@@ -672,6 +672,10 @@ for `1.5`. A column that holds text compares the text:
 | uuid | MariaDB, Oracle | in lower case |
 
 The default of the field and its values in `seed.sql` are the same literals.
+On Oracle and MariaDB, the default of a date-time without an enum is a literal
+of its column too (ADR-270): `TIMESTAMP '2026-07-01 00:00:00 +00:00'` on
+Oracle, and the text with nine digits on MariaDB. A default that is not a
+date-time with its offset is an error at the field there.
 An enum value that is not of the field's type, such as `2026-02-30` for a
 date, is an error at the field.
 
@@ -700,6 +704,12 @@ enum before. That step fails while a row holds a value outside the list. On
 MariaDB, a row that took the default of an older migration can hold an
 instant without the nine digits, and the check refuses it too. A value that is
 added is an expand step, and one that is removed is a contract step.
+
+`snapshot.yaml` records `instantDefaults: true` when a date-time has such a
+default on Oracle or MariaDB, unless a check under `valueChecks` holds the
+default already. With a snapshot that does not record it, the next expand file
+sets the default again, with a warning at the field. A person corrects the rows
+that took the older default.
 
 SQL Server reads a text without the `N` prefix through the code page of the
 database, which changes a letter that the code page does not have. So text

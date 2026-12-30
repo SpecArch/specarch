@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-270:
+    title: On Oracle and MariaDB the default of a date-time is a literal of its column
+    status: accepted
+    date: "2026-12-30"
+    context: |
+      A date-time field can have a default. When the default is a value of
+      an enum of the field, ADR-268 writes it as a literal of the type of
+      the column. Each other default stayed the text of the design. A run
+      on each engine shows two faults.
+
+      Oracle reads a text as an instant by the settings of the session. It
+      does not read '2026-07-01T00:00:00Z', and refuses the table
+      (ORA-01843).
+
+      MariaDB holds an instant as UTC text with nine digits of a second.
+      The text of the design has no such digits. So the default sorts after
+      an instant that is half a second later, and it is not equal to the
+      same instant that a service writes.
+    decision: |
+      1. On Oracle, the default of a date-time is a TIMESTAMP literal in
+         UTC. On MariaDB it is the UTC text with nine digits of a second.
+      2. PostgreSQL and SQL Server read the text of the design as the same
+         instant in each session. Their defaults do not change.
+      3. A default that is not a date-time with its offset is an error at
+         the field on Oracle and MariaDB. A column type of an override
+         whose form of an instant is not known keeps the text of the
+         design.
+      4. A default with more digits of a second than the column of Oracle
+         holds is a literal too. The engine rounds it, as it rounds each
+         other value of the column.
+      5. The snapshot records `instantDefaults: true` when an entity has a
+         default that this changes. A recorded check of an enum shows the
+         form of a default that is one of its values, so that default needs
+         no record. A schema without such a default keeps its snapshot.
+      6. A snapshot without the record gets each such default again, in the
+         expand file. When the contract file writes the type of the column
+         again on MariaDB, that file sets the default too. In each file,
+         the default stands after the steps of its column. A warning stands
+         at the field.
+    why: |
+      ADR-268 gives the reason for a literal of the type of the column. That
+      reason holds for each default, with an enum or without one. To set a
+      default refuses no row, so it is an expand step (ADR-030). ADR-269
+      gives the reason for the second step in the contract file: a MODIFY of
+      MariaDB that names no default drops the default.
+    alternatives:
+      - option: Set NLS_TIMESTAMP_TZ_FORMAT at the start of the Oracle file
+        why: |
+          Oracle reads the text of a default when it inserts a row, by the
+          settings of that session. So a service with other settings gets an
+          error at each insert.
+      - option: Compare the text of a MariaDB instant without its digits
+        why: |
+          Each query of each service must then do so. One form in the column
+          needs no rule for its readers.
+      - option: Correct the rows that took an older default
+        why: |
+          The generator does not know which rows took the default, and which
+          rows a service wrote. The warning tells a person.
+    consequences: |
+      An Oracle project with such a default can create its table. A MariaDB
+      project with such a default gets one expand migration, and a person
+      corrects its rows. A project without such a default sees no change.
+    weighs: [QG-1, QG-3]
+    satisfies: [SA-161]
+    restsOn: [ADR-268, ADR-269, ADR-030]

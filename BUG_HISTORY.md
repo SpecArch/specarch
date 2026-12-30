@@ -2920,6 +2920,47 @@ narrow. Its snapshot holds the longer value already and not the width of the
 column, so no later migration changes it. A person writes the step by hand:
 `ALTER TABLE <table> ALTER COLUMN <column> TYPE VARCHAR(<longest>)[]`.
 
+## BUG-117 — generate sql: Oracle refuses the table of a date-time with a default
+
+- Reported: 2026-12-30, found while fixing BUG-104
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-117`
+
+On Oracle, a date-time that is no enum and has a default got the default as a
+text, `DEFAULT '2026-07-01T00:00:00Z'`. Oracle reads a text by the settings of
+the session, so it refused `CREATE TABLE` with ORA-01843.
+
+Expected: a literal of the column, `TIMESTAMP '2026-07-01 00:00:00 +00:00'`, as
+an enum has it.
+
+To repeat: `go test ./internal/gensql -run DateTimeDefault` on the commit before
+the fix, or `scripts/test-enum-checks.sh oracle` there.
+
+Fix: the default is a literal of its column (ADR-270). The next migration sets
+it again in a table of an older generator. The tests `TestDateTimeDefault` and
+`TestDifferDateTimeDefault` pin it.
+
+## BUG-118 — generate sql: the default of a date-time on MariaDB has no nine digits of a second
+
+- Reported: 2026-12-30, found while fixing BUG-104
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-118`
+
+On MariaDB, an instant is UTC text with nine digits of a second. The default of
+a date-time that is no enum was the text of the design, `2026-07-01T00:00:00Z`.
+So a row that took the default sorted after an instant half a second later, and
+was not equal to the same instant that a service writes.
+
+Expected: `2026-07-01T00:00:00.000000000Z`, as each other value of the column.
+
+To repeat: `go test ./internal/gensql -run DateTimeDefault` on the commit before
+the fix, or `scripts/test-enum-checks.sh mariadb` there.
+
+Fix: the default has the nine digits (ADR-270). The next migration sets it again
+in a table of an older generator, with a warning, and a person corrects the rows
+that took the older default. The tests `TestDateTimeDefault` and
+`TestDifferDateTimeDefault` pin it.
+
 ## BUG-120 — generate sql: an encrypted enum of plain strings gets no check and no warning
 
 - Reported: 2026-12-30, found while fixing BUG-104

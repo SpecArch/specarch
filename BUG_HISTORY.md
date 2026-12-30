@@ -2770,6 +2770,33 @@ mapping. The owner accepted this on 2026-12-30. The cases
 the tests `TestExtractedDatabaseGeneratesSQL` and
 `TestExtractedDatabaseSchemaNotSnakeCase` pin it.
 
+## BUG-106 — extract go: an entity of a table outside public has no namespace
+
+- Reported: 2026-12-30, found while fixing BUG-105
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-106`
+
+`specarch extract go` read the schema of a table that `NewModelDBTable`
+declares, and put it only into the name of the entity. It wrote no
+`namespace`. `specarch extract database` writes the schema as the `namespace`
+of the entity (ADR-265). So the two readers gave different entities for one
+table.
+
+Expected: `extract go` writes the `namespace` that `extract database` writes,
+none for `public`, and the same result for a schema whose name is not in
+snake_case.
+
+To repeat: `go test ./cmd/specarch -run
+TestConformance/extract-go-dxlib-tables-seeds` on the commit before the fix.
+
+Fix: the reader writes the schema as the `namespace` of the entity, also when
+it cannot read the fields of the table. A schema whose name is not in
+snake_case cannot be a namespace. The entity then has none, and one must
+question for each such schema asks for the name. The cases
+`extract-go-dxlib-tables-seeds` and
+`extract-go-dxlib-schema-not-snake-case` and the test
+`TestExtractGoAndDatabaseAskOneNamespace` pin it.
+
 ## BUG-108 — check: the derived name of a plain index holds the schema that the mapping names
 
 - Reported: 2026-12-30, found while fixing BUG-098

@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1318 design tests, 714 golden and 604 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1319 design tests, 715 golden and 604 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1318 design tests, 714 golden and 604 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1314 |
+| system | 1315 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -2977,6 +2977,14 @@ Scenario: golden; level: system; verifies SA-44.
 - When: extract go is run on the module
 - Then: it declares each middleware once under middlewares by its function's name in kebab-case, with its doc comment as its description and each refusal's status and problem, citing the function and the first registration that runs it, and declares the problems; each operation lists its middlewares in order; it asks a must question for the middleware outside the module, for the one with no doc comment for the chain built with statements and for the list holding a function literal, each of which leaves its operation without middlewares, lists the middleware run twice twice, and a should question for the refusal whose status is computed; and exits 0
 
+#### extract-go-dxlib-schema-not-snake-case
+
+Scenario: golden; level: system; verifies SA-44, SA-160.
+
+- Given: a repository holding a Go module on dxlib that declares with NewModelDBTable a table in the schema Sales and two in old__crm, two names that are not in snake_case, one in stock_room and one in public
+- When: extract go is run on the module
+- Then: it writes the namespace stock_room at the entity of its table and no namespace at the four others, asks one must question for each of the schemas Sales and old__crm, not for each table, which blocks the namespace of all its entities and cites each declaration, asks nothing of the namespace for public, prints a line for each of the two schemas, and exits 0
+
 #### extract-go-dxlib-session
 
 Scenario: golden; level: system; verifies SA-77, SA-44.
@@ -2987,11 +2995,11 @@ Scenario: golden; level: system; verifies SA-77, SA-44.
 
 #### extract-go-dxlib-tables-seeds
 
-Scenario: golden; level: system; verifies SA-44.
+Scenario: golden; level: system; verifies SA-44, SA-160.
 
 - Given: a repository holding a Go module on dxlib and dxlib_module: tables declared with NewModelDBTable in a schema NewModelDBSchema names, one with a serial key, a reference, a unique column, a nullable date, money, JSON, a map of strings, a 32-bit float, a geometry and a type named through a variable, one whose key column a function builds, one with a computed name, one with no schema, one whose fields are a variable and one in a loop; two tables NewDXTableSimple makes, one with literal whitelists and one with a whitelist in a variable, each the handler of a paging list endpoint whose middlewares let every request through while an environment setting is empty or a boolean setting is false; a seed that inserts privileges and roles and grants privileges in capitals, EVERYTHING, two names that give one permission, a role whose name is not kebab-case, a grant in a loop, one to a role it cannot trace and one of a computed privilege; and settings read from the environment by literal and computed names and from a dxlib configuration whose JSON file is tracked, with defaults in code and a sensitive key
 - When: extract go is run on the module with --implementation-out naming a new file
-- Then: it writes the implementation fragment with the handler record of the one handler that is a function, its steps reading the branch table with ShouldSelectOne, writing the loans table with Insert and the branch table with TxUpdate in a transaction, and the two paging-list endpoints with their target alone, asks about the declared parameter the handler never reads; writes one entity per table with a literal schema and name, named as extract database names it, with the types of dxlib's data types as the catalogue writes them, the map of strings as an object whose additionalProperties is a string, nullability and the primary key, and a must question whether the database holds each; it cites each paging list endpoint at its table's constructor with the whitelists and prints a line that the meta-model holds no whitelist, and asks a should question where the whitelists are not literal; it writes the seeded roles with their descriptions and the permissions they grant, mapped by the rule of ADR-076 and declared with a privilege's description, a must question for EVERYTHING, for the two names that give one permission, the loop, the untraced role and the computed privilege, and one whether the running system grants each role; it writes each setting under configuration in the deployment stage by its camelCase name with its type and default, the file's value over the code's, secret where the configuration marks it, a must question on what each is for and whether names that look like a credential are secrets, a must question on the width of a whole number and a should question on the computed name; it declares each middleware the chains name, with its doc comment and the refusal its body answers, lists each operation's middlewares in order, and asks the gate question for each middleware that lets every request through; it prints a line and asks a could question for the geometry, the type it does not know, the 32-bit float and the role that is not kebab-case; and exits 0
+- Then: it writes the implementation fragment with the handler record of the one handler that is a function, its steps reading the branch table with ShouldSelectOne, writing the loans table with Insert and the branch table with TxUpdate in a transaction, and the two paging-list endpoints with their target alone, asks about the declared parameter the handler never reads; writes one entity per table with a literal schema and name, named as extract database names it, with the schema desk as its namespace and none for public, with the types of dxlib's data types as the catalogue writes them, the map of strings as an object whose additionalProperties is a string, nullability and the primary key, and a must question whether the database holds each; it cites each paging list endpoint at its table's constructor with the whitelists and prints a line that the meta-model holds no whitelist, and asks a should question where the whitelists are not literal; it writes the seeded roles with their descriptions and the permissions they grant, mapped by the rule of ADR-076 and declared with a privilege's description, a must question for EVERYTHING, for the two names that give one permission, the loop, the untraced role and the computed privilege, and one whether the running system grants each role; it writes each setting under configuration in the deployment stage by its camelCase name with its type and default, the file's value over the code's, secret where the configuration marks it, a must question on what each is for and whether names that look like a credential are secrets, a must question on the width of a whole number and a should question on the computed name; it declares each middleware the chains name, with its doc comment and the refusal its body answers, lists each operation's middlewares in order, and asks the gate question for each middleware that lets every request through; it prints a line and asks a could question for the geometry, the type it does not know, the 32-bit float and the role that is not kebab-case; and exits 0
 
 #### extract-go-dxlib-upper-snake-roles
 
@@ -10663,7 +10671,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-777 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+778 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -11054,6 +11062,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-160 | acceptance 7 | golden | SA-160 names no harm |
 | requirement SA-160 | acceptance 8 | golden | SA-160 names no harm |
 | requirement SA-160 | acceptance 9 | golden | SA-160 names no harm |
+| requirement SA-160 | acceptance 10 | golden | SA-160 names no harm |
 | requirement SA-161 | acceptance 1 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 2 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 3 | golden | SA-161 names no harm |

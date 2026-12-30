@@ -1169,10 +1169,14 @@ commands:
         name. The schema call is written there, or assigned once to the name
         that the call passes. The call is outside a loop and a condition.
         Such a call is an entity, named as extract database names the table,
-        so the two trees give one entity. Its fields are a literal map of
-        `ModelDBField`. Each column is a property named in camelCase. Its
-        type is the column type that dxlib's data type makes on PostgreSQL,
-        written as extract database writes that type.
+        so the two trees give one entity. The schema becomes the namespace
+        of the entity, and the schema `public` gives none (ADR-265). A
+        schema whose name is not in snake_case cannot be a namespace. One
+        must question for each such schema asks for the name, and it blocks
+        the namespace of each of its entities. The fields of the table are a
+        literal map of `ModelDBField`. Each column is a property named in
+        camelCase. Its type is the column type that dxlib's data type makes
+        on PostgreSQL, written as extract database writes that type.
         `DataTypeMapStringString` differs: it is an object whose
         additionalProperties is a string, which the jsonb column alone does
         not say. A property is nullable unless `IsNotNull` or `IsPrimaryKey`

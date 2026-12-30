@@ -116,6 +116,12 @@ decisions:
       owner accepted this on 2026-12-30: "Do not convert the name".
       `specarch check` then finds the tables only after a person also
       renames the schema in the database.
+      `specarch extract go` writes the same `namespace` for a table that
+      `NewModelDBTable` of dxlib declares. It asks the same question for a
+      schema whose name is not in snake_case. It writes no mapping of a
+      table. The mapping comes from `specarch extract database`. Without it,
+      `specarch generate sql` makes the name of the table from the name of
+      the entity, as `desk.desk_loans` for the table `desk.loans`.
       A file on a meta-model before 1.0.0 has no `namespace`.
     weighs: [QG-1, QG-3]
     satisfies: [SA-160]

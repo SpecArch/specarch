@@ -1392,6 +1392,7 @@ Acceptance criteria:
 - The scripts, the seed data, the sqlc queries and the dxlib tables name the table with its namespace. specarch check finds the table in its schema.
 - The entity diagram, the technical specification and the html page show the full name.
 - extract database writes the schema of a table as the namespace of its entity, and the mapping names the table alone. generate sql accepts that output for public and for each schema in snake_case. A schema whose name is not in snake_case stays in the mapping and gets one must question. generate sql stops with exit status 1 for it, until a person writes the namespace at the entity and removes the schema from the mapping.
+- extract go writes the schema of a table that NewModelDBTable declares as the namespace of its entity, as extract database does. The schema public gives none. A schema whose name is not in snake_case gives none and gets one must question.
 - An entity without a namespace, whose mapping names no schema, gives the same output as before.
 - Both validator builds print the same lines.
 

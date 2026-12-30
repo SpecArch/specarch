@@ -231,7 +231,45 @@ func (g *goReader) readTables() {
 	if importing == 0 {
 		return
 	}
+	g.schemasNotHeld()
 	g.res.say("dxlib: counted %s and %s: every call by that name in a file that imports dxlib's models package, and every call of dxlib's tables package that makes a table the API serves", plural(calls["NewModelDBTable"], "NewModelDBTable call"), plural(calls["table"], "table constructor"))
+}
+
+// schemasNotHeld asks one question for each schema whose name no namespace
+// can hold, at every entity whose table is declared in it, as extract
+// database does (ADR-265). Another name would be a guess.
+func (g *goReader) schemasNotHeld() {
+	var schemas []string
+	tables := map[string][]*goTable{}
+	for _, t := range g.tables {
+		if t.schema == "public" || holdsNamespace(t.schema) {
+			continue
+		}
+		if tables[t.schema] == nil {
+			schemas = append(schemas, t.schema)
+		}
+		tables[t.schema] = append(tables[t.schema], t)
+	}
+	sort.Strings(schemas)
+	for _, s := range schemas {
+		var blocks []string
+		var cites []*yaml.Node
+		first := ""
+		for _, t := range tables[s] {
+			clause := fmt.Sprintf("%s:%d", t.file.path, t.line)
+			if first == "" {
+				first = clause
+			}
+			blocks = append(blocks, "#/entities/"+t.entity+"/namespace")
+			cites = append(cites, g.at(clause, fmt.Sprintf("Declares %s.%s with NewModelDBTable.", t.schema, t.name)))
+		}
+		g.notHeld = append(g.notHeld, notHeld{
+			text:   fmt.Sprintf("%s: schema %s: a namespace is a name in snake_case, and this one is not; left out of %s", first, s, plural(len(blocks), "entity")),
+			clause: first, blocks: blocks[:1], asked: blocks[0],
+		})
+		g.question("must", fmt.Sprintf("In which namespace, a name in snake_case, do the tables of the schema %s stand?", s), blocks,
+			fmt.Sprintf("An entity names the schema of its table as its namespace, in snake_case, and %s is not in snake_case. Until the entity has a namespace, specarch generate sql cannot write the table in its schema.", s), cites...)
+	}
 }
 
 // schemaName is the name of the schema a NewModelDBTable call's first
@@ -253,8 +291,8 @@ func (g *goReader) schemaName(f *goFile, e ast.Expr) (string, bool) {
 }
 
 // modelTable reads one NewModelDBTable call into an entity named as
-// extract database names the table, so that the two trees give one
-// entity.
+// extract database names the table, with the same namespace (ADR-265), so
+// that the two trees give one entity.
 func (g *goReader) modelTable(f *goFile, call *ast.CallExpr, stack []ast.Node) {
 	clause := g.clause(f, call.Pos())
 	f.cited = true
@@ -302,6 +340,9 @@ func (g *goReader) modelTable(f *goFile, call *ast.CallExpr, stack []ast.Node) {
 	g.tables = append(g.tables, t)
 	at := "#/entities/" + entity
 	ent := mapping("type", "object")
+	if holdsNamespace(schema) {
+		set(ent, "namespace", schema)
+	}
 	fields, ok := call.Args[3].(*ast.CompositeLit)
 	if !ok {
 		g.question("must", fmt.Sprintf("%s declares the table %s with fields %s, which the reader does not read as a literal map. Which columns does it have, and which identify a record?", clause, qualified, exprText(call.Args[3])),

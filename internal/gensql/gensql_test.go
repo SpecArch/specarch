@@ -926,6 +926,57 @@ func TestDifferBackslash(t *testing.T) {
 	}
 }
 
+// TestDifferBackslashDefaultLast sets the default with every letter after the
+// last MODIFY of its column in each file, since a MODIFY of MariaDB with no
+// DEFAULT drops the default.
+func TestDifferBackslashDefaultLast(t *testing.T) {
+	const sets, modify = "ALTER TABLE books ALTER COLUMN shelf_state SET DEFAULT 'a\\\\b';", "ALTER TABLE books MODIFY shelf_state VARCHAR("
+	column := func(enum, required bool, maxLength string) func(*Request) {
+		return func(r *Request) {
+			b := r.Specification["entities"].(map[string]any)["Book"].(map[string]any)
+			field := map[string]any{"type": "string", "maxLength": json.Number(maxLength), "default": `a\b`}
+			if enum {
+				field["enum"] = []any{"open", `a\b`}
+			}
+			b["properties"].(map[string]any)["shelfState"] = field
+			if required {
+				b["required"] = append(slices.Clone(b["required"].([]any)), "shelfState")
+			}
+		}
+	}
+	for _, c := range []struct {
+		name             string
+		before, after    func(*Request)
+		expand, contract string // the statements at the column that end each file
+	}{
+		{"no other change", column(false, true, "20"), column(false, true, "20"), sets, ""},
+		{"made optional", column(false, true, "20"), column(false, false, "20"), modify + "20) NULL;" + sets, ""},
+		{"wider", column(false, true, "20"), column(false, true, "30"), modify + "30) NOT NULL;" + sets, ""},
+		{"made required", column(false, false, "20"), column(false, true, "20"), sets, modify + "20) NOT NULL;" + sets},
+		{"narrower", column(false, true, "20"), column(false, true, "10"), sets, modify + "10) NOT NULL;" + sets},
+		{"narrower and made optional", column(false, true, "20"), column(false, false, "10"), modify + "20) NULL;" + sets, modify + "10) NULL;" + sets},
+		{"an enum made required", column(true, false, "20"), column(true, true, "20"), "", modify + "4) NOT NULL;" + sets},
+	} {
+		lost := strings.Replace(file(textRun(t, "mariadb", "", c.before, "open"), SnapshotName), "backslashText: true\n", "", 1)
+		resp := textRun(t, "mariadb", lost, c.after, "open")
+		files := map[string]string{}
+		for _, f := range resp.Files {
+			_, kind, _ := strings.Cut(strings.TrimSuffix(f.Path, ".sql"), "_")
+			for _, line := range strings.Split(f.Content, "\n") {
+				if strings.HasPrefix(line, modify) || strings.HasPrefix(line, sets) {
+					files[kind] += line
+				}
+			}
+			if at := strings.Index(f.Content, "ADD CONSTRAINT ck_books_shelf_state"); at > strings.LastIndex(f.Content, sets) {
+				t.Errorf("%s: the default stands before the check that takes it:\n%s", c.name, f.Content)
+			}
+		}
+		if files["expand"] != c.expand || files["contract"] != c.contract {
+			t.Errorf("%s:\nexpand   %s\nwant     %s\ncontract %s\nwant     %s\n%v", c.name, files["expand"], c.expand, files["contract"], c.contract, resp.Diagnostics)
+		}
+	}
+}
+
 // TestDifferBackslashConstraint writes a check constraint with a backslash
 // again for an older table. A letter outside ASCII is no fault on MariaDB.
 func TestDifferBackslashConstraint(t *testing.T) {

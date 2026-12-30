@@ -338,6 +338,13 @@ restored() {
 	fi
 }
 
+# edited FILE SCRIPT changes a file with sed, and says when nothing changed.
+edited() {
+	sed -E "$2" "$1" >"$1.new"
+	cmp -s "$1" "$1.new" && fail "mariadb: $2 changes nothing in $(basename "$1")"
+	mv "$1.new" "$1"
+}
+
 # mariadb_backslashes applies the migrations of both text cases and the seed
 # rows, and tries the words on the tables.
 mariadb_backslashes() {
@@ -354,7 +361,13 @@ mariadb_backslashes() {
 	mkdir -p "$work/backslash-upgrade"
 	cp -R "$case-upgrade/project" "$case-upgrade/migrations" "$work/backslash-upgrade/"
 	chmod -R u+w "$work/backslash-upgrade"
-	for d in backslash backslash-last backslash-upgrade; do
+	for d in optional required narrower; do cp -R "$work/backslash-upgrade" "$work/backslash-$d"; done
+	edited "$work/backslash-optional/project/specarch.yaml" 's/(required: .*) status, shelf,/\1/'
+	edited "$work/backslash-required/migrations/0001_expand.sql" '/^    (shelf|status) /s/ NOT NULL,/,/'
+	edited "$work/backslash-required/migrations/snapshot.yaml" '/^      - (shelf|status)$/d'
+	edited "$work/backslash-narrower/project/specarch.yaml" 's/(shelf: .* maxLength:) 20/\1 10/'
+	edited "$work/backslash-narrower/project/specarch.yaml" 's/(required: .*) shelf,/\1/'
+	for d in backslash backslash-last backslash-upgrade backslash-optional backslash-required backslash-narrower; do
 		generate "$work/$d" || { fail "mariadb: generate $d"; return; }
 	done
 	for d in backslash backslash-last; do
@@ -381,9 +394,20 @@ mariadb_backslashes() {
 	seeded "$work/backslash"
 	echo "SET GLOBAL sql_mode = '$mode';" | sql mariadb || fail "mariadb: set the mode back"
 
-	echo "== mariadb: the next migration on a table without its backslashes"
-	database mariadb backslash_older || { fail "mariadb: no database"; return; }
-	for file in "$work/backslash-upgrade"/migrations/0*.sql; do
+	older_backslashes backslash-upgrade "a table without its backslashes"
+	older_backslashes backslash-optional "such a table, whose columns become optional"
+	older_backslashes backslash-required "such a table, whose columns become required"
+	older_backslashes backslash-narrower "such a table, one column of which becomes narrower and optional"
+}
+
+# older_backslashes DIR WHAT applies the first migration of an older generator
+# and the migrations after it, and tries the words on the table. MariaDB drops
+# the default of a column when a MODIFY of it names none.
+older_backslashes() {
+	local file
+	echo "== mariadb: the next migration on $2"
+	database mariadb "${1//-/_}" || { fail "mariadb: no database"; return; }
+	for file in "$work/$1"/migrations/0*.sql; do
 		apply mariadb "$file" || return
 		case $file in
 		*/0001_*) loan accept "a loan of the older table" "labels, place" "'[]', 'older'" ;;
@@ -391,6 +415,8 @@ mariadb_backslashes() {
 			loan accept "status frontdesk after the expand file" "labels, status" "'[]', 'frontdesk'"
 			loan accept 'status front\desk after the expand file' "labels, status" "'[]', CONCAT('front', $bs, 'desk')"
 			loan accept 'status new\top after the expand file' "labels, status" "'[]', CONCAT('new', $bs, 'top')"
+			loan accept "the default shelf after the expand file" "labels, status, place" "'[]', 'open', 'between'"
+			holds 'the default shelf is top\bay after the expand file' "(SELECT $(same shelf "CONCAT('top', $bs, 'bay')") FROM loan WHERE place = 'between')"
 			# A person corrects the rows before the contract file, as the
 			# warning of the generator says.
 			echo "UPDATE loan SET status = CONCAT('front', $bs, 'desk') WHERE status = 'frontdesk';" | sql mariadb || fail "mariadb: correct the rows"

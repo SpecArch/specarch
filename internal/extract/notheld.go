@@ -8,10 +8,11 @@ import (
 )
 
 // notHeld is one thing a reader read that the meta-model cannot hold as the
-// source writes it. It becomes a could question in the tree, citing where
-// the source says it, so that it is a problem like any other and reaches
-// the problems file (ADR-065, docs/diagnostics.md step 5); and a line on
-// standard output naming that question.
+// source writes it. It becomes a could question in the tree, or the should
+// question it gives, citing where the source says it, so that it is a
+// problem like any other and reaches the problems file (ADR-065,
+// docs/diagnostics.md step 5); and a line on standard output naming that
+// question.
 type notHeld struct {
 	text   string   // what is not held, and what the reader did instead
 	clause string   // where the source says it: path:line when the reader knows the line
@@ -53,12 +54,19 @@ func oneQuestions(q *yaml.Node) questionsFor {
 // question it gives, after the questions the reader asked, numbered on from
 // *next, and prints its line.
 func askNotHeld(res *Result, into questionsFor, next *int, key string, items []notHeld) {
-	for _, h := range items {
-		questions := into(h.blocks)
-		if id, priority := askedBy(questions, h.asked); id != "" {
-			res.say("not held: %s; %s question %s", h.text, priority, id)
+	// What the reader asked is read before a question is written here, so
+	// that none written here stands in for another thing not held.
+	type answer struct{ id, priority string }
+	answers := make([]answer, len(items))
+	for i, h := range items {
+		answers[i].id, answers[i].priority = askedBy(into(h.blocks), h.asked)
+	}
+	for i, h := range items {
+		if a := answers[i]; a.id != "" {
+			res.say("not held: %s; %s question %s", h.text, a.priority, a.id)
 			continue
 		}
+		questions := into(h.blocks)
 		*next++
 		id := fmt.Sprintf("Q-%d", *next)
 		priority, asks := "should", h.should
@@ -95,8 +103,9 @@ func notHeldSays(text string) string {
 }
 
 // askedBy is the question the reader asked that blocks the pointer, and its
-// priority. A could question is never one: it is what this file writes, and
-// one thing not held must not stand in for another.
+// priority. A could question is never one. askNotHeld calls it before it
+// writes a question of its own, since one thing not held must not stand in
+// for another.
 func askedBy(questions *yaml.Node, ptr string) (string, string) {
 	if ptr == "" {
 		return "", ""

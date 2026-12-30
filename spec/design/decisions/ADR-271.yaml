@@ -22,7 +22,8 @@ decisions:
     decision: |
       1. A text field with a maxLength of at most 2000 is NVARCHAR(n), and n
          is two times maxLength. A longer text is NVARCHAR(MAX), because n
-         is at most 4000. The type-rendering idiom holds the rows, from
+         is at most 4000, and so is a text with no maxLength. The
+         type-rendering idiom holds the rows, from
          version 1.4.3, with the word {maxBytePairs}.
       2. The text columns of an audited table follow the same rule.
       3. The snapshot records `bytePairText: true` when an entity has such
@@ -43,7 +44,9 @@ decisions:
          index. A warning at such a key says so.
       7. A text field that gets an enum, or loses one, changes the width of
          its column in place. The wider column is an expand step, and the
-         narrower column is a contract step (ADR-030).
+         narrower column is a contract step (ADR-030). SQL Server refuses a
+         narrower column while a key or an index reads it (Msg 5074). That
+         is an error at the field, and a person writes the change by hand.
       8. A project whose own rows keep {maxLength} keeps its columns.
     why: |
       Two byte-pairs for each character is the smallest width that holds

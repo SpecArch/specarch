@@ -39,11 +39,18 @@ func maxBytePairs(field map[string]any) string {
 }
 
 // isPairText reports whether a field is a text column whose width follows the
-// byte-pairs of its maxLength. The rows of an override that keep {maxLength}
-// have none.
+// byte-pairs of its maxLength. Longer text was NVARCHAR(MAX) already.
 func (g *gen) isPairText(field map[string]any) bool {
+	n := typerows.ShapeOf(field).MaxLength
+	return n != nil && *n <= mostPairText && g.isPlainText(field)
+}
+
+// isPlainText reports whether a field is a text column of SQL Server, of any
+// length, by the rows that count byte-pairs. The rows of an override that keep
+// {maxLength} have none.
+func (g *gen) isPlainText(field map[string]any) bool {
 	s := typerows.ShapeOf(field)
-	if g.dialect != "sqlserver" || s.Type != "string" || s.Enum || s.MaxLength == nil || *s.MaxLength > mostPairText || text(field["atRest"]) == "encrypted" {
+	if g.dialect != "sqlserver" || s.Type != "string" || s.Enum || text(field["atRest"]) == "encrypted" {
 		return false
 	}
 	one := 1
@@ -233,6 +240,38 @@ func (g *gen) holdsType(field string, prev map[string]any) string {
 		if con := obj0(g.previousConstraints[c]); text(con["kind"]) == "check" && reads(text(con["expression"]), field) {
 			return "the check " + c + " reads it"
 		}
+	}
+	return ""
+}
+
+// widthReason says why a text column has the type that it has now.
+func widthReason(field map[string]any) string {
+	if text(field["maxLength"]) == "" {
+		return "to hold a text of any length"
+	}
+	return "to hold each text of its maxLength"
+}
+
+// indexOver names a key or an index of the design that reads a column. SQL
+// Server refuses to make the column narrower while it stands (Msg 5074).
+func (g *gen) indexOver(entity, field string) string {
+	e := obj0(obj0(g.spec["entities"])[entity])
+	if slices.Contains(texts(list(e["primaryKey"])), field) {
+		return "the primary key"
+	}
+	constraints := obj0(e["constraints"])
+	for _, c := range sortedKeys(constraints) {
+		if con := obj0(constraints[c]); text(con["kind"]) == "unique" && (slices.Contains(texts(list(con["fields"])), field) || reads(text(con["where"]), field)) {
+			return "the unique constraint " + c
+		}
+	}
+	for _, ix := range g.plainIndexes(entity, g.tableName(entity), obj0(e["properties"])) {
+		if slices.Contains(ix.Columns, snake(field)) {
+			return "the index " + ix.Name
+		}
+	}
+	if relationsByVia(e)[field] != nil {
+		return "the foreign key fk_" + ownName(g.tableName(entity)) + "_" + snake(field)
 	}
 	return ""
 }

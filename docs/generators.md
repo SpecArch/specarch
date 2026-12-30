@@ -761,6 +761,7 @@ A warning at the entry says where SQL Server cannot do this:
 | Where | What happens |
 |---|---|
 | A column that must become `NVARCHAR(MAX)` and has a default or a check | The column stays, and a person changes it in a migration of their own |
+| A text that gets an enum, or loses one, and its column gets narrower while a key or an index reads it | An error, and a person writes the change by hand |
 | A foreign key to or from the table of another stakeholder | That stakeholder drops the key or changes its column first |
 | A primary key that can take more than 900 bytes, or another index that can take more than 1700 | SQL Server refuses a row whose key takes more, such as a primary key of 226 emoji |
 

@@ -2,7 +2,7 @@
 
 Open bugs, one entry per bug, each as `BUG-NNN — <title>` with what was
 seen, what was expected and how to repeat it. The next free number is
-BUG-129. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
+BUG-131. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
 message, the entry moves to `BUG_HISTORY.md` with the fixing commit.
 
 ## BUG-072 — Open Dependabot alert for minimatch in the library lending example's web lock
@@ -159,3 +159,41 @@ place for the name, as it has `<answer>` for the answer.
 To repeat: take `decidedBy` out of `Q-1` in
 `spec/tests/gaps-next-question-no-kind/project/specarch.yaml` and run
 `specarch gaps --next` and `specarch document techspec` on that folder.
+
+## BUG-129 — generate sql: a shorter maxLength of an indexed column fails on SQL Server
+
+- Reported: 2026-12-30, found while fixing BUG-128
+
+A shorter `maxLength` makes the column narrower in the contract file, with
+`ALTER TABLE ... ALTER COLUMN`. SQL Server refuses this step while an index
+reads the column: `Msg 5074`, `The index 'ix_a2' is dependent on column
+'code'`. A run on SQL Server 2022 shows this for a primary key, a unique
+constraint, a plain index and a filtered index. A check and a default do not
+stop the step. The generator gives no warning. An enum that loses its longest
+value has the same step.
+
+Expected: a contract file that SQL Server accepts, or a problem at the field
+that names what a person must drop first. `indexOver` in
+`internal/gensql/textwidth.go` finds what reads the column. Today only a text
+that gets an enum, or loses one, uses it.
+
+To repeat: give a SQL Server project a text field with `maxLength: 40` and a
+unique constraint. Run `specarch generate sql`, change the `maxLength` to 30,
+and run it again with `destructive: true`. Then run both migrations.
+
+## BUG-130 — generate sql: two texts that differ only in their emoji are equal on SQL Server
+
+- Reported: 2026-12-30, found while fixing BUG-128
+
+The default collation of SQL Server, `SQL_Latin1_General_CP1_CI_AS`, gives a
+character outside the basic plane no weight. So it compares two different emoji
+as equal. A unique constraint then refuses the second one: `Msg 2627`,
+`Violation of UNIQUE KEY constraint`. A foreign key accepts a text of 19 emoji
+for a key of 20. The generated table names no collation, and the generator gives
+no warning.
+
+Expected: a unique constraint accepts two different texts, or a problem at the
+constraint says that the collation of the database decides.
+
+To repeat: make a table on SQL Server 2022 with a unique `NVARCHAR(40)` column.
+Insert the emoji U+1F600, and then the emoji U+1F4D7.

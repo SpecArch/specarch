@@ -4883,9 +4883,9 @@ Scenario: golden; level: system; verifies SA-161.
 
 Scenario: golden; level: system; verifies SA-161.
 
-- Given: a table with each enum whose type has a row of its own in type-rendering: an integer, a number, a boolean, an int64, a uint64, a decimal, a date, a time, a date-time with a default, a duration, a uuid and a byte field; the sql target set to oracle; specarch-gen-sql built from this repository on PATH
+- Given: a table with each enum whose type has a row of its own in type-rendering: an integer, a number, a boolean, an int64, a uint64, a decimal, a date, a time, a date-time, a duration, a uuid and a byte field; the date, the time, the date-time and the byte field have a default; the sql target set to oracle; specarch-gen-sql built from this repository on PATH
 - When: generate sql is run with --unapproved
-- Then: 0001_expand.sql gives each of those columns but the BLOB a check that holds its values as literals of the column's type, and the default as the same literal; the byte field has a warning that Oracle cannot check a BLOB; the snapshot records each check under valueChecks; it exits 0
+- Then: 0001_expand.sql gives each of those columns but the BLOB a check that holds its values as literals of the column's type, and each default as a literal of its column, also the bytes of the BLOB; the byte field has a warning that Oracle cannot check a BLOB; the snapshot records each check under valueChecks, and the form of the default without a check under literalDefaults; it exits 0
 
 #### generate-sql-typed-enum-postgresql
 
@@ -10711,7 +10711,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-780 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+781 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -11119,6 +11119,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-161 | acceptance 13 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 14 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 15 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 16 | golden | SA-161 names no harm |
 | requirement SA-146 | acceptance 1 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 2 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 3 | golden | SA-146 names no harm |

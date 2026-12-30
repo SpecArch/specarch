@@ -855,6 +855,7 @@ requirements:
       - A project whose snapshot does not record such a check gets it in a contract migration. A warning stands at the field.
       - An enum value that is not of the type of its field is an error of `specarch validate` at the value.
       - On each SQL dialect, the default of a date-time is the instant of the design, in the form of each other value of its column.
+      - Oracle accepts the table of a date, a time or a base64 field with a default. A row that takes the default holds the value of the design. Oracle rounds a time to the digits of a second of its column. A default that Oracle cannot hold is an error at the field.
       - On SQL Server, each text of the generated SQL keeps each of its letters, also a letter outside the code page of the database. This applies to an enum check, a default, a check constraint, the condition of a unique constraint and the seed data.
       - A SQL Server project with such text and an older snapshot gets the check, the constraint and the index again in a contract migration. A warning stands at each entry, and at a default that a person sets again.
       - On MariaDB, each text of the generated SQL keeps each of its backslashes, in each mode of the server. This applies to an enum check, a default, a check constraint and the seed data.

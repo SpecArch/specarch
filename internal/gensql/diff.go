@@ -59,7 +59,7 @@ func (g *gen) diff(prevText string) *steps {
 	g.previousBytePairs = prev["bytePairWidth"] == true
 	g.previousPairText = prev["bytePairText"] == true
 	g.previousValueChecks = obj0(prev["valueChecks"])
-	g.previousInstants = prev["instantDefaults"] == true
+	g.previousDefaults = map[string]bool{"instantDefaults": prev["instantDefaults"] == true, "literalDefaults": prev["literalDefaults"] == true}
 	s := &steps{}
 	pe, ce := obj0(prev["entities"]), obj0(cur["entities"])
 	pm, cm := obj0(prev["mappings"]), obj0(cur["mappings"])
@@ -345,7 +345,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 	recordedValues := text(g.previousValueChecks[valueCheckKey(strings.TrimPrefix(at, "/entities/"), f)])
 	was, wasTyped := g.typedEnumOf(prevShape, oldTyp, col)
 	is, isTyped := g.typedEnumOf(specField, newTyp, col)
-	if l, _ := g.instantDefault(specField, newTyp); l != "" && l != g.literal(specField["default"]) && !g.previousInstants {
+	if l, _, _ := g.defaultLiteral(specField, newTyp); l != "" && l != g.literal(specField["default"]) && !g.hadDefaultLiteral(specField, newTyp) {
 		value := text(specField["default"])
 		// An older generator wrote the default as the design does, but for a
 		// value of an enum whose check the snapshot records. An enum that is
@@ -354,7 +354,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 		gets := recordedValues == "" && is.check != "" && is.literals[value] != ""
 		if !has && !gets {
 			newDefault = g.setDefault(ft, col, l)
-			g.warn(at+"/properties/"+f, "the last migration's snapshot does not say that the default of %s is written as an instant of %s, so the table can have the text of the design; this migration sets the default again, and a person corrects the rows that took it", col, g.dialect)
+			g.warn(at+"/properties/"+f, "the last migration's snapshot does not say that the default of %s is written as a literal of its column on %s, so the table can have the text of the design; this migration sets the default again, and a person corrects the rows that took it", col, g.dialect)
 		}
 	}
 	// A MODIFY of MariaDB writes the whole column, and drops a default that it

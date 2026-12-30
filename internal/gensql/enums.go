@@ -252,16 +252,15 @@ func (w enumWriter) literal(v string) (sql, wrong, cannot string) {
 				return "", "", cannot
 			}
 		}
-		at, second := v[:8], "SECOND"
+		at := v[:8]
 		if f := fraction(v); f != "" {
 			at += "." + f
-			second = "SECOND(9)" // Oracle rounds a literal to six digits without it
 		}
 		switch w.dialect {
 		case "sqlserver":
 			return in(quote(at), "time")
 		case "oracle":
-			return in("INTERVAL "+quote("0 "+at)+" DAY TO "+second, "interval")
+			return in(oracleClock(v), "interval")
 		}
 		return in("TIME "+quote(at), "time")
 	case kind == "date-time":
@@ -299,7 +298,7 @@ func (w enumWriter) literal(v string) (sql, wrong, cannot string) {
 		case "mariadb":
 			return in("X"+quote(h), "bytes")
 		}
-		return "HEXTORAW(" + quote(h) + ")", "", "oracle does not compare a " + w.typ + " column in a check constraint"
+		return oracleBytes(w.typ, b), "", "oracle does not compare a " + w.typ + " column in a check constraint"
 	case kind == "binary":
 		return "", "", "the design does not say how a value of format binary is written; format byte is base64"
 	}
@@ -339,27 +338,115 @@ func instantText(dialect, column string, at time.Time) string {
 	return ""
 }
 
-// instantDefault is the default of a date-time as a literal of its column of
-// type typ, on the dialects where the text of the design is another value: an
-// Oracle session reads a text by its own settings, and MariaDB compares the
-// text of an instant (ADR-270). It is "" where the text of the design stays,
-// and wrong says that the default is no date-time.
-func (g *gen) instantDefault(field map[string]any, typ string) (literal string, wrong bool) {
-	v := field["default"]
-	if v == nil || typerows.ShapeOf(field).Format != "date-time" || g.dialect != "oracle" && g.dialect != "mariadb" ||
-		text(field["atRest"]) == "encrypted" || g.stringEnum(field) || instantText(g.dialect, columnKind(typ), time.Time{}) == "" {
-		return "", false
+// oracleClock is a time of day as an interval from midnight. Oracle takes nine
+// digits of a second in a literal, and rounds it to six without SECOND(9).
+func oracleClock(v string) string {
+	at, second := v[:8], "SECOND"
+	if f := fraction(v); f != "" {
+		at += "." + f[:min(len(f), 9)]
+		second = "SECOND(9)"
 	}
-	at, ok := enumvalue.Instant(text(v))
-	if !ok {
-		return "", true
-	}
-	return instantText(g.dialect, columnKind(typ), at), false
+	return "INTERVAL " + plainQuote("0 "+at) + " DAY TO " + second
 }
 
-// writesInstantDefaults reports whether an entity has a default that
-// instantDefault changes and that no recorded check of an enum shows.
-func (g *gen) writesInstantDefaults() bool {
+// roundsToMidnight reports whether a column with so many digits of a second
+// rounds a time of day up to 24:00:00.
+func roundsToMidnight(v string, digits int) bool {
+	f := fraction(v)
+	f = f[:min(len(f), 9)]
+	return v[:8] == "23:59:59" && len(f) > digits && strings.Trim(f[:digits], "9") == "" && f[digits] >= '5'
+}
+
+// oracleBytes are bytes as a literal of an Oracle column. HEXTORAW of no digits
+// is NULL, and a BLOB can hold no bytes.
+func oracleBytes(typ string, b []byte) string {
+	if len(b) == 0 && isBlob(typ) {
+		return "EMPTY_BLOB()"
+	}
+	return "HEXTORAW(" + plainQuote(strings.ToUpper(hex.EncodeToString(b))) + ")"
+}
+
+func isBlob(typ string) bool { return strings.HasPrefix(strings.ToUpper(typ), "BLOB") }
+
+// oracleBytesType finds a column type of Oracle that holds bytes.
+var oracleBytesType = regexp.MustCompile(`(?i)^(BLOB|RAW|LONG RAW)\b`)
+
+// oracleTextLength is the longest text literal of Oracle, in bytes.
+const oracleTextLength = 4000
+
+// defaultLiteral is the default of a field as a literal of its column of type
+// typ, where the text of the design is another value to the engine, or none.
+// Oracle reads the text of an instant and of a date by the settings of the
+// session, reads no text as a time of day, and reads the text for bytes as
+// hexadecimal digits (ADR-273). MariaDB compares the text of an instant
+// (ADR-270). All three are "" where the text of the design stays. Else wrong
+// says why the default is no value of the field, and cannot why the engine
+// takes no literal of it.
+func (g *gen) defaultLiteral(field map[string]any, typ string) (literal, wrong, cannot string) {
+	v, format := field["default"], typerows.ShapeOf(field).Format
+	if v == nil || text(field["atRest"]) == "encrypted" || g.stringEnum(field) {
+		return "", "", ""
+	}
+	column, oracle, known := columnKind(typ), g.dialect == "oracle", false
+	switch format {
+	case "date-time":
+		known = (oracle || g.dialect == "mariadb") && instantText(g.dialect, column, time.Time{}) != ""
+	case "date":
+		known = oracle && column == "date"
+	case "time":
+		known = oracle && column == "interval"
+	case "byte":
+		known = oracle && oracleBytesType.MatchString(typ)
+	}
+	if !known {
+		return "", "", ""
+	}
+	value := text(v)
+	if wrong := (enumvalue.Field{Type: "string", Format: format}).Wrong(value); wrong != "" {
+		return "", wrong, ""
+	}
+	switch format {
+	case "date":
+		return "DATE " + plainQuote(value), "", ""
+	case "time":
+		if roundsToMidnight(value, enumWriter{dialect: g.dialect, column: column, typ: typ}.secondDigits()) {
+			return "", "", fmt.Sprintf("is %s, which oracle rounds to 24:00:00 in a column of type %s, and that is no time of day", value, typ)
+		}
+		return oracleClock(value), "", ""
+	case "byte":
+		b, _ := base64.StdEncoding.DecodeString(value)
+		if 2*len(b) > oracleTextLength {
+			return "", "", fmt.Sprintf("has %d bytes, and a literal of oracle holds %d bytes at most", len(b), oracleTextLength/2)
+		}
+		if len(b) == 0 && !isBlob(typ) {
+			return "", "", fmt.Sprintf("has no bytes, which oracle reads as NULL in a column of type %s", typ)
+		}
+		return oracleBytes(typ, b), "", ""
+	}
+	at, _ := enumvalue.Instant(value)
+	return instantText(g.dialect, column, at), "", ""
+}
+
+// defaultRecord is the key that says in the snapshot that each default of a
+// format is a literal of its column. The two came in different versions.
+func defaultRecord(format string) string {
+	if format == "date-time" {
+		return "instantDefaults"
+	}
+	return "literalDefaults"
+}
+
+// hadDefaultLiteral reports whether the last migration wrote the default of a
+// field as defaultLiteral does, by the record in its snapshot.
+func (g *gen) hadDefaultLiteral(field map[string]any, typ string) bool {
+	l, _, _ := g.defaultLiteral(field, typ)
+	return l != "" && g.previousDefaults[defaultRecord(typerows.ShapeOf(field).Format)]
+}
+
+// defaultRecords are the records of the defaults that defaultLiteral changes
+// and that no recorded check of an enum shows.
+func (g *gen) defaultRecords() map[string]bool {
+	records := map[string]bool{}
 	for _, e := range obj0(g.spec["entities"]) {
 		for f, v := range obj0(obj0(e)["properties"]) {
 			field := obj0(v)
@@ -367,16 +454,16 @@ func (g *gen) writesInstantDefaults() bool {
 			if !ok {
 				continue
 			}
-			l, _ := g.instantDefault(field, typ)
+			l, _, _ := g.defaultLiteral(field, typ)
 			if l == "" || l == g.literal(field["default"]) {
 				continue
 			}
 			if e, _ := g.typedEnumOf(field, typ, snake(f)); e.check == "" || e.literals[text(field["default"])] == "" {
-				return true
+				records[defaultRecord(typerows.ShapeOf(field).Format)] = true
 			}
 		}
 	}
-	return false
+	return records
 }
 
 // daysAndSeconds writes a duration for Oracle's INTERVAL DAY TO SECOND, whose
@@ -464,7 +551,7 @@ func (g *gen) diffTypedEnum(s *steps, t tableRef, at, f string, prev, cur map[st
 
 	// The default of a table without the check can have a form that the
 	// check refuses, such as an instant on MariaDB without its nine digits.
-	if v := cur["default"]; v != nil && recorded == "" && is.check != "" && !(g.previousInstants && typerows.ShapeOf(cur).Format == "date-time") {
+	if v := cur["default"]; v != nil && recorded == "" && is.check != "" && !g.hadDefaultLiteral(cur, typ) {
 		if l := is.literals[text(v)]; l != "" && l != g.literal(v) && g.dialect != "sqlserver" {
 			s.add(g.setDefault(ft, col, l))
 		}

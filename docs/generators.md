@@ -676,6 +676,22 @@ On Oracle and MariaDB, the default of a date-time without an enum is a literal
 of its column too (ADR-270): `TIMESTAMP '2026-07-01 00:00:00 +00:00'` on
 Oracle, and the text with nine digits on MariaDB. A default that is not a
 date-time with its offset is an error at the field there.
+
+On Oracle, the default of a date, a time and base64 is a literal of its column
+too, with an enum or without one (ADR-273):
+
+| Format | Default on Oracle |
+|---|---|
+| `date` | `DATE '2026-07-01'` |
+| `time` | `INTERVAL '0 09:00:00' DAY TO SECOND` |
+| `byte` | `HEXTORAW('0102')`, and `EMPTY_BLOB()` for no bytes |
+
+A default that is not of its format is an error at the field. So are three
+defaults that Oracle cannot take: a time that it rounds to 24:00:00, such as
+`23:59:59.5`, base64 of more than 2000 bytes, and no bytes in a `RAW` column of
+an override. Oracle rounds each other time to the digits of a second of its
+column, so `09:00:00.5` becomes `09:00:01` in a column of whole seconds.
+
 An enum value that is not of the field's type, such as `2026-02-30` for a
 date, is an error. `specarch validate` reports it at the value, with the rule
 `enum_value`, so `generate` stops before it writes a file.
@@ -710,7 +726,8 @@ added is an expand step, and one that is removed is a contract step.
 default on Oracle or MariaDB, unless a check under `valueChecks` holds the
 default already. With a snapshot that does not record it, the next expand file
 sets the default again, with a warning at the field. A person corrects the rows
-that took the older default.
+that took the older default. On Oracle, `literalDefaults: true` does the same
+for the default of a date, a time and base64.
 
 SQL Server reads a text without the `N` prefix through the code page of the
 database, which changes a letter that the code page does not have. So text

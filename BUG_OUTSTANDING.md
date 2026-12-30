@@ -2,7 +2,7 @@
 
 Open bugs, one entry per bug, each as `BUG-NNN — <title>` with what was
 seen, what was expected and how to repeat it. The next free number is
-BUG-134. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
+BUG-140. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
 message, the entry moves to `BUG_HISTORY.md` with the fixing commit.
 
 ## BUG-072 — Open Dependabot alert for minimatch in the library lending example's web lock
@@ -33,27 +33,6 @@ glob option. `react/no-danger` with `customComponentNames` failed with
 (`eslint-plugin-react/lib/rules/no-danger.js:83`). On 2026-11-04, the owner
 chose to leave minimatch as it is until those three plug-ins take minimatch 11.
 Then move the lock to it and close this entry.
-
-## BUG-122 — generate sql: Oracle refuses the table of a date, a time or base64 with a default
-
-- Reported: 2026-12-30, found while fixing BUG-117
-
-On Oracle, the default of a field that has no enum is the text of the design.
-Oracle does not read that text as a value of the column, so it refuses the
-table. A run on Oracle Database Free 23.9 gives:
-
-| Field | Default in the migration | Oracle |
-| --- | --- | --- |
-| format `date` | `DATE DEFAULT '2026-07-01'` | ORA-01861 |
-| format `time` | `INTERVAL DAY(0) TO SECOND(0) DEFAULT '09:00:00'` | ORA-01867 |
-| format `byte` | `BLOB DEFAULT 'AQI='` | ORA-01465 |
-| format `duration` | `INTERVAL DAY TO SECOND DEFAULT 'P7D'` | accepted, 7 days |
-
-Expected: a literal of the column, as the default of an enum of the same type
-has (ADR-268) and as the default of a date-time has (ADR-270).
-
-To repeat: give a `date` field without an enum a default, run
-`specarch generate sql` for Oracle, and run the expand file.
 
 ## BUG-123 — extract go: generate sql repeats the namespace in the name of a table
 
@@ -170,3 +149,57 @@ constraint says that the collation of the database decides.
 
 To repeat: make a table on SQL Server 2022 with a unique `NVARCHAR(40)` column.
 Insert the emoji U+1F600, and then the emoji U+1F4D7.
+
+## BUG-137 — generate sql: Oracle refuses the table of a duration in weeks, in months or of 100 days with a default
+
+- Reported: 2026-12-30, found while fixing BUG-122
+
+On Oracle, the default of a duration that has no enum is the text of the design
+in a column `INTERVAL DAY TO SECOND`. A run on Oracle Database Free 23.9 gives:
+
+| Default | Oracle |
+| --- | --- |
+| `P7D`, `PT36H`, `P99D`, `PT0.5S`, `P1DT2H` | accepted, the right value |
+| `P1W` | ORA-01867 |
+| `P1M` | ORA-01867 |
+| `P100D` | ORA-01873 |
+
+Expected: `P1W` is a literal of the column, seven days, as an enum has it
+(ADR-268). A default that the column cannot hold is an error at the field.
+
+To repeat: give a `duration` field without an enum the default `P1W`, run
+`specarch generate sql` for Oracle, and run the expand file.
+
+## BUG-138 — generate sql: an Oracle session with a decimal comma refuses the default of a decimal
+
+- Reported: 2026-12-30, found while fixing BUG-122
+
+On Oracle, the default of a `decimal` field that has no enum is a text,
+`NUMBER(5,2) DEFAULT '1.50'`. Oracle reads the text by the settings of the
+session. In a session with `NLS_NUMERIC_CHARACTERS = ',.'` it gives ORA-01722.
+
+Expected: a number, `DEFAULT 1.5`, as an enum has it (ADR-268).
+
+To repeat: run `ALTER SESSION SET NLS_NUMERIC_CHARACTERS = ',.'` on Oracle, then
+a table with that default and an insert that takes it.
+
+## BUG-139 — generate sql: the default of base64 is wrong on PostgreSQL and MariaDB, and SQL Server refuses it
+
+- Reported: 2026-12-30, found while fixing BUG-122
+
+The default of a `byte` field that has no enum is the base64 text of the design.
+The engines do not decode it. A run on each engine with the default `AQI=`, which
+is the bytes 01 02, gives:
+
+| Engine | Column | Result |
+| --- | --- | --- |
+| PostgreSQL 17.6 | `BYTEA` | the row holds 41 51 49 3D, the letters of the text |
+| MariaDB 11.4.5 | `LONGBLOB` | the row holds 41 51 49 3D |
+| SQL Server 2022 | `VARBINARY(MAX)` | the table is refused, Msg 257 |
+
+Expected: a literal of the column, as an enum has it (ADR-268) and as Oracle has
+it (ADR-273). A table of an older generator gets the default again.
+
+To repeat: give a `byte` field without an enum a default, run
+`specarch generate sql` for the engine, run the expand file, and insert a row
+that takes the default.

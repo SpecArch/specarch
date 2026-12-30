@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-273:
+    title: On Oracle the default of a date, a time and base64 is a literal of its column
+    status: accepted
+    date: "2026-12-30"
+    context: |
+      ADR-270 writes the default of a date-time as a literal of its column.
+      The default of a date, a time and base64 without an enum stayed the
+      text of the design. A run on Oracle Database Free 23.9 shows these
+      faults.
+
+      Oracle reads a text as a date by the settings of the session. It
+      refuses '2026-07-01' (ORA-01861) in a session with another format. It
+      does not read '09:00:00' as an interval (ORA-01867).
+
+      Oracle reads a text for a BLOB as hexadecimal digits. It refuses 'AQI='
+      (ORA-01465). It takes 'ABCD', and stores the two bytes AB and CD. The
+      design means three other bytes.
+    decision: |
+      1. On Oracle, the default of a date is `DATE '2026-07-01'`. The default
+         of a time is `INTERVAL '0 09:00:00' DAY TO SECOND`. The default of
+         base64 is `HEXTORAW('0102')`, and `EMPTY_BLOB()` for no bytes in a
+         BLOB. An enum of base64 and its seed rows use the same literals.
+      2. A default that is not of the format of its field is an error at the
+         field. A column type of an override whose literals are not known
+         keeps the text of the design.
+      3. Oracle rounds a time with more digits of a second than its column
+         holds, as ADR-270 says for a date-time. A default that it rounds to
+         24:00:00 is an error at the field. More than 2000 bytes are an error
+         too, because a text literal of Oracle holds 4000 digits. No bytes in a
+         RAW column of an override are an error, because Oracle reads them as
+         NULL.
+      4. The snapshot records `literalDefaults: true` when an entity has such
+         a default. A recorded check of an enum shows the form of a default
+         that is one of its values, so that default needs no record. A schema
+         without such a default keeps its snapshot.
+      5. A snapshot without the record gets each such default again, in the
+         expand file. A warning stands at the field.
+      6. The defaults of a date and a time do not change on PostgreSQL, SQL
+         Server and MariaDB. Their columns read the text of the design as the
+         same value.
+    why: |
+      ADR-268 gives the reason for a literal of the type of the column. A
+      table of an older generator can have the older default. Its first
+      migration ran in a session with the format of the date, or its base64
+      has hexadecimal digits only. The first refuses an insert of each other
+      session, and the second stores wrong bytes.
+    alternatives:
+      - option: Use the record `instantDefaults` for these formats too
+        why: |
+          An older generator wrote that record beside the text of a date. The
+          next migration then leaves the wrong default in the table.
+      - option: Write no step for an older table
+        why: |
+          Oracle refuses most of these tables, but not each one. The step
+          refuses no row.
+      - option: Cut a time that rounds to 24:00:00 to 23:59:59
+        why: |
+          The column then has a value that the design does not say, and no
+          message says so.
+    consequences: |
+      An Oracle project with such a default can create its table. A project
+      whose snapshot has no record gets one expand migration. A person
+      corrects the rows that took the older default. A project without such a
+      default sees no change.
+    weighs: [QG-1, QG-3]
+    satisfies: [SA-161]
+    restsOn: [ADR-268, ADR-270, ADR-030]

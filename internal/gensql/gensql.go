@@ -156,9 +156,9 @@ type gen struct {
 	// previousValueChecks are the checks that snapshot records of the enums
 	// whose row has no check of the values, by the pointer of the field.
 	previousValueChecks map[string]any
-	// previousInstants says that the last migration wrote each default of a
-	// date-time as a literal of its column (instantDefault).
-	previousInstants bool
+	// previousDefaults are the records in that snapshot that each default of a
+	// format is a literal of its column (defaultRecord).
+	previousDefaults map[string]bool
 	original         map[string]any // the entities as the design writes them, before their value objects are written out
 	problems         []mark.Problem
 	placed           map[string][]mark.Problem // the problems marked at each table, column and view, by pointer
@@ -441,8 +441,8 @@ func (g *gen) snapshot() string {
 	if checks := g.valueChecks(); len(checks) > 0 {
 		s["valueChecks"] = checks // only when there is such an enum, so a schema without any keeps its snapshot
 	}
-	if g.writesInstantDefaults() {
-		s["instantDefaults"] = true // only when there is such a default, so a schema without any keeps its snapshot
+	for key := range g.defaultRecords() {
+		s[key] = true // only when there is such a default, so a schema without any keeps its snapshot
 	}
 	if views := obj0(g.spec["views"]); len(views) > 0 {
 		kept := map[string]any{}
@@ -1070,8 +1070,13 @@ func (g *gen) fieldColumn(tableName, at, f string, field map[string]any, require
 			g.problem(at+"/properties/"+f, "type-rendering %s has no %s row for %s (%s); add one in an override of its types part", g.version, g.dialect, f, typerows.ShapeOf(field).Describe())
 			return fc, false
 		}
-		if _, wrong := g.instantDefault(field, fc.typ); wrong {
-			g.problem(at+"/properties/"+f, "the default of %s is not a date-time with its offset, such as 2026-01-31T09:00:00Z, so no column of it can hold %s; correct the default, or the format of the field", f, text(field["default"]))
+		_, wrong, cannot := g.defaultLiteral(field, fc.typ)
+		if wrong != "" {
+			g.problem(at+"/properties/"+f, "the default of %s %s, so no column of it can hold %s; correct the default, or the format of the field", f, wrong, text(field["default"]))
+			return fc, false
+		}
+		if cannot != "" {
+			g.problem(at+"/properties/"+f, "the default of %s %s, so no migration can write it; give the field another default, or none", f, cannot)
 			return fc, false
 		}
 		if e, typed := g.typedEnumOf(field, fc.typ, fc.name); typed {
@@ -1105,7 +1110,7 @@ func (g *gen) columnDefault(field map[string]any, typ, column string) string {
 	if text(field["atRest"]) == "encrypted" {
 		return def
 	}
-	if l, _ := g.instantDefault(field, typ); l != "" && generated == "" {
+	if l, _, _ := g.defaultLiteral(field, typ); l != "" && generated == "" {
 		def = l
 	}
 	if e, typed := g.typedEnumOf(field, typ, column); typed && v != nil {

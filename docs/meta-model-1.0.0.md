@@ -327,14 +327,14 @@ anyone who knows the rest.
   one on 0.3 today.
 
 It is designed spec first, as `spec/design/commands/upgrade.yaml` with its
-design tests, in both builds. It reads a specification as the validator
+design tests. It reads a specification as the validator
 does, and the two must agree on where a key is.
 
 ### Who reads the versions and follows
 
 | Reader | What changes | Done by |
 |---|---|---|
-| the validator, Go and Swift | the schema chosen by the version line, the version checks made a comparison by version order (`internal/metamodel`, `MetaModel.swift`), the warning texts naming `specarch upgrade`, the embedded schemas (`schema/embed.go`, `swift/embed-schemas.sh` writing `Schemas.swift`) | step 1, and step 4 for the warnings of 0.3 and of the other formats' 0.1 |
+| the validator | the schema chosen by the version line, the version checks made a comparison by version order (`internal/metamodel`), the warning texts naming `specarch upgrade`, the embedded schemas (`schema/embed.go`) | step 1, and step 4 for the warnings of 0.3 and of the other formats' 0.1 |
 | `specarch version` | a line per kind of file: `specifications: meta-model 1.0.0 and any later 1.0 patch, and 0.3, 0.2 and 0.1 with a warning` | steps 1 and 2 |
 | `specarch extract`, `merge` and `init` | the root's version (`internal/extract/tree.go`) and the `$schema` line it writes, pinned to the release tag | step 3 |
 | the fragment schemas | `tools/fragment-schemas` (`designFile`), the seven `specarch-fragment-*` files | step 1 |
@@ -373,7 +373,7 @@ The compatibility statement, in the README and for the release notes:
 
 ## The steps it is built in
 
-Each step is built spec first, in both builds where the validator changes.
+Each step is built spec first.
 Each comes with its conformance cases, the documents regenerated and a
 history entry. Each passes `scripts/landing-check.sh` on its own.
 
@@ -391,7 +391,7 @@ history entry. Each passes `scripts/landing-check.sh` on its own.
    `-0.1` ones. Read a vocabulary on 0.1 and 1.0.x. Make `approve` write
    records on 1.0.0. Set `specarchModel` to 1.0.0.
 3. **`specarch upgrade`.** Write its design in `spec/design/commands/` and
-   its design tests, in both builds. The tests cover:
+   its design tests. The tests cover:
 
 - a dry run that lists every change
 - a run that writes the changes byte for byte
@@ -409,7 +409,7 @@ Make `extract` and `merge` write 1.0.0 trees.
    records, the examples, the shipped idioms and every case not kept on its
    version with `specarch upgrade`. Regenerate the documents. Make
    `specarch validate spec examples`, `scripts/regenerate.sh` and
-   `scripts/landing-check.sh` pass in both builds. Run the extract scripts
+   `scripts/landing-check.sh` pass. Run the extract scripts
    of the examples clean.
 5. **Release.** Release program 1.0.0 with the release notes and the
    compatibility statement. Then the owners of the editor's item and the

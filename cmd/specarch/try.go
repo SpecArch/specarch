@@ -229,7 +229,7 @@ func printTried(w io.Writer, t *validate.Tried, givenInputs bool) bool {
 	return failed
 }
 
-// quoted writes a name in double quotes, as both builds do.
+// quoted writes a name in double quotes.
 func quoted(s string) string {
 	return `"` + strings.NewReplacer(`"`, `\"`, `\`, `\\`, "\n", `\n`, "\t", `\t`).Replace(s) + `"`
 }

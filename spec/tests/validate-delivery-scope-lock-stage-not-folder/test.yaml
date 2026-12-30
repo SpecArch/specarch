@@ -4,5 +4,5 @@ level: system
 scenario: red
 given: "a waterfall client project with a clean specification-and-scope sign-off, and a design-and-contract sign-off that locks tests/cases.yaml, where tests is now a plain file and not a folder"
 when: validate is run
-then: "it warns scope_lock at the locked stages, because tests cannot be read, with the error text not a directory, and at the locked file with the same error text and not as a removed file; it gives nothing for the first sign-off and exits 0, in the Go build and the Swift build alike"
+then: "it warns scope_lock at the locked stages, because tests cannot be read, with the error text not a directory, and at the locked file with the same error text and not as a removed file; it gives nothing for the first sign-off and exits 0"
 verifies: [SA-156]

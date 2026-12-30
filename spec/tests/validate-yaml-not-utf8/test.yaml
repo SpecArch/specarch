@@ -5,5 +5,5 @@ scenario: red
 covers: [exit 1]
 given: "an entities file whose first enum has a description with a byte that is not UTF-8, and a second enum that parses"
 when: validate is run
-then: "both builds report yaml_syntax at the description, say the file holds bytes that are not UTF-8, read the second enum, and exit 1"
+then: "it reports yaml_syntax at the description, says the file holds bytes that are not UTF-8, reads the second enum, and exits 1"
 verifies: [SA-51]

@@ -525,9 +525,8 @@ func (d *design) pageProblems(pg *yaml.Node) (names []string, by map[string]stri
 // sentence reports whether a message reads as a full sentence: a capital,
 // a letter of a script without case, or a digit first, and a full stop,
 // question mark or exclamation mark last, in Latin or CJK form. Only the
-// ASCII spaces and a byte order mark around it are trimmed, the same in
-// both builds, since one YAML reader drops a byte order mark and the other
-// keeps it.
+// ASCII spaces and a byte order mark around it are trimmed, since
+// one YAML reader drops a byte order mark and another keeps it.
 func sentence(s string) bool {
 	s = strings.Trim(s, " \t\n\r\v\f\ufeff")
 	if s == "" {

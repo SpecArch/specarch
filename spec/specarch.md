@@ -2,9 +2,8 @@
 
 Explanation for the specification in this folder: the design of the
 `specarch` command, from its stakeholders and requirements to its
-commissioning checks. It has two implementations, each described in its
-own file: `implementation/go/specarch.go.specarch-implementation.yaml` and
-`implementation/swift/specarch.swift.specarch-implementation.yaml`. The
+commissioning checks. It has one implementation, described in
+`implementation/go/specarch.go.specarch-implementation.yaml`. The
 sections follow `docs/conventions.md`; the regions between
 `specarch:generate` markers are written by `specarch document techspec` from
 the YAML: edit the YAML, not the regions. The full technical specification

@@ -5,5 +5,5 @@ scenario: red
 covers: [exit 1]
 given: "an entities file whose enums hold a tag followed by a comma, a tag after an anchor followed by a comma, a tag on the second line of a [ ] followed by its ], and a tag with a space after it"
 when: validate is run
-then: "both builds report yaml_syntax at the first three enums, at the line where each [ starts, read the tag with a space after it, and exit 1"
+then: "it reports yaml_syntax at the first three enums, at the line where each [ starts, reads the tag with a space after it, and exits 1"
 verifies: [SA-51]

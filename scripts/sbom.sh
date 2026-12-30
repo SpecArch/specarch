@@ -5,7 +5,7 @@
 #	sh scripts/sbom.sh <version> [<out-dir>]
 #
 # The SBOM covers what a release ships: the Go module (go.mod and go.sum,
-# which go install reads) and the Swift package's resolved dependencies. It
+# which go install reads). It
 # is read from the committed files of HEAD, never the working tree, so it
 # names what the tag holds. It is scanned with grype and osv-scanner, and
 # govulncheck checks the module's code.
@@ -56,7 +56,7 @@ case $bad in
 	;;
 esac
 
-if [ ! -f go.mod ] || [ ! -d swift ]; then
+if [ ! -f go.mod ] || [ ! -d spec ]; then
 	echo "sbom: run it from the repository root, not $(pwd)" >&2
 	exit 2
 fi
@@ -124,17 +124,17 @@ step() {
 
 # The files the SBOM is read from, as HEAD holds them.
 export_files() {
-	git archive HEAD go.mod go.sum swift/Package.swift swift/Package.resolved | tar -x -C "$tmp"
+	git archive HEAD go.mod go.sum | tar -x -C "$tmp"
 }
 
-# Only the Go module and Swift package catalogers run: the default set also
+# Only the Go module cataloger runs: the default set also
 # reads the build machine's own application bundles. syft names each file it
 # read by its absolute path; the SBOM names it by its path in the
 # repository, so no path of the build machine is published.
 write_sbom() {
 	(cd "$tmp" && SYFT_GOLANG_SEARCH_LOCAL_MOD_CACHE_LICENSES=true syft scan dir:. \
 		--source-name github.com/SpecArch/specarch --source-version "v$version" \
-		--override-default-catalogers go-module-file-cataloger,swift-package-manager-cataloger \
+		--override-default-catalogers go-module-file-cataloger \
 		-o cyclonedx-json="$tmp/sbom.json" -q) || return 1
 	python3 - "$tmp" "$tmp/sbom.json" "$sbom" <<'EOF'
 import json, sys
@@ -209,7 +209,7 @@ for c in d.get("components", []):
 EOF
 }
 
-step "export go.mod, go.sum and the Swift package files of HEAD" export_files
+step "export go.mod and go.sum of HEAD" export_files
 step "write $sbom with syft $(syft version 2>/dev/null | awk '/^Version:/ {print $2}')" write_sbom
 step "scan with grype $(grype version 2>/dev/null | awk '/^Version:/ {print $2}')" report grype.txt grype --fail-on negligible "sbom:$sbom"
 step "scan with $(osv-scanner --version 2>/dev/null | head -1)" report osv-scanner.txt osv-scanner scan source -L "$sbom"

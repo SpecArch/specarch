@@ -47,8 +47,7 @@ var zoneSources = []string{"/usr/share/zoneinfo/", "/usr/share/lib/zoneinfo/", "
 // database spells it. It is nil when the name is none. Local, the host's
 // own zone, is no name of the database, and a name a folder of the host's
 // database holds in another spelling is refused, since the time package
-// would read it on a case-insensitive file system alone; the Swift build
-// reads the same folders by the same rule.
+// would read it on a case-insensitive file system alone.
 func zoneLocation(name string) *time.Location {
 	if !zoneName.MatchString(name) || name == "Local" {
 		return nil

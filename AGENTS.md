@@ -15,10 +15,8 @@ specification language and its toolchain, the `specarch` command and the
   program builds that folder in, and `help`, `guide` and `capabilities`
   print from it. So a command or an option without its definition fails the
   tests.
-- There are two validator builds, Go (the root module) and Swift (`swift/`).
-  A validator change goes into both, and a new case into `spec/tests/` with
-  its design test. Both print the same output. Documents, generators and the
-  other commands are Go only.
+- There is one build, in Go (the root module). A validator change comes
+  with a new case in `spec/tests/` and its design test.
 - What changed and why goes into `history/YYYY-MM-DD.md`; bugs into
   `BUG_OUTSTANDING.md` and `BUG_HISTORY.md`.
 
@@ -27,7 +25,7 @@ Build and check, from the repository root:
     go build ./...
     go test ./...                              # includes the conformance suite in spec/tests
     go run ./cmd/specarch validate spec examples
-    sh scripts/landing-check.sh                # every check a change must pass, Go and Swift
+    sh scripts/landing-check.sh                # every check a change must pass
     sh scripts/regenerate.sh                   # rewrite every generated document and file
 
 The section below is what `specarch guide --agent` prints up to the plug-ins

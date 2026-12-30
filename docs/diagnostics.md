@@ -31,7 +31,7 @@ Most of the pieces exist. They are joined, not replaced.
 
 | What exists | What it becomes |
 |---|---|
-| validate's line | The problem line, `file:line:column: severity: /pointer: rule: message [id]` (section 3), printed by validate in both builds and by generate for a plug-in's diagnostics. |
+| validate's line | The problem line, `file:line:column: severity: /pointer: rule: message [id]` (section 3), printed by validate and by generate for a plug-in's diagnostics. |
 | validate's errors and warnings | Problems of severity error and warning, with the same rule and message. |
 | A diagnostic's message, "what is wrong and how to fix it" | Stays the one place that says how to fix it (section 2.4). |
 | Open questions (`questions:`), listed by `gaps` and the questions document | Problems of severity question. Their id is the question's id (`Q-4`). The questions document stays the document for the people who decide. |
@@ -94,7 +94,7 @@ gives each one.
   does not depend on the folder that a run starts in.
 - Lines and columns start at 1, as GCC, Clang, the Go tools and SARIF count
   them. LSP counts from 0; a reader for an LSP client subtracts one. A
-  column counts Unicode characters, as the YAML parsers of both builds do.
+  column counts Unicode characters, as the YAML parser does.
 - In an expression, the column is the one inside the expression, which the
   expression parser knows. It counts from the expression's first character:
   after the quote of a quoted scalar, or from the block's indentation in a
@@ -129,7 +129,7 @@ The id is long, but every part of it is a word that the reader already
 knows. It leads to the entry without the problems file. A hash of the whole
 record would be short and say nothing (principles, rule 1). The tag is a
 hash only where the readable part cannot tell two problems apart. The record
-alone gives the id, so both validator builds give the same id. SARIF calls
+alone gives the id, so the id is the same on every run. SARIF calls
 it a partial fingerprint, which exists for the same reason: to know a result
 again in the next run although its line moved.
 
@@ -137,8 +137,7 @@ again in the next run although its line moved.
 
 The message is the diagnostic's message: one plain sentence that says what
 is wrong and how to fix it. It is not split into a message and a fix. Every
-rule already writes it that way, in more than three hundred places and in
-two builds. A separate fix field would be a second place to say one thing. A
+rule already writes it that way, in more than three hundred places. A separate fix field would be a second place to say one thing. A
 question's message is its question, who decides it and how it is answered:
 "Answer with a decision record that names Q-4 under answers."
 
@@ -425,8 +424,7 @@ instead.
    cases, and make both examples carry a problems file. The output of
    validate is unchanged.
 2. **The editor reads it** (an item for `myowncodeeditor`): section 3.1.
-3. **validate prints the new line**, after step 2. Add the column and id in
-   both builds, with the column inside an expression from its parser. Record
+3. **validate prints the new line**, after step 2. Add the column and id, with the column inside an expression from its parser. Record
    every validate case again.
 4. **Marks in specification fragments.** Write them in every tree that
    extract, merge and derive write (ADR-066). Write them in hand-written
@@ -457,13 +455,12 @@ instead.
    stops causing errors in every file that refers to it. An implementation
    file with a broken entry still names its output folders. The message is
    the validator's own sentence for the class of the error. It says what is
-   wrong and what to do, the same in both builds. The YAML parser's own
+   wrong and what to do. The YAML parser's own
    message follows on standard error, marked `yaml parser (<parser>)`
    (ADR-177). The
    text after that marker is the parser's message unchanged, with its own
    line numbers. They may count from 0 or name another line of the same
-   entry, so read the line before the marker. Both builds give an error for
-   a tag that runs into a `,` `[` `]` `{` or `}`. They give one for a `?`
+   entry, so read the line before the marker. The validator gives an error for a tag that runs into a `,` `[` `]` `{` or `}`. It gives one for a `?`
    inside a value of a `[ ]` or `{ }`. YAML parsers read them in different
    ways. A file with
    bytes that are not UTF-8 is an error too.

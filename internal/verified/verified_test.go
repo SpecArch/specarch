@@ -164,7 +164,7 @@ func TestStrip(t *testing.T) {
 }
 
 // TestInstant holds the time of a tick to what the schema accepts, so that
-// a tick the schema takes is one here; the Swift build reads the same.
+// a tick the schema takes is one here.
 func TestInstant(t *testing.T) {
 	for s, want := range map[string]bool{
 		"2026-12-25T23:50:00+07:00":  true,

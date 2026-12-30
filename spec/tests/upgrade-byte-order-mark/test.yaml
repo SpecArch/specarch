@@ -4,5 +4,5 @@ level: system
 scenario: golden
 given: "a 0.3 root file and a file of roles that start with a UTF-8 byte order mark, with the version and a renamed key on the first line"
 when: "upgrade is run"
-then: "both builds change the version and the key, give their columns without a count for the mark, keep the mark and every other byte, and exit 0"
+then: "it changes the version and the key, gives their columns without a count for the mark, keeps the mark and every other byte, and exits 0"
 verifies: [SA-95]

@@ -79,8 +79,7 @@ SpecArch lain, supaya nanti bisa dipindah ke repository sendiri dengan
 dalam module butuh baris `replace`, dan `go install` dengan versi menolak
 module yang punya baris itu. Saat pindah, repository baru menambah `go.mod`
 dengan module path barunya. SpecArch lalu mengganti import di
-`internal/validate/writing.go` dan path `aturan.json` di
-`swift/embed-schemas.sh`.
+`internal/validate/writing.go`.
 
 ## Lisensi
 

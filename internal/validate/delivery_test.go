@@ -80,8 +80,8 @@ func TestDeliveryTablesMatchTheDesign(t *testing.T) {
 // TestLockedFilesNamesAFolderThatCannotBeSearched checks that a stage
 // under a folder that cannot be searched is a read error with the
 // system's text, never a stage with no folder, and that a locked file
-// under it is not a file that does not exist. The Swift build has the
-// same test: both skip a stage only when it does not exist.
+// under it is not a file that does not exist. A stage is
+// skipped only when it does not exist.
 func TestLockedFilesNamesAFolderThatCannotBeSearched(t *testing.T) {
 	if runtime.GOOS == "windows" || os.Geteuid() == 0 {
 		t.Skip("the test takes the search permission off a folder, which does not stop this user")

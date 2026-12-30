@@ -104,50 +104,50 @@ requirements:
         clause: result
         says: "A result names its rule, its kind and level, its locations, and partial fingerprints that recognise it in a later run."
   SA-74:
-    statement: specarch model shall print, in both builds, one JSON document in RFC 8785's canonical form. For every specification of the folders given, it holds the merged document and every node's file, line and column. It also holds every resolved reference with the keyword that made it, and the layout problems. It also holds each implementation file and estate. So a program reads a specification as specarch does, without a loader of its own.
+    statement: specarch model shall print one JSON document in RFC 8785's canonical form. For every specification of the folders given, it holds the merged document and every node's file, line and column. It also holds every resolved reference with the keyword that made it, and the layout problems. It also holds each implementation file and estate. So a program reads a specification as specarch does, without a loader of its own.
     kind: interface
     priority: must
     status: accepted
     acceptance:
-      - specarch model on a folder with a valid specification prints one JSON document. Its positions give the file, line and column that the problems file would report, for every entry that the problems file could name. Its references list every link with its from, to and through. The links are satisfies, verifies, $ref, target, permission, emits, calls, decidedIn and implements. The Go build and the Swift build print the same bytes.
+      - specarch model on a folder with a valid specification prints one JSON document. Its positions give the file, line and column that the problems file would report, for every entry that the problems file could name. Its references list every link with its from, to and through. The links are satisfies, verifies, $ref, target, permission, emits, calls, decidedIn and implements.
       - A folder with a layout problem is printed with that problem in the problems file's form, and exit status 0. A folder with no specification, or one that cannot be read, gives exit status 2 and the reason on standard error.
       - The validator's errors, warnings and open questions are not in the document; the problems file is their one list.
     verification: test
     needs: [NEED-3, NEED-7]
-    why: Without the command, an editor or any other program that draws from a specification loads the files itself. That is a second loader in another language, and it drifts from the first. One command in both builds prints one byte form. It gives the program what specarch reads, and the conformance suite holds the two builds to the same document.
+    why: Without the command, an editor or any other program that draws from a specification loads the files itself. That is a second loader in another language, and it drifts from the first. One command prints one byte form. It gives the program what specarch reads, and the conformance suite fixes that document.
   SA-95:
     statement: "specarch shall read every file by the version that its version line declares: 1.0.0 and any later 1.0 patch. It shall also read every earlier version beside it: 0.3, 0.2 and 0.1 of the meta-model, and 0.1 of the other formats. Each earlier version gets a warning that names specarch upgrade. A version line that specarch does not read shall be an error at the line. The file is then read as 1.0.0, so that every other problem is still listed. A key that meta-model 1.0.0 renamed shall be read under its old spelling as its replacement, with a warning, until 2.0.0."
     kind: functional
     priority: must
     status: accepted
     acceptance:
-      - Take a specification that says specarch "1.0.0", or a later 1.0 patch such as "1.0.4". It validates with the output that the same file gives on "0.3", less the version warning, in both builds.
+      - Take a specification that says specarch "1.0.0", or a later 1.0 patch such as "1.0.4". It validates with the output that the same file gives on "0.3", less the version warning.
       - A specification that says "1.2.0", "1.0" or what is no version is reported with meta_model_version at the line. The report names the versions read, and the three-part spelling for a short one. It also says that a later specarch reads a later one. Every other problem of the file is still listed.
       - Take a file on 1.0 that gives a role's rows or the handover's source. It is warned with meta_model_deprecated at the key, and the warning names rowPolicies or sourceDelivery and specarch upgrade. The file is read as the new key. A file that gives both spellings in one object is an error at the old key.
       - A file on 0.3 or earlier is checked against the 0.3 schema and keeps its rules and its output, the rows rule named row_policies.
-      - specarch upgrade, in both builds, moves a specification and every file it is read from to 1.0.0. It edits only the version lines, the editor hints and the renamed keys, and leaves every other byte as it was. With --dry-run, it prints each change and writes nothing. It lists each step left to the author as a problem line, and exits 1. Such a step is an error that the move brings, a key given under both spellings, or a file that the parser cannot read. A second run changes nothing.
+      - specarch upgrade moves a specification and every file it is read from to 1.0.0. It edits only the version lines, the editor hints and the renamed keys, and leaves every other byte as it was. With --dry-run, it prints each change and writes nothing. It lists each step left to the author as a problem line, and exits 1. Such a step is an error that the move brings, a key given under both spellings, or a file that the parser cannot read. A second run changes nothing.
       - "An implementation file, a record, an idiom and an estate say their own format's version: 1.0.0 or a later 1.0 patch, or 0.1 beside it. Each is checked against its version's schema. A version line of theirs that the program does not read is an error at the line, and the file is still read as 1.0.0. specarch version names every format's versions."
     verification: test
     needs: [NEED-1, NEED-7]
     why: A file's version line is its promise of which rules it is written against (ADR-055). Reading every version side by side keeps every existing specification valid while the format moves on. An author learns from one warning what moves the file, and with which command (ADR-186).
   SA-100:
-    statement: specarch try shall evaluate one algorithm's formula, in both builds. It evaluates the formula on each of its worked examples, or on inputs given on the command line. It uses the specification's definition of the algorithm, or a proposed one read from a file in its place. For each evaluation, it shall print the inputs. It shall print every operation and call of the formula with the value it gave, in the order they were computed. It shall also print the result and, for an example, the expected value and whether it holds.
+    statement: specarch try shall evaluate one algorithm's formula. It evaluates the formula on each of its worked examples, or on inputs given on the command line. It uses the specification's definition of the algorithm, or a proposed one read from a file in its place. For each evaluation, it shall print the inputs. It shall print every operation and call of the formula with the value it gave, in the order they were computed. It shall also print the result and, for an example, the expected value and whether it holds.
     kind: functional
     priority: must
     status: proposed
     acceptance:
-      - specarch try on the library lending example's lateFee prints a summary line, then each of its four examples. For each example, it prints its inputs, and each sub-expression of the formula that was computed, with its value. Decimals are at the scale that the formula gives them. It prints the result and the expected value. All four examples pass, and the command exits 0. The Go build and the Swift build print the same lines.
+      - specarch try on the library lending example's lateFee prints a summary line, then each of its four examples. For each example, it prints its inputs, and each sub-expression of the formula that was computed, with its value. Decimals are at the scale that the formula gives them. It prints the result and the expected value. All four examples pass, and the command exits 0.
       - An example whose expected value the formula does not give is printed as failing, with the result beside the expected value. An example that the formula cannot compute is printed with the steps computed before the failure, and the reason. Either exits 1.
       - "The operand of && or || that is not read and the branch of ?: that is not taken are not printed."
       - "--example prints one example by its name. The validator's lines of the examples that it does not evaluate are printed, and the command exits 1. --inputs evaluates the inputs, written as an example's inputs are, and prints the result with no expected value. An input given there that does not fit its field is printed with the reason, and the command exits 1."
       - "--file reads the algorithm from a fragment file in place of the specification's. Each key that it gives takes the place of the specification's key, and the others are kept. So a proposed formula is tried on the examples that the specification holds. The specification's files are not changed."
       - An algorithm that the specification does not have is refused, the refusal names the ones it has, and the command exits 1. A usage error, a folder or file that cannot be read, or --example with --inputs exits 2.
-      - With --json the Go build prints the evaluations as data beside the lines.
+      - With --json it prints the evaluations as data beside the lines.
     verification: test
     needs: [NEED-1, NEED-10]
     why: A reader decides on a rule faster and more accurately from its result on a case they recognise than from its formula. validate says only that an example does not hold. So a person worked out three things by hand. They are the result of a passing example, the steps that gave a wrong one, and the effect of a proposed formula on the examples. That is the cost that the goal names (ADR-195).
   SA-126:
-    statement: The validator shall warn, in both builds, at a binding of an implementation file whose framework no element of the design needs. It shall not warn when an idiom of the file's stacks approves the framework under technologies. It shall not warn when an accepted decision decides the binding, satisfies a requirement, and names under alternatives the simpler option that it rejected. The warning shall name what would justify the binding.
+    statement: The validator shall warn at a binding of an implementation file whose framework no element of the design needs. It shall not warn when an idiom of the file's stacks approves the framework under technologies. It shall not warn when an accepted decision decides the binding, satisfies a requirement, and names under alternatives the simpler option that it rejected. The warning shall name what would justify the binding.
     kind: functional
     priority: must
     status: proposed
@@ -172,7 +172,7 @@ requirements:
       - A sentence with an idiom from the list, such as "on the fly", gets the warning.
       - A text that breaks several rules gets one warning, and the message names each rule it breaks.
       - info.writingStandard none in a specification or in an estate file stops the check for that file.
-      - The warnings do not change the exit status, and both validator builds print the same lines.
+      - The warnings do not change the exit status.
     verification: test
     needs: [NEED-1]
     why: Short active sentences with one word for one thing are faster to read and to review, also for readers in a second language. A rule finds the measurable part at the text, so the author fixes it early (ADR-256).
@@ -186,7 +186,7 @@ requirements:
       - A sentence with "dikirim oleh" gets the warning for the passive. A sentence with "disimpan" and no "oleh" gets none.
       - A sentence with a phrase from the lists of aturan.json, such as "dalam rangka", gets the warning.
       - With writingStandard [ste, bits], an English text gets the findings of ste and an Indonesian text gets the findings of bits.
-      - The warnings do not change the exit status, and both validator builds print the same lines.
+      - The warnings do not change the exit status.
     verification: test
     needs: [NEED-1]
     why: Writers of Indonesian specifications get the same early help as writers of English ones, in their own language (ADR-258).

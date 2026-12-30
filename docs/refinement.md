@@ -612,23 +612,20 @@ documents that an approval is of.
   `origin_citation`, `origin_reason`, `origin_decision` and the warning
   `origin_missing`. `decidedBy` uses the existing `stakeholder` rule.
 
-## The Go and the Swift build
+## The validator
 
-Everything that the validator does is in both builds, with the same output.
-That covers the handling of `questions` by the loader, the seven rules and
+The validator does all of this. That covers the handling of `questions` by the loader, the seven rules and
 the covering of missing keys and warnings. It covers the count of open
 questions. `gaps`, `approve` and the `questions` document are verbs in the
-family of `document` and `generate`. The Swift build does not have them. It
-answers them with status 2, as it does those, and its implementation file
-says so.
+family of `document` and `generate`.
 
 ## Implementation items
 
 Built in the item that wrote this design, specification first:
 
 1. The schema has `questions`, `origin`, `decidedIn`, `tracksOrigin`,
-   `answers`, `decidedBy` and `reads`. Both validator builds read
-   `questions` from any stage folder. They have the seven rules, the
+   `answers`, `decidedBy` and `reads`. The validator reads
+   `questions` from any stage folder. It has the seven rules, the
    covering and the count, with conformance cases for each.
 2. `specarch gaps` and the document target `questions`; the Origin line, the
    open-question paragraphs and the draft notice in every document.

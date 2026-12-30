@@ -628,8 +628,8 @@ existed, and a generator does it better.
 
 ## 5. Implementation items, in order
 
-Each changes the specification of `specarch` first, both validator builds
-where it adds a rule, and the conformance cases; the generators are Go only.
+Each changes the specification of `specarch` first, the validator
+where it adds a rule, and the conformance cases.
 
 1. The type-rendering idiom and the idiom mechanism of `docs/idioms.md`
    cover these. They are the idiom file format and its schema, and the
@@ -638,7 +638,7 @@ where it adds a rule, and the conformance cases; the generators are Go only.
    the rules `idiom_unknown`, `idiom_part_unknown`, `idiom_override_reason`
    and `idiom_version_behind`, and the Idioms table in the implementation
    chapter of the techspec. The first shipped idiom is `type-rendering` with
-   the table of this document for the four dialects, Go and Swift.
+   the table of this document for the four dialects.
    `format: time` joins the type list.
 2. The validator can check these design keywords of section 2 without a
    generator. They are `sensitivity`, `audited`, `deletion`, `listOf`,

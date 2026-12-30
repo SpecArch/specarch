@@ -111,7 +111,7 @@ commands:
     reads:
       - { path: "{folder}", description: The specification and its implementation files. }
       - { path: "{file}", description: "The proposed algorithm, with --file." }
-    standardOutput: The errors of an invalid specification, then the summary line and, for each evaluation, its line, its inputs, its steps and its result; with --json the Go build adds the evaluations as data under try, or an operation's under tryOperation.
+    standardOutput: The errors of an invalid specification, then the summary line and, for each evaluation, its line, its inputs, its steps and its result; with --json it adds the evaluations as data under try, or an operation's under tryOperation.
     standardError: A usage message on a usage error, and the reason a refusal.
     exitCodes:
       "0": every evaluation is computed and every example evaluated holds

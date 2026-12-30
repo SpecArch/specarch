@@ -374,7 +374,7 @@ no tool checks is a defect in the roadmap, not an accepted state.
 | `schema/specarch-estate-1.0.schema.json` | an estate: the modules' specifications it lists and pins (`docs/conventions.md`, Estates); `-0.1` beside it |
 | `schema/specarch-fragment-*-1.0.schema.json` | one schema per kind of file under a stage folder, written from the design schema by `tools/fragment-schemas` (`docs/conventions.md`, The tree); `-0.3` beside them |
 | `idioms/` | the idioms SpecArch ships, one folder per concern, embedded into the program: seventeen, each a stack-neutral contract and its Go rendering, such as `type-rendering` (what each field type becomes in Go and in PostgreSQL, SQL Server, Oracle and MariaDB), `paginated-list`, `request-validation` and `error-response`; `ui-components`, what draws each page and field on Next.js with Carbon; and `design-tokens`, which Carbon token takes each colour of the theme |
-| `spec/` | SpecArch's own specification: every stage, the design of the `specarch` command, its Go and Swift implementation files, and in `spec/tests/` the conformance suite every implementation of `specarch` must pass |
+| `spec/` | SpecArch's own specification: every stage, the design of the `specarch` command, its Go implementation file, and in `spec/tests/` the conformance suite every implementation of `specarch` must pass |
 | `docs/techspec.md` | SpecArch's technical specification, generated from `spec/` |
 | `docs/requirements.md`, `testplan.md`, `traceability.md`, `deployment.md`, `commissioning.md`, `questions.md` | SpecArch's other documents, generated from `spec/` |
 | `docs/problems.txt`, `problems.sarif` | every error, warning and open question of `spec/`, one compiler line each and as a SARIF 2.1.0 log |
@@ -382,7 +382,6 @@ no tool checks is a defect in the roadmap, not an accepted state.
 | `docs/communications.md`, `timeline.md` | the communication history and the timeline of every event, generated from the records in `records/` where a specification keeps them (`examples/library-lending/docs/`) |
 | `docs/progress.md` | the progress report: the size by stage, the open questions by priority and deciding role, the unheard roles, the stakeholder list's confirmation, the effort each change request records with the missing ones named, and a burn-up per release, generated from the specification and its records (`examples/library-lending/docs/`) |
 | `records/` | SpecArch's own records: its releases |
-| `swift/` | the Swift build of `specarch` |
 | `standards/bahasa-indonesia-teknik-sederhana/` | Bahasa Indonesia Teknik Sederhana, the writing standard `bits` for Indonesian text: its rules, its term list and its check, in a folder that can move to a repository of its own |
 | `third_party/typescript-go/` | the TypeScript compiler's Go source that `specarch facts javascript` reads with, copied at a pinned release by `tools/typescript-go/pull.sh`, with its own LICENSE and NOTICE.txt |
 | `readers/` | the Swift and Dart readers of `specarch facts`, with the lock files that pin them, embedded into the program |
@@ -431,21 +430,13 @@ no tool checks is a defect in the roadmap, not an accepted state.
 
 ### Install
 
-SpecArch has two builds from the same design.
-
-**The Go build** has every command. With Go 1.27.3 or later:
+With Go 1.27.3 or later:
 
     go install github.com/SpecArch/specarch/cmd/specarch@v1.9.0
 
 or, from a clone of this repository:
 
     go install ./cmd/specarch
-
-**The Swift build** (macOS) has `validate`, `model`, `upgrade`, `try` and `version`, with the same output. With
-Swift 6:
-
-    swift build -c release --package-path swift
-    swift/.build/release/specarch validate spec examples
 
 **Code generators** are separate programs on your `PATH`; `specarch generate <target>` runs the one for that
 target. Install them at the same tag as `specarch`:
@@ -791,7 +782,7 @@ version. A file written against 0.3, 0.2 or 0.1 reads beside it with a
 warning. A 0.1 file's missing tests are warnings, and `specarch upgrade`
 moves it. Release 1.9.0 is the latest. These exist: the schemas, the tree
 layout, the seven stages, SpecArch's own specification, seven examples and
-the validator in Go and in Swift. So do twenty documents, open questions
+the validator. So do twenty documents, open questions
 with the gaps report, `decide`, the comparison and the approval gate on
 generation. So do the extract readers with `merge`, `check`, `diff`,
 `derive` and the sixteen code plug-ins, with the guarded scripts. The rest

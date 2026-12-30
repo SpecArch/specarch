@@ -422,7 +422,7 @@ the design does not fix.
 |---|---|---|
 | a real hand-built screen to reproduce | several, in the owner's iPhone and Mac apps | none hand-built in plain JavaScript yet |
 | what the generated screen depends on | the SDK only | nothing: ES modules, no build step |
-| how it is checked | `swift build` and a preview, on the Mac that builds SpecArch's Swift validator | a browser test runner |
+| how it is checked | `swift build` and a preview, on a Mac | a browser test runner |
 | reach | iPhone, iPad and Mac from one code base | every browser |
 
 SwiftUI first. `docs/generators.md` accepts an emitter only once it
@@ -455,8 +455,7 @@ navigation between pages (ADR-152), then forms and task pages (ADR-153).
 1. Add the keywords of D2 to D7 to the schema, `docs/conventions.md` and the
    rule enum (`state`, `flow`, `accessibility`, `theme`). Do it spec first,
    with an ADR per decision.
-2. The validator rules in Go and Swift, with a conformance case per rule,
-   printing the same output.
+2. The validator rules, with a conformance case per rule.
 3. The derived cases: per state, per problem type of a page, and per flow.
 4. The techspec: the screen-flow diagram with every event, the flows, the
    page structure, the theme and the accessibility table.

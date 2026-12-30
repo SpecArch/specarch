@@ -1,7 +1,7 @@
 // Package enumvalue says whether a value of an enum is of the type of its
 // field. The validator asks it at each value, and the SQL generator before it
 // writes the value as a literal, so the two answers agree (ADR-268). The
-// forms are patterns that the Swift build reads in the same way.
+// forms are patterns, so each answer depends on the text of the value alone.
 package enumvalue
 
 import (

@@ -5,5 +5,5 @@ scenario: red
 covers: [exit 1]
 given: "seven files with a %YAML or %TAG directive and no --- after it: before a mapping, before a list, before a value that YAML refuses, with a comment and an empty line between, and in a file whose lines end with a carriage return only; and a file with %YAML 1.3 and no ---"
 when: "validate is run"
-then: "both builds say for the seven files that the directive is not followed by ---, at the line before the first text after it; they say for version 1.3 that YAML does not read the directive; and validate exits 1"
+then: "it says for the seven files that the directive is not followed by ---, at the line before the first text after it; it says for version 1.3 that YAML does not read the directive; and validate exits 1"
 verifies: [SA-51]

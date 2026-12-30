@@ -575,8 +575,7 @@ own paragraph and its licence in `third_party/fonts/`.
 
 ## Building
 
-Each item changes `spec/` first, with its design tests, both validator
-builds where a rule is added, the goldens it moves and a history entry.
+Each item changes `spec/` first, with its design tests, the validator where a rule is added, the goldens it moves and a history entry.
 
 1. **The style table and the fonts.** Add `internal/diagram/style.go` with
    both skins, the contrast test, Go Medium, `Text` with a role and
@@ -619,7 +618,7 @@ point is open.
    SpecArch. No kind leaves the participants of a sequence plain. Decided
    by the owner: the `%% class` comments.
 3. **The budget finding** (point 6): a document-time warning in the
-   problems file (recommended), or a validator rule in both builds with a
+   problems file (recommended), or a validator rule with a
    case in `spec/tests/`. The rule costs more and runs on every validate.
    The document-time warning runs only where a diagram is drawn. Decided
    by the owner: the document-time warning `diagram_budget`, not a

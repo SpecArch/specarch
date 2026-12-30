@@ -71,8 +71,7 @@ does not change how the specification is read.
 ## The plain data of the modes
 
 The two modes are one table of data, and one piece of code reads it. The
-table is in `spec/design/enums/delivery.yaml`, and the Go and Swift
-builds hold the same table. A test checks that the Go table and the
+table is in `spec/design/enums/delivery.yaml`, and the program holds the same table. A test checks that the program's table and the
 design agree.
 
 | Mode | Its record kinds | Its keys on a change request |

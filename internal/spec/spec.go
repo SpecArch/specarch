@@ -759,7 +759,7 @@ func Find(dir string) (roots, implementations, estates []string, err error) {
 }
 
 // PlainIOError is the reason a file could not be read, in the words the C
-// library uses, so both builds print the same.
+// library uses, the same on every platform.
 func PlainIOError(err error) string { return plainIOError(err) }
 
 func plainIOError(err error) string {

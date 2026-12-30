@@ -2,8 +2,8 @@
 // the JSON Canonicalization Scheme: the members of every object sorted by
 // their names as UTF-16 code units, no whitespace, every string in one
 // spelling and every number as ECMAScript prints a double. Two programs
-// that write one value this way write the same bytes, which is how the Go
-// and the Swift build of specarch are compared.
+// that write one value this way write the same bytes, so a reader can
+// compare two documents byte by byte.
 package canonical
 
 import (

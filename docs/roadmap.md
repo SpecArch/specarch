@@ -47,14 +47,11 @@ the `specarch` command, every stage of it, and `spec/implementation/go/` the
 Go implementation of it. The validator checks the tree, which is the first
 self-hosting check.
 
-The validator has two implementations of the one specification, each with
-its own implementation file. They are Go, for macOS, Linux, Windows and
-Android, and Swift, for macOS. They prove the split: one design, two
-languages, and nothing in the design changed for the second. Both pass the
-same conformance suite, the tests stage `spec/tests/`. It holds only inputs
-and the expected exit status, output and files, with no code from either
-language. The documents and generators are built in Go; the Swift build has
-the `validate`, `model` (0.7.2, ADR-138) and `version` verbs.
+The program has one implementation of the specification, in Go, for macOS,
+Linux, Windows and Android, with its own implementation file (ADR-272). It
+passes the conformance suite, the tests stage `spec/tests/`. The suite holds
+only inputs and the expected exit status, output and files, with no code of
+any language, so another implementation can run it.
 
 A single binary, `specarch validate <files>`, written in Go in this
 repository. It checks design and implementation files and does what
@@ -78,10 +75,10 @@ JSON Schema cannot:
 - the life cycle: every link between stages resolves, no secret carries a
   value, and the traceability gaps are reported.
 
-The Go build reads the JSON Schemas in `schema/` with
+The program reads the JSON Schemas in `schema/` with
 `santhosh-tekuri/jsonschema`, so the schema stays the single definition. The
 conformance suite holds valid and invalid trees for every rule. The CI of
-the repository runs `specarch validate spec examples`, in both builds, on
+the repository runs `specarch validate spec examples` on
 every push to `main` and every pull request. The validator is the first
 thing to be in version control and anyone can run it. The lessons from an
 earlier in-house language made this the first requirement.
@@ -99,7 +96,7 @@ service manager starts and watches, with no permission. It says how it runs
 (`always`, `scheduled`, `onDemand`), the jobs it runs and the settings it
 reads. It says the POSIX signals and exit statuses that it honours, when it
 is restarted and the limit after which it is given up. It says its health
-and its monitors. The rule `process` is in both validators. A process
+and its monitors. The validator has the rule `process`. A process
 implies cases: a signal, a setting missing, an exit status, a restart and
 the crash loop. They use `process:` as the subject of a test. The process is
 in the technical specification and the operations guide.
@@ -527,7 +524,7 @@ It has the deprecation rule with `rowPolicies` and `sourceDelivery` as its
 first two renames. It reads every earlier version (0.3, 0.2 and 0.1) beside
 it with a warning. Every other format is at 1.0.0 with its 0.1 read beside
 it. The conditionals of the schema require the key that they read. It adds
-`specarch upgrade` in both builds. SpecArch's own specification and every
+`specarch upgrade`. SpecArch's own specification and every
 example are on 1.0.0. It takes the place of the breaking meta-model 0.4 that
 `docs/decision-tracking-2026-10-25.md` planned: the reasons of a decision
 stay warnings, never errors in a 1.x.
@@ -593,7 +590,7 @@ a specification can draw the system context, the components of an
 implementation, the deployment topology and the network. `docs/diagrams.md`
 decides the keywords (ADR-133 to ADR-139), built in its six items in order.
 First is `specarch model`, one canonical JSON document that a program reads
-the specification through, the same bytes from both builds. Second is `kind`
+the specification through, the same bytes on every run. Second is `kind`
 and `protocol` on a dependency and `carriedBy` on a channel. The context
 diagram is in chapter 3 of the technical specification, with the rule
 `channel`. Third is `dependsOn` on a layout entry, filled by `extract go`
@@ -616,7 +613,7 @@ in front of the services of an estate verifies the token and reads one
 claim. It forwards every request that no operation answers to the service
 that the value of the claim names. It is `gateways` in the design: the
 token, the claim, the forwards, the calls, the middlewares and the refusals,
-and no permission. Both builds check it as the rule `gateway`. The forwards
+and no permission. The validator checks it as the rule `gateway`. The forwards
 by `aud` fix the audience of the token (`token_audience`). `link_missing`
 warns of a link of a gateway to each forwarded server. In an estate run,
 each forward is checked against the audiences that the module it names
@@ -655,7 +652,7 @@ after a Diffie-Hellman key exchange is an operation with a `handshake`. One
 that uploads or downloads a file as a stream rather than a body is an
 operation with a `stream`. The design declares the handshakes in a section
 of their own and the streams with their direction and limits (ADR-145,
-ADR-146; `validate-handshake`, `validate-stream`, both validators).
+ADR-146; `validate-handshake`, `validate-stream`).
 `extract go` reads both from the endpoint type of a dxlib registration. It
 asks where the type is computed or one that dxlib never finished
 (`extract-go-dxlib-envelope-stream`). The dxlib dialect writes the type of
@@ -674,7 +671,7 @@ parts built after it.
 declares the fixed routes that a server answers beside its operations. These
 are the document of the browser application with its content security policy
 and a nonce per response. They are also a folder of files and a health
-check. Each has its permission and caching. Both validators check them. They
+check. Each has its permission and caching. The validator checks them. They
 are a subject of derived tests, listed in the technical specification, and
 the go-dxlib target writes them as raw handlers. One is left for later:
 `specarch check` comparing the routes with the code. Today `extract go` asks
@@ -714,7 +711,7 @@ Built, 0.7.2 unless named, each with its proof:
   (`TestExtractedRoundTrip`).
 - **An upload's parameters** (ADR-162). `stream.parameters` holds the values
   that travel beside the file, as one JSON object in a header the stack
-  names, X-Var for dxlib. Both validators check it
+  names, X-Var for dxlib. The validator checks it
   (`validate-stream-parameters`). The dxlib dialect writes it as
   `x-dxlib-parameters`, the go-dxlib handler reads it and its client sends
   it. `extract go` writes it from the registration of an upload stream. The
@@ -762,7 +759,7 @@ specification, and an operation stage with monitors. Built in this order:
    test-session and deploy records. Each has an instant and its offset, and
    evidence hashed with SHA-256. It covers a citation that names a
    communication record, and the `at` and `participants` of an interview. It
-   has the rules `evidence`, `record_cited` and `unheard` in both builds.
+   has the rules `evidence`, `record_cited` and `unheard`.
    The cases are `spec/tests/validate-communications-valid`,
    `validate-evidence`, `validate-record-cited` and `validate-unheard`.
    `specarch log` writes one record from options alone and asks for what is
@@ -791,7 +788,7 @@ specification, and an operation stage with monitors. Built in this order:
    message header and the log line of a request.
 9. test runs (ADR-230) have a test-run record per run of the tests. Each
    result maps to its test and so to the elements and requirements that it
-   verifies. The rule `test_unmapped` is in both builds
+   verifies. The rule `test_unmapped` is
    (`spec/tests/validate-test-run-ref`). `specarch log test-run` imports a
    JUnit XML file under `records/` as the evidence of the run. It opens a
    defect for a failure only when you ask

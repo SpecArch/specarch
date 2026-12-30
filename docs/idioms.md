@@ -419,8 +419,8 @@ writes the theme as CSS custom properties directly (ADR-040).
 
 ## Implementation items
 
-In order; each changes the specification of `specarch` first, both validator
-builds where it adds a rule, and the conformance cases.
+In order; each changes the specification of `specarch` first, the validator
+where it adds a rule, and the conformance cases.
 
 Items 1 and 2 are built, and of item 3 the two verbs and the Idioms table.
 Not yet built are each idiom's contract in the techspec's chapter 8, and the

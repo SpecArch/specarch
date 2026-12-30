@@ -37,7 +37,7 @@ writes nothing the code does not say, and the rules stay in Go.
 | D. which callers are people and which are systems | a person and a system drawn apart | no keyword: a role is held by people, a calling system is a client of kind service (ADR-106, ADR-110); the context diagram draws both (ADR-135) |
 | E. what a server is and what runs on it | a box per server with the components in it | `name`, `kind`, `runs` and `dependency` on a server, and a generated deployment diagram (ADR-136) |
 | F. zones, ports and allowed links | a zone per group of servers, a port per edge, a check that every call has a link | `zone` and `listens` on a server, `links` per deployment, the network diagram and the link check (ADR-137); the owner may keep the picture hand-drawn instead |
-| G. one loader for an editor | the merged document with every node's position, the references, the problems | `specarch model`, one JSON document in canonical form, in both builds (ADR-138) |
+| G. one loader for an editor | the merged document with every node's position, the references, the problems | `specarch model`, one JSON document in canonical form (ADR-138) |
 | H. a lane per approver and a clickable SVG | a lane per role, an id per element | `generate bpmn` writes a lane set and gives every shape the BPMN element's id (ADR-139) |
 | I. the handler flowchart's nodes | stable ids and a source range per node | a note for the item that designs the representation, below; no record here |
 
@@ -89,8 +89,8 @@ standards of these pictures, and what each gives:
   link.
 - **RFC 8785**, the JSON Canonicalization Scheme, fixes one byte form for
   a JSON document: keys sorted, no whitespace, numbers and strings in one
-  spelling. It is what lets two builds print one JSON document byte for
-  byte, which is how the conformance suite checks them.
+  spelling. It is what lets two programs compare one JSON document byte for
+  byte, which is how the conformance suite checks it.
 
 Taken: `dependsOn` (CycloneDX), `protocol` (AsyncAPI's server object),
 `zone` (IEC 62443) and the form of a link (NIST SP 800-41). Also taken: the
@@ -545,14 +545,13 @@ server. The diagram still draws every other link.
 An editor that shows a specification as SpecArch reads it needs the merged
 document. It also needs where every node came from, what refers to what, and
 the layout problems. Today it would load the files itself. That means a
-second loader that drifts from the first, in a language the Go build and the
-Swift build share nothing with. The Go build keeps the file of every node
+second loader that drifts from the first, in a language that shares nothing
+with `specarch`. The program keeps the file of every node
 (`internal/spec`) and the line and column of every value
-(`internal/source`). The Swift build keeps the same for the validator. The
+(`internal/source`). The
 validator's rules resolve the references, and nothing keeps them.
 
-`specarch model <folder>...` prints one JSON document on standard output,
-in both builds (requirement SA-74, which the case `model-writes-json`
+`specarch model <folder>...` prints one JSON document on standard output (requirement SA-74, which the case `model-writes-json`
 verifies when the item is built), with:
 
 - `specarchModel`, the version of this document's shape, `1.0.0`, and
@@ -581,8 +580,7 @@ problems file and its SARIF form are the one list of them (ADR-065), and an
 editor already reads it. A reference that does not resolve is one of those
 problems, so it is absent from the list.
 
-The bytes are RFC 8785's canonical form. So the Go and the Swift build print
-the same document for the same folder. The conformance suite compares them
+The bytes are RFC 8785's canonical form. So the same folder gives the same bytes on every run. The conformance suite compares them
 as it compares every other output. The scheme was chosen over an indented
 form because the document is for a program. It was chosen over SpecArch's
 own ordering because a standard's rule needs no explaining. `--pretty` is
@@ -591,8 +589,7 @@ unreadable folder, or one with no specification, is exit status 2 as
 validate's. A specification with layout problems is printed with them,
 status 0, since the document is the editor's way to show them.
 
-The editor's Swift build reads the model through the Swift `specarch`, which
-is why both builds print it. The model carries no rule's result at all. A
+An editor reads the model through `specarch`. The model carries no rule's result at all. A
 held entry is the `questions` rule's finding, and it is in the problems file
 with the rest. Compiler test: a specification that does not validate is
 still printed, with every layout problem in it. Acceptance test: an editor
@@ -667,7 +664,7 @@ A person (C4's person, ArchiMate's business actor) is a role's holder
 
 ## The validator
 
-Both builds, each with a case in `spec/tests/` and its design test:
+Each has a case in `spec/tests/` and its design test:
 
 | Rule | Reports |
 |---|---|
@@ -715,25 +712,23 @@ Both builds, each with a case in `spec/tests/` and its design test:
 
 Each item changes `spec/` first: the design, the implementation file's
 schema where a key is one, and `spec/design/commands/` for a command. It
-changes both validator builds where a rule is added, with its conformance
+changes the validator where a rule is added, with its conformance
 cases and design tests. It adds the origin table rows and the convention's
 diagram rows. It updates the library-lending example and its documents, and
 writes a history entry. The order is the order an editor needs them in. The
 model comes first, since every panel reads it, then the pictures by what
 each gives the reader.
 
-1. **`specarch model`** (ADR-138, SA-74). Add the command in both builds and
-   its design in `spec/design/commands/model.yaml`. Use RFC 8785 in both
-   builds. Take the positions from the readers both already keep. Collect
+1. **`specarch model`** (ADR-138, SA-74). Add the command and
+   its design in `spec/design/commands/model.yaml`. Use RFC 8785. Take the positions from the readers that the program already keeps. Collect
    the references where the validator resolves them. Add the case
-   `model-writes-json` with its design test that verifies SA-74. Compare the
-   two builds on `spec/` and `examples/`. The item is done when these hold.
-   Both builds print the same bytes for every example and an estate. A
+   `model-writes-json` with its design test that verifies SA-74. The item is done when these hold.
+   The command prints the same bytes on every run for every example and an estate. A
    folder with a layout problem is printed with it. A reference's `to` is a
    pointer the problems file would use.
 2. **The context diagram** (ADR-134, ADR-135). Add `kind`, `protocol` and
    `carriedBy` in the design schema, its fragments and the Swift embed. Add
-   the rules `channel` and the extended `dependency` in both builds, and the
+   the rules `channel` and the extended `dependency`, and the
    `context` marker in `document techspec`. Key the library-lending
    example's dependencies and channels. Replace its hand-drawn picture, and
    move the convention's rows. The item is done when these hold. The
@@ -741,14 +736,14 @@ each gives the reader.
    channel with a wrong `carriedBy` entry is an error at the entry. A
    specification without the keys renders byte for byte as before.
 3. **`dependsOn`** (ADR-133). Add the key in the implementation schema and
-   the rule `depends_on` in both builds. Make `extract go --implementation`
+   the rule `depends_on`. Make `extract go --implementation`
    fill it from the imports, with a case. Add the `components` marker in
    chapter 5. Fill SpecArch's own Go implementation file with its own
    reader. The item is done when these hold. The Go implementation file's
    component diagram shows the arrows the imports give. A name not in the
    layout is an error at the entry.
 4. **The deployment diagram** (ADR-136). Add `name`, `kind`, `runs` and
-   `dependency` on a server, and the rule `server` in both builds. Add the
+   `dependency` on a server, and the rule `server`. Add the
    `deployment` marker in chapter 7 and the deployment guide. Name and place
    the three deployments of the library-lending example. The item is done
    when these hold. The example's production shows the API, the database and
@@ -757,8 +752,7 @@ each gives the reader.
 5. **The network diagram and the link check** (ADR-137), unless the owner
    keeps it hand-drawn. Add `zone`, `listens` and `links`. Add `jobs` in the
    `designRef` of the implementation schema and in the resolver of
-   `implements` in both builds. Add the rules `link` and `link_missing` in
-   both builds. Add the `network` marker in chapter 7, the deployment guide
+   `implements`. Add the rules `link` and `link_missing`. Add the `network` marker in chapter 7, the deployment guide
    and the handover document, with the handover's paragraphs derived. Give
    the example's production zones and links. Add a worker package in its
    layout that implements `markOverdue`. Today the layout has `internal/api`

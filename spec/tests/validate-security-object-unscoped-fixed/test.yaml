@@ -4,5 +4,5 @@ level: system
 scenario: golden
 given: "the same operations with permissions loans.read and loans.write, which a role grants"
 when: validate is run
-then: "it warns nothing and exits 0, in the Go build and the Swift build alike"
+then: "it warns nothing and exits 0"
 verifies: [SA-146]

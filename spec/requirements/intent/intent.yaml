@@ -42,7 +42,7 @@ qualityGoals:
   QG-1:
     rank: 1
     quality: functional-suitability
-    statement: A specification the validator passes holds no problem one of its rules could have reported, and both validator builds print the same lines for it.
+    statement: A specification the validator passes holds no problem one of its rules could have reported.
     why: A wrong answer from the validator is the problem itself, a specification that is quietly wrong.
   QG-2:
     rank: 2
@@ -51,4 +51,4 @@ qualityGoals:
   QG-3:
     rank: 3
     quality: maintainability
-    statement: A rule, a document or a generator is added in one place per build and checked by one case of its own.
+    statement: A rule, a document or a generator is added in one place and checked by one case of its own.

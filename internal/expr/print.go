@@ -10,8 +10,8 @@ import (
 
 // Text writes a parsed expression in the subset's own form: the operators
 // with one space either side, a call as name(arguments, ...), parentheses
-// only where CEL's grammar needs them, a double literal with its point. The
-// Swift build writes the same text (ADR-195).
+// only where CEL's grammar needs them, a double literal with its point.
+// (ADR-195).
 func Text(n *Node) string {
 	var b strings.Builder
 	write(&b, n)
@@ -108,14 +108,14 @@ func doubleLiteral(f float64) string {
 	return s
 }
 
-// Quote writes a string literal as both builds do: in double quotes, with
+// Quote writes a string literal in double quotes, with
 // a quote, a backslash, a newline and a tab escaped.
 func Quote(s string) string {
 	r := strings.NewReplacer(`"`, `\"`, `\`, `\\`, "\n", `\n`, "\t", `\t`)
 	return `"` + r.Replace(s) + `"`
 }
 
-// FormatDouble writes a double as both builds do: a whole number below
+// FormatDouble writes a double: a whole number below
 // 1e21 with its digits, any other in the shortest form that reads back,
 // plain between 1e-4 and 1e16 and with an exponent of at least two digits
 // outside.
@@ -191,9 +191,8 @@ func Show(v Value, t Type) string {
 			return Quote(v.Num.FloatString(t.Scale))
 		}
 		// A decimal of no fixed scale, the result of /, with the places
-		// it needs up to 20, rounded half away from zero past them: the
-		// Swift build holds 38 digits and this one more, and both agree
-		// to 20 places.
+		// it needs up to 20, rounded half away from zero past them, so
+		// the text does not depend on how many digits the program holds.
 		return Quote(FormatDecimal(Round(v.Num, 20)))
 	case Double:
 		return FormatDouble(v.Double)

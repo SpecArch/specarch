@@ -394,8 +394,8 @@ func collect(args []string, stderr io.Writer) ([]input, bool) {
 
 // printDiagnostic prints a problem line on standard output and, for a YAML
 // syntax error, the parser's own message on standard error, so that the
-// problem line is the same bytes in both builds and the parser's message
-// is still shown (ADR-177).
+// problem line does not depend on the parser and the parser's message is
+// still shown (ADR-177).
 func printDiagnostic(stdout, stderr io.Writer, d validate.Diagnostic) {
 	fmt.Fprintln(stdout, d.String())
 	if l := d.DetailLine(); l != "" {

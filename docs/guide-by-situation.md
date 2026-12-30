@@ -706,8 +706,7 @@ skill in the repository is stale.
 by hand: `--check` says whether it matches the output but for the header. A
 report is a difference that is not a failure (the database rewrote a check's
 text; an index is physical design); a difference is. Run the checks before
-each commit and in CI. Run the Swift validator beside the Go one when both
-are built, since they print the same output.
+each commit and in CI.
 
 **Deeper.** `docs/sync-gates.md`, `scripts/landing-check.sh` (every check
 this repository runs), `specarch help check`.

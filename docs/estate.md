@@ -606,8 +606,7 @@ allowlist fail, as `docs/sync-gates.md` asks.
 ## Building
 
 Each item changes `spec/` first, adds its conformance cases and writes its
-decision record, numbered when it lands. It appends to `history/`. An item
-that touches the validator is made in both builds with the same output.
+decision record, numbered when it lands. It appends to `history/`. An item that touches the validator adds a case for each rule.
 Items 1 to 6 answer the must-have points and go first. Every keyword among
 them is an addition that breaks no 0.2 file, so none waits for meta-model
 0.3 step 1. Only item 7's meta-model half touches 0.3.
@@ -622,13 +621,13 @@ them is an addition that breaks no 0.2 file, so none waits for meta-model
    stale gitlink is refused naming both commits, and a dump without the key
    reads as today.
 2. Built (ADR-099). `info.roleNames: upper_snake`. Add the key in the design
-   schema and the `wire_name` rule for roles in both builds. Make the two
+   schema and the `wire_name` rule for roles. Make the two
    readers map and write it, and the generators and the techspec write the
    wire form. The item is done when these hold. The permission-table case
-   with upper-snake roles gives every role. Both builds refuse two roles
+   with upper-snake roles gives every role. The validator refuses two roles
    mapping to one wire name, and the techspec shows the wire form.
 3. Built (ADR-100). `implies` and pattern rules. Add `implies` in the design
-   schema with the `implies` rule (cycle, undeclared) in both builds. Expand
+   schema with the `implies` rule (cycle, undeclared). Expand
    it in the grants check, separation of duties and the techspec matrix. Add
    `rules` in the permission table with `--routes` on the reader. Add the
    naming rule and the implications from pattern inclusion by matcher. Add
@@ -645,12 +644,11 @@ them is an addition that breaks no 0.2 file, so none waits for meta-model
    byte-identical with today's.
 5. Built (ADR-112). References between specifications. Add `specification`
    and `version` on a dependency and `<name>#/<pointer>` wherever a `$ref`,
-   a `target`, a `source` or `calls` may stand. Add the `reference` rule in
-   both builds, the unresolved count in the summary and the list in `gaps`.
+   a `target`, a `source` or `calls` may stand. Add the `reference` rule, the unresolved count in the summary and the list in `gaps`.
    Add the generators' handling and the techspec's naming. The item is done
    when these hold. A module alone validates with its references counted,
    and two modules given together resolve them. A wrong pointer is an error
-   at the entry in both builds. `generate sql` writes the column with no
+   at the entry. `generate sql` writes the column with no
    foreign key.
   
 6. Built (ADR-113). The umbrella. Add the `specarch-estate` root with
@@ -682,16 +680,16 @@ them is an addition that breaks no 0.2 file, so none waits for meta-model
    both citations.
 10. Built (ADR-119). `audience`, `ownedBy` on a requirement, `fulfilledBy`.
     Add the keys in the schemas and the `audience` dependency rule and the
-    owned requirement's exemptions in both builds. Add `document --audience`
+    owned requirement's exemptions. Add `document --audience`
     and the traceability heading. The item is done when these hold. An
-    external document leaves the internal elements out and counts them. Both
-    builds refuse an everyone element that depends on an internal one. An
+    external document leaves the internal elements out and counts them. The validator
+    refuses an everyone element that depends on an internal one. An
     owned requirement draws no satisfied or verified warning.
 11. Built (ADR-120). Questions in the outputs. Group the material questions.
     Add `opens` on a decision with its rule, the chain in `gaps` and the
     per-stage count. The clause check shipped in 0.6.2 as `source_clause`.
     Done when the lending desk's `gaps` and `questions` show the groups and
-    a misspelt clause warns in both builds.
+    a misspelt clause warns.
 12. Built (ADR-121). The list twin, `generatedDefault`, indexes in the
     mapping. Add the router reader's naming and `bindings.http.listRoutes`
     in the OpenAPI generator. Add `generatedDefault` in the schema, the

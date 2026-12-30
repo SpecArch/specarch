@@ -4,5 +4,5 @@ level: system
 scenario: golden
 given: a problem type with a remedy and a monitor with a response of one step
 when: validate is run
-then: it reads both with no error or warning and exits 0, the same in both builds
+then: it reads both with no error or warning and exits 0
 verifies: [SA-90]

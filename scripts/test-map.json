@@ -10,13 +10,7 @@
     "paths": [
       "spec/tests/**"
     ],
-    "command": "cases=$(printf '%s\\n' {paths} | cut -d/ -f3 | sort -u | paste -sd'|' -) && go test ./cmd/specarch -run \"^(TestConformance|TestCommandTestsHaveCases)\\$/^($cases)\\$\" && swift test --package-path swift --filter 'conformanceSuite|everyDesignTestHasACase' && go run ./cmd/specarch validate spec examples"
-  },
-  {
-    "paths": [
-      "swift/**"
-    ],
-    "command": "sh scripts/landing-check.sh swift"
+    "command": "cases=$(printf '%s\\n' {paths} | cut -d/ -f3 | sort -u | paste -sd'|' -) && go test ./cmd/specarch -run \"^(TestConformance|TestCommandTestsHaveCases)\\$/^($cases)\\$\" && go run ./cmd/specarch validate spec examples"
   },
   {
     "paths": [

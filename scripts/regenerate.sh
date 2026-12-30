@@ -20,7 +20,7 @@
 # runs inside a heavy-lock job, and where there is no heavy-lock.
 set -u
 
-if [ ! -f go.mod ] || [ ! -d swift ]; then
+if [ ! -f go.mod ] || [ ! -d spec ]; then
 	echo "regenerate: run it from the repository root, not $(pwd)" >&2
 	exit 2
 fi

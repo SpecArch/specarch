@@ -174,7 +174,7 @@ func nextDocument(lines []string, end int) (line int, content bool) {
 }
 
 // secondDocument is the line of the second document of a text that parses,
-// read from the text, since the two builds' parsers name different lines of
+// read from the text, since YAML parsers name different lines of
 // it; 0 when the text has none.
 func secondDocument(text string) int {
 	lines := splitLines(text)

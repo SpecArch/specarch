@@ -39,7 +39,8 @@ var (
 
 // srgbLinear is WCAG 2.2's linear value of each 8-bit sRGB channel: c/12.92
 // up to 0.04045, ((c+0.055)/1.055)^2.4 above, with c the channel over 255.
-// It is a table so that both builds compute contrast from the same numbers.
+// It is a table so that contrast is computed from the same numbers on every
+// platform.
 var srgbLinear = [256]float64{
 	0.0, 0.0003035269835488375, 0.000607053967097675, 0.0009105809506465125,
 	0.00121410793419535, 0.0015176349177441874, 0.001821161901293025, 0.0021246888848418626,
@@ -135,7 +136,7 @@ func tokens(group *yaml.Node, prefix, typ string, out *[]token) {
 
 // number reads a YAML number written in decimals, or reports false for
 // anything else: a hexadecimal, octal or binary integer and a digit
-// separator are refused, so both builds read the same numbers.
+// separator are refused, so a number has one reading.
 func number(n *yaml.Node) (float64, bool) {
 	if n == nil || n.Kind != yaml.ScalarNode || (n.Tag != "!!int" && n.Tag != "!!float") || !decimalPattern.MatchString(n.Value) {
 		return 0, false

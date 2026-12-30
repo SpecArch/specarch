@@ -11,7 +11,7 @@ requirements:
       - A deliveryMode with a wrong type, such as a list, gets the delivery_mode_missing warning at the value, never an error.
       - In a waterfall specification, a cycle record gets a mode_bleed warning at its kind.
       - In a scrum specification, a gate-signoff record gets a mode_bleed warning, and so do waitsFor and lockedFiles on a change record.
-      - The warnings do not change the exit status, and both validator builds print the same lines.
+      - The warnings do not change the exit status.
     verification: test
     needs: [NEED-1]
     why: A product and a client project need different process records. The tool does not guess the mode, and it shows a record that does not fit the mode (ADR-259).
@@ -29,7 +29,7 @@ requirements:
       - A cycle record that breaks its shape gets a cycle_check warning at the place, never an error. This holds for a wrong type, a date that is not a date and a key that a cycle cannot have.
       - It also holds for a missing specarchRecord line, a file name that is not the ID and an entry that is not well-formed YAML.
       - A boundary, dataImpacts or invariants of a work package with a wrong shape gets a cycle_check warning at the key, never an error.
-      - Every warning keeps the record readable, and both validator builds print the same lines.
+      - Every warning keeps the record readable.
     verification: test
     needs: [NEED-1]
     why: A short queue with stated limits and a close check keeps a product cycle small and its result tested. The codified rules keep the lessons of each cycle (ADR-259).
@@ -54,7 +54,7 @@ requirements:
       - In a waterfall specification, a wrong effort or decision of a change record gets a change_request_check warning at the place, never an error.
       - In a waterfall specification, an approved change record with no decision gets that warning too. A scrum specification keeps both as errors.
       - A change record whose decision date is not a date does not remove a scope_lock warning, and the warning says so.
-      - Every warning keeps the record readable, and both validator builds print the same lines.
+      - Every warning keeps the record readable.
     verification: test
     needs: [NEED-1]
     why: A client signs off the scope at each gate. A digest shows a later change to a locked file at once, and the change request makes the change visible to the client (ADR-260).

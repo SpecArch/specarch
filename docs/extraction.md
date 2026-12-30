@@ -55,7 +55,7 @@ build reads the sources `outline`, `database`, `router`, `documents`,
 `tables`, `openapi`, `permissions` and `pages`. It also reads `workflows`,
 `gateway`, `systemd`, `go`, `swift`, `javascript`, `dart` and `tests`.
 `specarch merge` joins their trees. It answers a source not built yet with
-status 2. The Swift build has no extract or merge verb.
+status 2.
 
 ## Building extract
 
@@ -144,8 +144,7 @@ at `should`.
 
 Steps, in order:
 
-1. Built. The usage text marks `extract` as designed, not built, in both
-   builds. Both builds refuse it with the same message.
+1. Built. The usage text marks `extract` as designed, not built. The command refuses it.
 2. Built. The shared core, the outline reader and the database reader, under
    the requirement SA-44, with `extract.yaml` holding the rules above.
    `extract outline` writes a source with its files as clauses and no
@@ -225,7 +224,7 @@ Steps, in order:
    `generate openapi` leave Book out. The loans table keeps its foreign key
    to books. `validate` and `gaps` read Book as before. CI runs both
    generators twice and compares. A mark naming no stakeholder is the error
-   `stakeholder` in both builds.
+   `stakeholder`.
 6. Built. The documents reader is `extract documents`, for Markdown
    (ADR-048). It follows date arithmetic in the expression subset (ADR-047):
    a date plus or minus `duration("P14D")`. So the catalogue's check on the
@@ -473,7 +472,7 @@ changes `extract.yaml` first.
     wholly in the dialect is a printed code source (step 13).
 13. Built. The shared core of a parsed reader and Go on dxlib's endpoints.
     `reading: printed` and `reading: parsed` on a code source are in the 0.1
-    design schema, which both validator builds share. Router, database and
+    design schema. Router, database and
     permissions write `printed`. An OpenAPI document wholly in dxlib's
     dialect is a printed code source. `specarch merge` writes the rows of
     `docs/reading-code.md` for operations. The parsed tree asks whether the
@@ -634,7 +633,7 @@ changes `extract.yaml` first.
     reader reads a component as Vue 3's `@vue/compiler-sfc` parses it. A
     `.vue` file's scripts keep their lines and its template's elements are
     facts. The implementation file names a UI library's components under
-    `bindings.ui.components`, checked by both validators.
+    `bindings.ui.components`, checked by the validator.
     `extract javascript` reads vue-router's routes as pages with their
     headings, `v-model` fields, mapped PrimeVue fields and columns. It takes
     the permission that the guards' check names. `extract pages --facts`

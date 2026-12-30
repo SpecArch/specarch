@@ -4,5 +4,5 @@ level: system
 scenario: golden
 given: "a set satisfying each requirement and naming every permission that satisfies it, the roles split so no role breaks a set"
 when: validate is run
-then: "it warns nothing and exits 0, in the Go build and the Swift build alike"
+then: "it warns nothing and exits 0"
 verifies: [SA-146]

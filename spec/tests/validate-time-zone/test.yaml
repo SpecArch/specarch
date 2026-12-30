@@ -4,5 +4,5 @@ level: system
 scenario: golden
 given: a specification that declares timeZone Asia/Jakarta and an algorithm whose formula takes date() of an instant, with worked examples over one instant written with the zone's offset and in Z and over the last second of the day before
 when: validate is run
-then: it reports nothing and exits 0, since both builds read the date in the zone, so the two writings of one instant give one date
+then: it reports nothing and exits 0, since it reads the date in the zone, so the two writings of one instant give one date
 verifies: [SA-99]

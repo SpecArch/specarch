@@ -65,8 +65,8 @@ test name: kebab-case with a letter first. A capital starts a word
 after a small letter or a digit. In a run of capitals, only the last
 one starts a word, when a small letter follows it. So operation
 `uploadJSON` gives `upload-json`, and `listJSONUploads` gives
-`list-json-uploads`. Validate's suggested test names do the same in
-both builds. Then come small letters and digits, and every run of
+`list-json-uploads`. Validate's suggested test names do the same.
+Then come small letters and digits, and every run of
 other characters becomes one hyphen. So requirement `AB-1.2` gives
 `ab-1-2-acceptance-1`. A name that starts with no letter takes its
 subject key in front. The draft keeps the subject's own name in its

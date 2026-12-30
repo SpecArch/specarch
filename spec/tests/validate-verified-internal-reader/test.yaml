@@ -4,5 +4,5 @@ level: system
 scenario: golden
 given: "a specification with an internal stakeholder. The internal stakeholder is the only reader of a need and of a constraint, and one of two readers of three requirements. The constraint changed after its tick. One requirement changed after the tick of the internal stakeholder only, and one after both ticks"
 when: "validate is run"
-then: "it warns verified_changed at each tick of a changed element. It names the reader and the role, the internal stakeholder too, since its lines are for the people who correct the specification. It exits 0, in the Go build and the Swift build alike"
+then: "it warns verified_changed at each tick of a changed element. It names the reader and the role, the internal stakeholder too, since its lines are for the people who correct the specification. It exits 0"
 verifies: [SA-157]

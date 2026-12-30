@@ -4,5 +4,5 @@ level: system
 scenario: golden
 given: "a scrum product that carries a gate sign-off and a change request with waitsFor and lockedFiles, as a client's gate ceremony would"
 when: validate is run
-then: "it warns mode_bleed at the sign-off's kind and at waitsFor and lockedFiles of the change request, and exits 0, in the Go build and the Swift build alike"
+then: "it warns mode_bleed at the sign-off's kind and at waitsFor and lockedFiles of the change request, and exits 0"
 verifies: [SA-154]

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../schema/specarch-fragment-requirements-1.0.schema.json
 requirements:
   SA-146:
-    statement: specarch validate shall warn, in both builds, about seven design weaknesses that a specification shows before code exists. It shall warn at the element to change and in the problems file. The seven are object_unscoped, internal_key_exposed, refusal_reveals_record, query_from_caller, duties_unseparated, secret_unprotected and audit_not_append_only. A specification shall be able to say what these rules read. It can name the security controls that a requirement asks for (separationOfDuties, auditTrail). It can say that an entity's records are appendOnly, and that a field is hashed at rest. It can say how long a secret setting's value is used (rotation).
+    statement: specarch validate shall warn about seven design weaknesses that a specification shows before code exists. It shall warn at the element to change and in the problems file. The seven are object_unscoped, internal_key_exposed, refusal_reveals_record, query_from_caller, duties_unseparated, secret_unprotected and audit_not_append_only. A specification shall be able to say what these rules read. It can name the security controls that a requirement asks for (separationOfDuties, auditTrail). It can say that an entity's records are appendOnly, and that a field is hashed at rest. It can say how long a secret setting's value is used (rotation).
     kind: functional
     priority: must
     status: accepted
@@ -14,7 +14,6 @@ requirements:
       - An entity's password field with no atRest, and a secret setting with no rotation, are warned secret_unprotected; atRest hashed and rotation P90D quiet them.
       - Four things are warned audit_not_append_only. The first is a requirement whose controls list auditTrail with no entity that satisfies it. The second is an entity that satisfies it without appendOnly. The third is an appendOnly entity that an operation deletes. The fourth is an appendOnly entity with transitions, or one that a command's guard names. An appendOnly entity that nothing changes quiets them.
       - A hashed field in a primary key, a unique constraint, or a list's searchable, filterable or sortable is reported as at_rest or list_of.
-      - Both validator builds print the same lines for each case.
     verification: test
     needs: [NEED-1, NEED-6]
     why: A weakness written into the design is built into every stack that the design is generated for. It costs least to change while it is still a line of the specification. A warning at that line names what to change. So the security decision is visible to the person who writes it and to the reviewer (ADR-247).

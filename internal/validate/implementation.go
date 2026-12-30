@@ -142,7 +142,7 @@ func (c *checker) checkImplementation(s *spec.Spec, load Loader) {
 // (ADR-144): the source it holds for each function must still be what the
 // cited file holds at the function's lines, the file found through the
 // folder the code source names under url, from the specification's root.
-// The working tree is read, not the commit, since neither build runs git;
+// The working tree is read, not the commit, since validate does not run git;
 // the commit the record names tells the reader what it was taken from.
 func (c *checker) checkHandler(d *design, s *spec.Spec, key string, m *yaml.Node) {
 	rec := source.Child(m, "handler")

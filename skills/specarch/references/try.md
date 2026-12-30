@@ -110,7 +110,7 @@ the examples evaluated are not printed.
 
 ## Standard output
 
-The errors of an invalid specification, then the summary line and, for each evaluation, its line, its inputs, its steps and its result; with --json the Go build adds the evaluations as data under try, or an operation's under tryOperation.
+The errors of an invalid specification, then the summary line and, for each evaluation, its line, its inputs, its steps and its result; with --json it adds the evaluations as data under try, or an operation's under tryOperation.
 
 ## Standard error
 

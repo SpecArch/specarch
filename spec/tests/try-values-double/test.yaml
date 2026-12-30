@@ -4,5 +4,5 @@ level: system
 scenario: golden
 given: an algorithm computing with an int converted to a double, a double input and a double literal
 when: try is run for the algorithm
-then: it prints each double in its shortest form and the literal with its point, the same in both builds, and exits 0
+then: it prints each double in its shortest form and the literal with its point, and exits 0
 verifies: [SA-100]

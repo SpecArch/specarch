@@ -743,7 +743,7 @@ that is what they are for.
   `monitors`. 12207 places operation after transition and validation. A
   monitor is a promise about the live system, like a requirement, so it
   belongs in the specification. This touches the stage list and the section
-  map in both validator builds, the design schema, `docs/stages.md` and
+  map in the validator, the design schema, `docs/stages.md` and
   `docs/conventions.md`.
 - Two new source kinds, `change-set` and `defect-set`, beside
   `requirement-set`, so an external tracker is declared the one way it is
@@ -756,24 +756,22 @@ that is what they are for.
 
 ## Implementation items
 
-In order; each changes the specification of `specarch` first, both
-validator builds where it adds a rule, and the conformance cases.
+In order; each changes the specification of `specarch` first, the
+validator where it adds a rule, and the conformance cases.
 
 1. The operation stage adds `operation` and `monitors` in the schema and
    both loaders, and the traceability warning that counts monitors. It adds
    the per-monitor entry of the implementation file, `docs/stages.md` and
    `docs/conventions.md`. It adds monitors in the specification of SpecArch
    itself and of library-lending.
-2. Records adds the record schema, reading `records/` beside a specification
-   in both builds, and these rules. They are `record_name`, `record_ref`,
+2. Records adds the record schema, reading `records/` beside a specification, and these rules. They are `record_name`, `record_ref`,
    `change_applied`, `change_decision`, `defect_test`, `defect_duplicate`,
    `incident_link` and `commissioning_record`. It adds the source kinds
    `change-set` and `defect-set`, and example records in library-lending.
 3. Releases: the rules `release_contents`, `release_bump` and
-   `release_version` in both builds, and release records for SpecArch's
+   `release_version`, and release records for SpecArch's
    own versions.
 4. `specarch diff <old> <new>`: the change list, the classification by the
-   version rule, and the two checks against the release records. Go only,
-   like the other verbs.
+   version rule, and the two checks against the release records.
 5. The documentor targets `changes` and `releases`, after the first set
    of documents.

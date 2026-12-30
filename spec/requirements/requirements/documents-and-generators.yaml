@@ -78,9 +78,9 @@ requirements:
     acceptance:
       - An entity whose mapping names a stakeholder under ownedBy gets no table from generate sql and no schema from generate openapi. A foreign key or a reference to it is still written.
       - An operation whose mapping names a stakeholder under ownedBy gets no operation from generate openapi.
-      - A page, a menu or a menu entry whose mapping names a stakeholder under ownedBy gets no page and no menu entry from generate ui. A mapping may name a menu or an entry of one, '#/menus/<menu>/items/<entry>', as it names any other element. A mapping that points at nothing is refused, the same in both builds.
+      - A page, a menu or a menu entry whose mapping names a stakeholder under ownedBy gets no page and no menu entry from generate ui. A mapping may name a menu or an entry of one, '#/menus/<menu>/items/<entry>', as it names any other element. A mapping that points at nothing is refused.
       - validate and gaps read the marked element as before, and a question that blocks it still holds generation up.
-      - ownedBy naming no stakeholder of the specification is reported, the same in both builds.
+      - ownedBy naming no stakeholder of the specification is reported.
     verification: test
     needs: [NEED-2, NEED-8]
     why: A system read from its sources often holds parts that another team builds and changes. Examples are a shared table or a service behind the same gateway. The specification must describe them, since the project's code depends on them and its sources cite them. But a project that generated them would overwrite the other team's work or fight it on every change.
@@ -176,9 +176,9 @@ requirements:
       - specarch document operations writes operations.md. It holds the environments and their hosts, and a checklist row for each monitor, job and dependency. It holds each monitor's response, each job's trigger, role and retries, and each channel's carrier, publishers and consumers. It holds each dependency's callers, the endpoints with their permissions, the settings, and the backup, restore and rollback steps.
       - Under the jobs, the operations guide writes an entry for each job that keeps an item apart. The entry says where a kept item is and the role that handles it. It gives the steps to look at the item, try it again or discard it. When the job has no deadLetter, the entry is one sentence that names deadLetter.
       - A specification with no pages, flows, commands, monitors or jobs still gets both documents. Each empty section is one sentence that names the key that fills it. Its errors are marked as in every document.
-      - These are read as before, with no error or warning, the same in both builds. A problem type without remedy. A command without remedies or a program name. A monitor without response.
-      - A job's deadLetter is refused as job, the same in both builds, when its role is not a role. It is refused in the same way on a job whose retries do not keep an item apart.
-      - A command's remedy keyed by status 0, or by a status its exitCodes does not list, is refused as exit_code, the same in both builds.
+      - These are read as before, with no error or warning. A problem type without remedy. A command without remedies or a program name. A monitor without response.
+      - A job's deadLetter is refused as job, when its role is not a role. It is refused in the same way on a job whose retries do not keep an item apart.
+      - A command's remedy keyed by status 0, or by a status its exitCodes does not list, is refused as exit_code.
     verification: test
     needs: [NEED-3, NEED-5]
     why: The people who use a system and the people who run it read a manual and an operations guide, not a technical specification. Both drift from the pages and the procedures when people write them by hand. Written from the specification, they show early what a page asks of a person. That is where a change request starts.

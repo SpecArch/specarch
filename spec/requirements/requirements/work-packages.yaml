@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../schema/specarch-fragment-requirements-1.0.schema.json
 requirements:
   SA-140:
-    statement: "A specification shall keep each work package of the delivery beside it, as a record in records/work-packages/. A record holds its ID, its release, a title and the requirements it holds by ID (its only content). It also holds the packages it comes after and the person or team it is assigned to. It also holds its status (proposed, planned, ready, in-progress, done, withdrawn), its effort in the change record's shape, and why. specarch validate shall report record_ref at the entry, in both builds, in four cases. The first case is a requirement that is not one of the specification. The second is a requirement that the record names with a pointer. The third is a release with no record, and the fourth is a package with no record. validate shall report a chain of after links that comes back to its package as work_package_cycle. This is an error at each link on the cycle, and it names the chain."
+    statement: "A specification shall keep each work package of the delivery beside it, as a record in records/work-packages/. A record holds its ID, its release, a title and the requirements it holds by ID (its only content). It also holds the packages it comes after and the person or team it is assigned to. It also holds its status (proposed, planned, ready, in-progress, done, withdrawn), its effort in the change record's shape, and why. specarch validate shall report record_ref at the entry in four cases. The first case is a requirement that is not one of the specification. The second is a requirement that the record names with a pointer. The third is a release with no record, and the fourth is a package with no record. validate shall report a chain of after links that comes back to its package as work_package_cycle. This is an error at each link on the cycle, and it names the chain."
     kind: functional
     priority: must
     status: proposed
@@ -9,7 +9,6 @@ requirements:
       - A work-package record whose requirements, release and after resolve validates with no error, and a specification with no work-package record reads as before.
       - Two packages that come after each other are each reported work_package_cycle at their after link. A package after itself is reported at its own after link, and validate exits 1.
       - "Four things are record_ref at the entry. The first two are a requirement that is not one of the specification, and a requirement named with a pointer. The other two are a release with no record, and a package with no record."
-      - Both validator builds print the same lines for the same records.
     verification: test
     needs: [NEED-5, NEED-10]
     why: "A work package describes the delivery, not the system, so it is a record beside the release records. It names requirements only. This keeps one way to say which design elements and tests it covers: the satisfy and verify links (ADR-242, ADR-245)."
@@ -18,14 +17,13 @@ requirements:
         clause: "6.3.1"
         says: "The project planning process defines the work of the project and divides it into packages of activities and tasks that can be estimated, scheduled and assigned."
   SA-141:
-    statement: "specarch validate shall warn at the work-package record and in the problems file, in both builds, and never at a withdrawn package. It shall warn work_package_order at a requirement whose satisfying element names an element that only packages outside the package's after chain build. It shall warn work_package_overlap at a requirement that two packages hold. It shall warn work_package_release at a requirement whose release is not the package's. It shall warn work_package_unconfigured at a requirement that adds a setting with no default, when no deployment of an implementation file gives it a value. This warning applies once any deployment gives a value. It shall warn work_package_not_ready at a package marked ready in three cases. In the first, its requirement is not accepted or has no acceptance criteria. In the second, an open question blocks its satisfying element. In the third, the package warns work_package_order. It shall warn work_package_unverified at a package marked done with a golden or red test of its requirements. That test has no passed result in the test-run records."
+    statement: "specarch validate shall warn at the work-package record and in the problems file and never at a withdrawn package. It shall warn work_package_order at a requirement whose satisfying element names an element that only packages outside the package's after chain build. It shall warn work_package_overlap at a requirement that two packages hold. It shall warn work_package_release at a requirement whose release is not the package's. It shall warn work_package_unconfigured at a requirement that adds a setting with no default, when no deployment of an implementation file gives it a value. This warning applies once any deployment gives a value. It shall warn work_package_not_ready at a package marked ready in three cases. In the first, its requirement is not accepted or has no acceptance criteria. In the second, an open question blocks its satisfying element. In the third, the package warns work_package_order. It shall warn work_package_unverified at a package marked done with a golden or red test of its requirements. That test has no passed result in the test-run records."
     kind: functional
     priority: must
     status: proposed
     acceptance:
       - validate on records with each of the six gaps warns that rule at that entry, naming what to do, and exits 0.
       - A done package whose tests all passed, a setting with a default or a secret, and a withdrawn package are not warned.
-      - Both validator builds print the same lines for the same records.
     verification: test
     needs: [NEED-5, NEED-10]
     why: Ready is QA's entry criterion and done its exit criterion, so both are checked, not just written. The order, overlap, release and configuration checks show a plan that cannot be followed, before anyone starts on it. Each is a warning, because a plan is never refused (ADR-242, ADR-245).

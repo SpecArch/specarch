@@ -92,7 +92,7 @@ requirements:
     priority: must
     status: accepted
     acceptance:
-      - A mapping stated without a citation is reported as origin_citation, and one inferred without a reason as origin_reason, in both builds.
+      - A mapping stated without a citation is reported as origin_citation, and one inferred without a reason as origin_reason.
       - Take a specification whose manual and code list their clauses. gaps prints, for each source, the elements under each clause and the count of clauses that produced nothing. It also prints every citation that names a clause outside the outline.
     verification: test
     needs: [NEED-8]
@@ -343,7 +343,6 @@ requirements:
       - gaps --next prints a line Why it is asked, and a Consequences line under every option. The line holds the written text, or what to explain. With --json the question holds consequences beside options.
       - specarch merge writes consequences for every question it asks with options.
       - The Ask the owner list of the agent guide, AGENTS.md and the skill gives the rule with a bad and a good example. specarch help asking gives the same.
-      - Both validator builds print the same lines.
     verification: test
     needs: [NEED-8]
     why: A person asked to approve an option by its ID alone cannot decide from the question. What each option leads to is written once, beside the question. So people review it with the specification, and everyone who asks tells it the same way (ADR-255).
@@ -359,7 +358,6 @@ requirements:
       - gaps and the questions document count the elements verified, changed and not verified. They list the elements by state, with the role, the name and the time of each tick.
       - A document for everyone gives no name and no role of a reader whose role is an internal stakeholder or is no stakeholder. This is true in the list of the elements by state and in each problem at a tick.
       - upgrade renames x-verified to verified at each element and keeps its fields. An x-verified that is not a tick is a step left to the author.
-      - Both validator builds print the same lines.
     verification: test
     needs: [NEED-8]
     why: An analyst reads a specification one element at a time. The specification must show how far the reading is, who did it, and what changed after it (ADR-262).
@@ -377,7 +375,6 @@ requirements:
       - With info.refusesOpenHighRisks, approve refuses an open risk of high impact and names it. Without it, approve goes on.
       - A document for everyone leaves out each internal risk. Its chapter Risks and its risks.md name no internal element, no internal stakeholder who accepts a risk and no reader whose role is internal.
       - upgrade changes x-risks to risks and leaves every other line the same. A block that it cannot change whole is a step left to the author.
-      - Both validator builds print the same lines.
     verification: test
     needs: [NEED-8]
     why: A risk in the consequences of a decision is not read again. A list of its own reminds the project, at each release, to do what it planned (ADR-263).

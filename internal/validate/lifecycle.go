@@ -106,7 +106,7 @@ func (d *design) stakeholdersUnconfirmed() bool {
 }
 
 // stakeholdersUnconfirmedRemedy is the remedy both messages of
-// stakeholders_unconfirmed end with, the same in both validators.
+// stakeholders_unconfirmed end with.
 const stakeholdersUnconfirmedRemedy = "add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve"
 
 // stakeholdersUnconfirmed is the message of stakeholders_unconfirmed at a

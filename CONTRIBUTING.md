@@ -41,13 +41,10 @@ pass; CI runs it too, so the two cannot differ:
 
     sh scripts/landing-check.sh
 
-It builds, vets and tests the Go build. It checks the fragment schemas and
+It builds, vets and tests the program. It checks the fragment schemas and
 validates `spec/` and `examples/`. It checks that every generated document
 and the library lending example's generated code and data are current. It
-builds and tests the Swift build, and compares the two builds' validate and
-model output. It stops at the first failure and names the step.
-`sh scripts/landing-check.sh go` runs the Go part alone and `swift` the
-Swift part. CI also runs `govulncheck ./...`, the extraction examples and
+stops at the first failure and names the step. CI also runs `govulncheck ./...`, the extraction examples and
 the web screens' build.
 
     sh scripts/regenerate.sh
@@ -56,8 +53,8 @@ writes every file the script checks as generated. To settle a conflict in
 one, take either side, run it on the merged tree, then run the checks.
 
 Where `heavy-lock` is on the PATH, both scripts run their work as heavy-lock
-jobs. The jobs go to a healthy Linux runner when one is set up. The go part,
-the swift part and the regenerate are each one job, sent as the committed
+jobs. The jobs go to a healthy Linux runner when one is set up. The landing
+check and the regenerate are each one job, sent as the committed
 files with the staged changes. Run them bare, not under heavy-lock, and
 stage what they should see. regenerate's runner packs the files it wrote and
 removed into `.bin/regenerated`. That file comes back, and the script writes
@@ -68,8 +65,7 @@ printed, in these cases:
 - files have changes not staged or are untracked
 - the script runs inside a heavy-lock job
 
-Both builds of the validator build and pass their tests on Linux and macOS.
-CI runs the swift part on macOS.
+The program builds and passes its tests on Linux and macOS.
 
 While a change is in progress, `scripts/test-map.json` names the narrowest
 check that covers each path. It is a list of rules, each a set of globs and
@@ -80,12 +76,10 @@ as `./<folder>`. The rules are these:
 - A Go file runs its own package and the `cmd/specarch` tests, since the
   conformance suite there exercises most packages.
 - Go code under `examples/` is input to extraction, not a package of this
-  module. So it runs the landing check's go part, as the rest of the
+  module. So it runs the landing check, as the rest of the
   examples do.
-- A conformance case runs only that case in the Go build, with the Swift
-  conformance suite and `validate spec examples`.
-- A schema or idiom runs both parts of the landing check, since both builds
-  embed them.
+- A conformance case runs only that case, with `validate spec examples`.
+- A schema or idiom runs the landing check, since the program embeds them.
 - A path that no rule takes (prose, history, CI, SBOM records) runs nothing.
 
 The landing check stays the test before a change lands.
@@ -96,7 +90,7 @@ own specification, `spec/tests/`. Every test folder holds these files:
 - `test.yaml`, the design test.
 - `case.yaml`, with the arguments, the exit status and the exact output
   expected. A case that records standard error holds it under
-  `standardError`, and the Go build compares it. It gives what the run reads
+  `standardError`, and the harness compares it. It gives what the run reads
   on standard input under `standardInput`, for `specarch mcp`. A case
   without it gives none.
 - The input files of the case.
@@ -105,9 +99,7 @@ own specification, `spec/tests/`. Every test folder holds these files:
 
 A case that needs a generator plug-in carries it as an executable under
 `plugins/`, which the harness puts on PATH for that run. With no such
-folder, PATH holds nothing. The Go and Swift builds of `specarch` both pass
-the validate and version cases. Make a change to the validator in both
-builds, and their output stays identical.
+folder, PATH holds nothing.
 
 Add a new case together with its design test. Put the input files in a new
 test folder with its `test.yaml`, and run the program in a copy of it.
@@ -134,8 +126,8 @@ things:
 
 - sets the planned release record to released and names the change records
   it includes
-- sets `info.version`, both implementation files' `implements.version`,
-  `Version` in `embed.go` and `programVersion` in the Swift build
+- sets `info.version`, the implementation file's `implements.version` and
+  `Version` in `embed.go`
 - moves the editor hints whose schema changed since the last tag, and the
   install lines, to the new tag
 - passes `sh scripts/landing-check.sh`
@@ -150,8 +142,8 @@ grype, osv-scanner and govulncheck check it. Commit both SBOMs, each
 scanner's report and the tool versions under `sbom/vX.Y.Z/`. Attach both
 SBOMs to the draft. End its notes with the scan's summary (the tool
 versions, the result and the licences). Only then publish it.
-`sh scripts/sbom.sh X.Y.Z` runs the same scanners on the Go module and the
-Swift package alone, before tagging. It writes the CycloneDX SBOM and each
+`sh scripts/sbom.sh X.Y.Z` runs the same scanners on the Go module
+alone, before tagging. It writes the CycloneDX SBOM and each
 scanner's report to `sbom/local/X.Y.Z/` (gitignored), never into the release
 records in `sbom/vX.Y.Z/`. Its govulncheck step runs as a heavy-lock job
 that a healthy Linux runner takes. syft, grype and osv-scanner run where the

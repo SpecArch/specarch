@@ -280,9 +280,7 @@ It has one red case per way that the expression can be false. Each clause of
 an `&&` is false alone, and every disjunct of an `||` is false at once. The
 case names the false clauses in the text of the expression itself, such as
 `violates copies_in_range: copies >= 0 is false`. It does not use prose such
-as "copies below zero". The Go and the Swift build would have to write that
-prose the same way from two parsers. The source text is already the same in
-both. A constraint false in only one way, such as
+as "copies below zero". Prose would be a second text to keep in step with the expression. The source text is already there. A constraint false in only one way, such as
 `returnedAt == null || returnedAt >= loanedAt`, keeps the plain
 `violates <constraint>`. Decision table coverage (6.2.6) is each rule
 exercised once.
@@ -290,7 +288,7 @@ exercised once.
 A test names these subjects as `requirement: LIB-3`, its cases
 `acceptance 1` and on, and `entity: Loan` alone, its cases the paths such
 as `open to overdue to returned`. The paths take the transitions in
-document order and never visit a state twice, so both builds list them
+document order and never visit a state twice, so every run lists them
 alike.
 
 ## The red paths and the concepts they rest on
@@ -549,24 +547,23 @@ which is one reason to write them early.
 
 ## Implementation items
 
-In order; each changes the specification of `specarch` first, both
-validator builds where it adds a rule, and the conformance cases.
+In order; each changes the specification of `specarch` first, the
+validator where it adds a rule, and the conformance cases.
 
 1. Built. `harm` is on requirements, `mistakes` is on fields, and each
    derived case has a rank and the "chosen" rule. `test_case_missing` warns
    for chosen cases only. The test plan gains "Derived cases left out", and
-   the traceability matrix gains the harm column. Both builds; the
+   the traceability matrix gains the harm column. The
    conformance case `validate-derived-cases-listed` changes with it.
 2. Built. The golden derivations are the success case per subject with its
    expected outcome. They are also the acceptance test per criterion (a
    `requirement` subject). Last are the paths of a state machine (an
    `entity` subject alone). Also the decision-table cases of a check
-   constraint. Both builds,
-   with cases; the test plan draws each state machine with its paths.
+   constraint. With cases; the test plan draws each state machine with its paths.
 3. Built. `fixture`, `input` and `expect` are on a test. The rule
    `test_data` checks them against the design, including a fixture evaluated
-   against the constraints of the entity. Both builds.
-4. Built. `specarch derive`. Go only, like the other verbs that write.
+   against the constraints of the entity.
+4. Built. `specarch derive`.
 5. Built. The `tests` target for Go is `specarch-gen-tests-go`. It maps
    fixture, input and expect through the implementation file and a harness
    that the project writes. Worked examples become unit tests. A
@@ -578,7 +575,7 @@ validator builds where it adds a rule, and the conformance cases.
    operation has `dependencies` with a `timeout`, `calls` and
    `idempotencyKey`. They are also `validity` on an entity,
    `session`, and `guard` on an operation or a command. Each has its rule
-   and its derived cases. Both builds, with cases; the techspec shows each.
+   and its derived cases. With cases; the techspec shows each.
 7. Built. The `tests` target for Swift and Dart is
    `specarch-gen-tests-swift` for Swift Testing and
    `specarch-gen-tests-dart` for `package:test` or `flutter_test`. It uses

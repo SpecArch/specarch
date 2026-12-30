@@ -4,5 +4,5 @@ level: system
 scenario: golden
 given: "a specification with an internal stakeholder. One open question and the ticks of a need and of a requirement give a role that is no stakeholder. It is the internal role with a typing error. The tick of a constraint gives the internal role in the wrong form. The requirement changed after its two ticks"
 when: "validate is run"
-then: "it reports the role of the question as an error and the role of each tick as a warning, both with the role that was meant. It names the reader too, since its lines are for the people who correct the specification. It exits 1, in the Go build and the Swift build alike"
+then: "it reports the role of the question as an error and the role of each tick as a warning, both with the role that was meant. It names the reader too, since its lines are for the people who correct the specification. It exits 1"
 verifies: [SA-157]

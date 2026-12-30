@@ -141,7 +141,7 @@ outside this repository.
 ## Building the generator
 
 Each step was a commit of its own. The specification came first. Then the
-conformance cases, `docs/`, the history and both validator builds became
+conformance cases, `docs/`, the history and the validator became
 current. The validator itself did not change, since the framework and the
 idiom's stacks are strings that it reads already. All six are built.
 

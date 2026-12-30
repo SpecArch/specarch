@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schema/specarch-fragment-operation-1.0.schema.json
 monitors:
   main-stays-green:
-    description: The continuous-integration run on every change to main, both the Go and the Swift job.
+    description: The continuous-integration run on every change to main, every job of it.
     environment: ci-runner
-    objective: Every run on main passes both jobs; a failed run is fixed or reverted before the next change lands.
+    objective: Every run on main passes every job; a failed run is fixed or reverted before the next change lands.
     verifies: [SA-1, SA-7]
-    why: People trust the documents and both builds only while CI keeps them current. So a red run on main is the one thing that must never stay.
+    why: People trust the documents and the build only while CI keeps them current. So a red run on main is the one thing that must never stay.

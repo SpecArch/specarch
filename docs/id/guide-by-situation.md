@@ -741,8 +741,7 @@ sebagai dibuat dengan tangan: `--check` mengatakan apakah ia cocok dengan
 keluaran kecuali header-nya. Laporan adalah perbedaan yang bukan
 kegagalan (basis data menulis ulang teks sebuah check; indeks adalah
 rancangan fisik); perbedaan adalah kegagalan. Jalankan pemeriksaan ini
-sebelum setiap commit dan di CI, dan validator Swift di samping yang Go
-bila keduanya dibangun: keduanya mencetak keluaran yang sama.
+sebelum setiap commit dan di CI.
 
 **Lebih dalam.** `docs/sync-gates.md`, `scripts/landing-check.sh` (setiap
 pemeriksaan yang dijalankan repositori ini), `specarch help check`.

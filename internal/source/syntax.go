@@ -7,13 +7,13 @@ import (
 	"go.yaml.in/yaml/v3"
 )
 
-// A YAML syntax error is reported in words the validator owns, the same in
-// both builds (ADR-177). The two builds read YAML with different parsers,
-// go.yaml.in/yaml/v3 and libyaml through Yams, which come from one source
-// and give one set of messages, but not always the same one for the same
-// text: a tag that runs into the ] after it is an unclosed [ to one and a
-// missing space to the other. So the parser's message picks a class, a
-// check of the text settles the cases the parsers tell apart differently,
+// A YAML syntax error is reported in words the validator owns, not the
+// parser's (ADR-177). YAML parsers that come from libyaml's source, as
+// go.yaml.in/yaml/v3 does, give one set of messages, but not always the
+// same one for the same text: a tag that runs into the ] after it is an
+// unclosed [ to one and a missing space to another. So the parser's message
+// picks a class, a check of the text settles the cases that parsers tell
+// apart differently,
 // and the class's sentence is the message; the parser's own text is kept as
 // the problem's detail, printed on standard error.
 
@@ -173,7 +173,7 @@ func syntaxProblemAt(text string, line int, given bool, problem string) (int, st
 // no --- after it, or nil when there is none. libyaml reads one token at a
 // time and stops at the text after the directive. yaml.v3 reads ahead, and
 // can stop at an error in that text first. So the text is read up to there
-// only, and both builds report the directive (ADR-177). A line of a quoted
+// only, and the directive is reported (ADR-177). A line of a quoted
 // value can start with a % too; the text up to there has another error.
 func directiveProblem(text string) *Problem {
 	lines := splitLines(text)
@@ -312,7 +312,7 @@ func commentAt(r []rune) int {
 }
 
 // flowProblem reads every flow collection of a tree that parsed for what
-// the two builds' parsers read differently (flowClass), and returns the
+// YAML parsers read differently (flowClass), and returns the
 // first as a problem at the line of the innermost collection that holds
 // it; nil when there is none.
 func flowProblem(text string, n *yaml.Node) *Problem {
@@ -344,8 +344,8 @@ func flowProblem(text string, n *yaml.Node) *Problem {
 
 // flowStart is where the [ or { of a collection that starts at a line and a
 // column is, past an anchor or a tag written before it; ok is false when the
-// collection is not written in flow style. The text tells it, in both
-// builds alike: the Swift build's parser does not keep a collection's style.
+// collection is not written in flow style. The text tells it, since
+// not every YAML parser keeps a collection's style.
 func flowStart(lines []string, line, column int) (int, int, bool) {
 	l, i := line, column-1
 	for l >= 1 && l <= len(lines) {

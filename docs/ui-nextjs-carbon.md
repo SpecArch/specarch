@@ -286,7 +286,7 @@ every one as recommended on 2026-10-09.
 
 | | Question | Recommendation |
 |---|---|---|
-| Q1 | The request names the idiom's stack `typescript` or `nextjs-carbon`. `docs/idioms.md` counts as a file's stacks only its language and its SQL dialects. Should a `ui` target's framework count as a stack? | Yes. `typescript` would bind the components to the language, and a TypeScript project on another framework would inherit Carbon. The framework is to a UI what the dialect is to SQL. The validator's `idiom_stack` follows, in both builds. |
+| Q1 | The request names the idiom's stack `typescript` or `nextjs-carbon`. `docs/idioms.md` counts as a file's stacks only its language and its SQL dialects. Should a `ui` target's framework count as a stack? | Yes. `typescript` would bind the components to the language, and a TypeScript project on another framework would inherit Carbon. The framework is to a UI what the dialect is to SQL. The validator's `idiom_stack` follows. |
 | Q2 | The roadmap says pages and components on the web talk through one small event bus. Does that hold for Next.js? | No. The bus is the plain JavaScript stack's, where no framework carries events; in Next.js a page's events are navigation in its `page.tsx`. The roadmap and the target's description say so. |
 | Q3 | `docs/generators.md` accepts a UI emitter only once it reproduces a screen built by hand in a real project; the real Next.js screens are private. | As ADR-040 did: the sign-in and second-factor screens are written by hand in the example first, committed alone, and the generator reproduces them; the real project repeats the check against its own screen through its override, outside this repository. |
 | Q4 | The request's override records its own library as `licence: proprietary`; the implementation schema says a library's licence must be OSI-approved. | Keep the rule for third-party libraries. A library the project's own organisation writes is not a third-party dependency: record it with SPDX's form for a licence not on the list, `LicenseRef-<name>`, and say so in the schema's description. The example's stub is Apache-2.0, as the repository is. |
@@ -318,12 +318,12 @@ them.
 
 Each step is a work item of its own. It changes the specification of
 `specarch` first and adds its conformance cases where the validator moves.
-It keeps `docs/`, the history and both validator builds current. Step 1
+It keeps `docs/`, the history and the validator current. Step 1
 needs Q1, Q4 and Q5. Step 2 needs Q2, Q3, Q6, Q7 and Q10.
 
 1. **Built: the `ui-components` concern and the shipped idiom.** Add
    `ui-components` to the concern list of the idiom schema. Count a `ui`
-   target's framework as a stack of its file (Q1), in both validator builds
+   target's framework as a stack of its file (Q1), in the validator
    and in `specarch idioms`. The shipped
    `idioms/ui-components/ui-components.specarch-idiom.yaml` renders
    `nextjs-carbon` with plain Carbon. It has one part per page kind and
@@ -335,8 +335,8 @@ needs Q1, Q4 and Q5. Step 2 needs Q2, Q3, Q6, Q7 and Q10.
 - The idiom validates.
 - `specarch idioms` lists it for a TypeScript file whose `ui` target is
   `nextjs-carbon`, and not for one on `plain-javascript`.
-- Both builds refuse an override of it that renders a stack its file does
-  not have, with the same message.
+- The validator refuses an override of it that renders a stack its file does
+  not have.
 2. **Built: task forms, sign-in, second factor, password reset.** Give the
    library lending example a second factor. `signIn` answers 201 when it
    asks for one, and `confirmSecondFactor` takes the code (Q6). Add a

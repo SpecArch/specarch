@@ -93,10 +93,8 @@ Rules for agents here. The umbrella `MyOwnApps/CLAUDE.md` and
   you justify it. Say what the rule protects against and why that does
   not apply.
 - Types are concrete and width-aware (`docs/conventions.md`, Types).
-- There are two validator builds, Go (root) and Swift (`swift/`). A
-  validator change goes into both, and a new case into `spec/tests/` with
-  its design test. Both print the same output. Documents and generators are
-  Go only.
+- There is one build, in Go (root). A validator change comes with a new
+  case in `spec/tests/` and its design test.
 - Dependencies, beyond the umbrella's SBOM and licence rules: OSI licences
   only, pinned and scanned (syft, grype or osv-scanner, govulncheck). Record
   the result in the commit message and in `libraries` of

@@ -745,7 +745,7 @@ against is a question unless it is a literal.
 
 ## The validator
 
-Each rule is made in both builds with the same output and a case in
+Each rule is made with a case in
 `spec/tests/`.
 
 | Rule | Refuses |
@@ -812,7 +812,7 @@ duties counts a client's roles as it counts a person's.
 
 ## Building
 
-Each item changes `spec/` first, in both validator builds, with its
+Each item changes `spec/` first, then the validator, with its
 conformance cases. It cites its decision record (ADR-106 to ADR-111 are
 written), regenerates the techspec and writes a history entry. Items 1 to 3
 amend 0.3's steps 3 and 4 before they are built, so each is one item with
@@ -826,13 +826,12 @@ example needs to validate end to end.
    `software_version` rules. Add `client_unused` and `clientId` per
    deployment in the implementation schema. Add the matrix rows named with
    the kind. Add the client table with the admitted versions and the
-   security or compatibility mark. The item is done when these hold. Both
-   builds refuse a client with roles and no proof, and a kind outside the
-   two. They refuse a range that does not parse and a version with no claim
+   security or compatibility mark. The item is done when these hold. The validator refuses a client with roles and no proof, and a kind outside the
+   two. It refuses a range that does not parse and a version with no claim
    to check. The edge derives the version case. The library's reconciliation
    client validates with `kind: service`.
 2. `through` and `callers`, with 0.3 step 3 (ADR-106, ADR-110). Add the key
-   on a role keyed by permission and the `through` rule in both builds. Add
+   on a role keyed by permission and the `through` rule. Add
    the cell in the matrix and the derived case. Add `callers` as a list with
    `people` reserved and the `callers` rule, and rewrite ADR-096's
    `callers: clients` as the list. Add the permission table's `through` and
@@ -843,7 +842,7 @@ example needs to validate end to end.
    with its role. The lending desk's matrix is unchanged.
 3. The tokens, `via`, the audience and the events, with 0.3 step 4 (ADR-108,
    ADR-109, ADR-111). Add `tokenType` with the `Txn-Token` header in
-   `generate openapi`. Add the registry list in both builds with the `claim`
+   `generate openapi`. Add the registry list with the `claim`
    rule, the draft's claims among them. Add the `token` rule for a
    `txn_token` and the `proof` kinds `spiffe` and `wimse` beside `mutualTls`
    with the `proof` rule. Add `via` on an operation with the `via` rule,
@@ -855,7 +854,7 @@ example needs to validate end to end.
    table and the call diagram in the techspec. The item is done when these
    hold. A tree with the three-hop example in one module derives the chain,
    deputy, audience and version cases. Each has its event. Each refusal of
-   the rules has a red case with the same output in both builds. A
+   the rules has a red case with the same output. A
    `txn_token` with `aud` written is refused. A 0.2 file is read with the
    version warning.
 4. The identity module and the induction, after the estate's item 6

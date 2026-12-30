@@ -313,7 +313,7 @@ specification not given does this (SA-65), and it is no error. That turns a
 false refusal into the one check a reader cannot do by eye: that the
 gateway's table and the services' audiences agree.
 
-**The validator**, in both builds, reports these cases as the rule `gateway`
+**The validator**  reports these cases as the rule `gateway`
 at the entry. A `token` names no declared token. The token does not declare
 a `claim`. The `forwards` list is empty. A value is written twice. A
 `dependency` is not declared, or is of kind `database`, `messageBroker` or
@@ -542,7 +542,7 @@ meaning they have elsewhere.
 
 ## The validator
 
-Both builds, each with a case in `spec/tests/` and its design test:
+Each has a case in `spec/tests/` and its design test:
 
 | Rule | Reports |
 |---|---|
@@ -596,7 +596,7 @@ Both builds, each with a case in `spec/tests/` and its design test:
 ## Building
 
 Each item changes `spec/` first: the design, the schemas where a key is one,
-and `spec/design/commands/` for a command. It changes both validator builds
+and `spec/design/commands/` for a command. It changes the validator
 where a rule is added, with its conformance cases and design tests. It
 changes the designs of the documents, the origin table rows and the section
 of the convention. It writes a history entry. The order puts the reader
@@ -623,7 +623,7 @@ server.
    keywords' items 2 and 4. Add `gateways` in the design schema, its
    fragment schema and the Swift embed, and in the implementation schema's
    `designRef`. Add the rule `gateway`, the extension of `token_audience`,
-   and `link_missing`'s gateway leg in both builds, with cases. Add the
+   and `link_missing`'s gateway leg, with cases. Add the
    derived cases in `derive` and the rank table of
    `docs/test-generation.md`. Move the fallback question of item 1 to block
    `gateways`. Add the context diagram's edges and the chapter 6 section in
@@ -634,7 +634,7 @@ server.
    implementation file places it, so the estate's module map, context and
    deployment diagrams show it. The item is done when these hold. The
    estate's gateway validates with its token and two forwards. Each refusal
-   of the rule has a red case with the same output in both builds. Removing
+   of the rule has a red case with the same output. Removing
    the gateway server's link to the catalogue's server warns at the gateway
    server. `const` on its `aud` is the error. A specification with no
    gateway renders byte for byte as before.

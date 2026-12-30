@@ -88,8 +88,7 @@ var version12 = regexp.MustCompile(`^%YAML[ \t]+0*1\.0*2`)
 
 // olderVersion is the text with the %YAML 1.2 directive that yaml.v3 refused
 // written as 1.1, at the same width; ok is false when the error is another
-// one. yaml.v3 reads YAML 1.2 but refuses its number, and the Swift build's
-// parser takes it (ADR-177). Only the line the parser names is changed, so
+// one. yaml.v3 reads YAML 1.2 but refuses its number (ADR-177). Only the line the parser names is changed, so
 // the same text inside a value stays.
 func olderVersion(data []byte, detail string) (older []byte, ok bool) {
 	m := otherVersion.FindStringSubmatch(detail)
@@ -153,8 +152,8 @@ func parseOnce(data []byte) (*Doc, bool) {
 
 // placeEmpty puts the empty value of a key written with ? at its key. The
 // parser puts it at whatever follows the key, which can be the next entry
-// or the end of the file, and the two builds' parsers name different places.
-// A value with an anchor stays at the anchor, which both parsers name, and so
+// or the end of the file, and YAML parsers name different places.
+// A value with an anchor stays at the anchor, which each parser names, and so
 // does each alias of it (ADR-177).
 func placeEmpty(text string, n *yaml.Node) {
 	var lines []string

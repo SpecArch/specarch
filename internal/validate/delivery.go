@@ -291,7 +291,7 @@ type LockedFile struct {
 
 // LockReadError is a file or folder of a locked stage that cannot be
 // read: its path relative to the specification's folder, and the error
-// text without the path, the same in both builds.
+// text without the path.
 type LockReadError struct {
 	Path string
 	Text string

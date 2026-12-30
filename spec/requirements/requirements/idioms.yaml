@@ -6,11 +6,11 @@ requirements:
     priority: must
     status: accepted
     acceptance:
-      - "Both builds report each of these under its rule: an idiom key that names no idiom, and an exclusion or override without why. They also report an override that names an unknown part, or defines a part that it does not list. They also report an override that renders a stack that is not the file's, or changes a shipped contract statement. An override copied from an older version is warned about."
+      - "Each of these is reported under its rule: an idiom key that names no idiom, and an exclusion or override without why. They also report an override that names an unknown part, or defines a part that it does not list. They also report an override that renders a stack that is not the file's, or changes a shipped contract statement. An override copied from an older version is warned about."
       - Take a field that no row of the type rendering matches for a stack of the implementation file. An example is a decimal wider than Oracle holds. It is reported as idiom_contract.
       - An override that replaces the Oracle text rows for MAX_STRING_SIZE = EXTENDED validates without a diagnostic.
       - The shipped set holds the fifteen idioms of the first set and ui-components. Each statement is marked with what checks it. Every idiom passes the idiom schema and cites only the sources that it declares.
-      - A ui target's framework, given or by its platform's default, is a stack of its implementation file. So specarch idioms lists ui-components for a TypeScript file whose ui target is nextjs-carbon, and not for one on plain-javascript. An override that renders nextjs-carbon in a file on plain-javascript is reported as idiom_stack in both builds.
+      - A ui target's framework, given or by its platform's default, is a stack of its implementation file. So specarch idioms lists ui-components for a TypeScript file whose ui target is nextjs-carbon, and not for one on plain-javascript. An override that renders nextjs-carbon in a file on plain-javascript is reported as idiom_stack.
     verification: test
     needs: [NEED-2]
     why: How a stack holds a decimal, a text column or a missing value is decided once, and every generator and every agent reads it. Without the table, each implementation file restates it in prose, each a little differently.

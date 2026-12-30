@@ -9,7 +9,7 @@ control state and extended state variables with types, initial values and
 invariants, and a condition and updates on a transition. It covers several
 machines per entity and machines of things that are not stored. It covers
 entry and exit actions, nested and parallel states, history, time, and
-initial and final states. It also covers the checks in both validators and
+initial and final states. It also covers the checks in the validator and
 the diagram. Each concept is mapped to UML 2.5.1 and to W3C SCXML 1.0 with
 the reason SpecArch follows or departs from each. It changes no code, schema
 or generator. The decision records ADR-189 to ADR-192 hold the choices. The
@@ -76,7 +76,7 @@ Each has `description`, `why`, `satisfies` and `cites`
 (`schema/specarch-design-1.0.schema.json`, `$defs/transition`). The
 validator checks that the field exists and is an enum (`state_field`). It
 checks that `from` and `to` are its values (`state_value`) and that the
-trigger exists (`trigger`), in both builds. The initial states are derived
+trigger exists (`trigger`). The initial states are derived
 as the states no transition reaches, and the terminal states as those no
 transition leaves. The technical specification draws one Mermaid
 `stateDiagram-v2` per entity with a state field, with the trigger on each
@@ -630,8 +630,7 @@ overdue from the first instant of the day after `dueOn` in the library's
 
 ## 4. The validator
 
-Every check runs in both builds and prints the same line
-(`docs/conventions.md`, Two validator builds). The rules that exist keep
+Every check prints one line (`docs/diagnostics.md`). The rules that exist keep
 their names; the new ones are frozen at the release that ships them.
 
 | Rule | Severity | When it fires, and where |
@@ -1028,17 +1027,16 @@ that revision, and the build items follow in the order of 11.
 
 ## 11. Build plan, after approval
 
-1. One item covers the schema (design and fragment design, 1.0) and both
-   validators. Every rule of section 4 prints the same line. It covers the
-   conformance cases under `spec/tests/` and the rule enum. Go and Swift go
-   together, since a validator change goes into both.
+1. One item covers the schema (design and fragment design, 1.0) and the
+   validator, every rule of section 4. It covers the
+   conformance cases under `spec/tests/` and the rule enum.
 2. The diagram and the technical specification, `specarch model`.
 3. The test plan's paths and cases, `gaps`.
 4. `specarch-gen-scripts`, and the entry instant columns of 3.8 with
    `generate sql`.
 5. The item for the time zone and the date-times (12) adds
    `local-date-time`, `time-zone` and `why` to the field schema. It adds the rule
-   `time_zone`, in both validators with their conformance cases. The rule
+   `time_zone`, in the validator with its conformance cases. The rule
    covers `at` over a date and a validity bounded by a date. It covers a
    date-time default or example without its offset. It covers a `time-zone`
    default or example that is no name and a `local-date-time` without `why`.
@@ -1048,8 +1046,8 @@ that revision, and the build items follow in the order of 11.
    `generate sql`. It is null while the other machine is outside the states
    it is within. These are built already (BUG-064). The root `timeZone` and
    the rule's two cases for it are built. One is a name the database does
-   not hold. The other is a `date()` of an instant without it. Also both
-   builds reading `date()` by 12.3 and the library lending example's
+   not hold. The other is a `date()` of an instant without it. Also the
+   validator reading `date()` by 12.3 and the library lending example's
    `timeZone`.
 6. The library lending example rewritten with
    `at: dueOn + duration("P1D")` where the owner agrees, as the
@@ -1155,8 +1153,8 @@ that need it:
 | a job's `schedule` | the five fields of cron, in UTC, as today (12.4) | nothing |
 
 The validator evaluates `date()` of an instant over an algorithm's worked
-examples and a test's records, in both builds alike. With `timeZone` both
-read the date in it. Without one both read it in UTC. UTC is the one zone
+examples and a test's records alike. With `timeZone` it
+reads the date in it. Without one it reads it in UTC. UTC is the one zone
 that is no host's and the reading the instant's own text has once its offset
 is not kept (12.2). The warning at the call says that the calendar date is
 UTC's until the zone is declared. A `timeZone` the database does not hold is
@@ -1165,8 +1163,8 @@ the error at the key, and the date is UTC's until the key is corrected.
 date, whose zone is the stack's, the session's on PostgreSQL. Rendering it
 in `timeZone` is the build item's (11, step 5). A name of the database is
 one the host's database holds, spelled as the database spells it,
-`Asia/Jakarta` and not `asia/jakarta`. Both builds read the same folder of
-the host by the same rule. A case-insensitive file system would otherwise
+`Asia/Jakarta` and not `asia/jakarta`. The validator reads the folder of
+the host by this rule. A case-insensitive file system would otherwise
 accept a spelling on one host that another refuses. A name a platform's own
 library knows beyond the database (`PST`, `GMT+7`) is refused for the same
 reason.
@@ -1215,8 +1213,7 @@ the Member's validity from `joinedOn` to `membershipEndsOn`, once the
 validity rule is built. Among the conformance cases `validate-validity` and
 `validate-concept-cases-listed` then gain one warning each at a validity
 bounded by a date, which their expected output records. `date()` of an
-instant reads UTC without a `timeZone` and the zone with one (12.3), in both
-builds. A worked example or a test record over an instant written with an
+instant reads UTC without a `timeZone` and the zone with one (12.3). A worked example or a test record over an instant written with an
 offset other than `Z` can differ in date from UTC. It then changes its
 outcome when the specification declares a zone other than UTC. None in this
 repository does, since the library lending example's instants are all

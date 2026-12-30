@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-272:
+    title: The specarch command has one build, in Go, and the Swift build is removed
+    status: accepted
+    date: "2026-12-30"
+    context: |
+      The validator had two builds. The Go build has every command. The
+      Swift build had five of them: validate, model, try, upgrade and
+      version. Each change to a rule of the validator was written two
+      times. A table of cases held both builds to the same bytes (ADR-138,
+      ADR-176, ADR-177).
+
+      The owner wants binaries for Windows. Only the Go build gives them
+      without a second toolchain. The owner's words on 2026-12-30 are:
+      "delete specarch swift second build, use only golang. make sure all
+      commands and behaviour already in the golang version".
+
+      A comparison ran each build on each case of spec/tests and on each
+      specification of spec/ and examples/. Standard output, the exit
+      status and the files written are the same in each run. Standard error
+      differs only in the usage text, the help text and the detail line of
+      the YAML parser, which ADR-177 allows. Each test of the Swift build
+      has a Go test or a case of spec/tests that checks the same thing.
+    decision: |
+      1. The Go build is the only build of the specarch command. The folder
+         swift/ and the implementation file of the Swift build are removed.
+      2. The rules of ADR-174 to ADR-177 for a YAML scalar and a YAML
+         syntax error stay. The Go build keeps their tables and their tests.
+      3. A program that is not written in Go reads a specification from the
+         output of specarch model (ADR-138). It does not link a library of
+         the validator.
+      4. Swift stays a language that specarch reads and writes. extract
+         swift, facts swift, the Swift test generator and the SwiftUI
+         generator do not change.
+      5. A requirement, a test case and a document name the validator, not
+         a build.
+    why: |
+      One build puts a rule in one place, which is what QG-3 asks for. The
+      comparison shows that the Go build does all that the Swift build
+      did, so no user loses a command or a behaviour. A person who changes
+      a rule needs one toolchain, and a release has one set of binaries.
+    alternatives:
+      - option: Keep both builds
+        why: |
+          Each change to a rule costs two implementations and a comparison.
+          The Swift build gives no binary for Windows.
+      - option: Keep the Swift build as a reference that no test runs
+        why: |
+          Code that no test runs drifts from the rules. A reader cannot
+          tell which build is right.
+      - option: Keep the Swift build as a library for an editor on a Mac
+        why: |
+          specarch model gives the editor the same data from the Go binary
+          (ADR-138), so the editor needs no loader of its own.
+    consequences: |
+      A change to the validator is made one time. A program in Swift that
+      linked the validator's library now runs the Go binary and reads its
+      JSON output. The history of the Swift build stays in git, and the
+      decision records before this one keep their words about both builds.
+      CI builds and tests Swift code only for the examples and the
+      generators.
+    weighs: [QG-3]
+    satisfies: [SA-74]
+    restsOn: [ADR-138, ADR-176, ADR-177]

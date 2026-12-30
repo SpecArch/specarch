@@ -297,14 +297,12 @@ it.
 1. **The principle and this design**: `docs/principles.md`, the check in
    `CLAUDE.md`, this document, ADR-083 and SA-57.
 2. **The records for acceptance**: `phase: acceptance`, `against`, `seenAt`,
-   `observed`, `expected`, `cause` and `questions` in the record schema and
-   both validator builds. `record_ref` checks their references (a change's
+   `observed`, `expected`, `cause` and `questions` in the record schema and the validator. `record_ref` checks their references (a change's
    `questions` only while it is open). The schema requires what an
    acceptance remark says and the cause of an analysed change. CR-3 of the
    library lending example. The cases `validate-acceptance-valid` and
    `validate-acceptance-record`.
-3. **A decision answers a change request**: `answers` names a change record
-   in both builds, under the rule `change_answered`. An accepted decision
+3. **A decision answers a change request**: `answers` names a change record, under the rule `change_answered`. An accepted decision
    that answers a change whose decision is not approved is an error.
    `docs/maintenance.md` names the two exceptions to the rule that the
    specification never points back at a record. The case is

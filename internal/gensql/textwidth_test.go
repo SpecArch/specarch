@@ -169,6 +169,9 @@ func TestDifferTextWidthMax(t *testing.T) {
 		return func(r *Request, member map[string]any) {
 			r.Implementations[0].Settings = map[string]any{"destructive": true}
 			setNickname(member, "maxLength", json.Number(length))
+			if length == "" {
+				delete(obj0(obj0(member["properties"])["nickname"]), "maxLength")
+			}
 			delete(obj0(member["constraints"]), "members_nickname_once")
 			if more != nil {
 				more(member)
@@ -192,13 +195,19 @@ func TestDifferTextWidthMax(t *testing.T) {
 		"1500 to 2500":                {false, "1500", "2500", nil, "0002_expand.sql", "NVARCHAR(MAX) NULL;", ""},
 		"2500 to 1500":                {false, "2500", "1500", nil, "0002_contract.sql", "NVARCHAR(3000) NULL;", ""},
 		"2500 to 3500 with a default": {false, "2500", "3500", withDefault, "0002_expand.sql", "", ""},
+		"an older 3000 to 5000":       {true, "3000", "5000", nil, "0002_expand.sql", "NVARCHAR(MAX) NULL;", ""},
+		"an older 3000 to no length":  {true, "3000", "", nil, "0002_expand.sql", "NVARCHAR(MAX) NULL;", ""},
+		"to no length with a default": {true, "3000", "", withDefault, "0002_expand.sql", "", "while the column has a default"},
+		"to no length with a check":   {true, "3000", "", withCheck, "0002_expand.sql", "", "while the check members_nickname_set reads it"},
+		"1500 to no length":           {false, "1500", "", nil, "0002_expand.sql", "NVARCHAR(MAX) NULL;", ""},
+		"no length to 1500":           {false, "", "1500", nil, "0002_contract.sql", "NVARCHAR(3000) NULL;", ""},
 	} {
 		resp := Generate(widthRequest(t, widthSnapshot(t, c.older, long(c.from, c.more)), long(c.to, c.more)))
 		sql := file(resp, "0002_expand.sql") + file(resp, "0002_contract.sql") + file(resp, "0003_contract.sql")
 		if c.step == "" && strings.Contains(sql, nicknameColumn) || c.step != "" && !strings.Contains(file(resp, c.file), nicknameColumn+c.step) {
 			t.Errorf("%s: want %q in %s: %v\n%s", name, c.step, c.file, resp.Diagnostics, sql)
 		}
-		if n := messages(resp, "to hold each text of its maxLength"); n != map[bool]int{true: 1}[c.at != ""] || messages(resp, c.at) == 0 && c.at != "" {
+		if n := messages(resp, "and sqlserver refuses that change while"); n != map[bool]int{true: 1}[c.at != ""] || messages(resp, c.at) == 0 && c.at != "" {
 			t.Errorf("%s: want the warning %q: %v", name, c.at, resp.Diagnostics)
 		}
 	}
@@ -337,5 +346,90 @@ func TestKeyBytes(t *testing.T) {
 		if n := messages(resp, " bytes there; it refuses a row"); n != map[bool]int{true: 1}[c.want != ""] || c.want != "" && messages(resp, c.want) != 1 {
 			t.Errorf("%s: want %q: %v", name, c.want, resp.Diagnostics)
 		}
+	}
+}
+
+// TestDifferTextToEnumInKey refuses to make a text column as narrow as the enum
+// that it gets while an index or a key reads it: SQL Server refuses that step
+// (Msg 5074), so a person writes it. The way back makes the column wider.
+func TestDifferTextToEnumInKey(t *testing.T) {
+	state := func(r *Request, member map[string]any) {
+		r.Implementations[0].Settings = map[string]any{"destructive": true}
+		setNickname(member, "enum", []any{"open", "closed"})
+		delete(obj0(obj0(member["properties"])["nickname"]), "maxLength")
+	}
+	plain := func(edit func(*Request, map[string]any)) func(*Request, map[string]any) {
+		return func(r *Request, member map[string]any) {
+			r.Implementations[0].Settings = map[string]any{"destructive": true}
+			delete(obj0(member["constraints"]), "members_nickname_once")
+			if edit != nil {
+				edit(r, member)
+			}
+		}
+	}
+	indexed := func(edit func(*Request, map[string]any)) func(*Request, map[string]any) {
+		return plain(func(r *Request, member map[string]any) {
+			mappings := obj0(r.Implementations[0].Content["mappings"])
+			m := obj0(mappings["#/entities/Member"])
+			m["indexes"] = []any{map[string]any{"fields": []any{"nickname"}}}
+			mappings["#/entities/Member"] = m
+			if edit != nil {
+				edit(r, member)
+			}
+		})
+	}
+	for name, c := range map[string]struct {
+		from, to func(*Request, map[string]any)
+		what     string // what reads the column, in the error
+	}{
+		"a filtered index":           {nil, state, "the unique constraint members_nickname_once"},
+		"a plain index":              {indexed(nil), indexed(state), "the index ix_members_nickname"},
+		"no index":                   {plain(nil), plain(state), ""},
+		"an index that goes with it": {nil, plain(state), ""},
+	} {
+		resp := Generate(widthRequest(t, widthSnapshot(t, false, c.from), c.to))
+		sql := file(resp, "0002_expand.sql") + file(resp, "0002_contract.sql") + file(resp, "0003_contract.sql")
+		if c.what == "" {
+			if len(errorsOf(resp)) > 0 || !strings.Contains(sql, nicknameColumn+"NVARCHAR(6) NULL;") {
+				t.Errorf("%s: the contract file makes the column narrower: %v\n%s", name, resp.Diagnostics, sql)
+			}
+			continue
+		}
+		if len(errorsOf(resp)) != 1 || messages(resp, c.what+" reads it") != 1 || strings.Contains(sql, nicknameColumn) {
+			t.Errorf("%s: want one error that names %q and no statement: %v\n%s", name, c.what, resp.Diagnostics, sql)
+		}
+	}
+	resp := Generate(widthRequest(t, widthSnapshot(t, false, state), nil))
+	if e := file(resp, "0002_expand.sql"); len(errorsOf(resp)) > 0 || !inOrder(e, dropNickname, nicknameColumn+"NVARCHAR(80) NULL;", addNickname) {
+		t.Errorf("the enum that becomes text gets wider between the two steps of the index: %v\n%s", resp.Diagnostics, e)
+	}
+}
+
+// TestDifferTextWidthValueObject makes the columns of a value object wider too,
+// and records the width when an entity has no other text.
+func TestDifferTextWidthValueObject(t *testing.T) {
+	address := func(r *Request, member map[string]any) {
+		r.Specification["schemas"] = map[string]any{"Address": map[string]any{"type": "object", "required": []any{"street"}, "properties": map[string]any{
+			"street": map[string]any{"type": "string", "maxLength": json.Number("200")},
+		}}}
+		obj0(member["properties"])["address"] = map[string]any{"$ref": "#/schemas/Address"}
+	}
+	resp := Generate(widthRequest(t, widthSnapshot(t, true, address), address))
+	if e := file(resp, "0002_expand.sql"); !strings.Contains(e, "ALTER TABLE members ALTER COLUMN address_street NVARCHAR(400) NULL;") {
+		t.Errorf("the street gets wider: %v\n%s", resp.Diagnostics, e)
+	}
+	if next := Generate(widthRequest(t, file(resp, SnapshotName), address)); len(next.Files) != 1 {
+		t.Errorf("the run after it writes no migration: %v", next.Files)
+	}
+	alone := func(r *Request, member map[string]any) {
+		address(r, member)
+		r.Specification["entities"] = map[string]any{"Place": map[string]any{"primaryKey": []any{"id"}, "required": []any{"id", "address"}, "properties": map[string]any{
+			"id": map[string]any{"type": "string", "format": "uuid"}, "address": map[string]any{"$ref": "#/schemas/Address"},
+		}}}
+		delete(r.Specification, "views")
+		delete(r.Specification, "roles")
+	}
+	if snap := widthSnapshot(t, false, alone); !strings.Contains(snap, "bytePairText: true\n") {
+		t.Errorf("the snapshot records the width of the only text:\n%s", snap)
 	}
 }

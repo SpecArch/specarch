@@ -511,3 +511,16 @@ func TestDifferDateTimeDefault(t *testing.T) {
 		}
 	}
 }
+
+// TestTypedEnumWrongValue says at the field that no column can hold a value
+// that is not of its type. The check of the specification says so first
+// (enum_value), and a request to the generator can come without that check.
+func TestTypedEnumWrongValue(t *testing.T) {
+	for _, dialect := range []string{"postgresql", "mariadb", "sqlserver", "oracle"} {
+		resp := Generate(shelfField(request(t, dialect), int32Enum("1", "2147483648")))
+		errs := errorsOf(resp)
+		if len(resp.Files) > 0 || len(errs) != 1 || !strings.Contains(errs[0].Message, "the enum value 2147483648 is not an int32, so no column of shelfLevel can hold it") {
+			t.Errorf("%s: want no file and one error: %v", dialect, errs)
+		}
+	}
+}

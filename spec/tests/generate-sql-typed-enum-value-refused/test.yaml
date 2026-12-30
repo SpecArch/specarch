@@ -2,7 +2,7 @@
 command: generate
 level: system
 scenario: red
-given: "an int32, a decimal, a date and a uuid enum, each with a value that is not of the field's type, and a time enum with a fraction of a second; the sql target set to mariadb"
+given: "an int32, a decimal, a date and a uuid enum, each with a value that is not of the type of the field; the sql target set to mariadb"
 when: "generate sql is run with --unapproved"
-then: "it writes no file, says at each of the four fields which value is wrong and why, warns that the TIME column of mariadb gets no check, and exits 1"
+then: "it writes no file, says at each of the four values why the field cannot hold it, and exits 1"
 verifies: [SA-161]

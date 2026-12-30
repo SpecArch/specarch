@@ -7,8 +7,8 @@
 # 1. Each keyword of the engine is tried bare as the name of a table, a column, a
 #    view, an index, a constraint and a schema, in the statements that the
 #    generator writes. A keyword that the engine refuses must be in refusedNames
-#    of internal/gensql/names.go. Each is tried in quotes too, and the script
-#    prints where the engine refuses it also then.
+#    of internal/gensql/names.go. Each is tried in quotes too. One that the
+#    engine refuses also then must be in refusedInQuotes.
 # 2. The migrations of the cases generate-sql-keyword-names-<engine> and of its
 #    upgrade are applied, with a row in the tables between them.
 #
@@ -164,7 +164,7 @@ DECLARE r RECORD; refused BOOLEAN; st TEXT; BEGIN
  EXCEPTION WHEN OTHERS THEN IF SQLERRM = 'probe-ok' THEN RETURN NULL; END IF; RETURN SQLERRM || ' in ' || coalesce(st,''); END;
 END $$;
 SELECT 'KEYWORDS ' || string_agg(word, ' ' ORDER BY word) FROM pg_get_keywords();
-SELECT 'BARE ' || word || ' ' || catcode::text || ' ' || string_agg(pos, ',' ORDER BY pos) FROM pg_get_keywords(), (SELECT DISTINCT pos FROM zzprobes) p WHERE attempt(pos, word) IS NOT NULL GROUP BY word, catcode ORDER BY word;
+SELECT 'BARE ' || word || ' ' || string_agg(pos, ',' ORDER BY pos) FROM pg_get_keywords(), (SELECT DISTINCT pos FROM zzprobes) p WHERE attempt(pos, word) IS NOT NULL GROUP BY word ORDER BY word;
 SELECT 'QUOTED ' || word || ' ' || pos || ' ' || attempt(pos, '"' || word || '"') FROM pg_get_keywords(), (SELECT DISTINCT pos FROM zzprobes) p WHERE attempt(pos, '"' || word || '"') IS NOT NULL ORDER BY 1;
 SELECT 'WHY ' || pos || ' ' || attempt(pos, 'order') FROM (SELECT DISTINCT pos FROM zzprobes) p;
 X
@@ -322,7 +322,13 @@ esac
 
 keywords >"$work/out" 2>&1
 grep -E '^(QUOTED|WHY|COUNT)' "$work/out"
-grep '^BARE ' "$work/out" | cut -d' ' -f2 | sort -u >"$work/refused"
+# A keyword that quotes do not help in any of its places is not in refusedNames.
+awk '$1 == "QUOTED" { never[$2, $3] = 1 }
+	$1 == "BARE" { bare[$2] = $3 }
+	END { for (w in bare) { n = split(bare[w], at, ","); for (i = 1; i <= n; i++) if (!((w, at[i]) in never)) { print w; break } } }' \
+	"$work/out" | sort -u >"$work/refused"
+grep '^QUOTED ' "$work/out" | cut -d' ' -f2 | sort -u >"$work/never"
+sed -n '/^var refusedInQuotes/,/^}/p' internal/gensql/names.go | grep "\"$engine\":" | grep -o ': "[a-z]*"' | tr -d ': "' | sort -u >"$work/reported"
 awk -v start="\"$engine\": wordSet(" 'index($0, start) { on = 1; next } on { end = /`\),?$/; gsub(/`\),?$/, ""); print; if (end) exit }' \
 	internal/gensql/names.go | tr -s ' \t' '\n\n' | grep . | sort -u >"$work/known"
 echo "$engine: refuses $(wc -l <"$work/refused" | tr -d ' ') keywords bare; names.go has $(wc -l <"$work/known" | tr -d ' ')"
@@ -331,6 +337,8 @@ missing=$(comm -23 "$work/refused" "$work/known" | tr '\n' ' ')
 [ -z "$missing" ] || fail "$engine: refused bare and not in names.go: $missing"
 more=$(comm -13 "$work/refused" "$work/known" | tr '\n' ' ')
 [ -z "$more" ] || echo "$engine: in names.go for another version: $more"
+never=$(comm -3 "$work/never" "$work/reported" | tr '\t\n' '  ')
+[ -z "$never" ] || fail "$engine: refusedInQuotes of names.go differs from the engine in: $never"
 
 # Part 2: the migrations of the cases, in a database of their own.
 case $engine in
@@ -348,7 +356,7 @@ sqlserver)
 oracle)
 	# Each namespace is a user, which a person creates before the migration.
 	who=system
-	printf 'CREATE USER "%s" IDENTIFIED BY test QUOTA UNLIMITED ON USERS;\n' USER GRANT | run
+	printf 'CREATE USER "%s" IDENTIFIED BY test;\nGRANT UNLIMITED TABLESPACE TO "%s";\n' USER USER GRANT GRANT | run
 	printf 'CREATE USER cases IDENTIFIED BY test;\nGRANT DBA TO cases;\n' | run
 	who=cases
 	apply() { { echo 'WHENEVER SQLERROR EXIT FAILURE'; cat; echo 'COMMIT;'; } | run; }
@@ -385,5 +393,10 @@ row order "id group from to table check like set" "'11111111-1111-1111-1111-1111
 try "a later end" <<<"UPDATE $(quote user).$(quote order) SET $(quote to) = NULL;"
 try "0002_expand.sql" <"$next/0002_expand.sql"
 try "0003_contract.sql" <"$next/0003_contract.sql"
-row order "id group from to table check set" "'22222222-2222-2222-2222-222222222222', 'a', $day, NULL, 'medium', 3, $day"
+row order "id desc group from to table check set" "'22222222-2222-2222-2222-222222222222', 'other', 'a', $day, NULL, 'medium', 3, $day"
+if [ "$engine" = postgresql ]; then
+	# specarch check compares this text with the generator's.
+	def=$(run -d cases <<<"SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conname = 'check';")
+	[ "$def" = 'CHECK (("from" < "to"))' ] || fail "postgresql: the catalogue has the constraint check as $def"
+fi
 exit "$bad"

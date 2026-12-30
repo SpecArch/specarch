@@ -3,6 +3,7 @@ package gensql
 import (
 	"encoding/json"
 	"fmt"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -86,6 +87,14 @@ func TestKeywordRefusedInQuotes(t *testing.T) {
 		m := r.Implementations[0].Content["mappings"].(map[string]any)["#/entities/Loan"].(map[string]any)
 		m["indexes"] = []any{map[string]any{"fields": []any{"memberId"}, "name": "primary"}}
 	}
+	namespace := func(r *Request) {
+		for _, e := range r.Specification["entities"].(map[string]any) {
+			e.(map[string]any)["namespace"] = "public"
+		}
+	}
+	role := func(r *Request) {
+		r.Implementations[0].Content["mappings"].(map[string]any)["#/roles/member"] = map[string]any{"target": "role none"}
+	}
 	for _, c := range []struct {
 		what, dialect, path, message string
 		edit                         func(*Request)
@@ -96,11 +105,16 @@ func TestKeywordRefusedInQuotes(t *testing.T) {
 		{"constraint", "postgresql", "", "", constraint},
 		{"index", "mariadb", "/entities/Loan", "mariadb refuses the name primary for an index, also in quotes; give it another name", index},
 		{"index", "sqlserver", "", "", index},
+		{"namespace", "sqlserver", "/entities/Book/namespace", "sqlserver refuses the name public for a namespace, also in quotes; give it another name", namespace},
+		{"namespace", "postgresql", "", "", namespace},
+		{"role", "postgresql", "/roles/member", "postgresql refuses the name none for a database role, also in quotes; give it another name", role},
 	} {
 		r := request(t, c.dialect)
 		c.edit(r)
 		errs := errorsOf(Generate(r))
-		if c.path == "" && len(errs) != 0 || c.path != "" && (len(errs) != 1 || errs[0].Path != c.path || errs[0].Message != c.message) {
+		found := slices.ContainsFunc(errs, func(d Diagnostic) bool { return d.Path == c.path && d.Message == c.message })
+		// Each entity in a refused namespace has the error.
+		if c.path == "" && len(errs) != 0 || c.path != "" && (!found || len(errs) != 1 && c.what != "namespace") {
 			t.Errorf("%s, %s: want %q at %q, got %v", c.dialect, c.what, c.message, c.path, errs)
 		}
 	}

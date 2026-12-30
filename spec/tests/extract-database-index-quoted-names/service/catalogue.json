@@ -4,7 +4,7 @@
     ],
     "views": [
     ],
-    "commit": "a89be7c1e16ce73c9d1531db39687c5bd3ebb7b8",
+    "commit": "ccc5f61a366c512477777404ee5ea3a99e764d40",
     "tables": [
         {
             "name": "orders",
@@ -147,10 +147,27 @@
                     "notNull": true,
                     "identity": null,
                     "generated": null
+                },
+                {
+                    "name": "DueOn",
+                    "type": "date",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
                 }
             ],
             "comment": null,
             "indexes": [
+                {
+                    "name": "ix_order_DueOn",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX \"ix_order_DueOn\" ON \"user\".\"order\" USING btree (\"DueOn\")",
+                    "backsConstraint": false
+                },
                 {
                     "name": "ix_order_placed_on",
                     "unique": false,

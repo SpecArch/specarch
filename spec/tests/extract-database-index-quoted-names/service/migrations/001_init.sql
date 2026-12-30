@@ -17,7 +17,9 @@ CREATE INDEX orders_latest ON "Sales".orders (placed_on DESC);
 
 CREATE TABLE "user"."order" (
     id        UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    placed_on DATE NOT NULL
+    placed_on DATE NOT NULL,
+    "DueOn"   DATE NOT NULL
 );
 
 CREATE INDEX ix_order_placed_on ON "user"."order" (placed_on);
+CREATE INDEX "ix_order_DueOn" ON "user"."order" ("DueOn");

@@ -662,7 +662,7 @@ func compareTable(st gensql.Table, t dumpTable, ti int, at, name, dumpPath strin
 			continue
 		}
 		d := Difference{Rule: "index_not_listed", Subject: st.Name + "." + ix.Name, Report: true,
-			Message: fmt.Sprintf("the index %s of %s, %s, is in the database and the mapping of entity %s does not list it; an index is physical design, so this is a report: list it under the mapping's indexes when it is plain", ix.Name, st.Name, ix.Definition, st.Entity)}
+			Message: fmt.Sprintf("the index %s of %s, %s, is in the database and the mapping of entity %s does not list it; an index is physical design, so this is a report: list it under the mapping's indexes when it is plain and its name is in snake_case", ix.Name, st.Name, ix.Definition, st.Entity)}
 		nodes.place(&d, dumpPath, "tables", ti, "indexes", i)
 		out = append(out, d)
 	}

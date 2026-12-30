@@ -2693,9 +2693,9 @@ Scenario: golden; level: system; verifies SA-70.
 
 Scenario: golden; level: system; verifies SA-160, SA-70.
 
-- Given: the catalogue dump of a database whose index definitions hold names in double quotes: the schema Sales with five indexes, and the table order in the schema user, two keywords of SQL
+- Given: the catalogue dump of a database whose index definitions hold names in double quotes: the schema Sales with five indexes, and the table order with two indexes in the schema user, two keywords of SQL
 - When: extract database is run on it with --implementation-out naming a new file
-- Then: it writes each plain index into the mapping of its table, also the one on the column DueOn and the one of user.order, which has the derived name and gets no name; it gives the real reason for each of the three others, a name that is not in snake_case, a column that is left out and an order; and it exits 0
+- Then: it writes each plain index into the mapping of its table, also the one on the column DueOn of Sales.orders and the one on placed_on of user.order, which has the derived name and gets no name; it gives the real reason for each of the four others, a name that is not in snake_case, a column that is left out, an order, and the name ix_order_DueOn, which is not the derived one since the name derived from the field is ix_order_due_on; and it exits 0
 
 #### extract-database-json-column
 

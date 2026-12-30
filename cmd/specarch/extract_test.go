@@ -116,7 +116,8 @@ func TestExtractedDatabaseSchemaNotSnakeCase(t *testing.T) {
 // TestCheckReadsQuotedIndexNames compares the extraction of a database whose
 // names PostgreSQL prints in double quotes with its own dump: the plain index
 // that the mapping lists is the one in the database (BUG-107). An index on
-// other columns still differs.
+// other columns still differs, and so does one on a quoted column, since the
+// specification's column has the name in snake_case.
 func TestCheckReadsQuotedIndexNames(t *testing.T) {
 	runs := extractedCase(t, "extract-database-index-quoted-names")
 	runs("extract", "database", "--implementation-out", "database.mappings.yaml", "--out", "spec", "service/catalogue.json")
@@ -127,12 +128,25 @@ func TestCheckReadsQuotedIndexNames(t *testing.T) {
 		return stdout.String() + stderr.String()
 	}
 	const index = "order.ix_order_placed_on]"
-	if out := check(); !strings.Contains(out, "1 dump compared") || strings.Contains(out, index) {
+	const differs = "[index_differs user." + index
+	out := check()
+	if !strings.Contains(out, "1 dump compared") || strings.Contains(out, index) {
 		t.Errorf("specarch check does not find the index of the quoted table as the mapping lists it\n%s", out)
 	}
+	if !strings.Contains(out, "[index_differs Sales.orders.orders_due]") {
+		t.Errorf("specarch check does not report the index on the quoted column DueOn\n%s", out)
+	}
 	replaceIn(t, implementationFile, "{fields: [placedOn]}", "{fields: [id], name: ix_order_placed_on}")
-	if out := check(); !strings.Contains(out, "index_differs") || !strings.Contains(out, index) {
+	if out := check(); !strings.Contains(out, differs) {
 		t.Errorf("specarch check does not report an index on another column\n%s", out)
+	}
+	// One column whose name holds a comma is not the two columns that the
+	// name reads as.
+	replaceIn(t, implementationFile, "{fields: [id], name: ix_order_placed_on}", "{fields: [placedOn, id], name: ix_order_placed_on}")
+	replaceIn(t, "service/catalogue.json", `\"order\" USING btree (placed_on)`, `\"order\" USING btree (\"placed_on, id\")`)
+	caseGit(t, "service", "commit", "-q", "--no-gpg-sign", "-a", "-m", "Commit 3 of the case")
+	if out := check(); !strings.Contains(out, differs) {
+		t.Errorf("specarch check takes an index on the one column \"placed_on, id\" for one on the columns placed_on and id\n%s", out)
 	}
 }
 

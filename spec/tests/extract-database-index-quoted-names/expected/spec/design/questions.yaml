@@ -47,3 +47,13 @@ questions:
     why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: migrations Sales.orders, says: 'Not held: index orders_latest of Sales.orders, CREATE INDEX orders_latest ON "Sales".orders USING btree (placed_on DESC): an index under a mapping holds plain fields, and this one has an expression, a condition, an order, included columns or a method other than btree.'}
+  # specarch-problem: question: open_question: (could, decision) Not held: index ix_order_DueOn of user.order, CREATE INDEX "ix_order_DueOn" ON "user"."order" USING btree ("DueOn"): a mapping names an index in snake_case, and this name is not; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
+  Q-6:
+    question: 'Not held: index ix_order_DueOn of user.order, CREATE INDEX "ix_order_DueOn" ON "user"."order" USING btree ("DueOn"): a mapping names an index in snake_case, and this name is not; left out. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/UserOrder']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations user.order, says: 'Not held: index ix_order_DueOn of user.order, CREATE INDEX "ix_order_DueOn" ON "user"."order" USING btree ("DueOn"): a mapping names an index in snake_case, and this name is not; left out.'}

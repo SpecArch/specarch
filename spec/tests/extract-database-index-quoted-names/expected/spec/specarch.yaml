@@ -5,14 +5,14 @@ info:
   title: Database of migrations
   version: 0.1.0
   description: |
-    The tables of the database that the migrations in migrations make, read from the catalogue dump catalogue.json, made at commit a89be7c1e16ce73c9d1531db39687c5bd3ebb7b8. Every entity cites its table; what the catalogue does not say is a question, and so is what the meta-model cannot hold.
+    The tables of the database that the migrations in migrations make, read from the catalogue dump catalogue.json, made at commit ccc5f61a366c512477777404ee5ea3a99e764d40. Every entity cites its table; what the catalogue does not say is a question, and so is what the meta-model cannot hold.
   tracksOrigin: true
 stages: [requirements, design]
 sources:
   code:
     kind: code
     title: The code repository
-    edition: a89be7c1e16ce73c9d1531db39687c5bd3ebb7b8
+    edition: ccc5f61a366c512477777404ee5ea3a99e764d40
     url: ../service
     clauses:
       - {clause: migrations, title: The database catalogue after every migration here is applied}

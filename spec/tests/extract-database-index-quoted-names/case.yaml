@@ -6,13 +6,14 @@ repository:
     - [catalogue.json]
 exitStatus: 0
 standardOutput: |
-  commit a89be7c1e16ce73c9d1531db39687c5bd3ebb7b8: the last change to migrations, as the dump catalogue.json names it
-  counted 2 tables, 7 columns, 2 constraints (0 foreign keys, 0 unique keys, 0 checks), 6 indexes besides those of keys, 0 views and 0 enum types: every entry of the dump's lists, which hold every schema but pg_catalog, information_schema and pg_toast
-  wrote 2 entities and 5 questions: one per table whose name an entity can hold, one per thing the catalogue does not say, and one per thing the meta-model cannot hold
+  commit ccc5f61a366c512477777404ee5ea3a99e764d40: the last change to migrations, as the dump catalogue.json names it
+  counted 2 tables, 8 columns, 2 constraints (0 foreign keys, 0 unique keys, 0 checks), 7 indexes besides those of keys, 0 views and 0 enum types: every entry of the dump's lists, which hold every schema but pg_catalog, information_schema and pg_toast
+  wrote 2 entities and 6 questions: one per table whose name an entity can hold, one per thing the catalogue does not say, and one per thing the meta-model cannot hold
   not held: schema Sales: a namespace is a name in snake_case, and this one is not; left out of 1 entity; must question Q-1
   not held: column Sales.orders.unit price: its name has characters a field name cannot hold; left out; could question Q-2
   not held: index IX_Orders_Label of Sales.orders, CREATE INDEX "IX_Orders_Label" ON "Sales".orders USING btree (label): a mapping names an index in snake_case, and this name is not; left out; could question Q-3
   not held: index orders_by_price of Sales.orders, CREATE INDEX orders_by_price ON "Sales".orders USING btree ("unit price"): a column of it is left out; could question Q-4
   not held: index orders_latest of Sales.orders, CREATE INDEX orders_latest ON "Sales".orders USING btree (placed_on DESC): an index under a mapping holds plain fields, and this one has an expression, a condition, an order, included columns or a method other than btree; could question Q-5
+  not held: index ix_order_DueOn of user.order, CREATE INDEX "ix_order_DueOn" ON "user"."order" USING btree ("DueOn"): a mapping names an index in snake_case, and this name is not; left out; could question Q-6
   wrote 2 mappings into the implementation fragment, with 3 indexes
   derived 0 draft tests under tests, as specarch derive writes them: the success of each subject the design gives one, and each chosen case no test covers

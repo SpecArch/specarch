@@ -1,0 +1,13 @@
+entities:
+  SalesOrders:
+    type: object
+    properties:
+      id: {type: string, format: uuid, generatedDefault: identifier}
+      placedOn: {type: string, format: date}
+      dueOn: {type: string, format: date}
+      label: {type: string, maxLength: 40}
+    required: [id, placedOn, dueOn, label]
+    primaryKey: [id]
+    origin: stated
+    cites:
+      - {source: code, clause: migrations Sales.orders, says: 'Table Sales.orders: id uuid not null default gen_random_uuid(), placed_on date not null, DueOn date not null, unit price integer not null, label character varying(40) not null. orders_pkey PRIMARY KEY (id).'}

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/SpecArch/specarch/v1.9.0/schema/specarch-design-1.0.schema.json
+specarch: "1.0.0"
+# specarch-problem: warning: delivery_mode_missing: the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests [delivery_mode_missing@specarch.yaml#/info]
+info:
+  title: Database of migrations
+  version: 0.1.0
+  description: |
+    The tables of the database that the migrations in migrations make, read from the catalogue dump catalogue.json, made at commit a89be7c1e16ce73c9d1531db39687c5bd3ebb7b8. Every entity cites its table; what the catalogue does not say is a question, and so is what the meta-model cannot hold.
+  tracksOrigin: true
+stages: [requirements, design]
+sources:
+  code:
+    kind: code
+    title: The code repository
+    edition: a89be7c1e16ce73c9d1531db39687c5bd3ebb7b8
+    url: ../service
+    clauses:
+      - {clause: migrations, title: The database catalogue after every migration here is applied}
+    reading: printed

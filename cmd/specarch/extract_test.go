@@ -113,6 +113,29 @@ func TestExtractedDatabaseSchemaNotSnakeCase(t *testing.T) {
 	}
 }
 
+// TestCheckReadsQuotedIndexNames compares the extraction of a database whose
+// names PostgreSQL prints in double quotes with its own dump: the plain index
+// that the mapping lists is the one in the database (BUG-107). An index on
+// other columns still differs.
+func TestCheckReadsQuotedIndexNames(t *testing.T) {
+	runs := extractedCase(t, "extract-database-index-quoted-names")
+	runs("extract", "database", "--implementation-out", "database.mappings.yaml", "--out", "spec", "service/catalogue.json")
+	implement(t)
+	check := func() string {
+		var stdout, stderr bytes.Buffer
+		run([]string{"check", "spec", "service/catalogue.json"}, &stdout, &stderr)
+		return stdout.String() + stderr.String()
+	}
+	const index = "order.ix_order_placed_on]"
+	if out := check(); !strings.Contains(out, "1 dump compared") || strings.Contains(out, index) {
+		t.Errorf("specarch check does not find the index of the quoted table as the mapping lists it\n%s", out)
+	}
+	replaceIn(t, implementationFile, "{fields: [placedOn]}", "{fields: [id], name: ix_order_placed_on}")
+	if out := check(); !strings.Contains(out, "index_differs") || !strings.Contains(out, index) {
+		t.Errorf("specarch check does not report an index on another column\n%s", out)
+	}
+}
+
 // TestExtractGoAndDatabaseAskOneNamespace reads the same schemas from a
 // dxlib module and from the catalogue: a schema in snake_case is the
 // namespace of its entity, and the merge of the two trees keeps one question

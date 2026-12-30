@@ -1,0 +1,20 @@
+# The mappings specarch extract database read from the catalogue dump
+# catalogue.json, made at commit a89be7c1e16ce73c9d1531db39687c5bd3ebb7b8: the
+# table of each entity and its plain indexes. They go under mappings in an
+# implementation file of the specification; each cites the source code.
+mappings:
+  '#/entities/SalesOrders':
+    target: table Sales.orders
+    indexes:
+      - {fields: [placedOn], name: ix_orders_placed_on}
+      - {fields: [dueOn, placedOn], name: orders_due}
+    origin: stated
+    cites:
+      - {source: code, clause: migrations Sales.orders, says: 'Table Sales.orders: CREATE INDEX ix_orders_placed_on ON "Sales".orders USING btree (placed_on); CREATE INDEX orders_due ON "Sales".orders USING btree ("DueOn", placed_on).'}
+  '#/entities/UserOrder':
+    target: table order
+    indexes:
+      - {fields: [placedOn]}
+    origin: stated
+    cites:
+      - {source: code, clause: migrations user.order, says: 'Table user.order: CREATE INDEX ix_order_placed_on ON "user"."order" USING btree (placed_on).'}

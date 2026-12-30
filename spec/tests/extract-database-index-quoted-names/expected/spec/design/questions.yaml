@@ -1,0 +1,49 @@
+questions:
+  # specarch-problem: question: open_question: (must, decision) In which namespace, a name in snake_case, do the tables of the schema Sales stand? Decided by system-owner. Answer with a decision record that names Q-1 under answers. [Q-1]
+  Q-1:
+    question: In which namespace, a name in snake_case, do the tables of the schema Sales stand?
+    kind: decision
+    priority: must
+    blocks: ['#/entities/SalesOrders/namespace']
+    decidedBy: system-owner
+    why: An entity names the schema of its table as its namespace, in snake_case, and Sales is not in snake_case. specarch generate sql refuses the mapping until the entity has a namespace and the mapping names the table alone.
+  # specarch-problem: question: open_question: (could, decision) Not held: column Sales.orders.unit price: its name has characters a field name cannot hold; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
+  Q-2:
+    question: 'Not held: column Sales.orders.unit price: its name has characters a field name cannot hold; left out. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/SalesOrders']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations Sales.orders, says: 'Not held: column Sales.orders.unit price: its name has characters a field name cannot hold; left out.'}
+  # specarch-problem: question: open_question: (could, decision) Not held: index IX_Orders_Label of Sales.orders, CREATE INDEX "IX_Orders_Label" ON "Sales".orders USING btree (label): a mapping names an index in snake_case, and this name is not; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
+  Q-3:
+    question: 'Not held: index IX_Orders_Label of Sales.orders, CREATE INDEX "IX_Orders_Label" ON "Sales".orders USING btree (label): a mapping names an index in snake_case, and this name is not; left out. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/SalesOrders']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations Sales.orders, says: 'Not held: index IX_Orders_Label of Sales.orders, CREATE INDEX "IX_Orders_Label" ON "Sales".orders USING btree (label): a mapping names an index in snake_case, and this name is not; left out.'}
+  # specarch-problem: question: open_question: (could, decision) Not held: index orders_by_price of Sales.orders, CREATE INDEX orders_by_price ON "Sales".orders USING btree ("unit price"): a column of it is left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
+  Q-4:
+    question: 'Not held: index orders_by_price of Sales.orders, CREATE INDEX orders_by_price ON "Sales".orders USING btree ("unit price"): a column of it is left out. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/SalesOrders']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations Sales.orders, says: 'Not held: index orders_by_price of Sales.orders, CREATE INDEX orders_by_price ON "Sales".orders USING btree ("unit price"): a column of it is left out.'}
+  # specarch-problem: question: open_question: (could, decision) Not held: index orders_latest of Sales.orders, CREATE INDEX orders_latest ON "Sales".orders USING btree (placed_on DESC): an index under a mapping holds plain fields, and this one has an expression, a condition, an order, included columns or a method other than btree. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
+  Q-5:
+    question: 'Not held: index orders_latest of Sales.orders, CREATE INDEX orders_latest ON "Sales".orders USING btree (placed_on DESC): an index under a mapping holds plain fields, and this one has an expression, a condition, an order, included columns or a method other than btree. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/SalesOrders']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations Sales.orders, says: 'Not held: index orders_latest of Sales.orders, CREATE INDEX orders_latest ON "Sales".orders USING btree (placed_on DESC): an index under a mapping holds plain fields, and this one has an expression, a condition, an order, included columns or a method other than btree.'}

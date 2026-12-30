@@ -1,0 +1,192 @@
+{
+    "path": "migrations",
+    "enums": [
+    ],
+    "views": [
+    ],
+    "commit": "a89be7c1e16ce73c9d1531db39687c5bd3ebb7b8",
+    "tables": [
+        {
+            "name": "orders",
+            "schema": "Sales",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "placed_on",
+                    "type": "date",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "DueOn",
+                    "type": "date",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "unit price",
+                    "type": "integer",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "label",
+                    "type": "character varying(40)",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                }
+            ],
+            "comment": null,
+            "indexes": [
+                {
+                    "name": "IX_Orders_Label",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX \"IX_Orders_Label\" ON \"Sales\".orders USING btree (label)",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "ix_orders_placed_on",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX ix_orders_placed_on ON \"Sales\".orders USING btree (placed_on)",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "orders_by_price",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX orders_by_price ON \"Sales\".orders USING btree (\"unit price\")",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "orders_due",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX orders_due ON \"Sales\".orders USING btree (\"DueOn\", placed_on)",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "orders_latest",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX orders_latest ON \"Sales\".orders USING btree (placed_on DESC)",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "orders_pkey",
+                    "unique": true,
+                    "primary": true,
+                    "inherited": false,
+                    "definition": "CREATE UNIQUE INDEX orders_pkey ON \"Sales\".orders USING btree (id)",
+                    "backsConstraint": true
+                }
+            ],
+            "constraints": [
+                {
+                    "kind": "primary",
+                    "name": "orders_pkey",
+                    "columns": [
+                        "id"
+                    ],
+                    "onDelete": null,
+                    "inherited": false,
+                    "definition": "PRIMARY KEY (id)",
+                    "referencesTable": null,
+                    "referencesSchema": null,
+                    "referencesColumns": null
+                }
+            ],
+            "partitionBy": null,
+            "partitionOf": null,
+            "partitionBound": null
+        },
+        {
+            "name": "order",
+            "schema": "user",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "placed_on",
+                    "type": "date",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                }
+            ],
+            "comment": null,
+            "indexes": [
+                {
+                    "name": "ix_order_placed_on",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX ix_order_placed_on ON \"user\".\"order\" USING btree (placed_on)",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "order_pkey",
+                    "unique": true,
+                    "primary": true,
+                    "inherited": false,
+                    "definition": "CREATE UNIQUE INDEX order_pkey ON \"user\".\"order\" USING btree (id)",
+                    "backsConstraint": true
+                }
+            ],
+            "constraints": [
+                {
+                    "kind": "primary",
+                    "name": "order_pkey",
+                    "columns": [
+                        "id"
+                    ],
+                    "onDelete": null,
+                    "inherited": false,
+                    "definition": "PRIMARY KEY (id)",
+                    "referencesTable": null,
+                    "referencesSchema": null,
+                    "referencesColumns": null
+                }
+            ],
+            "partitionBy": null,
+            "partitionOf": null,
+            "partitionBound": null
+        }
+    ],
+    "catalogue": "postgresql"
+}

@@ -1,0 +1,12 @@
+entities:
+  UserOrder:
+    type: object
+    namespace: user
+    properties:
+      id: {type: string, format: uuid, generatedDefault: identifier}
+      placedOn: {type: string, format: date}
+    required: [id, placedOn]
+    primaryKey: [id]
+    origin: stated
+    cites:
+      - {source: code, clause: migrations user.order, says: 'Table user.order: id uuid not null default gen_random_uuid(), placed_on date not null. order_pkey PRIMARY KEY (id).'}

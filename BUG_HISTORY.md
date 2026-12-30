@@ -2808,7 +2808,7 @@ the name of the table's schema needs quotes in SQL, such as `"Sales"`. The
 line and the could question said that the index "has an expression, a condition,
 an order, included columns or a method other than btree". It had none of them.
 The pattern `indexDefinition` did not read a quoted name. PostgreSQL also
-quotes a keyword, so an index on `"user"."order"` had the same fault. So had
+quotes some keywords, so an index on `"user"."order"` had the same fault. So had
 an index with a quoted name or a quoted column.
 
 Expected: the plain index stands under `indexes` of the mapping, as for any

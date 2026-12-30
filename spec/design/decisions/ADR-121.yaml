@@ -72,8 +72,9 @@ decisions:
       constraint.
 
       PostgreSQL prints a name in double quotes when it has a capital
-      letter, a space or another such character, or when it is a keyword.
-      An example is `"Sales".orders`. extract database and check read the
+      letter, a space or another such character. It does so for some
+      keywords too, such as `user` and `order`. An example is
+      `"Sales".orders`. extract database and check read the
       name without the quotes. A mapping names an index in snake_case. When
       the mapping must name an index that has another name, the index is a
       could question that says so.

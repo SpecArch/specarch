@@ -573,7 +573,8 @@ func (d *dbReader) table(t dumpTable, name string) {
 
 // sqlName is a name as the catalogue prints it. PostgreSQL puts it in double
 // quotes when it is not in lower case, holds another character than a letter,
-// a digit or an underscore, or is a keyword; a double quote in it is doubled.
+// a digit or an underscore, or is one of the keywords it quotes, such as user;
+// a double quote in it is doubled.
 const sqlName = `(?:[a-z_][a-z0-9_$]*|"(?:[^"]|"")+")`
 
 // A partitioned table's index is printed with ON ONLY, since the statement

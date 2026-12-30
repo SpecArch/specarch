@@ -52,12 +52,12 @@ decisions:
       the engine has no other plain form for it. ADR-167 takes the same mode
       out of the session for a guarded script. MariaDB sets a default by
       the name of its column, so the step needs no name of a constraint.
-      A MODIFY of MariaDB that names no default drops the default of the
-      column. A run on the engine shows it. So the default stands after each
-      MODIFY, in the file of that MODIFY.
       SQL Server needs that name, and ADR-267 leaves its defaults to a
       person for that reason. A wider column refuses no row, so its step
       is an expand step.
+      A MODIFY of MariaDB that names no default drops the default of the
+      column. A run on the engine shows it. So the default stands after each
+      MODIFY, in the file of that MODIFY.
     alternatives:
       - option: Write the backslash as CHAR(92) in a CONCAT
         why: |

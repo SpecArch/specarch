@@ -25078,7 +25078,7 @@ sets `destructive: true` for one run. It corrects its rows before the
 contract migration. A SQL Server project with such an enum gets one
 expand migration. A project with neither sees no change.
 
-**Insight:** Two backslashes are one backslash in the usual mode of MariaDB, and the engine has no other plain form for it. ADR-167 takes the same mode out of the session for a guarded script. MariaDB sets a default by the name of its column, so the step needs no name of a constraint. A MODIFY of MariaDB that names no default drops the default of the column. A run on the engine shows it. So the default stands after each MODIFY, in the file of that MODIFY. SQL Server needs that name, and ADR-267 leaves its defaults to a person for that reason. A wider column refuses no row, so its step is an expand step.
+**Insight:** Two backslashes are one backslash in the usual mode of MariaDB, and the engine has no other plain form for it. ADR-167 takes the same mode out of the session for a guarded script. MariaDB sets a default by the name of its column, so the step needs no name of a constraint. SQL Server needs that name, and ADR-267 leaves its defaults to a person for that reason. A wider column refuses no row, so its step is an expand step. A MODIFY of MariaDB that names no default drops the default of the column. A run on the engine shows it. So the default stands after each MODIFY, in the file of that MODIFY.
 
 ## 10. Quality requirements
 

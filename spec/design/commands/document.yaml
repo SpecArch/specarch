@@ -196,8 +196,10 @@ commands:
 
       Every other document shows an element's origin as an Origin line. It
       shows the open questions about the element as Open question
-      paragraphs. It starts with a Draft notice when a must or should
-      question blocks what it reads. It marks each error and warning with a
+      paragraphs, each with who decides it. For a question with no
+      decidedBy, the paragraph says that no role is named. The document
+      starts with a Draft notice when a must or should question blocks what
+      it reads. It marks each error and warning with a
       Problem paragraph: `**Problem on <name>:** <severity>: <rule>:
       <message> [<id>]`. The paragraph is at the deepest element it shows
       that holds the problem's pointer. A problem in an implementation file
@@ -429,8 +431,9 @@ commands:
       The page ends with the problems in the order of the problems file.
       Each has its line and notes, and a link to the deepest element on the
       page that holds its pointer. A mark there links back. An element that
-      an open question blocks says so, with a link to the question. A search
-      box hides the elements that do not hold the text. The page follows the
+      an open question blocks says so, with a link to the question. It gives
+      who decides the question, or says that no role is named. A search box
+      hides the elements that do not hold the text. The page follows the
       system's light or dark colours, with a button to switch.
 
       The brd target writes `brd.md`: the business requirements document, in

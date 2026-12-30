@@ -1,6 +1,6 @@
 translations:
   "<p class=\"trace\"><strong>Table:</strong> <code>%s</code>.</p>": "<p class=\"trace\"><strong>Tabel:</strong> <code>%s</code>.</p>"
-  "<p class=\"mark question\">Held open by <a href=\"%s\">%s</a>: %s Decided by %s.</p>": "<p class=\"mark question\">Ditahan terbuka oleh <a href=\"%s\">%s</a>: %s Diputuskan oleh %s.</p>"
+  "<p class=\"mark question\">Held open by <a href=\"%s\">%s</a>: %s %s</p>": "<p class=\"mark question\">Ditahan terbuka oleh <a href=\"%s\">%s</a>: %s %s</p>"
   "<html lang=\"en\">": "<html lang=\"id\">"
   "<header class=\"top\"><a class=\"home\" href=\"#overview\">%s</a> <span class=\"version\">version %s</span>": "<header class=\"top\"><a class=\"home\" href=\"#overview\">%s</a> <span class=\"version\">versi %s</span>"
   "<input id=\"search\" type=\"search\" placeholder=\"Search the specification\" aria-label=\"Search the specification\" autocomplete=\"off\"> <span id=\"found\" role=\"status\" aria-live=\"polite\"></span>": "<input id=\"search\" type=\"search\" placeholder=\"Cari di spesifikasi\" aria-label=\"Cari di spesifikasi\" autocomplete=\"off\"> <span id=\"found\" role=\"status\" aria-live=\"polite\"></span>"

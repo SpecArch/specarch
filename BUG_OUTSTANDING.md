@@ -34,29 +34,6 @@ glob option. `react/no-danger` with `customComponentNames` failed with
 chose to leave minimatch as it is until those three plug-ins take minimatch 11.
 Then move the lock to it and close this entry.
 
-## BUG-126 — gaps --next and document: a question with no decidedBy gives an empty name
-
-- Reported: 2026-12-30, found while fixing BUG-111
-
-`specarch gaps --next` names the person who decides in three lines. For a
-question with no `decidedBy`, it writes `- Decided by: ` with nothing after the
-colon, `Put it to  alone` with no name, and the command
-`specarch decide Q-1 --by ''`. `NextText` and `NextOf` in
-`internal/generate/next.go` make this text.
-
-The documents have the same fault. The questions document writes
-`- Decided by: `. The techspec, requirements and html documents write
-`Decided by .`. This text comes from `internal/generate/questions.go` and
-`internal/generate/site.go`. The missing key has its own error.
-
-Expected: each place says that no person is named. The progress document has
-such a text already, `no role named (decidedBy missing)`. The command has a
-place for the name, as it has `<answer>` for the answer.
-
-To repeat: take `decidedBy` out of `Q-1` in
-`spec/tests/gaps-next-question-no-kind/project/specarch.yaml` and run
-`specarch gaps --next` and `specarch document techspec` on that folder.
-
 ## BUG-130 — generate sql: two texts that differ only in their emoji are equal on SQL Server
 
 - Reported: 2026-12-30, found while fixing BUG-128

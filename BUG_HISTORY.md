@@ -3668,3 +3668,33 @@ To repeat: run the two steps on the commit before the fix.
 Fix: the estate step expects exactly one warning and names its rule and its place.
 The notice board step reads only the lines of that one setting, so a
 `secret: true` of another setting does not pass.
+
+## BUG-126 — gaps --next and document: a question with no decidedBy gives an empty name
+
+- Reported: 2026-12-30, found while fixing BUG-111
+- Closed: 2026-12-31, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-126`
+
+`specarch gaps --next` names the person who decides in three lines. For a
+question with no `decidedBy`, it wrote `- Decided by: ` with nothing after the
+colon, `Put it to  alone` with no name, and the command
+`specarch decide Q-1 --by ''`. That command cannot work. The `decide` array of
+`--json` had the empty argument too.
+
+The documents had the same fault. The questions document wrote `- Decided by: `
+and `Decisions to take:  1.`. The techspec, requirements, brd and html
+documents wrote `Decided by .`. The missing key has its own error.
+
+Expected: each place says that no person is named. The command has a place for
+the name, as it has `<answer>` for the answer.
+
+To repeat: `go test ./internal/generate ./cmd/specarch -run
+'NoDecider|TestConformance/.*no-decider'` on the commit before the fix.
+
+Fix: a line that names the role says `no role named (decidedBy missing)`, as
+the progress document does. A paragraph says `No role is named to answer it
+(decidedBy missing).` The command has `--by "<stakeholder>"`. The last line of
+`gaps --next` tells the reader to find the role and to write it under
+`decidedBy` first. In the counts of the questions document, these questions
+come last. Eight cases with `no-decider` in their names and the tests
+`TestNextTextNoDecider` and `TestTakersNoDecider` pin it.

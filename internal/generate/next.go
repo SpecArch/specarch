@@ -67,8 +67,9 @@ type NextQuestion struct {
 	Certainty    string            `json:"certainty,omitempty"`
 	Names        string            `json:"names,omitempty"`
 	// Decide is the command that records the answer, as arguments; the
-	// answer is <answer>, and --source is left out when the source is
-	// not settled (SourceNote says why).
+	// answer is <answer>, the role is <stakeholder> when the question names
+	// none, and --source is left out when the source is not settled
+	// (SourceNote says why).
 	Decide     []string `json:"decide"`
 	SourceNote string   `json:"sourceNote,omitempty"`
 	// Recommendation is always null from the program: the agent fills it
@@ -160,7 +161,7 @@ func NextOf(root *yaml.Node, relRoot string, impls []Implementation, state *Stat
 			nq.Consequences[oneParagraph(o)] = c
 		}
 	}
-	nq.Decide = []string{"specarch", "decide", q.id, "--by", nq.DecidedBy, "--answer", "<answer>"}
+	nq.Decide = []string{"specarch", "decide", q.id, "--by", orNone(nq.DecidedBy, "<stakeholder>"), "--answer", "<answer>"}
 	want, kindText := "interview", "an interview"
 	if q.material() {
 		want, kindText = "document", "a document"
@@ -312,9 +313,9 @@ func NextText(n Next) string {
 	fmt.Fprintf(&b, "Next question in %s (%s), ranked first of %s: %s\n\n", n.Title, n.Specification, countText(n.OpenQuestions, "open question", "open questions"), label)
 	fmt.Fprintf(&b, "%s\n\n", q.Question)
 	if q.Kind == "material" {
-		fmt.Fprintf(&b, "- Needed from: %s\n", q.DecidedBy)
+		fmt.Fprintf(&b, "- Needed from: %s\n", roleOrNone(q.DecidedBy))
 	} else {
-		fmt.Fprintf(&b, "- Decided by: %s\n", q.DecidedBy)
+		fmt.Fprintf(&b, "- Decided by: %s\n", roleOrNone(q.DecidedBy))
 	}
 	var blocks []string
 	for _, bl := range q.Blocks {
@@ -358,15 +359,24 @@ func NextText(n Next) string {
 	if q.SourceNote != "" {
 		fmt.Fprintf(&b, "- Source: %s\n", q.SourceNote)
 	}
-	fmt.Fprintf(&b, "\nPut it to %s alone: say what it is about and what it blocks, explain every option and its consequences before naming any by its number, then recommend one and why; specarch help asking.\n", q.DecidedBy)
+	put := fmt.Sprintf("Put it to %s alone", q.DecidedBy)
+	if q.DecidedBy == "" {
+		who := "decides it"
+		if q.Kind == "material" {
+			who = "must provide it"
+		}
+		put = fmt.Sprintf("Find out who %s and write that role under decidedBy of %s. Then put it to that role alone", who, q.ID)
+	}
+	fmt.Fprintf(&b, "\n%s: say what it is about and what it blocks, explain every option and its consequences before naming any by its number, then recommend one and why; specarch help asking.\n", put)
 	return b.String()
 }
 
-// shellWord quotes a word for a POSIX shell when it needs it; <answer> is
-// written in double quotes, as the place of the answer.
+// shellWord quotes a word for a POSIX shell when it needs it; <answer> and
+// <stakeholder> are written in double quotes, as the places of the answer and
+// of the role.
 func shellWord(w string) string {
-	if w == "<answer>" {
-		return `"<answer>"`
+	if w == "<answer>" || w == "<stakeholder>" {
+		return `"` + w + `"`
 	}
 	safe := w != ""
 	for _, r := range w {

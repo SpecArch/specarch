@@ -1146,8 +1146,10 @@ draft, and code generation waits on every error.
 
 Every other document shows an element's origin as an Origin line. It
 shows the open questions about the element as Open question
-paragraphs. It starts with a Draft notice when a must or should
-question blocks what it reads. It marks each error and warning with a
+paragraphs, each with who decides it. For a question with no
+decidedBy, the paragraph says that no role is named. The document
+starts with a Draft notice when a must or should question blocks what
+it reads. It marks each error and warning with a
 Problem paragraph: `**Problem on <name>:** <severity>: <rule>:
 <message> [<id>]`. The paragraph is at the deepest element it shows
 that holds the problem's pointer. A problem in an implementation file
@@ -1379,8 +1381,9 @@ The sections of the page hold these parts:
 The page ends with the problems in the order of the problems file.
 Each has its line and notes, and a link to the deepest element on the
 page that holds its pointer. A mark there links back. An element that
-an open question blocks says so, with a link to the question. A search
-box hides the elements that do not hold the text. The page follows the
+an open question blocks says so, with a link to the question. It gives
+who decides the question, or says that no role is named. A search box
+hides the elements that do not hold the text. The page follows the
 system's light or dark colours, with a button to switch.
 
 The brd target writes `brd.md`: the business requirements document, in
@@ -4037,8 +4040,10 @@ it gives them, one problem line each. Then come the decision questions of what c
 in groups by stage in life-cycle order, and within a stage by priority
 then ID. Then come the material questions in a group of their own,
 Material to provide, in the same order (ADR-120). Each question gives
-who decides, or for material whom it is needed from. It gives what it
-blocks, and for a blocked element, which keys are missing there. It
+who decides, or for material whom it is needed from. A question with
+no decidedBy says that no role is named. The counts per stakeholder
+give such questions last, with the same text. Each question gives what
+it blocks, and for a blocked element, which keys are missing there. It
 gives the name it gives for the key it blocks, with the file and line
 of the element that leaves the key out. It gives its options, and the
 decision that opened it when one did. With that decision come the
@@ -4088,6 +4093,11 @@ says which to declare. When there are several, it says which to
 choose. A specification without an open question prints that it has
 none.
 
+A question can have no decidedBy. The text then says that no role is
+named. It tells the reader to find the role and to write it under
+decidedBy before the question is put. The command has `<stakeholder>`
+in the place of the stakeholder.
+
 The text ends with the rule for whoever puts the question. Say what it
 is about and what it blocks. Explain every option and its consequences
 before naming any by its number. Then recommend one and why. The
@@ -4101,10 +4111,11 @@ An entry holds `specification` (the root file), `openQuestions`, and
 `options`. It has `consequences`, what follows from each option, keyed
 by the option's text, only those written. It has `insight`,
 `certainty` and `names` as the question has them. It has `decide`, the
-command as arguments, with the answer as `<answer>`. It has
-`recommendation`, always null. The agent fills it with the answer it
-recommends and why before it puts the question (`specarch help
-asking`).
+command as arguments, with the answer as `<answer>`. When the question
+names no role, `decidedBy` is empty and the command has
+`<stakeholder>`. It has `recommendation`, always null. The agent fills
+it with the answer it recommends and why before it puts the question
+(`specarch help asking`).
 
 The intent comes before any open question, on every profile (ADR-244).
 The first gap in the intent is printed in the question's place. The

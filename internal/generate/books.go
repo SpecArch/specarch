@@ -163,7 +163,7 @@ func markLeads() []string {
 	var out []string
 	for _, f := range []string{
 		"**Problem%s:** %s: %s: %s [%s]",
-		"**Open question %s%s:** %s Decided by %s.",
+		"**Open question %s%s:** %s %s",
 		"**Open change request %s%s%s:** %s %s",
 		"**Draft:** %s concerns this document (%s); see the open questions document, or run specarch gaps.",
 		"**Gap:** %s",

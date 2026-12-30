@@ -327,10 +327,26 @@ func (d *doc) open(label string, n *yaml.Node) {
 	}
 }
 
+// decider is the sentence that says who decides the question. A question
+// can leave out its decidedBy. The sentence then says that no role is named,
+// for a decision and for material alike.
+func (q question) decider() string {
+	if by := str(q.node, "decidedBy"); by != "" {
+		return fmt.Sprintf(tr("Decided by %s."), by)
+	}
+	return tr("No role is named to answer it (decidedBy missing).")
+}
+
+// roleOrNone is the role a question's decidedBy names, or the text that says
+// that no role is named.
+func roleOrNone(by string) string {
+	return orNone(by, tr("no role named (decidedBy missing)"))
+}
+
 // openParagraph writes one open question: its ID, priority and kind, what
 // it is on, its text and who decides it.
 func (d *doc) openParagraph(q question, on string) {
-	d.para(fmt.Sprintf(tr("**Open question %s%s:** %s Decided by %s."), q.label(), on, oneParagraph(str(q.node, "question")), str(q.node, "decidedBy")))
+	d.para(fmt.Sprintf(tr("**Open question %s%s:** %s %s"), q.label(), on, oneParagraph(str(q.node, "question")), q.decider()))
 }
 
 // Questions writes the open questions document, which specarch gaps also
@@ -377,9 +393,9 @@ func Questions(root *yaml.Node, relRoot string, impls []Implementation, state *S
 		d.heading(3, q.label())
 		d.para(oneParagraph(str(q.node, "question")))
 		if q.material() {
-			d.line(tr("- Needed from: %s"), str(q.node, "decidedBy"))
+			d.line(tr("- Needed from: %s"), roleOrNone(str(q.node, "decidedBy")))
 		} else {
-			d.line(tr("- Decided by: %s"), str(q.node, "decidedBy"))
+			d.line(tr("- Decided by: %s"), roleOrNone(str(q.node, "decidedBy")))
 		}
 		var blocks []string
 		for _, item := range items(q.node, "blocks") {
@@ -552,7 +568,7 @@ func sortQuestions(qs []question) {
 
 // takers says how many decisions each stakeholder must take and how much
 // material each must provide, a material question counted only as the
-// second.
+// second. The questions that name no role come last in each count.
 func takers(qs []question) string {
 	decide, provide := map[string]int{}, map[string]int{}
 	for _, q := range qs {
@@ -567,10 +583,15 @@ func takers(qs []question) string {
 		for n := range counts {
 			names = append(names, n)
 		}
-		sort.Strings(names)
+		sort.Slice(names, func(i, j int) bool {
+			if (names[i] == "") != (names[j] == "") {
+				return names[j] == ""
+			}
+			return names[i] < names[j]
+		})
 		var parts []string
 		for _, n := range names {
-			parts = append(parts, fmt.Sprintf("%s %d", n, counts[n]))
+			parts = append(parts, fmt.Sprintf("%s %d", roleOrNone(n), counts[n]))
 		}
 		return strings.Join(parts, ", ")
 	}

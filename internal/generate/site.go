@@ -248,7 +248,7 @@ func (s *site) marks(ptr string) {
 		s.line(tr(`<p class="mark %s"><a href="#%s">%s</a> %s</p>`), esc(p.Severity), esc(anchor("problem-"+p.ID)), esc(label), esc(markText(p)))
 	}
 	for _, q := range s.asked[ptr] {
-		s.line(tr(`<p class="mark question">Held open by <a href="%s">%s</a>: %s Decided by %s.</p>`), s.href(source.Pointer("questions", q.id)), esc(q.label()), esc(oneParagraph(str(q.node, "question"))), esc(str(q.node, "decidedBy")))
+		s.line(tr(`<p class="mark question">Held open by <a href="%s">%s</a>: %s %s</p>`), s.href(source.Pointer("questions", q.id)), esc(q.label()), esc(oneParagraph(str(q.node, "question"))), esc(q.decider()))
 	}
 }
 

@@ -788,7 +788,7 @@ specification, and an operation stage with monitors. Built in this order:
    message header and the log line of a request.
 9. test runs (ADR-230) have a test-run record per run of the tests. Each
    result maps to its test and so to the elements and requirements that it
-   verifies. The rule `test_unmapped` is
+   verifies. The rule `test_unmapped` is built
    (`spec/tests/validate-test-run-ref`). `specarch log test-run` imports a
    JUnit XML file under `records/` as the evidence of the run. It opens a
    defect for a failure only when you ask

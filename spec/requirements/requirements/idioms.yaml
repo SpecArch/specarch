@@ -6,7 +6,7 @@ requirements:
     priority: must
     status: accepted
     acceptance:
-      - "Each of these is reported under its rule: an idiom key that names no idiom, and an exclusion or override without why. They also report an override that names an unknown part, or defines a part that it does not list. They also report an override that renders a stack that is not the file's, or changes a shipped contract statement. An override copied from an older version is warned about."
+      - "Each of these is reported under its rule: an idiom key that names no idiom, and an exclusion or override without why. So is an override that names an unknown part, or defines a part that it does not list. So is an override that renders a stack that is not the file's, or changes a shipped contract statement. An override copied from an older version is warned about."
       - Take a field that no row of the type rendering matches for a stack of the implementation file. An example is a decimal wider than Oracle holds. It is reported as idiom_contract.
       - An override that replaces the Oracle text rows for MAX_STRING_SIZE = EXTENDED validates without a diagnostic.
       - The shipped set holds the fifteen idioms of the first set and ui-components. Each statement is marked with what checks it. Every idiom passes the idiom schema and cites only the sources that it declares.

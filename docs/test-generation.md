@@ -559,7 +559,7 @@ validator where it adds a rule, and the conformance cases.
    expected outcome. They are also the acceptance test per criterion (a
    `requirement` subject). Last are the paths of a state machine (an
    `entity` subject alone). Also the decision-table cases of a check
-   constraint. With cases; the test plan draws each state machine with its paths.
+   constraint, with cases. The test plan draws each state machine with its paths.
 3. Built. `fixture`, `input` and `expect` are on a test. The rule
    `test_data` checks them against the design, including a fixture evaluated
    against the constraints of the entity.
@@ -575,7 +575,7 @@ validator where it adds a rule, and the conformance cases.
    operation has `dependencies` with a `timeout`, `calls` and
    `idempotencyKey`. They are also `validity` on an entity,
    `session`, and `guard` on an operation or a command. Each has its rule
-   and its derived cases. With cases; the techspec shows each.
+   and its derived cases, with conformance cases. The techspec shows each.
 7. Built. The `tests` target for Swift and Dart is
    `specarch-gen-tests-swift` for Swift Testing and
    `specarch-gen-tests-dart` for `package:test` or `flutter_test`. It uses

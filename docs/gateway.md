@@ -313,7 +313,7 @@ specification not given does this (SA-65), and it is no error. That turns a
 false refusal into the one check a reader cannot do by eye: that the
 gateway's table and the services' audiences agree.
 
-**The validator**  reports these cases as the rule `gateway`
+**The validator** reports these cases as the rule `gateway`
 at the entry. A `token` names no declared token. The token does not declare
 a `claim`. The `forwards` list is empty. A value is written twice. A
 `dependency` is not declared, or is of kind `database`, `messageBroker` or

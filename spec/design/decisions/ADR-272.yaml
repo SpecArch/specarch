@@ -58,6 +58,10 @@ decisions:
       linked the validator's library now runs the Go binary and reads its
       JSON output. The history of the Swift build stays in git, and the
       decision records before this one keep their words about both builds.
+      The records of the Swift implementation file (ADR-201 to ADR-205 and
+      ADR-243) go with that file, and their numbers are not used again. The
+      Go implementation file holds the Swift reader of specarch extract and
+      its library swift-syntax.
       CI builds and tests Swift code only for the examples and the
       generators.
     weighs: [QG-3]

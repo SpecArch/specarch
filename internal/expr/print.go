@@ -10,7 +10,7 @@ import (
 
 // Text writes a parsed expression in the subset's own form: the operators
 // with one space either side, a call as name(arguments, ...), parentheses
-// only where CEL's grammar needs them, a double literal with its point.
+// only where CEL's grammar needs them, a double literal with its point
 // (ADR-195).
 func Text(n *Node) string {
 	var b strings.Builder

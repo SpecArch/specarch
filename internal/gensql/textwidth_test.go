@@ -109,7 +109,7 @@ func TestDifferTextWidth(t *testing.T) {
 	if !inOrder(e, dropNickname, nicknameColumn+"NVARCHAR(80) NULL;", addNickname) || strings.Count(e, "members_nickname_once") != 2 {
 		t.Errorf("the index is dropped, the column gets wider, the index comes back: %v\n%s", resp.Diagnostics, e)
 	}
-	if file(resp, "0003_contract.sql") != "" || messages(resp, "one byte-pair for each character") != 1 || messages(resp, "gives each such column two, except a column with a warning of its own") != 1 {
+	if file(resp, "0003_contract.sql") != "" || messages(resp, "one byte-pair for each character") != 1 || messages(resp, "gives each such column two, except a column whose own warning says that it must be NVARCHAR(MAX)") != 1 {
 		t.Errorf("one expand file and one warning: %v", resp.Diagnostics)
 	}
 	if next := Generate(widthRequest(t, file(resp, SnapshotName), nil)); len(next.Files) != 1 {

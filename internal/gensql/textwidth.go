@@ -301,6 +301,6 @@ func (g *gen) widenAudit(s *steps, entity, table string) {
 // the design does not.
 func (g *gen) warnOlderText() {
 	if g.olderText {
-		g.warn("/", "the last migration's snapshot is of a specarch-gen-sql that gave a text column of sqlserver one byte-pair for each character of its maxLength, and a character outside the basic plane, such as an emoji, takes two, so a text of maxLength characters may not fit; this migration gives each such column two, except a column with a warning of its own, and drops and adds again the foreign keys and the filtered indexes over them")
+		g.warn("/", "the last migration's snapshot is of a specarch-gen-sql that gave a text column of sqlserver one byte-pair for each character of its maxLength, and a character outside the basic plane, such as an emoji, takes two, so a text of maxLength characters may not fit; this migration gives each such column two, except a column whose own warning says that it must be NVARCHAR(MAX), and drops and adds again the foreign keys and the filtered indexes over them")
 	}
 }

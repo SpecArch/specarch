@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: golden
+given: "names that are keywords of SQL: a namespace user, a table order from the mapping, columns such as group, from and check, two enums, a check, a unique constraint, a unique constraint with a condition, a named index, a foreign key, a soft deletion, a view over a relation and a view with a count; the sql target set to sqlserver"
+when: "generate sql is run with --unapproved"
+then: "0001_expand.sql writes each name that SQL Server refuses bare in the quotes of SQL Server, and each other name bare; the names made of the table, such as pk_order, stay bare; the snapshot keeps the names of tables, columns and indexes without quotes"
+verifies: [SA-37]

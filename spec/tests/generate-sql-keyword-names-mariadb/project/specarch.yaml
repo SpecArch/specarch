@@ -1,0 +1,64 @@
+specarch: "1.0.0"
+info: { title: Case, version: 1.0.0 }
+stages: [implementation]
+enums:
+  TableSize:
+    type: string
+    enum: [small, large]
+entities:
+  Group:
+    type: object
+    namespace: user
+    deletion: soft
+    properties:
+      key: { type: string, maxLength: 40 }
+      limit: { type: integer, format: int32 }
+    required: [key, limit]
+    primaryKey: [key]
+    relations:
+      orders: { target: UserOrder, kind: one-to-many, via: group }
+  UserOrder:
+    type: object
+    namespace: user
+    properties:
+      id: { type: string, format: uuid }
+      group: { type: string, maxLength: 40 }
+      from: { type: string, format: date }
+      to: { type: string, format: date }
+      table: { $ref: "#/enums/TableSize" }
+      check: { type: integer, format: int32, enum: [1, 2] }
+      select: { type: boolean, default: false }
+      desc: { type: string, maxLength: 60, default: none }
+      like: { type: string, format: date }
+      set: { type: string, format: date }
+      all: { type: string, maxLength: 10 }
+    required: [id, group, from, like, table, check, select]
+    primaryKey: [id]
+    relations:
+      owner: { target: Group, kind: many-to-one, via: group, onDelete: restrict }
+    constraints:
+      check: { kind: check, expression: from <= to, message: The end is before the start. }
+      unique: { kind: unique, fields: [desc, group], message: The group has this text. }
+  With:
+    type: object
+    namespace: user
+    properties:
+      as: { type: string, maxLength: 20 }
+    required: [as]
+    primaryKey: [as]
+tests:
+  check-succeeds: { level: system, entity: UserOrder, constraint: check, scenario: golden, given: no such record, when: one is saved, then: it is kept }
+  check-fails: { level: system, entity: UserOrder, constraint: check, scenario: red, given: such a record, when: a record that breaks the rule is saved, then: it is refused }
+  unique-succeeds: { level: system, entity: UserOrder, constraint: unique, scenario: golden, given: no such record, when: one is saved, then: it is kept }
+  unique-fails: { level: system, entity: UserOrder, constraint: unique, scenario: red, given: such a record, when: a record that breaks the rule is saved, then: it is refused }
+views:
+  Union:
+    description: An order with the limit of its group.
+    from: UserOrder
+    properties:
+      by: { path: owner.limit }
+  Select:
+    description: A group with the number of its orders.
+    from: Group
+    properties:
+      order: { count: orders }

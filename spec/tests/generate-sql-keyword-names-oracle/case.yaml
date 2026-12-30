@@ -1,0 +1,5 @@
+arguments: [generate, sql, --unapproved, project]
+exitStatus: 0
+standardOutput: |
+  project/specarch.yaml:11:16: warning: /entities/Group/namespace: generator: the namespace user is not created: a schema of Oracle is a user, which a person with the right to do so creates before the migration runs [generator@specarch.yaml#/entities/Group/namespace]
+plugins: [sql]

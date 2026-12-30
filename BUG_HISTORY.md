@@ -3118,3 +3118,29 @@ commit before the fix.
 
 Fix: the check is in the contract file. The test `TestDifferStringEnumNew`
 pins it.
+
+## BUG-127 — generate sql: a list with a width that did not change stops each later migration
+
+- Reported: 2026-12-30, found while fixing BUG-112
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-127`
+
+A field `labels: { type: array, items: { type: string, maxLength: 20 } }` had
+its first migration. After any change of the same table, `specarch generate sql`
+stopped with `the type of labels changed`, although the list did not change.
+Items with a precision and a scale gave the same error. A number default with a
+zero at its end, such as `1.50`, gave `the default of labels changed`.
+
+The generator compared the field in the last snapshot with the field in the
+specification. The snapshot is YAML, so its numbers have another type in the
+program, and `1.50` is `1.5` there.
+
+Expected: a field that did not change gets no step and stops no migration. A
+real change of the items or of the default is still refused.
+
+To repeat: `go test ./internal/gensql -run TestDifferUnchangedNumbers` on the
+commit before the fix.
+
+Fix: the generator compares the field in the last snapshot with the field in
+the snapshot of now. The test `TestDifferUnchangedNumbers` pins it on each
+dialect.

@@ -156,7 +156,7 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 
 	for _, f := range sortedKeys(cp) {
 		if pp[f] != nil {
-			g.diffField(s, t, at, f, obj0(pp[f]), obj0(specProps[f]), preq[f], creq[f], prevEnums, curEnums)
+			g.diffField(s, t, at, f, obj0(pp[f]), obj0(cp[f]), obj0(specProps[f]), preq[f], creq[f], prevEnums, curEnums)
 			continue
 		}
 		field := obj0(specProps[f])
@@ -260,10 +260,12 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 	return fks
 }
 
-// diffField compares one field that is in both.
-func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[string]any, prevReq, curReq bool, prevEnums, curEnums map[string]any) {
+// diffField compares one field that is in both. prev and cur are the field in
+// the snapshot of the last migration and in the one of now, both read from
+// YAML, so a number that did not change is equal in both; specField is the
+// field in the specification.
+func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField map[string]any, prevReq, curReq bool, prevEnums, curEnums map[string]any) {
 	tn, ft, col := t.name, t.full(), snake(f)
-	cur := keep(specField, fieldKeys)
 	same := func(keys ...string) bool {
 		for _, k := range keys {
 			if text(prev[k]) != text(cur[k]) {
@@ -272,7 +274,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 		}
 		return true
 	}
-	if !same("$ref", "format", "atRest", "lookup") || fmt.Sprint(prev["type"]) != fmt.Sprint(plainValues(cur["type"])) || !reflect.DeepEqual(prev["items"], plainValues(cur["items"])) {
+	if !same("$ref", "format", "atRest", "lookup") || !reflect.DeepEqual(prev["type"], cur["type"]) || !reflect.DeepEqual(prev["items"], cur["items"]) {
 		g.cannot(at+"/properties/"+f, "the type of %s changed; a column that changes its type is a migration a person writes, in an expand and a contract step", f)
 		return
 	}
@@ -293,7 +295,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 		g.warn(at+"/properties/"+f, "the last migration's snapshot is of type-rendering %s, whose currentTime on mariadb is CURRENT_TIMESTAMP, so a row whose %s it filled holds '2006-01-02 15:04:05' in the session's time zone rather than the instant's UTC text; this migration sets the default to %s, and the rows written before it are converted in a migration a person writes", orUnknown(g.previous), col, now)
 	}
 	newDefault := ""
-	if d, ok := cur["default"].(string); ok && g.lostLetters(d) && g.dialect == "mariadb" {
+	if d, ok := specField["default"].(string); ok && g.lostLetters(d) && g.dialect == "mariadb" {
 		newDefault = g.setDefault(ft, col, g.quote(d))
 		g.warn(at+"/properties/"+f, "%s the default of %s; this migration sets the default again, and a person corrects the rows that took it", g.lostTextReason(), col)
 	} else if ok && g.lostLetters(d) {

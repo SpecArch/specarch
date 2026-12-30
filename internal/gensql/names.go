@@ -1,6 +1,9 @@
 package gensql
 
-import "strings"
+import (
+	"fmt"
+	"strings"
+)
 
 // Names that are keywords. An engine refuses some of its keywords as the bare
 // name of a table, a column or another object. A statement writes such a name
@@ -103,8 +106,26 @@ func wordSet(words string) map[string]bool {
 // refusedInQuotes are the names that an engine refuses in quotes too, by what
 // they name.
 var refusedInQuotes = map[string]map[string]string{
-	"oracle":  {"a column": "rowid"},
-	"mariadb": {"an index": "primary", "a unique constraint": "primary"},
+	"postgresql": {"a database role": "none"},
+	"sqlserver":  {"a namespace": "public"},
+	"oracle":     {"a column": "rowid"},
+	"mariadb":    {"an index": "primary", "a unique constraint": "primary"},
+}
+
+// refusedName reports a name that the engine refuses in quotes too, once at each
+// element.
+func (g *gen) refusedName(path, what, name string) {
+	word := refusedInQuotes[g.dialect][what]
+	if word == "" || !strings.EqualFold(name, word) {
+		return
+	}
+	message := fmt.Sprintf("%s refuses the name %s for %s, also in quotes; give it another name", g.dialect, name, what)
+	for _, d := range g.diags {
+		if d.Path == path && d.Message == message {
+			return // a role has a policy on each table with a rows rule
+		}
+	}
+	g.problem(path, "%s", message)
 }
 
 // sqlName is a name as a statement of the dialect writes it: in quotes where the

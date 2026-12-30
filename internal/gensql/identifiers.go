@@ -52,20 +52,16 @@ func (g *gen) checkNames(entity string, t table) {
 	}
 	check(at+"/namespace", "namespace", t.namespace)
 	check(at, "table", t.name)
-	refused := func(path, what, name string) {
-		if word := refusedInQuotes[g.dialect][what]; word != "" && strings.EqualFold(name, word) {
-			g.problem(path, "%s refuses the name %s for %s, also in quotes; give it another name", g.dialect, name, what)
-		}
-	}
+	g.refusedName(at+"/namespace", "a namespace", t.namespace)
 	for _, c := range t.schema {
 		check(g.columnAt(entity, c.Name), "column", c.Name)
-		refused(g.columnAt(entity, c.Name), "a column", c.Name)
+		g.refusedName(g.columnAt(entity, c.Name), "a column", c.Name)
 	}
 	for _, ix := range t.keys.Indexes {
-		refused(at, "an index", ix.Name)
+		g.refusedName(at, "an index", ix.Name)
 	}
 	for _, u := range t.keys.Uniques {
-		refused(at+"/constraints/"+u.Constraint, "a unique constraint", u.Name)
+		g.refusedName(at+"/constraints/"+u.Constraint, "a unique constraint", u.Name)
 	}
 	for _, l := range append(append(append(append([]string{}, t.constraints...), t.indexes...), t.policies...), t.foreignKeys...) {
 		for _, word := range []string{"CONSTRAINT ", "INDEX ", "POLICY "} {

@@ -845,8 +845,9 @@ only, and `user` on each dialect but MariaDB. Oracle keeps a name without quotes
 in upper case, so the quoted name is in upper case too. A query that a person
 writes for such a table needs the quotes. `snapshot.yaml` keeps the name of a
 table, a column and an index without quotes. MariaDB refuses the name `primary`
-for an index or a unique constraint in quotes too, and Oracle refuses `rowid` for
-a column. Each is an error at the element, which needs another name.
+for an index or a unique constraint in quotes too. Oracle refuses `rowid` for a
+column, SQL Server `public` for a namespace, and PostgreSQL `none` for a database
+role. Each is an error at the element, which needs another name.
 
 The generator does not write an existing migration again. If the first migration
 of a folder has such a name without quotes, the engine refused it. Start a new

@@ -134,6 +134,9 @@ func (g *gen) policies(entity, tableName string, props map[string]any) ([]policy
 		out = append(out, policy{Role: role, Name: "rls_" + tableName + "_" + strings.ReplaceAll(role, "-", "_"), DBRole: g.dbRole(role), Using: everyRow})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Role < out[j].Role })
+	for _, p := range out {
+		g.refusedName("/roles/"+p.Role, "a database role", p.DBRole)
+	}
 	return out, nil
 }
 

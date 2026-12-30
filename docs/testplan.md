@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1325 design tests, 720 golden and 605 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1333 design tests, 728 golden and 605 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1325 design tests, 720 golden and 605 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1321 |
+| system | 1329 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -4726,6 +4726,70 @@ Scenario: golden; level: system; verifies SA-70.
 - Given: the specification of generate-sql-generated-default with its first migration and snapshot in the output folder, and its implementation file now listing an index of shelf and writtenAt in place of notes_by_shelf; specarch-gen-sql built from this repository on PATH
 - When: generate sql is run with --unapproved
 - Then: it writes 0002_expand.sql, which drops notes_by_shelf and creates ix_notes_shelf_written_at, leaves the index that did not change alone, writes the snapshot again, and exits 0
+
+#### generate-sql-keyword-names-mariadb
+
+Scenario: golden; level: system; verifies SA-37.
+
+- Given: names that are keywords of SQL: a namespace user, a table order from the mapping, columns such as group, from and check, two enums, a check, a unique constraint, a named index, a foreign key, a soft deletion, a view over a relation and a view with a count; the sql target set to mariadb
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql writes each name that MariaDB refuses bare in the quotes of MariaDB, and each other name bare; the names made of the table, such as pk_order, stay bare; the snapshot keeps the names of tables, columns and indexes without quotes
+
+#### generate-sql-keyword-names-mariadb-upgrade
+
+Scenario: golden; level: system; verifies SA-37.
+
+- Given: the specification of generate-sql-keyword-names-mariadb with its first migration and snapshot in the output folder; a wider text, another set of values in each enum, a required and an optional column, a column taken out and one added, another check, unique constraint, index, delete rule, a table taken out, and a new entity Into in a new namespace grant; destructive steps allowed
+- When: generate sql is run with --unapproved
+- Then: each statement of the next migrations writes each name that MariaDB refuses bare in the quotes of MariaDB, and each other name bare; the snapshot keeps the names of tables, columns and indexes without quotes
+
+#### generate-sql-keyword-names-oracle
+
+Scenario: golden; level: system; verifies SA-37.
+
+- Given: names that are keywords of SQL: a namespace user, a table order from the mapping, columns such as group, from and check, two enums, a check, a unique constraint, a named index, a foreign key, a soft deletion, a view over a relation and a view with a count; the sql target set to oracle
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql writes each name that Oracle refuses bare in the quotes of Oracle, and each other name bare; the names made of the table, such as pk_order, stay bare; the snapshot keeps the names of tables, columns and indexes without quotes
+
+#### generate-sql-keyword-names-oracle-upgrade
+
+Scenario: golden; level: system; verifies SA-37.
+
+- Given: the specification of generate-sql-keyword-names-oracle with its first migration and snapshot in the output folder; a wider text, another set of values in each enum, a required and an optional column, a column taken out and one added, another check, unique constraint, index, delete rule, a table taken out, and a new entity Into in a new namespace grant; destructive steps allowed
+- When: generate sql is run with --unapproved
+- Then: each statement of the next migrations writes each name that Oracle refuses bare in the quotes of Oracle, and each other name bare; the snapshot keeps the names of tables, columns and indexes without quotes
+
+#### generate-sql-keyword-names-postgresql
+
+Scenario: golden; level: system; verifies SA-37.
+
+- Given: names that are keywords of SQL: a namespace user, a table order from the mapping, columns such as group, from and check, two enums, a check, a unique constraint, a unique constraint with a condition, a named index, a foreign key, a soft deletion, a row policy of a role user, a view over a relation and a view with a count; the sql target set to postgresql
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql writes each name that PostgreSQL refuses bare in the quotes of PostgreSQL, and each other name bare; the names made of the table, such as pk_order, stay bare; the snapshot keeps the names of tables, columns and indexes without quotes
+
+#### generate-sql-keyword-names-postgresql-upgrade
+
+Scenario: golden; level: system; verifies SA-37.
+
+- Given: the specification of generate-sql-keyword-names-postgresql with its first migration and snapshot in the output folder; a wider text, another set of values in each enum, a required and an optional column, a column taken out and one added, another check, unique constraint, unique constraint with a condition, index, delete rule and row policy, a table taken out, and a new entity Into in a new namespace grant; destructive steps allowed
+- When: generate sql is run with --unapproved
+- Then: each statement of the next migrations writes each name that PostgreSQL refuses bare in the quotes of PostgreSQL, and each other name bare; the snapshot keeps the names of tables, columns and indexes without quotes
+
+#### generate-sql-keyword-names-sqlserver
+
+Scenario: golden; level: system; verifies SA-37.
+
+- Given: names that are keywords of SQL: a namespace user, a table order from the mapping, columns such as group, from and check, two enums, a check, a unique constraint, a unique constraint with a condition, a named index, a foreign key, a soft deletion, a view over a relation and a view with a count; the sql target set to sqlserver
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql writes each name that SQL Server refuses bare in the quotes of SQL Server, and each other name bare; the names made of the table, such as pk_order, stay bare; the snapshot keeps the names of tables, columns and indexes without quotes
+
+#### generate-sql-keyword-names-sqlserver-upgrade
+
+Scenario: golden; level: system; verifies SA-37.
+
+- Given: the specification of generate-sql-keyword-names-sqlserver with its first migration and snapshot in the output folder; a wider text, another set of values in each enum, a required and an optional column, a column taken out and one added, another check, unique constraint, unique constraint with a condition, index, delete rule, a table taken out, and a new entity Into in a new namespace grant; destructive steps allowed
+- When: generate sql is run with --unapproved
+- Then: each statement of the next migrations writes each name that SQL Server refuses bare in the quotes of SQL Server, and each other name bare; the snapshot keeps the names of tables, columns and indexes without quotes
 
 #### generate-sql-namespace
 
@@ -10719,7 +10783,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-783 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+784 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10816,6 +10880,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-37 | acceptance 4 | golden | SA-37 names no harm |
 | requirement SA-37 | acceptance 5 | golden | SA-37 names no harm |
 | requirement SA-37 | acceptance 6 | golden | SA-37 names no harm |
+| requirement SA-37 | acceptance 7 | golden | SA-37 names no harm |
 | requirement SA-38 | acceptance 1 | golden | SA-38 names no harm |
 | requirement SA-38 | acceptance 2 | golden | SA-38 names no harm |
 | requirement SA-38 | acceptance 3 | golden | SA-38 names no harm |

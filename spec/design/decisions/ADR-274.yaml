@@ -28,8 +28,9 @@ decisions:
          without quotes in a policy, because PostgreSQL reads it as the role
          of the session.
       5. MariaDB refuses the name `primary` for an index or a unique
-         constraint in quotes too. Oracle refuses `rowid` for a column. The
-         generator gives an error at the element.
+         constraint in quotes too. Oracle refuses `rowid` for a column, SQL
+         Server `public` for a namespace, and PostgreSQL `none` for a role.
+         The generator gives an error at the element.
       6. The snapshot keeps the names without quotes. It records the
          condition of a check and of a policy as the table has it, with the
          quotes. A snapshot whose conditions differ only in the quotes gives

@@ -3430,7 +3430,8 @@ on PostgreSQL.
 
 Fix: a statement writes a name that the engine refuses bare in the quotes of the
 dialect (ADR-274). MariaDB refuses the index or unique constraint `primary` in
-quotes too, and Oracle the column `rowid`. Each is an error at its element.
+quotes too, Oracle the column `rowid`, SQL Server the namespace `public` and
+PostgreSQL the role `none`. Each is an error at its element.
 
 The cases `generate-sql-keyword-names-<dialect>` and their upgrades pin it, with
 the tests in `internal/gensql/names_test.go`. `scripts/test-sql-names.sh` applies

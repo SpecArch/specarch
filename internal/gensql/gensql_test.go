@@ -1030,6 +1030,125 @@ func TestDifferWiderAndRequired(t *testing.T) {
 	}
 }
 
+// TestDifferEncryptedNullable changes whether an encrypted field is required.
+// Its column and the hash beside it follow: NOT NULL is a step of the contract
+// file, and NULL is one of the expand file.
+func TestDifferEncryptedNullable(t *testing.T) {
+	encrypted := func(keys ...any) map[string]any {
+		field := map[string]any{"type": "string", "maxLength": json.Number("20"), "atRest": "encrypted"}
+		for i := 0; i < len(keys); i += 2 {
+			field[keys[i].(string)] = keys[i+1]
+		}
+		return field
+	}
+	column := func(field map[string]any, required, unique, destructive bool) func(*Request) {
+		return func(r *Request) {
+			b := book(r.Specification["entities"].(map[string]any))
+			b["properties"].(map[string]any)["note"] = field
+			if required {
+				b["required"] = append(slices.Clone(b["required"].([]any)), "note")
+			}
+			if unique {
+				b["constraints"].(map[string]any)["book_note_unique"] = map[string]any{"kind": "unique", "fields": []any{"note"}}
+			}
+			r.Implementations[0].Settings = map[string]any{"destructive": destructive}
+		}
+	}
+	// The statement that writes a column with NOT NULL, and with NULL.
+	forms := map[string]func(name, typ string) (required, optional string){
+		"postgresql": func(name, _ string) (string, string) {
+			at := "ALTER TABLE books ALTER COLUMN " + name
+			return at + " SET NOT NULL;", at + " DROP NOT NULL;"
+		},
+		"sqlserver": func(name, typ string) (string, string) {
+			at := "ALTER TABLE books ALTER COLUMN " + name + " " + typ
+			return at + " NOT NULL;", at + " NULL;"
+		},
+		"oracle": func(name, _ string) (string, string) {
+			at := "ALTER TABLE books MODIFY (" + name
+			return at + " NOT NULL);", at + " NULL);"
+		},
+		"mariadb": func(name, typ string) (string, string) {
+			at := "ALTER TABLE books MODIFY " + name + " " + typ
+			return at + " NOT NULL;", at + " NULL;"
+		},
+	}
+	for dialect, form := range forms {
+		cipher := map[string]string{"sqlserver": "VARBINARY(MAX)", "mariadb": "LONGBLOB"}[dialect]
+		filled := cipher
+		if dialect == "mariadb" {
+			filled += " DEFAULT 'none'" // a MODIFY without it drops the default
+		}
+		for _, c := range []struct {
+			name         string
+			field        map[string]any
+			typ          string // of the column of the value
+			hash, unique bool
+		}{
+			{"encrypted", encrypted(), cipher, false, false},
+			{"with a default", encrypted("default", "none"), filled, false, false},
+			{"looked up by hash", encrypted("lookup", "hash"), cipher, true, false},
+			{"looked up by a unique hash", encrypted("lookup", "hash"), cipher, true, true},
+		} {
+			required, optional := form("note", c.typ)
+			if c.hash {
+				r, o := form("note_hash", "CHAR(64)")
+				required, optional = required+"\n"+r, optional+"\n"+o
+			}
+			run := func(was, is, destructive bool) (resp Response, expand, contract string) {
+				first := textRun(t, dialect, "", column(c.field, was, c.unique, true), "open")
+				if errs := errorsOf(first); len(errs) > 0 {
+					t.Fatalf("%s, %s: no first migration: %v", dialect, c.name, errs)
+				}
+				resp = textRun(t, dialect, file(first, SnapshotName), column(c.field, is, c.unique, destructive), "open")
+				files := map[string][]string{}
+				for _, f := range resp.Files {
+					_, kind, _ := strings.Cut(strings.TrimSuffix(f.Path, ".sql"), "_")
+					for _, line := range strings.Split(f.Content, "\n") {
+						if strings.HasPrefix(line, "ALTER TABLE books") {
+							files[kind] = append(files[kind], line)
+						}
+					}
+				}
+				return resp, strings.Join(files["expand"], "\n"), strings.Join(files["contract"], "\n")
+			}
+			check := func(change string, resp Response, expand, wantExpand, contract, wantContract string) {
+				if expand != wantExpand || contract != wantContract {
+					t.Errorf("%s, %s, %s:\nexpand\n%s\nwant\n%s\ncontract\n%s\nwant\n%s\n%v", dialect, c.name, change, expand, wantExpand, contract, wantContract, resp.Diagnostics)
+				}
+			}
+
+			resp, expand, contract := run(false, true, true)
+			check("made required", resp, expand, "", contract, required)
+			// SQL Server refuses NOT NULL on a column that an index reads.
+			says := bookWarnings(resp)
+			if dialect == "sqlserver" && c.unique {
+				if strings.Count(says, "\n") != 1 || !strings.HasPrefix(says, "warning: ") || !strings.Contains(says, "note_hash") || !strings.Contains(says, "the unique constraint book_note_unique") {
+					t.Errorf("%s, %s, made required: want one warning that names the constraint, got %q", dialect, c.name, says)
+				}
+			} else if says != "" {
+				t.Errorf("%s, %s, made required: want no message, got %q", dialect, c.name, says)
+			}
+
+			resp, expand, contract = run(true, false, true)
+			check("made optional", resp, expand, optional, contract, "")
+
+			resp, expand, contract = run(true, true, true)
+			check("not changed", resp, expand, "", contract, "")
+
+			// Without destructive, the change is reported and nothing is written.
+			resp, _, _ = run(false, true, false)
+			reported := ""
+			for _, d := range errorsOf(resp) {
+				reported += d.Message + "\n"
+			}
+			if len(resp.Files) > 0 || !strings.Contains(reported, "make note of books NOT NULL") || c.hash != strings.Contains(reported, "make note_hash of books NOT NULL") {
+				t.Errorf("%s, %s, made required without destructive: %d files and %q", dialect, c.name, len(resp.Files), reported)
+			}
+		}
+	}
+}
+
 // TestDifferEnumList changes the enum of a list. On PostgreSQL each item is as
 // wide as the longest value, so the column follows the enum: wider in the
 // expand file, narrower in the contract file. The other dialects keep a list

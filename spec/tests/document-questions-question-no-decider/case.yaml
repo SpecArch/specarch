@@ -1,0 +1,5 @@
+arguments: [document, questions, --out, docs, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:23:5: error: /questions/Q-1: schema: decidedBy is missing; add it here [schema@specarch.yaml#/questions/Q-1]
+  project/specarch.yaml:34:5: error: /questions/Q-3: schema: decidedBy is missing; add it here [schema@specarch.yaml#/questions/Q-3]

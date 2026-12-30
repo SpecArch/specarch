@@ -1,0 +1,84 @@
+arguments: [gaps, --next, --json, project]
+exitStatus: 1
+standardOutput: |
+  {
+    "specarchOutput": "1.0.0",
+    "command": "gaps",
+    "exitStatus": 1,
+    "meaning": "at least one must or should question is open, or a specification or an estate has an error",
+    "remedy": "Answer the open must and should questions it lists with specarch decide and settle the errors, then run it again.",
+    "diagnostics": [
+      {
+        "file": "project/specarch.yaml",
+        "line": 23,
+        "column": 5,
+        "severity": "error",
+        "path": "/questions/Q-1",
+        "rule": "schema",
+        "message": "decidedBy is missing; add it here",
+        "id": "schema@specarch.yaml#/questions/Q-1"
+      }
+    ],
+    "lines": [
+      "",
+      "Next question in Lending (project/specarch.yaml), ranked first of 1 open question: Q-1 (must, decision)",
+      "",
+      "How long does the list of loans keep a loan that ended?",
+      "",
+      "- Decided by: no role named (decidedBy missing)",
+      "- Blocks: #/requirements/CASE-1",
+      "- Holds up: intent document, techspec document, requirements document, testplan document, traceability document, html document, brd document, books document and code generation",
+      "- Why it is asked: not written; say from what it blocks what the question is about and why it must be decided now",
+      "- Options: none written; offer two to five, each with what choosing it leads to",
+      "- Record the answer: specarch decide Q-1 --by \"\u003cstakeholder\u003e\" --answer \"\u003canswer\u003e\" project",
+      "- Source: the root file declares no source of kind interview; declare an interview under sources for the answer to cite, and add --source with its key",
+      "",
+      "Find out who decides it and write that role under decidedBy of Q-1. Then put it to that role alone: say what it is about and what it blocks, explain every option and its consequences before naming any by its number, then recommend one and why; specarch help asking."
+    ],
+    "messages": [],
+    "next": [
+      {
+        "specification": "project/specarch.yaml",
+        "title": "Lending",
+        "openQuestions": 1,
+        "question": {
+          "id": "Q-1",
+          "question": "How long does the list of loans keep a loan that ended?",
+          "kind": "decision",
+          "priority": "must",
+          "decidedBy": "",
+          "stage": "requirements",
+          "blocks": [
+            "#/requirements/CASE-1"
+          ],
+          "missing": {},
+          "holdsUp": [
+            "intent document",
+            "techspec document",
+            "requirements document",
+            "testplan document",
+            "traceability document",
+            "html document",
+            "brd document",
+            "books document",
+            "code generation"
+          ],
+          "options": [],
+          "consequences": {},
+          "decide": [
+            "specarch",
+            "decide",
+            "Q-1",
+            "--by",
+            "",
+            "--answer",
+            "\u003canswer\u003e",
+            "project"
+          ],
+          "sourceNote": "the root file declares no source of kind interview; declare an interview under sources for the answer to cite, and add --source with its key",
+          "recommendation": null
+        },
+        "intent": null
+      }
+    ]
+  }

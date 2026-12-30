@@ -261,7 +261,9 @@ stacks allow it. An entry without `dependsOn` says nothing of what it
 depends on, and the diagram draws no arrow from it.
 `extract go --implementation <file> --implementation-out <new file>` writes,
 for each layout entry whose Go files it reads, the packages of the same
-module they import, test files left out (ADR-133).
+module they import, test files left out (ADR-133). The key of a module's
+root package is `"."`. That entry stands for the root package alone, and not
+for a folder that has no entry.
 
 A binding is a technology the implementation adopts for one interface kind.
 The design says whether it has anything of that kind: `paths`, `routes` or

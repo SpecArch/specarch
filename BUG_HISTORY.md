@@ -3437,6 +3437,31 @@ The cases `generate-sql-keyword-names-<dialect>` and their upgrades pin it, with
 the tests in `internal/gensql/names_test.go`. `scripts/test-sql-names.sh` applies
 these migrations to each engine. It also tries each keyword of the engine.
 
+## BUG-136 — extract go --implementation drops each import of a module's root package
+
+- Reported: 2026-12-30, found by reading the code
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-136`
+
+The root package of a Go module has the layout key `.`. `layoutKey` in
+`internal/extract/golang_layout.go` got an empty text for that package, and an
+empty text matches no key. So an entry that imports the root package got no
+arrow to `.`, and no message said so. When the module is in a folder of the
+repository, the files of the root package had the same fault: the output had no
+entry `.` at all.
+
+Expected: `dependsOn` names `.` for each entry that imports the root package,
+and the entry `.` is in the output.
+
+To repeat: `go test ./cmd/specarch -run
+'^TestConformance$/^extract-go-layout-root-package(-in-folder)?$'` on the commit
+before the fix.
+
+Fix: the empty text is read as `.`. The key `.` holds the root package alone, so
+a folder with no entry does not give its imports to it. The two cases in
+`spec/tests/` pin it, one with the module at the root of the repository and one
+with the module in a folder.
+
 ## BUG-134 — A diagram draws an edge through a node that no arrow touches
 
 - Reported: 2026-12-30, found while fixing BUG-133

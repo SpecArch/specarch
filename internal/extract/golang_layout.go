@@ -13,8 +13,13 @@ import (
 
 // layoutKey is the layout entry a folder of the module belongs to: the key
 // that is the folder, or else the longest key that holds it; "" when none
-// does.
+// does. The folder is counted from the module's own, so it is empty for the
+// root package, whose key is ".". That key holds no other folder: a package
+// with no entry is not the root package.
 func layoutKey(keys []string, folder string) string {
+	if folder == "" {
+		folder = "."
+	}
 	best := ""
 	for _, k := range keys {
 		if (folder == k || strings.HasPrefix(folder, k+"/")) && len(k) > len(best) {

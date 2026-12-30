@@ -28,6 +28,12 @@ decisions:
       that package's layout key, and nothing outside the module. The other
       readers fill it when their code-facts dumps carry imports.
 
+      The key of the root package of a module is the path ".". The go
+      command uses the same path for the package in its own folder. That
+      entry stands for the root package alone. A folder with no entry does
+      not belong to it, because its imports are not those of the root
+      package.
+
       Chapter 5 of the technical specification draws, per implementation
       file, the component diagram between the markers components <stack>.
       That is a flowchart with these:

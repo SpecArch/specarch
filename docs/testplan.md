@@ -3072,6 +3072,22 @@ Scenario: golden; level: system; verifies SA-44.
 - When: extract go is run on the module with --implementation naming the file and --implementation-out naming a new file
 - Then: the implementation fragment holds the three packages with their descriptions and, under dependsOn, the packages of the module each one's files import by their layout keys, the command's both, the loan rules' the store and the store's none, the test's import left out and the documents folder not written; it says how many entries and dependencies it read, and exits 0
 
+#### extract-go-layout-root-package
+
+Scenario: golden; level: system; verifies SA-44.
+
+- Given: a Go module at the root of a repository, whose root package imports the store, with a command that imports the root package and the store, and a tool that imports the root package, the labels and the store; the layout of the implementation file names the root package with the key ., the command, the labels and the store, and not the tool
+- When: extract go is run on the module with --implementation naming the file and --implementation-out naming a new file
+- Then: the implementation fragment holds the four entries: the command depends on . and the store, the entry . depends on the store alone, since it does not take the imports of the tool, and the labels and the store depend on nothing; it says how many entries and dependencies it read, and exits 0
+
+#### extract-go-layout-root-package-in-folder
+
+Scenario: golden; level: system; verifies SA-44.
+
+- Given: a Go module in a folder of a repository, whose root package imports the store, with a command that imports the root package and the store, and a tool that imports the root package, the labels and the store; the layout of the implementation file names the root package with the key ., the command, the labels and the store, and not the tool
+- When: extract go is run on the module with --implementation naming the file and --implementation-out naming a new file
+- Then: the implementation fragment holds the four entries: the command depends on . and the store, the entry . depends on the store alone, since it does not take the imports of the tool, and the labels and the store depend on nothing; it says how many entries and dependencies it read, and exits 0
+
 #### extract-go-request-bodies
 
 Scenario: golden; level: system; verifies SA-44.

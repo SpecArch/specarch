@@ -21,6 +21,9 @@
 # enum of integers, dates and each other type that has a row of its own. Its
 # seed rows are applied, and its table is made by three upgrades too: from no
 # enum, to another value and a wider decimal, and back to the narrow decimal.
+# The table without the enums has a date-time with a default, which must be the
+# instant of the design. For mariadb such a default of an older generator is
+# set again by the next migration.
 #
 # PODMAN names the container command (default podman). SPECARCH_BIN names a
 # folder that holds specarch, specarch-gen-sql and specarch-gen-seed; without
@@ -187,12 +190,17 @@ loan() {
 # condition true, also when it is unknown because there is no such row.
 holds() {
 	local out
-	if [ "$engine" = mariadb ]; then
+	case $engine in
+	mariadb)
 		out=$(printf "SELECT IF(%s, 'it is so', 'it is not so') AS answer;\n" "$2" | sql mariadb 2>&1)
 		[ "$out" = $'answer\nit is so' ]
-	else
-		out=$(printf "IF %s PRINT 'so' ELSE THROW 50000, 'it is not so', 1;\nGO\n" "$2" | sql "$engine" 2>&1)
-	fi && echo "$engine: $1: yes" || fail "$engine: $1: $out"
+		;;
+	sqlserver) out=$(printf "IF %s PRINT 'so' ELSE THROW 50000, 'it is not so', 1;\nGO\n" "$2" | sql "$engine" 2>&1) ;;
+	*)
+		out=$(printf "SELECT CASE WHEN %s THEN 'it is so' ELSE 'it is not so' END AS answer%s;\n" "$2" "$([ "$engine" = oracle ] && echo ' FROM dual')" | sql "$engine" 2>&1)
+		grep -q 'it is so' <<<"$out"
+		;;
+	esac && echo "$engine: $1: yes" || fail "$engine: $1: $out"
 }
 
 # letters tries the words of generate-sql-text-sqlserver: zwrócona and Ω of
@@ -529,6 +537,48 @@ offers() {
 	esac
 }
 
+# default_instant CONDITION says that the one offer of the condition took the
+# default of starts_at, the instant 2026-07-01T00:00:00Z, in the form that each
+# other value of the column has.
+default_instant() {
+	local is
+	case $engine in
+	postgresql) is="= TIMESTAMP WITH TIME ZONE '2026-07-01 00:00:00+00'" ;;
+	sqlserver) is="= CAST('2026-07-01T00:00:00Z' AS DATETIMEOFFSET)" ;;
+	oracle) is="= TIMESTAMP '2026-07-01 00:00:00 +00:00'" ;;
+	mariadb) is="= '2026-07-01T00:00:00.000000000Z'" ;;
+	esac
+	holds "the default instant where $1" "(SELECT starts_at FROM offer WHERE $1) $is"
+}
+
+# mariadb_instants applies the next migration to a table whose default instant
+# an older generator wrote as the design does, and makes the column required in
+# the same run. A MODIFY that names no default drops the default.
+mariadb_instants() {
+	local d=$work/instants expand contract
+	echo "== mariadb: the next migration on a default instant without its nine digits"
+	mkdir -p "$d"
+	cp -R spec/tests/generate-sql-typed-enum-mariadb/project "$d/"
+	chmod -R u+w "$d"
+	edited "$d/project/specarch.yaml" 's/, enum: \[[^]]*\]//'
+	edited "$d/project/implementation/go/case.go.specarch-implementation.yaml" 's/dialect: mariadb/dialect: mariadb, settings: { destructive: true }/'
+	generate "$d" || { fail "mariadb: generate the instants"; return; }
+	edited "$d/migrations/0001_expand.sql" "s/(DEFAULT '2026-07-01T00:00:00)\.000000000Z'/\1Z'/"
+	edited "$d/migrations/snapshot.yaml" '/^instantDefaults: true$/d'
+	database mariadb instants || { fail "mariadb: no database"; return; }
+	apply mariadb "$d/migrations/0001_expand.sql" || return
+	offer mariadb accept weeks 1
+	holds "the older default sorts after half a second later" "(SELECT starts_at FROM offer WHERE weeks = 1) > '2026-07-01T00:00:00.500000000Z'"
+	next mariadb "$d" 's/required: \[id\]/required: [id, startsAt]/' || { fail "mariadb: generate the next migration of the instants"; return; }
+	[ -n "$expand" ] || { fail "mariadb: no expand file sets the default instant"; return; }
+	apply mariadb "$expand" || return
+	offer mariadb accept weeks 2
+	default_instant "weeks = 2"
+	apply mariadb "$contract" || return
+	offer mariadb accept weeks 3
+	default_instant "weeks = 3"
+}
+
 # next ENGINE DIR SED writes the next migrations after an edit of the
 # specification, and answers their files in expand and contract.
 next() {
@@ -558,17 +608,13 @@ typed_enums() {
 
 	echo "== $e: a table without the enums gets them, then another value"
 	rm -rf "${d:?}/migrations"
-	# Oracle refuses the table of a date-time that is no enum and has a default
-	# (ORA-01843: the default is a text), so no older table there has one.
-	sed -E "$([ "$e" = oracle ] && echo 's/, default: "[^"]*"//')" "$d/project/specarch.yaml" >"$d/with-enums"
+	cp "$d/project/specarch.yaml" "$d/with-enums"
 	sed -E 's/, enum: \[[^]]*\]//' "$d/with-enums" >"$d/project/specarch.yaml"
 	generate "$d" || { fail "$e: generate without the enums"; return; }
 	database "$e" typed_older || { fail "$e: no database"; return; }
 	apply "$e" "$d/migrations/0001_expand.sql" || return
 	offer "$e" accept weeks 3
-	# On MariaDB the default of the older table has no nine digits of a second,
-	# so its row is one more that the check refuses; here only weeks stops it.
-	printf 'UPDATE offer SET starts_at = NULL;\n%s\n' "$([ "$e" = sqlserver ] && echo GO)" | sql "$e" >/dev/null || fail "$e: empty the instant"
+	default_instant "weeks = 3" # a value of the enum, so only weeks stops the check
 	sed "s/dialect: $e/dialect: $e, settings: { destructive: true }/" "$d/project/implementation/go/case.go.specarch-implementation.yaml" >"$d/edited" &&
 		mv "$d/edited" "$d/project/implementation/go/case.go.specarch-implementation.yaml"
 	cp "$d/with-enums" "$d/project/specarch.yaml"
@@ -647,7 +693,10 @@ for engine in "${engines[@]}"; do
 	done
 	words "$engine"
 	case $engine in
-	mariadb) mariadb_backslashes ;;
+	mariadb)
+		mariadb_backslashes
+		mariadb_instants
+		;;
 	sqlserver)
 		sqlserver_letters
 		sqlserver_widths

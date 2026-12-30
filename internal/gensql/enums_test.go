@@ -371,3 +371,143 @@ func TestDifferStringEnumNew(t *testing.T) {
 		}
 	}
 }
+
+// TestDateTimeDefault writes the default of a date-time that is no enum as each
+// other value of the column is. Oracle reads a text by the settings of the
+// session, and MariaDB holds an instant as UTC text with nine digits of a second.
+func TestDateTimeDefault(t *testing.T) {
+	const at = "2026-07-01T07:00:00+07:00"
+	for _, c := range []struct {
+		dialect, value, typ string
+		enum                []any
+		want, says          string
+	}{
+		{dialect: "oracle", value: at, want: "TIMESTAMP WITH TIME ZONE DEFAULT TIMESTAMP '2026-07-01 00:00:00 +00:00'"},
+		{dialect: "oracle", value: "2026-07-01T00:00:00.1234567Z", want: "DEFAULT TIMESTAMP '2026-07-01 00:00:00.1234567 +00:00'"},
+		{dialect: "oracle", value: "2026-07-01T00:00:00.1234567Z", enum: []any{"2026-07-01T00:00:00.1234567Z"}, want: "DEFAULT TIMESTAMP '2026-07-01 00:00:00.1234567 +00:00'", says: "holds 6 digits"},
+		{dialect: "oracle", value: at, typ: "VARCHAR2(40)", want: "DEFAULT '" + at + "'"},
+		{dialect: "oracle", value: "2026-07-01", says: "the default of shelfLevel is not a date-time"},
+		{dialect: "mariadb", value: at, want: "VARCHAR(35) DEFAULT '2026-07-01T00:00:00.000000000Z'"},
+		{dialect: "mariadb", value: at, typ: "DATETIME(6)", want: "DEFAULT '" + at + "'"},
+		{dialect: "mariadb", value: "2026-07-01", typ: "DATETIME(6)", want: "DEFAULT '2026-07-01'"},
+		{dialect: "mariadb", value: "2026-07-01", says: "the default of shelfLevel is not a date-time"},
+		{dialect: "postgresql", value: at, want: "DEFAULT '" + at + "'"},
+		{dialect: "sqlserver", value: at, want: "DEFAULT '" + at + "'"},
+	} {
+		field := map[string]any{"type": "string", "format": "date-time", "default": c.value}
+		if c.enum != nil {
+			field["enum"] = c.enum
+		}
+		r := shelfField(request(t, c.dialect), field)
+		if c.typ != "" {
+			overrideRows(t, r, c.dialect, func(row map[string]any) {
+				if row["format"] == "date-time" {
+					row["render"] = c.typ
+				}
+			})
+		}
+		resp := Generate(r)
+		sql, says := statements(file(resp, "0001_expand.sql")), ""
+		for _, d := range resp.Diagnostics {
+			if strings.HasSuffix(d.Path, "/shelfLevel") {
+				says += d.Message + "\n"
+			}
+		}
+		if (sql == "") != (c.want == "") || !strings.Contains(sql, c.want) {
+			t.Errorf("%s %s %s: %q, want %q", c.dialect, c.value, c.typ, sql, c.want)
+		}
+		if (c.says == "") != (says == "") || !strings.Contains(says, c.says) {
+			t.Errorf("%s %s %s: says %q, want %q", c.dialect, c.value, c.typ, says, c.says)
+		}
+	}
+}
+
+// withoutInstants is a snapshot of a generator that wrote such a default as
+// the design does.
+func withoutInstants(snapshot string) string {
+	return strings.Replace(snapshot, "instantDefaults: true\n", "", 1)
+}
+
+// TestDifferDateTimeDefault sets such a default again in a table of an older
+// generator, once, and after each step that writes the column again.
+func TestDifferDateTimeDefault(t *testing.T) {
+	field := func(more ...string) map[string]any {
+		f := map[string]any{"type": "string", "format": "date-time", "default": "2026-07-01T00:00:00Z"}
+		for i := 0; i < len(more); i += 2 {
+			f[more[i]] = more[i+1]
+		}
+		return f
+	}
+	outside := field()
+	outside["enum"] = []any{"2026-08-01T00:00:00Z"}
+	const maria = "ALTER TABLE books ALTER COLUMN shelf_level SET DEFAULT '2026-07-01T00:00:00.000000000Z';"
+	const oracle = "ALTER TABLE books MODIFY (shelf_level DEFAULT TIMESTAMP '2026-07-01 00:00:00 +00:00');"
+	require := func(r *Request, required bool) {
+		if !required {
+			return
+		}
+		book := r.Specification["entities"].(map[string]any)["Book"].(map[string]any)
+		book["required"] = append(book["required"].([]any), "shelfLevel")
+	}
+	for _, c := range []struct {
+		name, dialect    string
+		field            map[string]any
+		was, is          bool // required
+		expand, contract string
+	}{
+		{"nothing changed", "mariadb", field(), true, true, maria, ""},
+		{"nothing changed", "oracle", field(), true, true, oracle, ""},
+		{"nothing changed", "postgresql", field(), true, true, "", ""},
+		{"nothing changed", "sqlserver", field(), true, true, "", ""},
+		{"the default has the form already", "mariadb", field("default", "2026-07-01T00:00:00.000000000Z"), true, true, "", ""},
+		{"encrypted", "mariadb", field("atRest", "encrypted"), true, true, "", ""},
+		{"becomes required", "mariadb", field(), false, true, maria, "ALTER TABLE books MODIFY shelf_level VARCHAR(35) NOT NULL;\n" + maria},
+		{"becomes optional", "mariadb", field(), true, false, "ALTER TABLE books MODIFY shelf_level VARCHAR(35) NULL;\n" + maria, ""},
+		{"a default outside the enum", "mariadb", outside, true, true, maria, ""},
+	} {
+		first := shelfField(request(t, c.dialect), c.field)
+		require(first, c.was)
+		resp := Generate(first)
+		snap := file(resp, SnapshotName)
+		if snap == "" {
+			t.Errorf("%s, %s: no first migration: %v", c.dialect, c.name, resp.Diagnostics)
+			continue
+		}
+		again := func(snapshot string) Response {
+			r := shelfField(request(t, c.dialect, File{Path: SnapshotName, Content: snapshot}, File{Path: "0001_expand.sql", Content: "..."}), c.field)
+			require(r, c.is)
+			r.Implementations[0].Settings = map[string]any{"destructive": true}
+			return Generate(r)
+		}
+		resp = again(withoutInstants(snap))
+		expand, contract, warned := "", "", 0
+		for _, f := range resp.Files {
+			switch {
+			case strings.HasSuffix(f.Path, "_expand.sql"):
+				expand = statements(f.Content)
+			case strings.HasSuffix(f.Path, "_contract.sql"):
+				contract = statements(f.Content)
+			}
+		}
+		for _, d := range resp.Diagnostics {
+			if strings.HasSuffix(d.Path, "/shelfLevel") && strings.Contains(d.Message, "the default of shelf_level") {
+				warned++
+			}
+		}
+		if expand != c.expand || contract != c.contract {
+			t.Errorf("%s, %s:\nexpand %s\nwant %s\ncontract %s\nwant %s\n%v", c.dialect, c.name, expand, c.expand, contract, c.contract, resp.Diagnostics)
+		}
+		if (warned == 1) != (c.expand != "") {
+			t.Errorf("%s, %s: %d warnings on the default: %v", c.dialect, c.name, warned, resp.Diagnostics)
+		}
+		// A snapshot of this generator needs no step for the default.
+		for _, s := range []string{snap, file(resp, SnapshotName)} {
+			next := again(s)
+			for _, f := range next.Files {
+				if f.Path != SnapshotName && strings.Contains(statements(f.Content), "SET DEFAULT") {
+					t.Errorf("%s, %s: the default is set a second time: %s", c.dialect, c.name, f.Content)
+				}
+			}
+		}
+	}
+}

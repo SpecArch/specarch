@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: golden
+given: "a specification whose columns have defaults, with its first migration and snapshot in the output folder. Since then the enum status has a longer value, place is longer, shelf is shorter and optional, copies is required, and lentAt and note are optional; the sql target set to mariadb with destructive true"
+when: "generate sql is run with --unapproved"
+then: "each MODIFY in 0002_expand.sql and 0003_contract.sql names the default of its column, also the number and the expression of currentTime; the MODIFY of note, which has no default, names none; it exits 0"
+verifies: [SA-38]

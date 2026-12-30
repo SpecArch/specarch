@@ -27,6 +27,9 @@
 # The table without the enums has a date-time with a default, which must be the
 # instant of the design. For mariadb such a default of an older generator is
 # set again by the next migration.
+# For mariadb the project of generate-sql-default-mariadb-upgrade is run, whose
+# next migrations write each column with a default again. A row that names no
+# value takes each default after the expand file and after the contract file.
 #
 # PODMAN names the container command (default podman). SPECARCH_BIN names a
 # folder that holds specarch, specarch-gen-sql and specarch-gen-seed; without
@@ -531,7 +534,9 @@ mariadb_backslashes() {
 
 # older_backslashes DIR WHAT applies the first migration of an older generator
 # and the migrations after it, and tries the words on the table. MariaDB drops
-# the default of a column when a MODIFY of it names none.
+# the default of a column when a MODIFY of it names none, so a row takes each
+# default after the expand file too: the shelf has its backslash there, and the
+# status keeps the older text until the contract file.
 older_backslashes() {
 	local file
 	echo "== mariadb: the next migration on $2"
@@ -546,6 +551,8 @@ older_backslashes() {
 			loan accept 'status new\top after the expand file' "labels, status" "'[]', CONCAT('new', $bs, 'top')"
 			loan accept "the default shelf after the expand file" "labels, status, place" "'[]', 'open', 'between'"
 			holds 'the default shelf is top\bay after the expand file' "(SELECT $(same shelf "CONCAT('top', $bs, 'bay')") FROM loan WHERE place = 'between')"
+			loan accept "the default status after the expand file" "labels, place" "'[]', 'default'"
+			holds 'the default status is the older frontdesk after the expand file' "(SELECT $(same status "'frontdesk'") FROM loan WHERE place = 'default')"
 			# A person corrects the rows before the contract file, as the
 			# warning of the generator says.
 			echo "UPDATE loan SET status = CONCAT('front', $bs, 'desk') WHERE status = 'frontdesk';" | sql mariadb || fail "mariadb: correct the rows"
@@ -674,7 +681,7 @@ default_instant() {
 
 # mariadb_instants applies the next migration to a table whose default instant
 # an older generator wrote as the design does, and makes the column required in
-# the same run. A MODIFY that names no default drops the default.
+# the same run. The contract file writes the column again, with its default.
 mariadb_instants() {
 	local d=$work/instants expand contract
 	echo "== mariadb: the next migration on a default instant without its nine digits"
@@ -698,6 +705,25 @@ mariadb_instants() {
 	apply mariadb "$contract" || return
 	offer mariadb accept weeks 3
 	default_instant "weeks = 3"
+}
+
+# mariadb_defaults applies the migrations of a table whose columns change their
+# type or their NULL rule, and takes each default after each file.
+mariadb_defaults() {
+	local d=$work/defaults case=spec/tests/generate-sql-default-mariadb-upgrade file at
+	echo "== mariadb: the defaults of the columns that the next migration writes again"
+	mkdir -p "$d"
+	cp -R "$case/project" "$case/migrations" "$d/"
+	chmod -R u+w "$d"
+	generate "$d" || { fail "mariadb: generate the next migration of the defaults"; return; }
+	[ "$(find "$d/migrations" -name '0*.sql' | wc -l)" -eq 3 ] || { fail "mariadb: the defaults have no expand and contract file"; return; }
+	database mariadb defaults || { fail "mariadb: no database"; return; }
+	for file in "$d"/migrations/0*.sql; do
+		apply mariadb "$file" || return
+		at=$(basename "$file" .sql)
+		loan accept "a loan with each default after $at" note "'$at'"
+		holds "each default is there after $at" "(SELECT status = 'open' AND place = 'desk' AND shelf = 'top' AND copies = 1 AND lent_at LIKE '____-__-__T__:__:__.%Z' FROM loan WHERE note = '$at')"
+	done
 }
 
 # next ENGINE DIR SED writes the next migrations after an edit of the
@@ -817,6 +843,7 @@ for engine in "${engines[@]}"; do
 	mariadb)
 		mariadb_backslashes
 		mariadb_instants
+		mariadb_defaults
 		;;
 	sqlserver)
 		sqlserver_letters

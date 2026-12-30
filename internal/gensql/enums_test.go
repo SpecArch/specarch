@@ -2,6 +2,7 @@ package gensql
 
 import (
 	"encoding/json"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -437,7 +438,7 @@ func withoutInstants(snapshot string) string {
 }
 
 // TestDifferDateTimeDefault sets such a default again in a table of an older
-// generator, once, and after each step that writes the column again.
+// generator, once, and each step that writes the column again names it.
 func TestDifferDateTimeDefault(t *testing.T) {
 	field := func(more ...string) map[string]any {
 		f := map[string]any{"type": "string", "format": "date-time", "default": "2026-07-01T00:00:00Z"}
@@ -449,6 +450,7 @@ func TestDifferDateTimeDefault(t *testing.T) {
 	outside := field()
 	outside["enum"] = []any{"2026-08-01T00:00:00Z"}
 	const maria = "ALTER TABLE books ALTER COLUMN shelf_level SET DEFAULT '2026-07-01T00:00:00.000000000Z';"
+	const modify = "ALTER TABLE books MODIFY shelf_level VARCHAR(35) DEFAULT '2026-07-01T00:00:00.000000000Z'"
 	const oracle = "ALTER TABLE books MODIFY (shelf_level DEFAULT TIMESTAMP '2026-07-01 00:00:00 +00:00');"
 	require := func(r *Request, required bool) {
 		if !required {
@@ -469,8 +471,8 @@ func TestDifferDateTimeDefault(t *testing.T) {
 		{"nothing changed", "sqlserver", field(), true, true, "", ""},
 		{"the default has the form already", "mariadb", field("default", "2026-07-01T00:00:00.000000000Z"), true, true, "", ""},
 		{"encrypted", "mariadb", field("atRest", "encrypted"), true, true, "", ""},
-		{"becomes required", "mariadb", field(), false, true, maria, "ALTER TABLE books MODIFY shelf_level VARCHAR(35) NOT NULL;\n" + maria},
-		{"becomes optional", "mariadb", field(), true, false, "ALTER TABLE books MODIFY shelf_level VARCHAR(35) NULL;\n" + maria, ""},
+		{"becomes required", "mariadb", field(), false, true, maria, modify + " NOT NULL;"},
+		{"becomes optional", "mariadb", field(), true, false, modify + " NULL;\n" + maria, ""},
 		{"a default outside the enum", "mariadb", outside, true, true, maria, ""},
 	} {
 		first := shelfField(request(t, c.dialect), c.field)
@@ -529,6 +531,110 @@ func TestTypedEnumWrongValue(t *testing.T) {
 		errs := errorsOf(resp)
 		if len(resp.Files) > 0 || len(errs) != 1 || !strings.Contains(errs[0].Message, "the enum value 2147483648 is not an int32, so no column of shelfLevel can hold it") {
 			t.Errorf("%s: want no file and one error: %v", dialect, errs)
+		}
+	}
+}
+
+// TestDifferKeepsDefault writes a column again, with another type or another
+// NULL rule. A MODIFY of MariaDB drops a default that it does not name, so each
+// one names it. The other engines keep it, so their statements do not.
+func TestDifferKeepsDefault(t *testing.T) {
+	const modify, sets = "ALTER TABLE books MODIFY shelf_level ", "ALTER TABLE books ALTER COLUMN shelf_level SET DEFAULT "
+	const now = "(DATE_FORMAT(UTC_TIMESTAMP(6), '%Y-%m-%dT%H:%i:%s.%f000Z'))"
+	const upper, lower = "0B0E7F0A-1C1D-4E2F-8A3B-4C5D6E7F8A9B", "'0b0e7f0a-1c1d-4e2f-8a3b-4c5d6e7f8a9b'"
+	field := func(pairs ...any) map[string]any {
+		f := map[string]any{}
+		for i := 0; i < len(pairs); i += 2 {
+			f[pairs[i].(string)] = pairs[i+1]
+		}
+		return f
+	}
+	text := func(maxLength string, more ...any) map[string]any {
+		return field(append([]any{"type", "string", "maxLength", json.Number(maxLength), "default", "it's new"}, more...)...)
+	}
+	price := func(precision string) map[string]any {
+		return field("type", "string", "format", "decimal", "precision", json.Number(precision), "scale", json.Number("2"), "default", "1.50")
+	}
+	count := field("type", "integer", "format", "int32", "default", json.Number("3"))
+	open := field("type", "boolean", "default", true)
+	key := field("type", "string", "format", "uuid", "generatedDefault", "identifier")
+	written := field("type", "string", "format", "date-time", "generatedDefault", "currentTime")
+	level := func(values ...any) map[string]any { return field("type", "string", "enum", values, "default", "new") }
+	branch := field("type", "string", "format", "uuid", "default", upper)
+	branches := field("type", "string", "format", "uuid", "default", upper, "enum", []any{upper})
+	run := func(dialect string, before, after map[string]any, was, is bool, edit func(string) string) (expand, contract string, resp Response) {
+		t.Helper()
+		require := func(r *Request, required bool) *Request {
+			if required {
+				book := r.Specification["entities"].(map[string]any)["Book"].(map[string]any)
+				book["required"] = append(book["required"].([]any), "shelfLevel")
+			}
+			return r
+		}
+		first := Generate(require(shelfField(request(t, dialect), before), was))
+		snap := file(first, SnapshotName)
+		if snap == "" {
+			t.Fatalf("%s: no first migration: %v", dialect, first.Diagnostics)
+		}
+		if edit != nil {
+			snap = edit(snap)
+		}
+		r := require(shelfField(request(t, dialect, File{Path: SnapshotName, Content: snap}, File{Path: "0001_expand.sql", Content: "..."}), after), is)
+		r.Implementations[0].Settings = map[string]any{"destructive": true}
+		resp = Generate(r)
+		for _, f := range resp.Files {
+			var column []string
+			for _, l := range strings.Split(statements(f.Content), "\n") {
+				if !strings.Contains(l, "CONSTRAINT") {
+					column = append(column, l)
+				}
+			}
+			switch {
+			case strings.HasSuffix(f.Path, "_expand.sql"):
+				expand = strings.Join(column, "\n")
+			case strings.HasSuffix(f.Path, "_contract.sql"):
+				contract = strings.Join(column, "\n")
+			}
+		}
+		return expand, contract, resp
+	}
+	older := func(snapshot string) string { // before currentTime was UTC text
+		return regexp.MustCompile(`(?m)^typeRendering: .*$`).ReplaceAllString(snapshot, "typeRendering: 1.4.0")
+	}
+	for _, c := range []struct {
+		name             string
+		before, after    map[string]any
+		was, is          bool // required
+		edit             func(string) string
+		expand, contract string
+	}{
+		{"made optional", text("20"), text("20"), true, false, nil, modify + "VARCHAR(20) DEFAULT 'it''s new' NULL;", ""},
+		{"made required", text("20"), text("20"), false, true, nil, "", modify + "VARCHAR(20) DEFAULT 'it''s new' NOT NULL;"},
+		{"wider", text("20"), text("30"), true, true, nil, modify + "VARCHAR(30) DEFAULT 'it''s new' NOT NULL;", ""},
+		{"narrower", text("20"), text("10"), false, false, nil, "", modify + "VARCHAR(10) DEFAULT 'it''s new' NULL;"},
+		{"wider and made required", text("20"), text("30"), false, true, nil, modify + "VARCHAR(30) DEFAULT 'it''s new' NULL;", modify + "VARCHAR(30) DEFAULT 'it''s new' NOT NULL;"},
+		{"narrower and made optional", text("20"), text("10"), true, false, nil, modify + "VARCHAR(20) DEFAULT 'it''s new' NULL;", modify + "VARCHAR(10) DEFAULT 'it''s new' NULL;"},
+		{"no default", field("type", "string", "maxLength", json.Number("20")), field("type", "string", "maxLength", json.Number("20")), true, false, nil, modify + "VARCHAR(20) NULL;", ""},
+		{"a wider decimal", price("5"), price("9"), true, true, nil, modify + "DECIMAL(9,2) DEFAULT '1.50' NOT NULL;", ""},
+		{"a number", count, count, true, false, nil, modify + "INT DEFAULT 3 NULL;", ""},
+		{"a boolean", open, open, false, true, nil, "", modify + "BOOLEAN DEFAULT true NOT NULL;"},
+		{"an identifier", key, key, true, false, nil, modify + "CHAR(36) DEFAULT (UUID()) NULL;", ""},
+		{"the time now", written, written, false, true, nil, "", modify + "VARCHAR(35) DEFAULT " + now + " NOT NULL;"},
+		{"the time now of an older snapshot", written, written, false, true, older, sets + now + ";", modify + "VARCHAR(35) DEFAULT " + now + " NOT NULL;"},
+		{"the time now of an older snapshot, made optional", written, written, true, false, older, sets + now + ";\n" + modify + "VARCHAR(35) DEFAULT " + now + " NULL;", ""},
+		{"an enum with a longer value", level("new"), level("new", "worn"), true, true, nil, modify + "VARCHAR(4) DEFAULT 'new' NOT NULL;", ""},
+		{"an enum without its longest value", level("new", "worn"), level("new"), true, true, nil, "", modify + "VARCHAR(3) DEFAULT 'new' NOT NULL;"},
+		{"a uuid that gets an enum and is made required", branch, branches, false, true, nil, sets + lower + ";", modify + "CHAR(36) DEFAULT " + lower + " NOT NULL;"},
+	} {
+		expand, contract, resp := run("mariadb", c.before, c.after, c.was, c.is, c.edit)
+		if expand != c.expand || contract != c.contract {
+			t.Errorf("%s:\nexpand   %s\nwant     %s\ncontract %s\nwant     %s\n%v", c.name, expand, c.expand, contract, c.contract, resp.Diagnostics)
+		}
+	}
+	for _, dialect := range []string{"postgresql", "sqlserver", "oracle"} {
+		expand, contract, resp := run(dialect, text("20"), text("30"), false, true, nil)
+		if expand == "" || contract == "" || strings.Contains(expand+contract, "DEFAULT") {
+			t.Errorf("%s keeps the default by itself:\nexpand   %s\ncontract %s\n%v", dialect, expand, contract, resp.Diagnostics)
 		}
 	}
 }

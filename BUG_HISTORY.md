@@ -3144,3 +3144,29 @@ commit before the fix.
 Fix: the generator compares the field in the last snapshot with the field in
 the snapshot of now. The test `TestDifferUnchangedNumbers` pins it on each
 dialect.
+
+## BUG-128 — generate sql: a text of maxLength characters with an emoji does not fit its SQL Server column
+
+- Reported: 2026-12-30, found while fixing BUG-113
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-128`
+
+A text field with `maxLength: 20` had the column `NVARCHAR(20)` on SQL Server.
+The number there counts byte-pairs, and an emoji is two of them. So the engine
+refused a text of 11 emoji with Msg 2628, though the design allows 20.
+
+Expected: a text of `maxLength` characters fits the column, or the generator
+says why it cannot.
+
+To repeat: `ACCEPT_SQLSERVER_LICENCE=yes bash scripts/test-enum-checks.sh
+sqlserver` on the commit before the fix.
+
+Fix: the type-rendering idiom, version 1.4.3, gives a text column two byte-pairs
+for each character, and `NVARCHAR(MAX)` above 2000 characters. A project on an
+older snapshot gets the wider columns in an expand migration. The foreign keys
+and the filtered indexes over them are dropped before and added after. A longer
+`maxLength` under such a key or index needed that too, and the engine refused it
+before (Msg 5074). ADR-271 gives the reasons. The tests in
+`internal/gensql/textwidth_test.go` and the cases
+`generate-sql-text-width-sqlserver` and
+`generate-sql-text-width-sqlserver-upgrade` pin it.

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/SpecArch/specarch/main/schema/specarch-idiom-1.0.schema.json
 specarchIdiom: "1.0.0"
 name: type-rendering
-version: 1.4.2
+version: 1.4.3
 concern: type-rendering
 stacks: [go, postgresql, sqlserver, oracle, mariadb, any]
 reads: [entities]
@@ -112,7 +112,7 @@ contract:
   key-width:
     statement: A key or a unique text column is at most 255 characters wide.
     check: document
-    why: SQL Server indexes at most 900 bytes and MariaDB with utf8mb4 at most 3072; 255 characters fit under both.
+    why: MariaDB with utf8mb4 indexes at most 3072 bytes, and 255 characters fit. SQL Server keeps at most 900 bytes in a primary key and 1700 in another index, and a character takes at most 4. So 255 characters always fit a unique constraint, and 225 always fit a primary key. A generator warns at a key that can take more.
   absent-and-null:
     statement: A field that may be left out of a request and a field whose value may be null are two things, and each stack renders them apart.
     check: guidance
@@ -201,12 +201,20 @@ parts:
           - { type: string, format: byte, render: "VARBINARY(MAX)" }
           - { type: string, format: binary, render: "VARBINARY(MAX)" }
           - type: string
-            maxLengthAtMost: 4000
-            render: "NVARCHAR({maxLength})"
-            why: VARCHAR holds the code page of the column's collation unless the collation is a UTF-8 one, so it can lose characters; NVARCHAR holds Unicode on every collation, up to 4000 characters.
+            maxLengthAtMost: 2000
+            render: "NVARCHAR({maxBytePairs})"
+            why: |
+              VARCHAR holds the code page of the column's collation unless the
+              collation is a UTF-8 one, so it can lose characters. NVARCHAR
+              holds Unicode on every collation. Its width counts byte-pairs,
+              and a character outside the basic plane, such as an emoji, takes
+              two. So the width is two for each character of maxLength, and
+              2000 characters is the most that the largest width, 4000, always
+              holds. The column also takes a longer text of the basic plane,
+              and the service refuses it.
             cites:
               - { source: sqlserver-nvarchar, says: "nvarchar [ ( n | max ) ]: n defines the string size in byte-pairs, and can be a value from 1 through 4,000. max indicates that the maximum storage size is 2^31-1 bytes." }
-          - { type: string, render: "NVARCHAR(MAX)" }
+          - { type: string, render: "NVARCHAR(MAX)", why: "NVARCHAR(n) cannot always hold text of more than 2000 characters. SQL Server cannot index such a column." }
           - { type: integer, format: int32, render: INT }
           - { type: integer, format: int64, render: BIGINT }
           - { type: integer, format: uint64, render: "DECIMAL(20,0)" }

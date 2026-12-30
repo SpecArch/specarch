@@ -137,6 +137,22 @@ type gen struct {
 	// the width of a column, and previousBytePairs that it did so in the last
 	// migration.
 	bytePairs, previousBytePairs bool
+	// previousPairText says that the last migration gave each text column
+	// the byte-pairs that its maxLength can take, and asBefore that a type is
+	// rendered as that migration wrote it (textwidth.go).
+	previousPairText, asBefore bool
+	// plainText writes each text as an older generator did, whose text may
+	// have lost letters.
+	plainText bool
+	// widened are the columns that the expand file makes wider on SQL Server,
+	// by entity and field.
+	widened map[string]map[string]bool
+	// olderText says that this migration makes a column wider only since the
+	// last one counted its characters.
+	olderText bool
+	// previousConstraints are the constraints of the entity that is compared,
+	// in the last migration.
+	previousConstraints map[string]any
 	// previousValueChecks are the checks that snapshot records of the enums
 	// whose row has no check of the values, by the pointer of the field.
 	previousValueChecks map[string]any
@@ -419,6 +435,9 @@ func (g *gen) snapshot() string {
 			s["bytePairWidth"] = true // only when there is such an enum, so a schema without any keeps its snapshot
 		}
 	}
+	if g.holdsPairText(entities) {
+		s["bytePairText"] = true // only when there is such a column, so a schema without any keeps its snapshot
+	}
 	if checks := g.valueChecks(); len(checks) > 0 {
 		s["valueChecks"] = checks // only when there is such an enum, so a schema without any keeps its snapshot
 	}
@@ -672,7 +691,7 @@ func (g *gen) table(entity string, e map[string]any) table {
 			if name == "" {
 				continue
 			}
-			field := map[string]any{"type": "string", "maxLength": json.Number("255")}
+			field := auditText
 			if a.format != "" {
 				field = map[string]any{"type": "string", "format": a.format}
 			}
@@ -777,6 +796,7 @@ func (g *gen) plainIndexes(entity, tableName string, props map[string]any) []pla
 		if name == "" {
 			name = "ix_" + ownName(tableName) + "_" + strings.Join(cols, "_")
 		}
+		g.warnKeyBytes(at, "the index "+name, 1700, texts(list(obj0(ix)["fields"])), props)
 		out = append(out, plainIndex{name, cols})
 	}
 	return out
@@ -786,9 +806,10 @@ func (g *gen) plainIndexes(entity, tableName string, props map[string]any) []pla
 var fixedFormats = map[string]bool{"uuid": true, "date": true, "date-time": true, "time": true, "duration": true, "decimal": true, "int64": true, "uint64": true}
 
 // keyable reports whether a field can be part of a key on every engine: not
-// a list or an object, and text no wider than 255 characters. SQL Server
-// indexes at most 900 bytes and MariaDB with utf8mb4 at most 3072; 255
-// characters fit under both.
+// a list or an object, and text no wider than 255 characters. MariaDB with
+// utf8mb4 indexes at most 3072 bytes. SQL Server keeps at most 900 bytes in a
+// primary key and 1700 in another index, and warnKeyBytes says which key can
+// hold more.
 func keyable(field map[string]any) bool {
 	s := typerows.ShapeOf(field)
 	switch {
@@ -823,6 +844,7 @@ func (g *gen) addConstraints(t *table, at string, props map[string]any, cols map
 	if len(pk) > 0 {
 		k, _ := keyCols(pk)
 		t.constraints = append([]string{fmt.Sprintf("CONSTRAINT pk_%s PRIMARY KEY (%s)", t.name, strings.Join(k, ", "))}, t.constraints...)
+		g.warnKeyBytes(at+"/primaryKey", "the primary key of "+t.name, 900, pk, props)
 		t.keys.PrimaryKey = k
 	}
 	for _, name := range sortedKeys(cs) {
@@ -830,6 +852,7 @@ func (g *gen) addConstraints(t *table, at string, props map[string]any, cols map
 		switch text(c["kind"]) {
 		case "unique":
 			k, nullable := keyCols(texts(list(c["fields"])))
+			g.warnKeyBytes(at+"/constraints/"+name, "the unique constraint "+name, 1700, texts(list(c["fields"])), props)
 			if where := text(c["where"]); where != "" {
 				g.partialUnique(t, at, name, where, props, k, nullable)
 				continue
@@ -1135,6 +1158,9 @@ func (g *gen) renderRow(field map[string]any, column string) (typ, check string,
 		return "", "", false
 	}
 	typ = row.Render
+	if g.asBefore && !g.previousPairText && g.isPairText(field) {
+		typ = "NVARCHAR({maxLength})" // the shipped row before 1.4.3 (BUG-128)
+	}
 	var quoted []string
 	for _, v := range values {
 		quoted = append(quoted, g.quote(v))
@@ -1144,7 +1170,7 @@ func (g *gen) renderRow(field map[string]any, column string) (typ, check string,
 		scale = "0"
 	}
 	repl := map[string]string{
-		"{maxLength}": text(field["maxLength"]), "{precision}": text(field["precision"]), "{scale}": scale,
+		"{maxLength}": text(field["maxLength"]), "{maxBytePairs}": maxBytePairs(field), "{precision}": text(field["precision"]), "{scale}": scale,
 		"{longestValue}": strconv.Itoa(longestValue(values, g.bytePairs)), "{column}": column, "{values}": strings.Join(quoted, ", "),
 	}
 	if strings.Contains(typ, "{items}") {
@@ -1257,7 +1283,12 @@ func ReadBackslashes(dialect, statements string) string {
 
 func plainQuote(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }
 
-func (g *gen) quote(s string) string { return Quote(g.dialect, s) }
+func (g *gen) quote(s string) string {
+	if g.plainText {
+		return plainQuote(s)
+	}
+	return Quote(g.dialect, s)
+}
 
 func isASCII(s string) bool {
 	for i := 0; i < len(s); i++ {

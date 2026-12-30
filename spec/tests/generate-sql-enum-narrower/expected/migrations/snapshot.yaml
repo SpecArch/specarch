@@ -26,4 +26,4 @@ enums:
       - lost
     type: string
 mappings: {}
-typeRendering: 1.4.2
+typeRendering: 1.4.3

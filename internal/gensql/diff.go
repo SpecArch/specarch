@@ -57,6 +57,7 @@ func (g *gen) diff(prevText string) *steps {
 	g.previousEnumCheck, g.previousHasEnumCheck = text(prev["enumCheck"]), prev["enumCheck"] != nil
 	g.previousKeptText = prev[textRecords[g.dialect]] == true
 	g.previousBytePairs = prev["bytePairWidth"] == true
+	g.previousPairText = prev["bytePairText"] == true
 	g.previousValueChecks = obj0(prev["valueChecks"])
 	g.previousInstants = prev["instantDefaults"] == true
 	s := &steps{}
@@ -65,6 +66,10 @@ func (g *gen) diff(prevText string) *steps {
 	var fks []string
 	for _, stmt := range g.createNamespaces(g.namespaces(), namespacesOf(prev)) {
 		s.add(strings.TrimSuffix(stmt, ";"))
+	}
+	g.widened = g.widenedColumns(prev, cur)
+	for _, stmt := range g.dropKeysOfWidened(prev, cur) {
+		s.add(stmt)
 	}
 	for _, name := range sortedKeys(ce) {
 		e := obj0(ce[name])
@@ -106,6 +111,7 @@ func (g *gen) diff(prevText string) *steps {
 	for _, fk := range fks {
 		s.add(fk)
 	}
+	g.warnOlderText()
 	drop, create := g.staleViews(prev, cur)
 	var creates []string
 	for _, name := range create {
@@ -153,6 +159,15 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 	pp, cp := obj0(prev["properties"]), obj0(cur["properties"])
 	preq, creq := requiredSet(prev), requiredSet(cur)
 	specProps := obj0(obj0(obj0(g.spec["entities"])[name])["properties"])
+	pc, cc := obj0(prev["constraints"]), obj0(cur["constraints"])
+	g.previousConstraints = pc
+	inTheWay := map[string]bool{} // the filtered indexes that are dropped before a column gets wider
+	for _, c := range sortedKeys(pc) {
+		if con := obj0(pc[c]); g.filteredUnique(con, pp, preq) && g.readsWidened(name, con) {
+			inTheWay[c] = true
+			s.add(g.dropConstraint(t, c, "unique", true))
+		}
+	}
 
 	for _, f := range sortedKeys(cp) {
 		if pp[f] != nil {
@@ -194,6 +209,8 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 				s.remove(g.dropColumn(ft, c), "drop the audit column "+c+" of "+ft)
 			}
 		}
+	case cur["audited"] == true:
+		g.widenAudit(s, name, ft)
 	}
 	deleted := names(g.rendering("soft-delete", "column", "any"))["deleted"]
 	switch {
@@ -207,10 +224,9 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 		s.remove(g.dropColumn(ft, deleted), "drop the soft delete column of "+ft)
 	}
 
-	pc, cc := obj0(prev["constraints"]), obj0(cur["constraints"])
 	specEntity := obj0(obj0(g.spec["entities"])[name])
-	addConstraint := func(c string) []string {
-		one := map[string]any{"properties": specEntity["properties"], "required": specEntity["required"], "primaryKey": specEntity["primaryKey"],
+	addConstraintOver := func(c string, required any) []string {
+		one := map[string]any{"properties": specEntity["properties"], "required": required, "primaryKey": specEntity["primaryKey"],
 			"constraints": map[string]any{c: obj0(specEntity["constraints"])[c]}}
 		ct := g.constraintsOnly(name, one)
 		var out []string
@@ -219,8 +235,9 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 		}
 		return append(out, ct.indexes...)
 	}
+	addConstraint := func(c string) []string { return addConstraintOver(c, specEntity["required"]) }
 	for _, c := range sortedKeys(pc) {
-		if cc[c] == nil || !reflect.DeepEqual(pc[c], cc[c]) {
+		if !inTheWay[c] && (cc[c] == nil || !reflect.DeepEqual(pc[c], cc[c])) {
 			s.add(g.dropConstraint(t, c, text(obj0(pc[c])["kind"]), g.filteredUnique(obj0(pc[c]), pp, preq)))
 		}
 	}
@@ -229,6 +246,17 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 			for _, stmt := range addConstraint(c) {
 				s.add(stmt)
 			}
+			continue
+		}
+		if inTheWay[c] {
+			// The index keeps the form that it had until the contract file: a
+			// column that becomes required holds NULL until then, and an older
+			// text of its condition is corrected there.
+			g.plainText = g.wrotePlainText() && g.constraintHoldsSpecialText(obj0(cc[c]))
+			for _, stmt := range addConstraintOver(c, prev["required"]) {
+				s.add(stmt)
+			}
+			g.plainText = false
 		}
 	}
 	// The text of a constraint that an older generator wrote for SQL Server or
@@ -248,12 +276,12 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 	var fks []string
 	prel, crel := relationsByVia(prev), relationsByVia(cur)
 	for _, via := range sortedKeys(prel) {
-		if (crel[via] == nil || !reflect.DeepEqual(prel[via], crel[via])) && !elsewhere(obj0(prel[via])) {
+		if (crel[via] == nil || !reflect.DeepEqual(prel[via], crel[via])) && !elsewhere(obj0(prel[via])) && !g.keyWidened(name, obj0(prel[via])) {
 			s.add(g.dropForeignKey(ft, "fk_"+tn+"_"+snake(via)))
 		}
 	}
 	for _, via := range sortedKeys(crel) {
-		if (prel[via] == nil || !reflect.DeepEqual(prel[via], crel[via])) && !elsewhere(obj0(crel[via])) {
+		if (prel[via] == nil || !reflect.DeepEqual(prel[via], crel[via]) || g.keyWidened(name, obj0(crel[via]))) && !elsewhere(obj0(crel[via])) {
 			fks = append(fks, g.foreignKey(t, obj0(crel[via])))
 		}
 	}
@@ -331,6 +359,13 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 	}
 	expandFrom, contractFrom := len(s.expand), len(s.contract)
 	oldRow, newRow := g.rowOf(prevShape), g.rowOf(specField)
+	pairText := g.isPairText(prevShape) && g.isPairText(specField) || g.pairTextToEnum(prevShape, specField, oldTyp, newTyp)
+	if pairText && oldTyp != newTyp && (oldTyp == maxText || newTyp == maxText) {
+		if what := g.holdsType(f, prev); what != "" {
+			g.warn(at+"/properties/"+f, "%s is %s and must be %s to hold each text of its maxLength, and sqlserver refuses that change while %s, so no migration changes it here; drop what is named, change the column and add it again in a migration of your own", col, oldTyp, newTyp, what)
+			newTyp = oldTyp
+		}
+	}
 	if g.bytePairs && !g.previousBytePairs && g.isWideEnum(g.enumValues(prevShape)) && oldTyp != newTyp {
 		g.warn(at+"/properties/"+f, "the last migration's snapshot is of a specarch-gen-sql that counted a letter outside the basic plane, such as an emoji, as one in the width of a column, and sqlserver counts it as two, so %s is %s and cannot hold the longest value of its enum; this migration makes it %s", col, oldTyp, newTyp)
 	}
@@ -338,14 +373,16 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 	contractAgain := false // whether the contract file writes the column again
 	if oldTyp != newTyp {
 		switch {
-		case oldRow != newRow:
+		case oldRow != newRow && !pairText:
 			g.cannot(at+"/properties/"+f, "%s moves from %s to %s on %s, a change of column type the engine does not make in place; write it by hand", f, oldTyp, newTyp, g.dialect)
 			return
-		case g.wider(newRow, prevShape, specField):
+		case pairText && textWidth(newTyp) >= textWidth(oldTyp), !pairText && g.wider(newRow, prevShape, specField):
 			// MariaDB and SQL Server write NULL or NOT NULL with the type. NOT
 			// NULL fails while a row holds NULL, so a column that was nullable
 			// stays so until the contract file.
 			s.add(g.alterType(ft, col, newTyp, prevNullable || curNullable))
+			g.widen(strings.TrimPrefix(at, "/entities/"), f)
+			g.olderText = g.olderText || g.isPairText(prevShape) && !g.previousPairText
 		default:
 			expandTyp, contractAgain = oldTyp, true
 			s.remove(g.alterType(ft, col, newTyp, curNullable), "narrow "+col+" of "+ft+" to "+newTyp)
@@ -527,12 +564,13 @@ func withValues(field, enums map[string]any) map[string]any {
 	return out
 }
 
-// renderBefore is render as the last migration wrote the width of an enum.
+// renderBefore is render as the last migration wrote the width of an enum and
+// of a text column.
 func (g *gen) renderBefore(field map[string]any, column string) (typ, check string, ok bool) {
 	now := g.bytePairs
-	g.bytePairs = now && g.previousBytePairs
+	g.bytePairs, g.asBefore = now && g.previousBytePairs, true
 	typ, check, ok = g.render(field, column)
-	g.bytePairs = now
+	g.bytePairs, g.asBefore = now, false
 	return typ, check, ok
 }
 

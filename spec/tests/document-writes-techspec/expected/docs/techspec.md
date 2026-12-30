@@ -208,7 +208,7 @@ How this implementation does each recurring concern: the idioms SpecArch ships a
 | migrations | 1.0.0 | shipped |   |
 | request-validation | 1.1.0 | shipped |   |
 | transactions | 1.0.0 | shipped |   |
-| type-rendering | 1.4.2 | shipped |   |
+| type-rendering | 1.4.3 | shipped |   |
 
 ## 8. Cross-cutting concepts
 

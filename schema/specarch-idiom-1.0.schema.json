@@ -437,7 +437,7 @@
           "minLength": 1
         },
         "render": {
-          "description": "What the field becomes: a type, with words in braces a generator fills from the field: {maxLength}, {precision}, {scale}, {longestValue} (the length of an enum's longest value), {items} (the rendering of the items' row). For a SQL dialect, the column type only; a constraint goes under check.",
+          "description": "What the field becomes: a type, with words in braces a generator fills from the field: {maxLength}, {maxBytePairs} (twice maxLength: the most byte-pairs that a text of maxLength characters takes in NVARCHAR of SQL Server), {precision}, {scale}, {longestValue} (the length of an enum's longest value), {items} (the rendering of the items' row). For a SQL dialect, the column type only; a constraint goes under check.",
           "type": "string",
           "minLength": 1
         },

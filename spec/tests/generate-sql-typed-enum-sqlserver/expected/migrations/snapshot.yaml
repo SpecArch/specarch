@@ -86,7 +86,7 @@ entities:
 enumCheck: '{column} COLLATE Latin1_General_100_BIN2 IN ({values}) AND {column} NOT LIKE ''% '''
 enums: {}
 mappings: {}
-typeRendering: 1.4.2
+typeRendering: 1.4.3
 valueChecks:
   '#/entities/Offer/properties/branch': branch IN ('0b0e7f0a-1c1d-4e2f-8a3b-4c5d6e7f8a9b')
   '#/entities/Offer/properties/confirmed': confirmed IN (1)

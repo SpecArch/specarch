@@ -43,7 +43,7 @@ mappings:
   '#/entities/Book': table books
 owned:
   - '#/entities/Author'
-typeRendering: 1.4.2
+typeRendering: 1.4.3
 views:
   BookWithAuthor:
     from: Book

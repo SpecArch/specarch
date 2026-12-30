@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-271:
+    title: On SQL Server a text column has two byte-pairs for each character of its maxLength
+    status: accepted
+    date: "2026-12-30"
+    context: |
+      maxLength counts characters. The n of NVARCHAR(n) counts byte-pairs.
+      The source is the page nchar and nvarchar of Microsoft. A character
+      outside the basic plane, such as an emoji, is two byte-pairs.
+
+      The generator gave a text of maxLength 20 the type NVARCHAR(20). A
+      run on the engine shows the fault: SQL Server refuses 11 emoji there
+      (Msg 2628). The service accepts that text, because it has fewer than
+      20 characters. ADR-269 corrects the width of an enum column only.
+
+      The same run shows what SQL Server lets a migration do. It makes a
+      column of a primary key, a plain index or a check wider. It refuses
+      that under a foreign key or a filtered index (Msg 5074). It also
+      refuses to change a column to NVARCHAR(MAX) under a check or a
+      default.
+    decision: |
+      1. A text field with a maxLength of at most 2000 is NVARCHAR(n), and n
+         is two times maxLength. A longer text is NVARCHAR(MAX), because n
+         is at most 4000. The type-rendering idiom holds the rows, from
+         version 1.4.3, with the word {maxBytePairs}.
+      2. The text columns of an audited table follow the same rule.
+      3. The snapshot records `bytePairText: true` when an entity has such
+         a column. A schema without one keeps its snapshot.
+      4. A snapshot without the key gets each wider column in the expand
+         file, with one warning. The file first drops each foreign key and
+         filtered index over such a column. It adds them again after the
+         column is wider, and it makes each view over the table again. Such
+         an index comes back in the form that it had. A change that can
+         refuse a row stays in the contract file (ADR-267).
+      5. Where SQL Server refuses the change, the migration leaves the
+         column, and a warning at the field says why. This applies to a
+         change to or from NVARCHAR(MAX) under a check or a default. A
+         warning also names a foreign key to or from the table of another
+         stakeholder.
+      6. A key can now take more bytes than SQL Server keeps in an index.
+         The limit is 900 bytes for a primary key and 1700 for another
+         index. A warning at such a key says so.
+      7. A text field that gets an enum, or loses one, changes the width of
+         its column in place. The wider column is an expand step, and the
+         narrower column is a contract step (ADR-030).
+      8. A project whose own rows keep {maxLength} keeps its columns.
+    why: |
+      Two byte-pairs for each character is the smallest width that holds
+      each text of maxLength characters. A wider column refuses no row, so
+      its step is an expand step. The column also takes a longer text when
+      its characters are in the basic plane. The service refuses that text,
+      as it does on each other engine, so no reader gets a wrong value from
+      it.
+    alternatives:
+      - option: Keep the width, and only give a warning
+        why: |
+          The database then refuses a text that the design allows. Each
+          project with a name field gets a warning that it cannot act on.
+      - option: Add a check that counts the characters
+        why: |
+          LEN counts byte-pairs, unless the collation of the column is one
+          with supplementary characters. It also ignores spaces at the end.
+          So the check needs a collation of its own, and each insert pays
+          for it. The service counts the characters already.
+      - option: Give each text column the type NVARCHAR(MAX)
+        why: SQL Server cannot index such a column.
+      - option: Use VARCHAR with a UTF-8 collation
+        why: |
+          Its n counts bytes, and an emoji takes four. So the width is not
+          smaller, and the project must choose a collation.
+      - option: Read the older width from the version in the snapshot
+        why: |
+          A project can have rows of its own at each version. The key says
+          what the table has, as `bytePairWidth` does in ADR-269.
+    consequences: |
+      Each SQL Server project with a text column gets one expand migration.
+      SQL Server reads the rows again when a foreign key or an index comes
+      back, so a person plans the time for a large table. A text key of more
+      than 225 characters can refuse a row with many emoji, and a warning
+      says so. The other engines count characters, and their migrations do
+      not change.
+    weighs: [QG-1, QG-3]
+    satisfies: [SA-161]
+    restsOn: [ADR-269, ADR-267, ADR-030]

@@ -56,4 +56,4 @@ entities:
 enumCheck: CONVERT({column} USING utf8mb4) COLLATE utf8mb4_nopad_bin IN ({values})
 enums: {}
 mappings: {}
-typeRendering: 1.4.2
+typeRendering: 1.4.3

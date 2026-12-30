@@ -859,6 +859,7 @@ requirements:
       - On MariaDB, each text of the generated SQL keeps each of its backslashes, in each mode of the server. This applies to an enum check, a default, a check constraint and the seed data.
       - A MariaDB project with such a text and an older snapshot gets the check and the constraint again in a contract migration. It gets the default again too. A warning stands at each entry.
       - On SQL Server, the column of an enum of strings holds the longest value of the enum, also a value with an emoji. A project with an older snapshot gets the wider column in an expand migration. A warning stands at the field.
+      - On SQL Server, the column of a text field holds each text of its maxLength, also when each character is an emoji. A project with an older snapshot gets the wider column in an expand migration, with a warning. Where SQL Server refuses that change or such a key, a warning at the entry says why.
     verification: test
     needs: [NEED-1, NEED-6]
-    why: A database that accepts a value that the design does not allow gives that value to each reader of the table (ADR-266, ADR-267, ADR-268, ADR-269).
+    why: A database that accepts a value that the design does not allow gives that value to each reader of the table (ADR-266, ADR-267, ADR-268, ADR-269). A database that refuses a value that the design allows stops the user of the service (ADR-271).

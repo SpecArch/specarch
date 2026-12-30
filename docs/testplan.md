@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1321 design tests, 716 golden and 605 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1323 design tests, 718 golden and 605 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1321 design tests, 716 golden and 605 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1317 |
+| system | 1319 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -4621,7 +4621,7 @@ Scenario: golden; level: system; verifies SA-161.
 
 - Given: the specification of generate-sql-enum-width-sqlserver; its first migration and snapshot in the output folder, whose column counts each emoji as one and whose snapshot does not record bytePairWidth; the sql target set to sqlserver without destructive
 - When: generate sql is run with --unapproved
-- Then: 0002_expand.sql makes the column four byte-pairs wide, with the view dropped before and created after; no contract file is written; the column has a warning, and the other enum gets no step; it exits 0
+- Then: 0002_expand.sql makes the column four byte-pairs wide, with the view dropped before and created after; no contract file is written; the column has a warning, and the other enum gets no step; the text column of the other table gets wider too, with one warning; it exits 0
 
 #### generate-sql-estate-reference
 
@@ -4845,7 +4845,23 @@ Scenario: golden; level: system; verifies SA-161.
 
 - Given: the specification of generate-sql-text-sqlserver with one more value in the enum; its first migration and snapshot in the output folder, whose texts have no N prefix and whose snapshot does not record unicodeText; the sql target set to sqlserver with destructive true
 - When: generate sql is run with --unapproved
-- Then: 0002_expand.sql writes the enum check over the old texts, the old values with the N prefix and the new value; 0003_contract.sql drops the enum check, the check constraint and the unique index whose text has a letter outside ASCII and writes each again with the N prefix; each of them has a warning, and the default has one that says to set it by hand; the constraints with ASCII text only get no step; it exits 0
+- Then: 0002_expand.sql writes the enum check over the old texts, the old values with the N prefix and the new value; 0003_contract.sql drops the enum check, the check constraint and the unique index whose text has a letter outside ASCII and writes each again with the N prefix; each of them has a warning, and the default has one that says to set it by hand; the constraints with ASCII text only get no step; the text columns get wider in 0002_expand.sql, which drops the unique index first and adds it again with its older text; it exits 0
+
+#### generate-sql-text-width-sqlserver
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: text columns with a maxLength of 10, 20, 255 and 3000, one of them the primary key that a foreign key names, two of them in filtered indexes, and an audited table; the sql target set to sqlserver
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql gives each text column two byte-pairs for each character of its maxLength, and NVARCHAR(MAX) for 3000 characters; the snapshot records bytePairText; a warning says that the primary key of 255 characters can take more bytes than SQL Server keeps in it; it exits 0
+
+#### generate-sql-text-width-sqlserver-upgrade
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: the specification of generate-sql-text-width-sqlserver; its first migration and snapshot in the output folder, whose text columns have one byte-pair for each character and whose snapshot does not record bytePairText
+- When: generate sql is run with --unapproved
+- Then: 0002_expand.sql drops the view, the foreign key and the filtered indexes, makes each text column and each audit column wider, and adds what it dropped again; the column of 3000 characters with a default stays, and a warning at it says why; it exits 0
 
 #### generate-sql-typed-enum-mariadb
 
@@ -10687,7 +10703,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-778 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+779 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -11093,6 +11109,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-161 | acceptance 12 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 13 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 14 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 15 | golden | SA-161 names no harm |
 | requirement SA-146 | acceptance 1 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 2 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 3 | golden | SA-146 names no harm |

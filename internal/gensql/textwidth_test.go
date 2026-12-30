@@ -143,6 +143,25 @@ func TestDifferTextWidthRequired(t *testing.T) {
 	}
 }
 
+// TestDifferTextWidthOlderText keeps the condition of an index as an older
+// generator wrote it until the contract file, since the condition with every
+// letter can refuse a row (ADR-267).
+func TestDifferTextWidthOlderText(t *testing.T) {
+	atHall := func(r *Request, member map[string]any) {
+		r.Implementations[0].Settings = map[string]any{"destructive": true}
+		obj0(obj0(member["constraints"])["members_nickname_once"])["where"] = `nickname != "główna"`
+	}
+	older := strings.Replace(widthSnapshot(t, true, atHall), "unicodeText: true\n", "", 1)
+	resp := Generate(widthRequest(t, older, atHall))
+	e, c := file(resp, "0002_expand.sql"), file(resp, "0003_contract.sql")
+	if !inOrder(e, dropNickname, nicknameColumn, "CREATE UNIQUE INDEX members_nickname_once", "<> 'główna'") || strings.Contains(e, "N'główna'") {
+		t.Errorf("the expand file keeps the older condition: %v\n%s", resp.Diagnostics, e)
+	}
+	if !inOrder(c, dropNickname, "CREATE UNIQUE INDEX members_nickname_once", "<> N'główna'") {
+		t.Errorf("the contract file corrects the condition:\n%s", c)
+	}
+}
+
 // TestDifferTextWidthMax moves a column to and from NVARCHAR(MAX) in place, and
 // leaves it with a warning where SQL Server refuses the change.
 func TestDifferTextWidthMax(t *testing.T) {

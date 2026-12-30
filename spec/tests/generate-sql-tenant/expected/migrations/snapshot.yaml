@@ -62,4 +62,4 @@ rows:
     staff:
       role: staff
       using: (id = CAST(NULLIF(current_setting('specarch.caller.organisation_id', true), '') AS UUID))
-typeRendering: 1.4.2
+typeRendering: 1.4.3

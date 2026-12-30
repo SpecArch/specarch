@@ -748,6 +748,22 @@ number of characters. With a snapshot that does not record it, the next expand
 file makes the column wider, with a warning at the field, and makes a view over
 it again.
 
+The same count applies to a text field with a `maxLength` (ADR-271). Its column
+on SQL Server has two byte-pairs for each character, so a text of `maxLength`
+emoji fits: `maxLength: 20` is `NVARCHAR(40)`. A text of more than 2000
+characters is `NVARCHAR(MAX)`. `snapshot.yaml` records `bytePairText: true` when
+there is such a column. With a snapshot that does not record it, the next expand
+file makes each such column wider, with one warning. It drops the foreign keys
+and the filtered indexes over the column first, and adds them again after it.
+
+A warning at the entry says where SQL Server cannot do this:
+
+| Where | What happens |
+|---|---|
+| A column that must become `NVARCHAR(MAX)` and has a default or a check | The column stays, and a person changes it in a migration of their own |
+| A foreign key to or from the table of another stakeholder | That stakeholder drops the key or changes its column first |
+| A primary key that can take more than 900 bytes, or another index that can take more than 1700 | SQL Server refuses a row whose key takes more, such as a primary key of 226 emoji |
+
 An entity with a `namespace` has its table in it, and each statement names the
 table in full, as `lending.loans` (ADR-265). The names of its constraints,
 indexes and policies stay without it. A view stands in the namespace of the

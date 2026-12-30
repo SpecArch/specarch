@@ -540,6 +540,41 @@ func TestConnectorRulesOnRandomGraphs(t *testing.T) {
 	}
 }
 
+// untouched is the diagrams where a line or a label reaches below the
+// lowest node an arrow touches, or beside a node no arrow touches: the nodes
+// no arrow touches stand clear of both.
+var untouched = map[string]string{
+	"loop above":        "flowchart LR\n  a[\"node node node\"] --> b\n  a -->|\"wait for the next event\"| a\n  c[\"node node node\"]\n",
+	"tall loop beside":  "flowchart TD\n  a --> b\n  b -->|\"" + strings.Repeat("wait for the next event ", 14) + "\"| b\n  c[\"node node node node\"]\n  d[\"node node node node\"]\n",
+	"loop in the grid":  "flowchart LR\n  a[\"node node node node\"]\n  b[\"node node node node\"]\n  c[\"node node node node\"]\n  d[\"node node node node\"]\n  e[\"node node node node\"]\n  a --> a\n",
+	"label in the grid": "flowchart LR\n  a[\"node node node node\"]\n  b[\"node node node node\"]\n  c[\"node node node node\"]\n  d[\"node node node node\"]\n  e[\"node node node node\"]\n  a -->|\"wait for the next event\"| a\n",
+}
+
+// No edge runs through a node that no arrow touches, and no label lies on
+// one (point 5, rules 5 and 6). The seeds are the random graphs, of the first
+// 25000, where an edge that leads back runs below every node an arrow
+// touches.
+func TestEdgesClearOfUntouchedNodes(t *testing.T) {
+	srcs := map[string]string{}
+	for name, src := range untouched {
+		srcs[name] = src
+	}
+	for _, seed := range []int64{2231, 3895, 4387, 9216, 15485, 16538, 16690, 22712} {
+		srcs[fmt.Sprintf("seed %d", seed)] = randomGraph(seed)
+	}
+	for name, src := range srcs {
+		d, err := Parse(src)
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		for _, dir := range []string{"TD", "LR"} {
+			for _, problem := range connectorProblems(d, d.graph(approx, dir, Fit{}), dir) {
+				t.Errorf("%s (%s): %s", name, dir, problem)
+			}
+		}
+	}
+}
+
 // A crossing gets a hop on the less important edge: the dashed one, or of
 // two solid ones the later in the source.
 func TestHopsOnTheLessImportantEdge(t *testing.T) {

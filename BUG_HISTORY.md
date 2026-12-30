@@ -2966,6 +2966,47 @@ made again. ADR-269 gives the reasons. The cases
 `generate-sql-enum-width-sqlserver-upgrade` and the test `TestDifferEmojiWidth`
 pin it.
 
+## BUG-114 — generate sql: a MariaDB column loses its default when a migration writes its type again
+
+- Reported: 2026-12-30, found in the review of the fix of BUG-112
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-114`
+
+On MariaDB, a change of the type of a column, or of whether it can be NULL, was
+`ALTER TABLE ... MODIFY` with the whole definition of the column. `alterType`
+in `internal/gensql/diff.go` wrote the type and `NULL` or `NOT NULL`, and no
+`DEFAULT`. MariaDB then dropped the default of the column. No warning said so,
+and the snapshot still recorded the default, so no later migration set it. An
+insert without the column was then refused, or stored NULL.
+
+Two defaults that a migration sets itself in the expand file had the same
+fault, because a `MODIFY` after them dropped them. One is the `currentTime`
+default of a snapshot before type-rendering 1.4.1 (`diffField`). The other is
+the default of a typed enum (`diffTypedEnum` in `internal/gensql/enums.go`),
+when the contract file wrote the column again.
+
+The default of an enum with a backslash waits for the contract file (ADR-269).
+When the expand file wrote that column again, its `MODIFY` dropped the old
+default. So the column had no default between the two files.
+
+Expected: the column keeps its default after each migration file.
+
+To repeat: in a MariaDB project with a first migration, take a field with a
+`default` out of `required` and run `specarch generate sql` on the commit before
+the fix. The next migration holds `MODIFY <column> <type> NULL` with no `DEFAULT`.
+
+Fix: each `MODIFY` names the default of its column, in the form that
+`CREATE TABLE` gives it. This includes a generated default and the literal of a
+typed enum. A default with a backslash that an older generator wrote stays as
+the table has it until the step that sets it again. ADR-269 gives the reasons.
+The tests `TestDifferKeepsDefault`, `TestDifferBackslashDefaultLast` and
+`TestDifferDateTimeDefault` and the case `generate-sql-default-mariadb-upgrade`
+pin it. `scripts/test-enum-checks.sh mariadb` takes each default on the engine.
+
+A table that lost a default before the fix does not get it back, because the
+snapshot does not show the loss. A person sets it by hand:
+`ALTER TABLE <table> ALTER COLUMN <column> SET DEFAULT <value>`.
+
 ## BUG-115 — generate sql: a column that gets wider and required is NOT NULL in the expand file
 
 - Reported: 2026-12-30, found while fixing BUG-103

@@ -1041,15 +1041,9 @@ type fieldCol struct {
 // fieldColumn renders one field of a table.
 func (g *gen) fieldColumn(tableName, at, f string, field map[string]any, required, inPK bool) (fieldCol, bool) {
 	fc := fieldCol{column: column{name: snake(f), nullable: !required || nullType(field)}}
-	def := ""
-	if v, ok := field["default"]; ok {
-		def = g.literal(v)
-	}
-	if gd := text(field["generatedDefault"]); gd != "" {
-		if def = g.defaults[gd]; def == "" {
-			g.problem(at+"/properties/"+f+"/generatedDefault", "type-rendering %s names no %s expression for the generated default %s; add one in an override of its defaults part", g.version, g.dialect, gd)
-			return fc, false
-		}
+	if gd := text(field["generatedDefault"]); gd != "" && g.defaults[gd] == "" {
+		g.problem(at+"/properties/"+f+"/generatedDefault", "type-rendering %s names no %s expression for the generated default %s; add one in an override of its defaults part", g.version, g.dialect, gd)
+		return fc, false
 	}
 	var check string
 	if text(field["atRest"]) == "hashed" {
@@ -1076,23 +1070,16 @@ func (g *gen) fieldColumn(tableName, at, f string, field map[string]any, require
 			g.problem(at+"/properties/"+f, "type-rendering %s has no %s row for %s (%s); add one in an override of its types part", g.version, g.dialect, f, typerows.ShapeOf(field).Describe())
 			return fc, false
 		}
-		l, wrong := g.instantDefault(field, fc.typ)
-		if wrong {
+		if _, wrong := g.instantDefault(field, fc.typ); wrong {
 			g.problem(at+"/properties/"+f, "the default of %s is not a date-time with its offset, such as 2026-01-31T09:00:00Z, so no column of it can hold %s; correct the default, or the format of the field", f, text(field["default"]))
 			return fc, false
 		}
-		if l != "" && text(field["generatedDefault"]) == "" {
-			def = l
-		}
 		if e, typed := g.typedEnumOf(field, fc.typ, fc.name); typed {
 			fc.literals = e.literals
-			if l := e.literals[text(field["default"])]; l != "" && field["default"] != nil {
-				def = l // the default is one of the values, so the check must take it
-			}
 		}
 	}
 	g.typedEnumProblems(at, f, field, fc.typ)
-	fc.lines = append(fc.lines, columnLine(fc.name, fc.typ, def, fc.nullable))
+	fc.lines = append(fc.lines, columnLine(fc.name, fc.typ, g.columnDefault(field, fc.typ, fc.name), fc.nullable))
 	if fc.hash != "" {
 		fc.lines = append(fc.lines, columnLine(fc.hash, names(g.rendering("encrypted-column", "column", g.dialect))["hash"], "", fc.nullable))
 	}
@@ -1101,6 +1088,32 @@ func (g *gen) fieldColumn(tableName, at, f string, field map[string]any, require
 		fc.check = fmt.Sprintf("CONSTRAINT %s CHECK (%s)", fc.checkName, check)
 	}
 	return fc, true
+}
+
+// columnDefault is the default of a field, as its column of type typ takes it,
+// or "" for a field without one.
+func (g *gen) columnDefault(field map[string]any, typ, column string) string {
+	def := ""
+	v, ok := field["default"]
+	if ok {
+		def = g.literal(v)
+	}
+	generated := text(field["generatedDefault"])
+	if generated != "" {
+		def = g.defaults[generated]
+	}
+	if text(field["atRest"]) == "encrypted" {
+		return def
+	}
+	if l, _ := g.instantDefault(field, typ); l != "" && generated == "" {
+		def = l
+	}
+	if e, typed := g.typedEnumOf(field, typ, column); typed && v != nil {
+		if l := e.literals[text(v)]; l != "" {
+			def = l // the default is one of the values, so the check must take it
+		}
+	}
+	return def
 }
 
 // onDelete is the ON DELETE clause of a relation on the dialect.

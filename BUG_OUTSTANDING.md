@@ -34,33 +34,6 @@ glob option. `react/no-danger` with `customComponentNames` failed with
 chose to leave minimatch as it is until those three plug-ins take minimatch 11.
 Then move the lock to it and close this entry.
 
-## BUG-114 — generate sql: a MariaDB column loses its default when a migration writes its type again
-
-- Reported: 2026-12-30, found in the review of the fix of BUG-112
-
-On MariaDB, a change of the type of a column, or of whether it can be NULL, is
-`ALTER TABLE ... MODIFY` with the whole definition of the column. `alterType`
-in `internal/gensql/diff.go` writes the type and `NULL` or `NOT NULL`, and no
-`DEFAULT`. MariaDB then drops the default of the column. No warning says so,
-and the snapshot still records the default, so no later migration sets it. An
-insert without the column is then refused, or stores NULL.
-
-Two defaults that a migration sets itself in the expand file have the same
-fault, because a `MODIFY` after them drops them. One is the `currentTime`
-default of a snapshot before type-rendering 1.4.1 (`diffField`). The other is
-the default of a typed enum (`diffTypedEnum` in `internal/gensql/enums.go`),
-when the contract file writes the column again.
-
-The default of an enum with a backslash waits for the contract file (ADR-269).
-When the expand file writes that column again, its `MODIFY` drops the old
-default. So the column has no default between the two files.
-
-Expected: the column keeps its default after each migration file.
-
-To repeat: in a MariaDB project with a first migration, take a field with a
-`default` out of `required` and run `specarch generate sql`. The next
-migration holds `MODIFY <column> <type> NULL` with no `DEFAULT`.
-
 ## BUG-122 — generate sql: Oracle refuses the table of a date, a time or base64 with a default
 
 - Reported: 2026-12-30, found while fixing BUG-117

@@ -66,7 +66,7 @@ Version 1.9.0 of the specification: 10 needs, 158 requirements, and 1 gap. Each 
 | SA-35 | GOAL-2, GOAL-1 | NEED-1, NEED-5 | decisions ADR-026 | tests validate-jobs-menus; tests validate-jobs-menus-valid |
 | SA-36 | GOAL-3 | NEED-2, NEED-3 | decisions ADR-027; decisions ADR-062 | tests generate-openapi; tests generate-openapi-ref-siblings; tests generate-openapi-view-ref-path; tests generate-openapi-wire-names |
 | SA-37 | GOAL-3 | NEED-2 | decisions ADR-029; decisions ADR-061 | tests generate-sql |
-| SA-38 | GOAL-3 | NEED-2 | decisions ADR-030 | tests generate-sql-enum-check-upgrade-refused; tests generate-sql-enum-narrower; tests generate-sql-expand; tests generate-sql-generated-default-mariadb-upgrade; tests generate-sql-typed-enum-upgrade-refused |
+| SA-38 | GOAL-3 | NEED-2 | decisions ADR-030 | tests generate-sql-default-mariadb-upgrade; tests generate-sql-enum-check-upgrade-refused; tests generate-sql-enum-narrower; tests generate-sql-expand; tests generate-sql-generated-default-mariadb-upgrade; tests generate-sql-typed-enum-upgrade-refused |
 | SA-39 | GOAL-3 | NEED-2 | decisions ADR-031 | tests generate-openapi-dxlib; tests generate-openapi-dxlib-ref-siblings; tests generate-openapi-dxlib-ref-siblings-refused |
 | SA-40 | GOAL-3 | NEED-2 | decisions ADR-032; decisions ADR-078 | tests generate-go-dxlib; tests generate-go-dxlib-envelope-stream; tests generate-go-dxlib-session; tests generate-go-dxlib-value-objects; tests generate-openapi-dxlib-envelope-stream |
 | SA-41 | GOAL-3 | NEED-2 | enums Rule; decisions ADR-033; decisions ADR-070 | tests validate-question-covers-namespace; tests validate-views; tests validate-views-valid |

@@ -35,16 +35,13 @@ decisions:
          form of a default that is one of its values, so that default needs
          no record. A schema without such a default keeps its snapshot.
       6. A snapshot without the record gets each such default again, in the
-         expand file. When the contract file writes the type of the column
-         again on MariaDB, that file sets the default too. In each file,
-         the default stands after the steps of its column. A warning stands
-         at the field.
+         expand file. A warning stands at the field. A MODIFY of MariaDB
+         in either file names the same literal (ADR-269).
     why: |
       ADR-268 gives the reason for a literal of the type of the column. That
       reason holds for each default, with an enum or without one. To set a
       default refuses no row, so it is an expand step (ADR-030). ADR-269
-      gives the reason for the second step in the contract file: a MODIFY of
-      MariaDB that names no default drops the default.
+      gives the reason why each MODIFY of MariaDB names the default.
     alternatives:
       - option: Set NLS_TIMESTAMP_TZ_FORMAT at the start of the Oracle file
         why: |

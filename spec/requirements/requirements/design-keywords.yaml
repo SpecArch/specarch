@@ -93,6 +93,7 @@ requirements:
       - The next expand migration holds a new nullable column, a wider text column, a new table with its foreign key, and a new enum value. The earlier migrations are left as they are.
       - A dropped column, a narrower column and a removed enum value are refused until destructive is true in the sql target's settings. Then they are written in a contract migration of their own.
       - A new required column without a default, a changed type, a changed key and a changed default are refused with what to do instead.
+      - A column whose type or NULL rule changes keeps its default on each SQL dialect.
       - Take a view that changed, or that reads an entity or an enum that changed. It is dropped at the top of the expand migration and created at its end, and again around a contract migration. A view that came is created and a view that went is dropped, in the expand migration, since a view holds no rows.
     verification: test
     needs: [NEED-2]

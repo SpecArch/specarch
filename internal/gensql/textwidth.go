@@ -290,7 +290,7 @@ func (g *gen) widenAudit(s *steps, entity, table string) {
 	for _, k := range []string{"createdBy", "createdByName", "lastModifiedBy", "lastModifiedByName"} {
 		old, _, _ := g.renderBefore(auditText, audit[k])
 		if now, _, _ := g.render(auditText, audit[k]); audit[k] != "" && textWidth(old) < textWidth(now) {
-			s.add(g.alterType(table, audit[k], now, false))
+			s.add(g.alterType(table, audit[k], now, "", false))
 			g.widen(entity, "")
 			g.olderText = true
 		}

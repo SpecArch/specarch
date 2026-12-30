@@ -734,11 +734,21 @@ statement in between fails, the client stops and its session ends.
 `snapshot.yaml` records `backslashText: true` when an entity holds such a text.
 With a snapshot that does not record it, the next migration writes each enum
 check and check constraint with such a text again in the contract file. It
-also sets each such default again. In each file that sets it, the default
-stands after the steps that write the type of the column, because a `MODIFY` of
-MariaDB with no `DEFAULT` drops the default. A warning stands at each entry.
+also sets each such default again, in the expand file, or in the contract file
+after the new check of an enum. Until then the column keeps the default that it
+has. A warning stands at each entry.
 The rows that hold the changed text stay, and a person corrects them before the
 contract file runs.
+
+On MariaDB, a migration changes the type of a column, or whether it can be
+NULL, with a `MODIFY` that writes the whole column. A `MODIFY` with no `DEFAULT`
+drops the default, so each one names it: `MODIFY place VARCHAR(40) DEFAULT
+'desk' NULL`. The other engines keep the default of a column that changes. A
+migration that an older generator wrote can hold a `MODIFY` with no `DEFAULT`.
+`snapshot.yaml` does not show that, and no later migration looks for it. So
+search the `MODIFY` statements of the applied migrations. Where the field has a
+default, write `ALTER TABLE loan ALTER COLUMN place SET DEFAULT 'desk'` in a
+migration of your own.
 
 SQL Server counts the width of an `NVARCHAR` column in byte-pairs, and a
 letter outside the basic plane, such as an emoji, is two of them. The width of

@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1323 design tests, 718 golden and 605 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1324 design tests, 719 golden and 605 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1323 design tests, 718 golden and 605 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1319 |
+| system | 1320 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -4574,6 +4574,14 @@ Scenario: golden; level: system; verifies SA-82.
 - Given: the specification of generate-sql-0-3-rows with its sql target on MariaDB; specarch-gen-sql built from this repository on PATH
 - When: generate sql is run with --unapproved
 - Then: it writes 0001_expand.sql with the loans table and no policy, a comment at the table for each rule saying MariaDB has no row security policy this version writes, warns once per rule at the rule, keeps the snapshot without policies, and exits 0
+
+#### generate-sql-default-mariadb-upgrade
+
+Scenario: golden; level: system; verifies SA-38.
+
+- Given: a specification whose columns have defaults, with its first migration and snapshot in the output folder. Since then the enum status has a longer value, place is longer, shelf is shorter and optional, copies is required, and lentAt and note are optional; the sql target set to mariadb with destructive true
+- When: generate sql is run with --unapproved
+- Then: each MODIFY in 0002_expand.sql and 0003_contract.sql names the default of its column, also the number and the expression of currentTime; the MODIFY of note, which has no default, names none; it exits 0
 
 #### generate-sql-enum-check-mariadb-upgrade
 
@@ -10703,7 +10711,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-779 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+780 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10804,6 +10812,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-38 | acceptance 2 | golden | SA-38 names no harm |
 | requirement SA-38 | acceptance 3 | golden | SA-38 names no harm |
 | requirement SA-38 | acceptance 4 | golden | SA-38 names no harm |
+| requirement SA-38 | acceptance 5 | golden | SA-38 names no harm |
 | requirement SA-39 | acceptance 1 | golden | SA-39 names no harm |
 | requirement SA-39 | acceptance 2 | golden | SA-39 names no harm |
 | requirement SA-39 | acceptance 3 | golden | SA-39 names no harm |

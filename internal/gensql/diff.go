@@ -357,6 +357,16 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 			g.warn(at+"/properties/"+f, "the last migration's snapshot does not say that the default of %s is written as an instant of %s, so the table can have the text of the design; this migration sets the default again, and a person corrects the rows that took it", col, g.dialect)
 		}
 	}
+	// A MODIFY of MariaDB writes the whole column, and drops a default that it
+	// does not name. The default with every letter comes at the end of the
+	// expand file, or after the new check of the contract file, so a step of
+	// the expand file keeps the one that the table has. A plain text whose
+	// backslash takes its closing quote is not one that a table has.
+	def := g.columnDefault(specField, newTyp, col)
+	expandDef := def
+	if d, ok := specField["default"].(string); ok && g.dialect == "mariadb" && g.lostLetters(d) && !takesQuote.MatchString(d) {
+		expandDef = plainQuote(d)
+	}
 	expandFrom, contractFrom := len(s.expand), len(s.contract)
 	oldRow, newRow := g.rowOf(prevShape), g.rowOf(specField)
 	entity := strings.TrimPrefix(at, "/entities/")
@@ -379,8 +389,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 	if g.bytePairs && !g.previousBytePairs && g.isWideEnum(g.enumValues(prevShape)) && oldTyp != newTyp {
 		g.warn(at+"/properties/"+f, "the last migration's snapshot is of a specarch-gen-sql that counted a letter outside the basic plane, such as an emoji, as one in the width of a column, and sqlserver counts it as two, so %s is %s and cannot hold the longest value of its enum; this migration makes it %s", col, oldTyp, newTyp)
 	}
-	expandTyp := newTyp    // the type of the column after the expand file
-	contractAgain := false // whether the contract file writes the column again
+	expandTyp := newTyp // the type of the column after the expand file
 	if oldTyp != newTyp {
 		switch {
 		case oldRow != newRow && !pairText:
@@ -390,21 +399,20 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 			// MariaDB and SQL Server write NULL or NOT NULL with the type. NOT
 			// NULL fails while a row holds NULL, so a column that was nullable
 			// stays so until the contract file.
-			s.add(g.alterType(ft, col, newTyp, prevNullable || curNullable))
+			s.add(g.alterType(ft, col, newTyp, expandDef, prevNullable || curNullable))
 			g.widen(entity, f)
 			g.olderText = g.olderText || g.isPairText(prevShape) && !g.previousPairText
 		default:
-			expandTyp, contractAgain = oldTyp, true
-			s.remove(g.alterType(ft, col, newTyp, curNullable), "narrow "+col+" of "+ft+" to "+newTyp)
+			expandTyp = oldTyp
+			s.remove(g.alterType(ft, col, newTyp, def, curNullable), "narrow "+col+" of "+ft+" to "+newTyp)
 		}
 	}
 	nullability := func() {
 		switch {
 		case prevNullable && !curNullable:
-			contractAgain = true
-			s.remove(g.setNullable(ft, col, newTyp, false), "make "+col+" of "+ft+" NOT NULL")
+			s.remove(g.setNullable(ft, col, newTyp, def, false), "make "+col+" of "+ft+" NOT NULL")
 		case !prevNullable && curNullable:
-			s.add(g.setNullable(ft, col, expandTyp, true))
+			s.add(g.setNullable(ft, col, expandTyp, expandDef, true))
 		}
 	}
 	if wasTyped || isTyped || recordedValues != "" {
@@ -412,9 +420,6 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 		g.diffTypedEnum(s, t, at, f, prevShape, specField, recordedValues, newCheck, expandFrom, contractFrom)
 		if newDefault != "" {
 			s.add(newDefault)
-			if contractAgain && g.dialect == "mariadb" {
-				s.contract = append(s.contract, newDefault)
-			}
 		}
 		return
 	}
@@ -539,15 +544,14 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 		}
 	}
 	nullability()
-	// A MODIFY of MariaDB with no DEFAULT drops the default, so the default is
-	// the last step of the column in each file. The old check of an enum
-	// refuses the default with every letter, so there it waits for the new
-	// check.
-	if newDefault != "" && !lost {
-		s.add(newDefault)
-	}
-	if newDefault != "" && (lost || contractAgain && g.dialect == "mariadb") {
+	// The old check of an enum refuses the default with every letter, so there
+	// it waits for the new check.
+	switch {
+	case newDefault == "":
+	case lost:
 		s.contract = append(s.contract, newDefault)
+	default:
+		s.add(newDefault)
 	}
 }
 
@@ -754,7 +758,10 @@ func (g *gen) addColumn(t, line string) string {
 
 func (g *gen) dropColumn(t, c string) string { return "ALTER TABLE " + t + " DROP COLUMN " + c }
 
-func (g *gen) alterType(t, c, typ string, nullable bool) string {
+// alterType changes the type of a column. MariaDB writes the whole column again,
+// so its statement names the default def too, or "" for a column without one;
+// the other engines keep the default that the column has.
+func (g *gen) alterType(t, c, typ, def string, nullable bool) string {
 	null := " NOT NULL"
 	if nullable {
 		null = " NULL"
@@ -767,10 +774,13 @@ func (g *gen) alterType(t, c, typ string, nullable bool) string {
 	case "oracle":
 		return "ALTER TABLE " + t + " MODIFY (" + c + " " + typ + ")"
 	}
+	if def != "" {
+		typ += " DEFAULT " + def
+	}
 	return "ALTER TABLE " + t + " MODIFY " + c + " " + typ + null
 }
 
-func (g *gen) setNullable(t, c, typ string, nullable bool) string {
+func (g *gen) setNullable(t, c, typ, def string, nullable bool) string {
 	switch g.dialect {
 	case "postgresql":
 		if nullable {
@@ -783,7 +793,7 @@ func (g *gen) setNullable(t, c, typ string, nullable bool) string {
 		}
 		return "ALTER TABLE " + t + " MODIFY (" + c + " NOT NULL)"
 	}
-	return g.alterType(t, c, typ, nullable)
+	return g.alterType(t, c, typ, def, nullable)
 }
 
 func (g *gen) dropConstraint(ref tableRef, name, kind string, filtered bool) string {

@@ -40,10 +40,9 @@ decisions:
          the entry.
       6. The same MariaDB snapshot gets each default with such a text again.
          This is a step of the expand file. It moves to the contract file
-         when the old check of the column refuses the new default. When the
-         contract file writes the type of the column again, that file sets
-         the default too. In each file, the default is the last step of its
-         column.
+         when the old check of the column refuses the new default. Until
+         that step, the column keeps the default that it has. A MODIFY names
+         the default of its column in each file, for each type of default.
       7. A SQL Server snapshot without the key gets the wider column in the
          expand file, with a warning at the field. A view over the entity
          is made again, because a view keeps the old width.
@@ -55,9 +54,10 @@ decisions:
       SQL Server needs that name, and ADR-267 leaves its defaults to a
       person for that reason. A wider column refuses no row, so its step
       is an expand step.
-      A MODIFY of MariaDB that names no default drops the default of the
-      column. A run on the engine shows it. So in each file that sets the
-      default, the default stands after the MODIFY of its column.
+      A MODIFY of MariaDB writes the whole column. One that names no
+      default drops the default of the column. A run on the engine shows
+      it. An insert without the column is then refused (ERROR 1364), or it
+      stores NULL. So each MODIFY names the default.
     alternatives:
       - option: Write the backslash as CHAR(92) in a CONCAT
         why: |
@@ -68,6 +68,10 @@ decisions:
         why: |
           A server in the other mode then holds two backslashes, and no
           message says so.
+      - option: Set the default again after each MODIFY, in a step of its own
+        why: |
+          Between the two steps the column has no default. A migration that
+          stops there leaves it so.
       - option: Refuse a text with a backslash, or an enum value with an emoji
         why: Each engine can hold the value, so the design is right.
       - option: Make each enum column of SQL Server twice as wide
@@ -78,7 +82,10 @@ decisions:
       A MariaDB project with a backslash in a check and an older snapshot
       sets `destructive: true` for one run. It corrects its rows before the
       contract migration. A SQL Server project with such an enum gets one
-      expand migration. A project with neither sees no change.
+      expand migration. A project with neither sees no change. A MODIFY of
+      an older generator can have dropped a default. The snapshot does not
+      show that loss, so no migration sets the default again. A person sets
+      it.
     weighs: [QG-1, QG-3]
     satisfies: [SA-161]
     restsOn: [ADR-267, ADR-167, ADR-030]

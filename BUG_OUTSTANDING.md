@@ -2,7 +2,7 @@
 
 Open bugs, one entry per bug, each as `BUG-NNN — <title>` with what was
 seen, what was expected and how to repeat it. The next free number is
-BUG-114. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
+BUG-115. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
 message, the entry moves to `BUG_HISTORY.md` with the fixing commit.
 
 ## BUG-072 — Open Dependabot alert for minimatch in the library lending example's web lock
@@ -106,3 +106,28 @@ Expected: only the keys that the question has, `(must)`.
 To repeat: `specarch gaps --next
 spec/tests/document-questions-question-no-kind/project`. The first line of the
 question ends with `Q-1 (must, )`.
+
+## BUG-114 — generate sql: a MariaDB column loses its default when a migration writes its type again
+
+- Reported: 2026-12-30, found in the review of the fix of BUG-112
+
+On MariaDB, a change of the type of a column, or of whether it can be NULL, is
+`ALTER TABLE ... MODIFY` with the whole definition of the column. `alterType`
+in `internal/gensql/diff.go` writes the type and `NULL` or `NOT NULL`, and no
+`DEFAULT`. MariaDB then drops the default of the column. No warning says so,
+and the snapshot still records the default, so no later migration sets it. An
+insert without the column is then refused, or stores NULL.
+
+Three defaults that a migration sets itself are in the same fault. Each stands
+in the expand file, and a `MODIFY` after it drops it: the `currentTime` default
+of a snapshot before type-rendering 1.4.1 (`diffField`), and the default of a
+typed enum (`diffTypedEnum` in `internal/gensql/enums.go`) when the contract
+file writes the column again. The third is the default with a backslash that
+waits for the contract file (ADR-269): when the expand file writes the column
+again, the column has no default between the two files.
+
+Expected: the column keeps its default after each migration file.
+
+To repeat: in a MariaDB project with a first migration, take a field with a
+`default` out of `required` and run `specarch generate sql`. The next
+migration holds `MODIFY <column> <type> NULL` with no `DEFAULT`.

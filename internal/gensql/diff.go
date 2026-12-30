@@ -327,7 +327,8 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 	if g.bytePairs && !g.previousBytePairs && g.isWideEnum(g.enumValues(prevShape)) && oldTyp != newTyp {
 		g.warn(at+"/properties/"+f, "the last migration's snapshot is of a specarch-gen-sql that counted a letter outside the basic plane, such as an emoji, as one in the width of a column, and sqlserver counts it as two, so %s is %s and cannot hold the longest value of its enum; this migration makes it %s", col, oldTyp, newTyp)
 	}
-	expandTyp := newTyp // the type of the column after the expand file
+	expandTyp := newTyp    // the type of the column after the expand file
+	contractAgain := false // whether the contract file writes the column again
 	if oldTyp != newTyp {
 		switch {
 		case oldRow != newRow:
@@ -336,13 +337,14 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 		case g.wider(newRow, prevShape, specField):
 			s.add(g.alterType(ft, col, newTyp, curNullable))
 		default:
-			expandTyp = oldTyp
+			expandTyp, contractAgain = oldTyp, true
 			s.remove(g.alterType(ft, col, newTyp, curNullable), "narrow "+col+" of "+ft+" to "+newTyp)
 		}
 	}
 	nullability := func() {
 		switch {
 		case prevNullable && !curNullable:
+			contractAgain = true
 			s.remove(g.setNullable(ft, col, newTyp, false), "make "+col+" of "+ft+" NOT NULL")
 		case !prevNullable && curNullable:
 			s.add(g.setNullable(ft, col, expandTyp, true))
@@ -466,16 +468,17 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 			}
 		}
 	}
-	// The old check of an enum refuses the default with every letter, so the
-	// default waits for the new check.
-	switch {
-	case newDefault == "":
-	case lost:
-		s.contract = append(s.contract, newDefault)
-	default:
+	nullability()
+	// A MODIFY of MariaDB with no DEFAULT drops the default, so the default is
+	// the last step of the column in each file. The old check of an enum
+	// refuses the default with every letter, so there it waits for the new
+	// check.
+	if newDefault != "" && !lost {
 		s.add(newDefault)
 	}
-	nullability()
+	if newDefault != "" && (lost || contractAgain) {
+		s.contract = append(s.contract, newDefault)
+	}
 }
 
 // takesQuote finds a backslash that MariaDB reads as an escape of the quote

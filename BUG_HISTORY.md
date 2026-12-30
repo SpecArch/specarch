@@ -2840,8 +2840,9 @@ Fix: each backslash is written twice on MariaDB. A file with one takes the mode
 an older snapshot gets its checks and constraints with such a text again in a
 contract migration, and its defaults again. ADR-269 gives the reasons. The
 cases `generate-sql-text-mariadb` and `generate-sql-text-mariadb-upgrade` and
-the tests `TestQuote`, `TestDifferBackslash`, `TestDifferBackslashConstraint`,
-`TestConditionBackslash` and `TestLiterals` pin it.
+the tests `TestQuote`, `TestDifferBackslash`, `TestDifferBackslashDefaultLast`,
+`TestDifferBackslashConstraint`, `TestConditionBackslash` and `TestLiterals`
+pin it.
 
 ## BUG-113 — generate sql: an enum column on SQL Server is too narrow for a value with an emoji
 

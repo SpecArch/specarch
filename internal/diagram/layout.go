@@ -896,14 +896,35 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		return x - v.w/2, y - v.h/2, v.w, v.h
 	}
 
-	// The nodes no arrow touches, in a grid per subgraph below the rest.
+	// The nodes no arrow touches, in a grid per subgraph below the rest:
+	// below each node with its loops, and across, below each line too. An
+	// arrow that leads back runs outside the nodes, and a piece cut in two
+	// (cutCycles) can turn outside both its ends.
 	var bottom, right float64
 	hasLinked := false
 	for i := range d.Nodes {
 		if linked[i] {
 			x, y, w, h := box(vs[i])
-			bottom, right = math.Max(bottom, y+h), math.Max(right, x+w)
+			// Down, a loop stands beside its node, and its label can be
+			// taller than the node.
+			under := math.Max(0, vs[i].loopMain-h) / 2
+			if across {
+				under = vs[i].loop
+			}
+			bottom, right = math.Max(bottom, y+h+under), math.Max(right, x+w)
 			hasLinked = true
+		}
+	}
+	if across {
+		for ci := range chains {
+			for _, c := range crosses[ci] {
+				bottom = math.Max(bottom, c)
+			}
+			for _, p := range pieceOf[ci] {
+				for ; p != nil; p = p.rest {
+					bottom = math.Max(bottom, math.Max(p.a, p.b))
+				}
+			}
 		}
 	}
 	type frame struct {
@@ -931,9 +952,16 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 			if len(members) == 0 {
 				continue
 			}
-			cw, ch := 0.0, 0.0
+			// A cell holds a node and the room of its loops, which stand
+			// after it across the ranks.
+			long, wide, room := 0.0, 0.0, 0.0
 			for _, i := range members {
-				cw, ch = math.Max(cw, vs[i].w), math.Max(ch, vs[i].h)
+				long, wide = math.Max(long, mainSize(vs[i])), math.Max(wide, crossSize(vs[i]))
+				room = math.Max(room, vs[i].loop)
+			}
+			cw, ch := wide+room, long
+			if across {
+				cw, ch = long, wide+room
 			}
 			cw += gapCross
 			ch += 12
@@ -956,9 +984,9 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 				cx := bx + pad + float64(k%cols)*cw + cw/2
 				cy := blockY + pad + title + float64(k/cols)*ch + ch/2
 				if across {
-					vs[i].main, vs[i].cross = cx, cy
+					vs[i].main, vs[i].cross = cx, cy-room/2
 				} else {
-					vs[i].cross, vs[i].main = cx, cy
+					vs[i].cross, vs[i].main = cx-room/2, cy
 				}
 			}
 			if gi >= 0 {

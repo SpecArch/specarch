@@ -3436,3 +3436,34 @@ PostgreSQL the role `none`. Each is an error at its element.
 The cases `generate-sql-keyword-names-<dialect>` and their upgrades pin it, with
 the tests in `internal/gensql/names_test.go`. `scripts/test-sql-names.sh` applies
 these migrations to each engine. It also tries each keyword of the engine.
+
+## BUG-134 — A diagram draws an edge through a node that no arrow touches
+
+- Reported: 2026-12-30, found while fixing BUG-133
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-134`
+
+In a diagram that runs across, an edge could run through a node, and its label
+could lie on the node. A reader could not follow the edge. Of 25,000 random
+graphs, 8 had the fault. One is seed 2231 of `randomGraph` in
+`internal/diagram/connect_test.go`: `n4->n2 runs through n0`. In each case, no
+arrow touched the node.
+
+The layout puts such nodes in a grid under the rest of the graph. There were two
+causes:
+
+- The grid started 24 units below the lowest node that an arrow touches. An edge
+  that leads back runs outside the nodes, so its line could be lower. The label
+  of a loop could be lower too.
+- A cell of the grid had no room for the loops of its node. A loop, or its
+  label, could meet the next node.
+
+Expected: no edge runs through a node, and no label lies on one
+(`docs/diagram-style.md`, point 5, rules 5 and 6).
+
+To repeat: `go test ./internal/diagram -run TestEdgesClearOfUntouchedNodes` on
+the commit before the fix.
+
+Fix: the grid starts 24 units below the lowest node, line and label, and each
+cell has room for the loops of its node. The test pins it, on the 8 random
+graphs and on 4 small ones.

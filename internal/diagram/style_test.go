@@ -163,3 +163,40 @@ func TestNodeBoxesAreOnTheGrid(t *testing.T) {
 		}
 	}
 }
+
+// The frame of a subgraph whose nodes no arrow touches is on the 4-unit grid
+// too (docs/diagram-style.md, point 6), also where the label of a loop
+// reaches below the lowest node: half of what it is taller than the node by
+// can be off the grid.
+func TestFramesOfUntouchedNodesAreOnTheGrid(t *testing.T) {
+	for n := 8; n <= 20; n++ {
+		src := "flowchart TD\n  a --> b\n  b -->|\"" + strings.Repeat("wait for the next event ", n) +
+			"\"| b\n  subgraph s [\"zone\"]\n    c[\"first\"]\n    d[\"second\"]\n  end\n"
+		g, err := Draw(src, approx, Fit{Width: 640, Height: 900})
+		if err != nil {
+			t.Fatal(err)
+		}
+		frames := 0
+		for _, p := range g.Paths {
+			if p.Fill == nil || p.Stroke == nil || p.Width != Zone().Width || len(p.Dash) == 0 {
+				continue
+			}
+			frames++
+			x0, y0 := math.Inf(1), math.Inf(1)
+			for _, sg := range p.Segs {
+				for _, q := range sg.Pts {
+					x0, y0 = math.Min(x0, q.X), math.Min(y0, q.Y)
+				}
+			}
+			for _, v := range []float64{x0, y0} {
+				if r := math.Mod(v+1e-6, 4); r > 2e-6 {
+					t.Errorf("a label of %d parts: the frame at (%v,%v) is off the grid", n, x0, y0)
+					break
+				}
+			}
+		}
+		if frames != 1 {
+			t.Errorf("a label of %d parts: %d frames, want 1", n, frames)
+		}
+	}
+}

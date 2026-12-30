@@ -391,6 +391,8 @@ row group "key limit" "'a', 1"
 row order "id group from to table check like set" "'11111111-1111-1111-1111-111111111111', 'a', $day, $day, 'small', 1, $day, $day"
 # The check of the upgrade wants the start before the end, not on one day.
 try "a later end" <<<"UPDATE $(quote user).$(quote order) SET $(quote to) = NULL;"
+# A foreign key to the table of another user needs this right on Oracle.
+[ "$engine" != oracle ] || try "the right for a foreign key" <<<'GRANT REFERENCES ON "USER"."ORDER" TO "GRANT";'
 try "0002_expand.sql" <"$next/0002_expand.sql"
 try "0003_contract.sql" <"$next/0003_contract.sql"
 row order "id desc group from to table check set" "'22222222-2222-2222-2222-222222222222', 'other', 'a', $day, NULL, 'medium', 3, $day"

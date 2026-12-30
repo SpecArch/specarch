@@ -1,7 +1,9 @@
 package gensql
 
 import (
+	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"regexp"
 	"strings"
 	"testing"
@@ -519,6 +521,129 @@ func TestDifferDateTimeDefault(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+// TestOracleDefault writes the default of a date, a time and base64 as a literal
+// of its column. Oracle reads no such text as the value: it refuses the table, or
+// it takes base64 as hexadecimal digits.
+func TestOracleDefault(t *testing.T) {
+	long := func(n int) string { return base64.StdEncoding.EncodeToString(make([]byte, n)) }
+	for _, c := range []struct {
+		format, value, typ string
+		enum               []any
+		want, says         string
+	}{
+		{format: "date", value: "2026-07-01", want: "DATE DEFAULT DATE '2026-07-01'"},
+		{format: "date", value: "2026-07-01", enum: []any{"2026-07-01"}, want: "DATE DEFAULT DATE '2026-07-01'"},
+		{format: "date", value: "2026-07-01", enum: []any{"2026-08-01"}, want: "DATE DEFAULT DATE '2026-07-01'"},
+		{format: "date", value: "2026-07-01", typ: "VARCHAR2(10)", want: "VARCHAR2(10) DEFAULT '2026-07-01'"},
+		{format: "date", value: "2026-02-30", says: "error: the default of shelfLevel is not a date, such as 2026-01-31, so no column of it can hold 2026-02-30"},
+		{format: "time", value: "09:00:00", want: "INTERVAL DAY(0) TO SECOND(0) DEFAULT INTERVAL '0 09:00:00' DAY TO SECOND"},
+		{format: "time", value: "09:00:00.50", want: "DEFAULT INTERVAL '0 09:00:00.5' DAY TO SECOND(9)"},
+		{format: "time", value: "09:00:00.12345678912", want: "DEFAULT INTERVAL '0 09:00:00.123456789' DAY TO SECOND(9)"},
+		{format: "time", value: "23:59:59.4", want: "DEFAULT INTERVAL '0 23:59:59.4' DAY TO SECOND(9)"},
+		{format: "time", value: "23:59:59.5", says: "error: the default of shelfLevel is 23:59:59.5, which oracle rounds to 24:00:00"},
+		{format: "time", value: "23:59:59.5", typ: "INTERVAL DAY(0) TO SECOND(1)", want: "DEFAULT INTERVAL '0 23:59:59.5' DAY TO SECOND(9)"},
+		{format: "time", value: "23:59:59.95", typ: "INTERVAL DAY(0) TO SECOND(1)", says: "rounds to 24:00:00"},
+		{format: "time", value: "23:59:59.9999999999", typ: "INTERVAL DAY(0) TO SECOND(9)", want: "DEFAULT INTERVAL '0 23:59:59.999999999' DAY TO SECOND(9)"},
+		{format: "time", value: "09:00:00.5", enum: []any{"09:00:00.5"}, want: "DEFAULT INTERVAL '0 09:00:00.5' DAY TO SECOND(9)", says: "holds whole seconds"},
+		{format: "time", value: "9:00", says: "error: the default of shelfLevel is not a time of day"},
+		{format: "byte", value: "AQI=", want: "BLOB DEFAULT HEXTORAW('0102')"},
+		{format: "byte", value: "AQI=", enum: []any{"AQI="}, want: "BLOB DEFAULT HEXTORAW('0102')", says: "does not compare a BLOB"},
+		{format: "byte", value: "AQI=", typ: "RAW(20)", want: "RAW(20) DEFAULT HEXTORAW('0102')"},
+		{format: "byte", value: "AQI=", typ: "CLOB", want: "CLOB DEFAULT 'AQI='"},
+		{format: "byte", value: "", want: "BLOB DEFAULT EMPTY_BLOB()"},
+		{format: "byte", value: "", typ: "RAW(20)", says: "error: the default of shelfLevel has no bytes, which oracle reads as NULL in a column of type RAW(20)"},
+		{format: "byte", value: "", enum: []any{"", "AQI="}, want: "BLOB DEFAULT EMPTY_BLOB()", says: "does not compare a BLOB"},
+		{format: "byte", value: long(2000), want: "BLOB DEFAULT HEXTORAW('" + strings.Repeat("0", 4000) + "')"},
+		{format: "byte", value: long(2001), says: "error: the default of shelfLevel has 2001 bytes, and a literal of oracle holds 2000 bytes at most"},
+		{format: "byte", value: "AQI", says: "error: the default of shelfLevel is not base64"},
+		{format: "duration", value: "P7D", want: "INTERVAL DAY TO SECOND DEFAULT 'P7D'"},
+	} {
+		name := fmt.Sprintf("%s %.40s %s %.40v", c.format, c.value, c.typ, c.enum)
+		field := map[string]any{"type": "string", "format": c.format, "default": c.value}
+		if c.enum != nil {
+			field["enum"] = c.enum
+		}
+		r := shelfField(request(t, "oracle"), field)
+		if c.typ != "" {
+			overrideRows(t, r, "oracle", func(row map[string]any) {
+				if row["format"] == c.format {
+					row["render"] = c.typ
+				}
+			})
+		}
+		resp := Generate(r)
+		sql, says := statements(file(resp, "0001_expand.sql")), ""
+		for _, d := range resp.Diagnostics {
+			if strings.HasSuffix(d.Path, "/shelfLevel") {
+				says += d.Severity + ": " + d.Message + "\n"
+			}
+		}
+		if (sql == "") != (c.want == "") || !strings.Contains(sql, c.want) {
+			t.Errorf("%s: %.200q, want %.200q", name, sql, c.want)
+		}
+		if (c.says == "") != (says == "") || !strings.Contains(says, c.says) {
+			t.Errorf("%s: says %q, want %q", name, says, c.says)
+		}
+	}
+}
+
+// TestDifferOracleDefault sets such a default again, once, in a table whose
+// snapshot does not record its form. The record of a date-time says nothing of
+// the other formats, since an older generator wrote it beside their text.
+func TestDifferOracleDefault(t *testing.T) {
+	const sets = "ALTER TABLE books MODIFY (shelf_level DEFAULT "
+	without := func(snapshot string) string { return strings.Replace(snapshot, "literalDefaults: true\n", "", 1) }
+	instants := func(snapshot string) string {
+		return strings.Replace(snapshot, "literalDefaults: true\n", "instantDefaults: true\n", 1)
+	}
+	field := func(format, value string, enum ...any) map[string]any {
+		f := map[string]any{"type": "string", "format": format, "default": value}
+		if enum != nil {
+			f["enum"] = enum
+		}
+		return f
+	}
+	date, clock, hex := field("date", "2026-07-01"), field("time", "09:00:00"), field("byte", "ABCD")
+	dates := field("date", "2026-07-01", "2026-07-01", "2026-08-01")
+	for _, c := range []struct {
+		name          string
+		before, after map[string]any
+		edit          func(string) string
+		expand        string
+		warned        bool
+	}{
+		{"a date", date, date, without, sets + "DATE '2026-07-01');", true},
+		{"a date beside a date-time of the older generator", date, date, instants, sets + "DATE '2026-07-01');", true},
+		{"a time", clock, clock, without, sets + "INTERVAL '0 09:00:00' DAY TO SECOND);", true},
+		{"base64", hex, hex, without, sets + "HEXTORAW('001083'));", true},
+		{"no bytes", field("byte", ""), field("byte", ""), without, sets + "EMPTY_BLOB());", true},
+		{"a date with the record", date, date, nil, "", false},
+		{"base64 with the record", hex, hex, nil, "", false},
+		{"a date that gets an enum", date, dates, without, sets + "DATE '2026-07-01');", false},
+		{"a date with the record that gets an enum", date, dates, nil, "", false},
+		{"an enum of dates, whose check shows the default", dates, dates, nil, "", false},
+		{"an enum of dates that is gone", dates, date, nil, "ALTER TABLE books DROP CONSTRAINT ck_books_shelf_level;", false},
+	} {
+		resp := afterField(t, "oracle", c.before, c.after, c.edit)
+		warned := false
+		for _, d := range resp.Diagnostics {
+			warned = warned || strings.HasSuffix(d.Path, "/shelfLevel") && strings.Contains(d.Message, "the default of shelf_level is written as a literal of its column on oracle")
+		}
+		if got := statements(file(resp, "0002_expand.sql")); got != c.expand || warned != c.warned || len(errorsOf(resp)) > 0 {
+			t.Errorf("%s: %q, want %q; warned %v; %v", c.name, got, c.expand, warned, resp.Diagnostics)
+		}
+	}
+
+	// A UUID has no such record: Oracle keeps it as text, and its default takes
+	// the lower case of the new check, also beside a default with the record.
+	const upper = "0B0E7F0A-1C1D-4E2F-8A3B-4C5D6E7F8A9B"
+	record := func(snapshot string) string { return snapshot + "literalDefaults: true\n" }
+	resp := afterField(t, "oracle", field("uuid", upper), field("uuid", upper, upper), record)
+	if got, want := statements(file(resp, "0002_expand.sql")), sets+"'"+strings.ToLower(upper)+"');"; got != want {
+		t.Errorf("a uuid that gets an enum: %q, want %q; %v", got, want, resp.Diagnostics)
 	}
 }
 

@@ -2,7 +2,7 @@
 command: generate
 level: system
 scenario: golden
-given: "a table with each enum whose type has a row of its own in type-rendering: an integer, a number, a boolean, an int64, a uint64, a decimal, a date, a time, a date-time with a default, a duration, a uuid and a byte field; the sql target set to oracle; specarch-gen-sql built from this repository on PATH"
+given: "a table with each enum whose type has a row of its own in type-rendering: an integer, a number, a boolean, an int64, a uint64, a decimal, a date, a time, a date-time, a duration, a uuid and a byte field; the date, the time, the date-time and the byte field have a default; the sql target set to oracle; specarch-gen-sql built from this repository on PATH"
 when: "generate sql is run with --unapproved"
-then: "0001_expand.sql gives each of those columns but the BLOB a check that holds its values as literals of the column's type, and the default as the same literal; the byte field has a warning that Oracle cannot check a BLOB; the snapshot records each check under valueChecks; it exits 0"
+then: "0001_expand.sql gives each of those columns but the BLOB a check that holds its values as literals of the column's type, and each default as a literal of its column, also the bytes of the BLOB; the byte field has a warning that Oracle cannot check a BLOB; the snapshot records each check under valueChecks, and the form of the default without a check under literalDefaults; it exits 0"
 verifies: [SA-161]

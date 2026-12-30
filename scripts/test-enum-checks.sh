@@ -26,7 +26,10 @@
 # enum, to another value and a wider decimal, and back to the narrow decimal.
 # The table without the enums has a date-time with a default, which must be the
 # instant of the design. For mariadb such a default of an older generator is
-# set again by the next migration.
+# set again by the next migration. For oracle a date, a time and base64 have a
+# default too, with the enums and without them. The next migration sets the
+# defaults of an older generator again: Oracle took a date in a session with its
+# format, and base64 that is also hexadecimal digits as other bytes.
 # For mariadb the project of generate-sql-default-mariadb-upgrade is run, whose
 # next migrations write each column with a default again. A row that names no
 # value takes each default after the expand file and after the contract file.
@@ -679,6 +682,43 @@ default_instant() {
 	holds "the default instant where $1" "(SELECT starts_at FROM offer WHERE $1) $is"
 }
 
+# oracle_defaults CONDITION [SEAL] says that the one offer of the condition took
+# the default date, time and bytes of the design.
+oracle_defaults() {
+	holds "the default date where $1" "(SELECT opens_on FROM offer WHERE $1) = DATE '2026-12-31'"
+	holds "the default time where $1" "(SELECT opens_at FROM offer WHERE $1) = INTERVAL '9' HOUR"
+	holds "the default bytes where $1" "(SELECT RAWTOHEX(DBMS_LOB.SUBSTR(seal, 20, 1)) FROM offer WHERE $1) = '${2:-0102}'"
+}
+
+# oracle_older_defaults applies the next migration to a table whose defaults an
+# older generator wrote as the design does. No Oracle session takes the text of a
+# time, so a person left that default out of the table.
+oracle_older_defaults() {
+	local d=$work/older-defaults out
+	echo "== oracle: the next migration on a default date and default bytes in the text of the design"
+	mkdir -p "$d"
+	cp -R spec/tests/generate-sql-typed-enum-oracle/project "$d/"
+	chmod -R u+w "$d"
+	edited "$d/project/specarch.yaml" 's/, enum: \[[^]]*\]//; s/default: "AQI="/default: "ABCD"/'
+	generate "$d" || { fail "oracle: generate the older defaults"; return; }
+	edited "$d/migrations/0001_expand.sql" "s/DATE DEFAULT DATE '/DATE DEFAULT '/; s/ DEFAULT INTERVAL '0 09:00:00' DAY TO SECOND//; s/HEXTORAW\('001083'\)/'ABCD'/"
+	edited "$d/migrations/snapshot.yaml" '/^literalDefaults: true$/d'
+	database oracle older_defaults || { fail "oracle: no database"; return; }
+	{ echo "ALTER SESSION SET NLS_DATE_FORMAT = 'YYYY-MM-DD';"; cat "$d/migrations/0001_expand.sql"; } >"$d/older.sql"
+	apply oracle "$d/older.sql" || return
+	if out=$(echo "INSERT INTO offer (id) VALUES ('older');" | sql oracle 2>&1) || ! grep -q ORA-01861 <<<"$out"; then
+		fail "oracle: a session without that format reads the older default date: $out"
+	else
+		echo "oracle: a session without that format refuses each insert that takes the older default date: $(grep ORA- <<<"$out" | head -1)"
+	fi
+	offer oracle accept opens_on "DATE '2026-01-01'"
+	holds "the older default stored the digits ABCD" "(SELECT RAWTOHEX(DBMS_LOB.SUBSTR(seal, 20, 1)) FROM offer WHERE opens_on = DATE '2026-01-01') = 'ABCD'"
+	generate "$d" || { fail "oracle: generate the next migration of the older defaults"; return; }
+	apply oracle "$d/migrations/0002_expand.sql" || return
+	offer oracle accept weeks 2
+	oracle_defaults "weeks = 2" 001083
+}
+
 # mariadb_instants applies the next migration to a table whose default instant
 # an older generator wrote as the design does, and makes the column required in
 # the same run. The contract file writes the column again, with its default.
@@ -752,6 +792,7 @@ typed_enums() {
 	apply "$e" "$d/migrations/0001_expand.sql" || return
 	apply "$e" "$d/seed/seed.sql" || return
 	offers "$e" 4 3
+	[ "$e" != oracle ] || oracle_defaults "weeks = 4"
 
 	echo "== $e: a table without the enums gets them, then another value"
 	rm -rf "${d:?}/migrations"
@@ -762,6 +803,7 @@ typed_enums() {
 	apply "$e" "$d/migrations/0001_expand.sql" || return
 	offer "$e" accept weeks 3
 	default_instant "weeks = 3" # a value of the enum, so only weeks stops the check
+	[ "$e" != oracle ] || oracle_defaults "weeks = 3"
 	sed "s/dialect: $e/dialect: $e, settings: { destructive: true }/" "$d/project/implementation/go/case.go.specarch-implementation.yaml" >"$d/edited" &&
 		mv "$d/edited" "$d/project/implementation/go/case.go.specarch-implementation.yaml"
 	cp "$d/with-enums" "$d/project/specarch.yaml"
@@ -817,6 +859,7 @@ for engine in "${engines[@]}"; do
 	apply "$engine" "$work/$engine/migrations/0001_expand.sql" || continue
 	words "$engine"
 	typed_enums "$engine"
+	[ "$engine" != oracle ] || oracle_older_defaults
 
 	case $engine in mariadb | sqlserver) ;; *) continue ;; esac
 	echo "== $engine: the next migration on a table of an older generator"

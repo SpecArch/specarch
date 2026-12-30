@@ -24,12 +24,14 @@ entities:
         format: duration
         type: string
       opensAt:
+        default: "09:00:00"
         enum:
           - "09:00:00"
           - "13:30:00"
         format: time
         type: string
       opensOn:
+        default: "2026-12-31"
         enum:
           - "2026-01-01"
           - "2026-12-31"
@@ -56,6 +58,7 @@ entities:
         format: double
         type: number
       seal:
+        default: AQI=
         enum:
           - AQI=
           - /w==
@@ -84,6 +87,7 @@ entities:
     required:
       - id
 enums: {}
+literalDefaults: true
 mappings: {}
 typeRendering: 1.4.3
 valueChecks:

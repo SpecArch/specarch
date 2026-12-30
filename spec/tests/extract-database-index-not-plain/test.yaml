@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: extract
+level: system
+scenario: golden
+given: "the catalogue dump of a database whose table notes has one plain index and ten that are not plain: nine have one thing each that a plain index lacks, and one has seven of them at once, with a string in its condition that looks like a storage parameter"
+when: "extract database is run on it with --implementation-out naming a new file"
+then: "it writes only the plain index into the mapping of the table; the reason for each other index names each thing that the index has and nothing else: a method other than btree, an expression, a collation, an operator class, an order, included columns, NULLS NOT DISTINCT, a storage parameter or a condition; and it exits 0"
+verifies: [SA-70]

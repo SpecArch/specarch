@@ -1,0 +1,101 @@
+questions:
+  # specarch-problem: question: open_question: (could, decision) Not held: index notes_all of public.notes, CREATE INDEX notes_all ON public.notes USING btree (lower(label) COLLATE "C" text_pattern_ops DESC, shelf) INCLUDE (written_on) WITH (fillfactor='70') WHERE (shelf <> 'a) WITH (b'::text): an index under a mapping holds plain fields, and this one has an expression, a collation, an operator class, an order, included columns, a storage parameter and a condition. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-1 under answers. [Q-1]
+  Q-1:
+    question: 'Not held: index notes_all of public.notes, CREATE INDEX notes_all ON public.notes USING btree (lower(label) COLLATE "C" text_pattern_ops DESC, shelf) INCLUDE (written_on) WITH (fillfactor=''70'') WHERE (shelf <> ''a) WITH (b''::text): an index under a mapping holds plain fields, and this one has an expression, a collation, an operator class, an order, included columns, a storage parameter and a condition. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/Notes']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations public.notes, says: 'Not held: index notes_all of public.notes, CREATE INDEX notes_all ON public.notes USING btree (lower(label) COLLATE "C" text_pattern_ops DESC, shelf) INCLUDE (written_on) WITH (fillfactor=''70'') WHERE (shelf <> ''a) WITH (b''::text): an index under a mapping holds plain fields, and this one has an expression, a collation, an operator class, an order, included columns, a storage parameter and a condition.'}
+  # specarch-problem: question: open_question: (could, decision) Not held: index notes_collation of public.notes, CREATE INDEX notes_collation ON public.notes USING btree (label COLLATE "C"): an index under a mapping holds plain fields, and this one has a collation. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
+  Q-2:
+    question: 'Not held: index notes_collation of public.notes, CREATE INDEX notes_collation ON public.notes USING btree (label COLLATE "C"): an index under a mapping holds plain fields, and this one has a collation. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/Notes']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations public.notes, says: 'Not held: index notes_collation of public.notes, CREATE INDEX notes_collation ON public.notes USING btree (label COLLATE "C"): an index under a mapping holds plain fields, and this one has a collation.'}
+  # specarch-problem: question: open_question: (could, decision) Not held: index notes_condition of public.notes, CREATE INDEX notes_condition ON public.notes USING btree (label) WHERE (shelf <> ''::text): an index under a mapping holds plain fields, and this one has a condition. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
+  Q-3:
+    question: 'Not held: index notes_condition of public.notes, CREATE INDEX notes_condition ON public.notes USING btree (label) WHERE (shelf <> ''''::text): an index under a mapping holds plain fields, and this one has a condition. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/Notes']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations public.notes, says: 'Not held: index notes_condition of public.notes, CREATE INDEX notes_condition ON public.notes USING btree (label) WHERE (shelf <> ''''::text): an index under a mapping holds plain fields, and this one has a condition.'}
+  # specarch-problem: question: open_question: (could, decision) Not held: index notes_expression of public.notes, CREATE INDEX notes_expression ON public.notes USING btree (lower(label)): an index under a mapping holds plain fields, and this one has an expression. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
+  Q-4:
+    question: 'Not held: index notes_expression of public.notes, CREATE INDEX notes_expression ON public.notes USING btree (lower(label)): an index under a mapping holds plain fields, and this one has an expression. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/Notes']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations public.notes, says: 'Not held: index notes_expression of public.notes, CREATE INDEX notes_expression ON public.notes USING btree (lower(label)): an index under a mapping holds plain fields, and this one has an expression.'}
+  # specarch-problem: question: open_question: (could, decision) Not held: index notes_included of public.notes, CREATE INDEX notes_included ON public.notes USING btree (label) INCLUDE (shelf): an index under a mapping holds plain fields, and this one has included columns. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
+  Q-5:
+    question: 'Not held: index notes_included of public.notes, CREATE INDEX notes_included ON public.notes USING btree (label) INCLUDE (shelf): an index under a mapping holds plain fields, and this one has included columns. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/Notes']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations public.notes, says: 'Not held: index notes_included of public.notes, CREATE INDEX notes_included ON public.notes USING btree (label) INCLUDE (shelf): an index under a mapping holds plain fields, and this one has included columns.'}
+  # specarch-problem: question: open_question: (could, decision) Not held: index notes_method of public.notes, CREATE INDEX notes_method ON public.notes USING gin (tags): an index under a mapping holds plain fields, and this one has a method other than btree. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
+  Q-6:
+    question: 'Not held: index notes_method of public.notes, CREATE INDEX notes_method ON public.notes USING gin (tags): an index under a mapping holds plain fields, and this one has a method other than btree. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/Notes']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations public.notes, says: 'Not held: index notes_method of public.notes, CREATE INDEX notes_method ON public.notes USING gin (tags): an index under a mapping holds plain fields, and this one has a method other than btree.'}
+  # specarch-problem: question: open_question: (could, decision) Not held: index notes_nulls of public.notes, CREATE INDEX notes_nulls ON public.notes USING btree (label) NULLS NOT DISTINCT: an index under a mapping holds plain fields, and this one has NULLS NOT DISTINCT. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
+  Q-7:
+    question: 'Not held: index notes_nulls of public.notes, CREATE INDEX notes_nulls ON public.notes USING btree (label) NULLS NOT DISTINCT: an index under a mapping holds plain fields, and this one has NULLS NOT DISTINCT. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/Notes']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations public.notes, says: 'Not held: index notes_nulls of public.notes, CREATE INDEX notes_nulls ON public.notes USING btree (label) NULLS NOT DISTINCT: an index under a mapping holds plain fields, and this one has NULLS NOT DISTINCT.'}
+  # specarch-problem: question: open_question: (could, decision) Not held: index notes_operator_class of public.notes, CREATE INDEX notes_operator_class ON public.notes USING btree (label text_pattern_ops): an index under a mapping holds plain fields, and this one has an operator class. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
+  Q-8:
+    question: 'Not held: index notes_operator_class of public.notes, CREATE INDEX notes_operator_class ON public.notes USING btree (label text_pattern_ops): an index under a mapping holds plain fields, and this one has an operator class. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/Notes']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations public.notes, says: 'Not held: index notes_operator_class of public.notes, CREATE INDEX notes_operator_class ON public.notes USING btree (label text_pattern_ops): an index under a mapping holds plain fields, and this one has an operator class.'}
+  # specarch-problem: question: open_question: (could, decision) Not held: index notes_order of public.notes, CREATE INDEX notes_order ON public.notes USING btree (written_on DESC): an index under a mapping holds plain fields, and this one has an order. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
+  Q-9:
+    question: 'Not held: index notes_order of public.notes, CREATE INDEX notes_order ON public.notes USING btree (written_on DESC): an index under a mapping holds plain fields, and this one has an order. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/Notes']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations public.notes, says: 'Not held: index notes_order of public.notes, CREATE INDEX notes_order ON public.notes USING btree (written_on DESC): an index under a mapping holds plain fields, and this one has an order.'}
+  # specarch-problem: question: open_question: (could, decision) Not held: index notes_parameter of public.notes, CREATE INDEX notes_parameter ON public.notes USING btree (label) WITH (fillfactor='70'): an index under a mapping holds plain fields, and this one has a storage parameter. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]
+  Q-10:
+    question: 'Not held: index notes_parameter of public.notes, CREATE INDEX notes_parameter ON public.notes USING btree (label) WITH (fillfactor=''70''): an index under a mapping holds plain fields, and this one has a storage parameter. Does the specification need it, written another way or described by hand?'
+    kind: decision
+    priority: could
+    blocks: ['#/entities/Notes']
+    decidedBy: system-owner
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    cites:
+      - {source: code, clause: migrations public.notes, says: 'Not held: index notes_parameter of public.notes, CREATE INDEX notes_parameter ON public.notes USING btree (label) WITH (fillfactor=''70''): an index under a mapping holds plain fields, and this one has a storage parameter.'}

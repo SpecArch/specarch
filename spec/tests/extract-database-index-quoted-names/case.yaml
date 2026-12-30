@@ -13,7 +13,7 @@ standardOutput: |
   not held: column Sales.orders.unit price: its name has characters a field name cannot hold; left out; could question Q-2
   not held: index IX_Orders_Label of Sales.orders, CREATE INDEX "IX_Orders_Label" ON "Sales".orders USING btree (label): a mapping names an index in snake_case, and this name is not; left out; could question Q-3
   not held: index orders_by_price of Sales.orders, CREATE INDEX orders_by_price ON "Sales".orders USING btree ("unit price"): a column of it is left out; could question Q-4
-  not held: index orders_latest of Sales.orders, CREATE INDEX orders_latest ON "Sales".orders USING btree (placed_on DESC): an index under a mapping holds plain fields, and this one has an expression, a condition, an order, included columns or a method other than btree; could question Q-5
+  not held: index orders_latest of Sales.orders, CREATE INDEX orders_latest ON "Sales".orders USING btree (placed_on DESC): an index under a mapping holds plain fields, and this one has an order; could question Q-5
   not held: index ix_order_DueOn of user.order, CREATE INDEX "ix_order_DueOn" ON "user"."order" USING btree ("DueOn"): a mapping names an index in snake_case, and this name is not; left out; could question Q-6
   wrote 2 mappings into the implementation fragment, with 3 indexes
   derived 0 draft tests under tests, as specarch derive writes them: the success of each subject the design gives one, and each chosen case no test covers

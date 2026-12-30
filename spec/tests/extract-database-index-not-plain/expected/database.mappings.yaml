@@ -1,0 +1,12 @@
+# The mappings specarch extract database read from the catalogue dump
+# catalogue.json, made at commit 07f5140e51e62777ed1afaf579fc3e190c63f415: the
+# table of each entity and its plain indexes. They go under mappings in an
+# implementation file of the specification; each cites the source code.
+mappings:
+  '#/entities/Notes':
+    target: table notes
+    indexes:
+      - {fields: [label, shelf], name: notes_plain}
+    origin: stated
+    cites:
+      - {source: code, clause: migrations public.notes, says: 'Table public.notes: CREATE INDEX notes_plain ON public.notes USING btree (label, shelf).'}

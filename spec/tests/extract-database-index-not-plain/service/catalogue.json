@@ -1,0 +1,179 @@
+{
+    "path": "migrations",
+    "enums": [
+    ],
+    "views": [
+    ],
+    "commit": "07f5140e51e62777ed1afaf579fc3e190c63f415",
+    "tables": [
+        {
+            "name": "notes",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "label",
+                    "type": "text",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "shelf",
+                    "type": "text",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "written_on",
+                    "type": "date",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "tags",
+                    "type": "text[]",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                }
+            ],
+            "comment": null,
+            "indexes": [
+                {
+                    "name": "notes_all",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX notes_all ON public.notes USING btree (lower(label) COLLATE \"C\" text_pattern_ops DESC, shelf) INCLUDE (written_on) WITH (fillfactor='70') WHERE (shelf <> 'a) WITH (b'::text)",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "notes_collation",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX notes_collation ON public.notes USING btree (label COLLATE \"C\")",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "notes_condition",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX notes_condition ON public.notes USING btree (label) WHERE (shelf <> ''::text)",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "notes_expression",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX notes_expression ON public.notes USING btree (lower(label))",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "notes_included",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX notes_included ON public.notes USING btree (label) INCLUDE (shelf)",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "notes_method",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX notes_method ON public.notes USING gin (tags)",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "notes_nulls",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX notes_nulls ON public.notes USING btree (label) NULLS NOT DISTINCT",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "notes_operator_class",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX notes_operator_class ON public.notes USING btree (label text_pattern_ops)",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "notes_order",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX notes_order ON public.notes USING btree (written_on DESC)",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "notes_parameter",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX notes_parameter ON public.notes USING btree (label) WITH (fillfactor='70')",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "notes_pkey",
+                    "unique": true,
+                    "primary": true,
+                    "inherited": false,
+                    "definition": "CREATE UNIQUE INDEX notes_pkey ON public.notes USING btree (id)",
+                    "backsConstraint": true
+                },
+                {
+                    "name": "notes_plain",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX notes_plain ON public.notes USING btree (label, shelf)",
+                    "backsConstraint": false
+                }
+            ],
+            "constraints": [
+                {
+                    "kind": "primary",
+                    "name": "notes_pkey",
+                    "columns": [
+                        "id"
+                    ],
+                    "onDelete": null,
+                    "inherited": false,
+                    "definition": "PRIMARY KEY (id)",
+                    "referencesTable": null,
+                    "referencesSchema": null,
+                    "referencesColumns": null
+                }
+            ],
+            "partitionBy": null,
+            "partitionOf": null,
+            "partitionBound": null
+        }
+    ],
+    "catalogue": "postgresql"
+}

@@ -1,0 +1,23 @@
+arguments: [extract, database, --implementation-out, database.mappings.yaml, --out, spec, service/catalogue.json]
+repository:
+  folder: service
+  commits:
+    - [migrations]
+    - [catalogue.json]
+exitStatus: 0
+standardOutput: |
+  commit 07f5140e51e62777ed1afaf579fc3e190c63f415: the last change to migrations, as the dump catalogue.json names it
+  counted 1 table, 5 columns, 1 constraint (0 foreign keys, 0 unique keys, 0 checks), 11 indexes besides those of keys, 0 views and 0 enum types: every entry of the dump's lists, which hold every schema but pg_catalog, information_schema and pg_toast
+  wrote 1 entity and 10 questions: one per table whose name an entity can hold, one per thing the catalogue does not say, and one per thing the meta-model cannot hold
+  not held: index notes_all of public.notes, CREATE INDEX notes_all ON public.notes USING btree (lower(label) COLLATE "C" text_pattern_ops DESC, shelf) INCLUDE (written_on) WITH (fillfactor='70') WHERE (shelf <> 'a) WITH (b'::text): an index under a mapping holds plain fields, and this one has an expression, a collation, an operator class, an order, included columns, a storage parameter and a condition; could question Q-1
+  not held: index notes_collation of public.notes, CREATE INDEX notes_collation ON public.notes USING btree (label COLLATE "C"): an index under a mapping holds plain fields, and this one has a collation; could question Q-2
+  not held: index notes_condition of public.notes, CREATE INDEX notes_condition ON public.notes USING btree (label) WHERE (shelf <> ''::text): an index under a mapping holds plain fields, and this one has a condition; could question Q-3
+  not held: index notes_expression of public.notes, CREATE INDEX notes_expression ON public.notes USING btree (lower(label)): an index under a mapping holds plain fields, and this one has an expression; could question Q-4
+  not held: index notes_included of public.notes, CREATE INDEX notes_included ON public.notes USING btree (label) INCLUDE (shelf): an index under a mapping holds plain fields, and this one has included columns; could question Q-5
+  not held: index notes_method of public.notes, CREATE INDEX notes_method ON public.notes USING gin (tags): an index under a mapping holds plain fields, and this one has a method other than btree; could question Q-6
+  not held: index notes_nulls of public.notes, CREATE INDEX notes_nulls ON public.notes USING btree (label) NULLS NOT DISTINCT: an index under a mapping holds plain fields, and this one has NULLS NOT DISTINCT; could question Q-7
+  not held: index notes_operator_class of public.notes, CREATE INDEX notes_operator_class ON public.notes USING btree (label text_pattern_ops): an index under a mapping holds plain fields, and this one has an operator class; could question Q-8
+  not held: index notes_order of public.notes, CREATE INDEX notes_order ON public.notes USING btree (written_on DESC): an index under a mapping holds plain fields, and this one has an order; could question Q-9
+  not held: index notes_parameter of public.notes, CREATE INDEX notes_parameter ON public.notes USING btree (label) WITH (fillfactor='70'): an index under a mapping holds plain fields, and this one has a storage parameter; could question Q-10
+  wrote 1 mapping into the implementation fragment, with 1 index
+  derived 0 draft tests under tests, as specarch derive writes them: the success of each subject the design gives one, and each chosen case no test covers

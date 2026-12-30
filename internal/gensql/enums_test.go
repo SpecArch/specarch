@@ -322,3 +322,52 @@ func TestTypedEnumEncrypted(t *testing.T) {
 		t.Errorf("want no check and one warning: %v", resp.Diagnostics)
 	}
 }
+
+// TestStringEnumEncrypted says the same for an enum of plain strings, in the
+// field and by reference, on each dialect.
+func TestStringEnumEncrypted(t *testing.T) {
+	for _, dialect := range []string{"postgresql", "sqlserver", "oracle", "mariadb"} {
+		for name, field := range map[string]map[string]any{
+			"in the field": {"type": "string", "enum": []any{"low", "high"}, "atRest": "encrypted"},
+			"by reference": {"$ref": "#/enums/LoanStatus", "atRest": "encrypted"},
+		} {
+			resp := Generate(shelfField(request(t, dialect), field))
+			says := ""
+			for _, d := range resp.Diagnostics {
+				if strings.HasSuffix(d.Path, "/shelfLevel") {
+					says += d.Severity + ": " + d.Message + "\n"
+				}
+			}
+			if sql := file(resp, "0001_expand.sql"); sql == "" || strings.Contains(sql, "ck_books_shelf_level") || strings.Count(says, "\n") != 1 || !strings.HasPrefix(says, "warning: ") || !strings.Contains(says, "holds the ciphertext") {
+				t.Errorf("%s, an enum %s: want no check and one warning: %q", dialect, name, says)
+			}
+		}
+	}
+}
+
+// TestDifferStringEnumNew gives a plain string field an enum. The version that
+// runs can write a value outside the list, so the check is a contract step.
+func TestDifferStringEnumNew(t *testing.T) {
+	plain := map[string]any{"type": "string", "maxLength": json.Number("4")}
+	enum := map[string]any{"type": "string", "maxLength": json.Number("4"), "enum": []any{"low", "high"}}
+	for _, dialect := range []string{"postgresql", "sqlserver", "oracle", "mariadb"} {
+		resp := afterField(t, dialect, plain, enum, nil)
+		expand, contract := "", ""
+		for _, f := range resp.Files {
+			switch {
+			case strings.HasSuffix(f.Path, "_expand.sql"):
+				expand = statements(f.Content)
+			case strings.HasSuffix(f.Path, "_contract.sql"):
+				contract = statements(f.Content)
+			}
+		}
+		if len(errorsOf(resp)) > 0 || expand != "" || !strings.HasPrefix(contract, shelfAdd) || strings.Contains(contract, "\n") {
+			t.Errorf("%s: want the check in the contract file only: expand %q, contract %q, %v", dialect, expand, contract, resp.Diagnostics)
+		}
+		// The way back lets more values in.
+		resp = afterField(t, dialect, enum, plain, nil)
+		if got := statements(file(resp, "0002_expand.sql")); got == "" || strings.Contains(got, "ADD CONSTRAINT") || file(resp, "0003_contract.sql") != "" {
+			t.Errorf("%s: the enum is gone: %q %v", dialect, got, resp.Diagnostics)
+		}
+	}
+}

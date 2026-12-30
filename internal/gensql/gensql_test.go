@@ -952,6 +952,7 @@ func TestDifferBackslashDefaultLast(t *testing.T) {
 		{"no other change", column(false, true, "20"), column(false, true, "20"), sets, ""},
 		{"made optional", column(false, true, "20"), column(false, false, "20"), modify + "20) NULL;" + sets, ""},
 		{"wider", column(false, true, "20"), column(false, true, "30"), modify + "30) NOT NULL;" + sets, ""},
+		{"wider and made required", column(false, false, "20"), column(false, true, "30"), modify + "30) NULL;" + sets, modify + "30) NOT NULL;" + sets},
 		{"made required", column(false, false, "20"), column(false, true, "20"), sets, modify + "20) NOT NULL;" + sets},
 		{"narrower", column(false, true, "20"), column(false, true, "10"), sets, modify + "10) NOT NULL;" + sets},
 		{"narrower and made optional", column(false, true, "20"), column(false, false, "10"), modify + "20) NULL;" + sets, modify + "10) NULL;" + sets},
@@ -973,6 +974,54 @@ func TestDifferBackslashDefaultLast(t *testing.T) {
 		}
 		if files["expand"] != c.expand || files["contract"] != c.contract {
 			t.Errorf("%s:\nexpand   %s\nwant     %s\ncontract %s\nwant     %s\n%v", c.name, files["expand"], c.expand, files["contract"], c.contract, resp.Diagnostics)
+		}
+	}
+}
+
+// TestDifferWiderAndRequired keeps a column nullable in the expand file when it
+// gets wider and required in one run. NOT NULL fails while a row holds NULL, so
+// it is in the contract file only.
+func TestDifferWiderAndRequired(t *testing.T) {
+	column := func(required bool, maxLength string, enum ...any) func(*Request) {
+		return func(r *Request) {
+			b := r.Specification["entities"].(map[string]any)["Book"].(map[string]any)
+			field := map[string]any{"type": "string", "maxLength": json.Number(maxLength)}
+			if len(enum) > 0 {
+				field["enum"] = enum
+			}
+			b["properties"].(map[string]any)["note"] = field
+			if required {
+				b["required"] = append(slices.Clone(b["required"].([]any)), "note")
+			}
+		}
+	}
+	for dialect, change := range map[string]string{
+		"mariadb":   "ALTER TABLE books MODIFY note VARCHAR(",
+		"sqlserver": "ALTER TABLE books ALTER COLUMN note NVARCHAR(",
+	} {
+		for _, c := range []struct {
+			name             string
+			before, after    func(*Request)
+			expand, contract string // the statements that write the column in each file
+		}{
+			{"wider and made required", column(false, "10"), column(true, "20"), change + "20) NULL;", change + "20) NOT NULL;"},
+			{"an enum with a longer value, made required", column(false, "20", "new"), column(true, "20", "new", "worn"), change + "4) NULL;", change + "4) NOT NULL;"},
+			{"wider and required before", column(true, "10"), column(true, "20"), change + "20) NOT NULL;", ""},
+			{"wider and optional", column(false, "10"), column(false, "20"), change + "20) NULL;", ""},
+		} {
+			resp := textRun(t, dialect, file(textRun(t, dialect, "", c.before, "open"), SnapshotName), c.after, "open")
+			files := map[string]string{}
+			for _, f := range resp.Files {
+				_, kind, _ := strings.Cut(strings.TrimSuffix(f.Path, ".sql"), "_")
+				for _, line := range strings.Split(f.Content, "\n") {
+					if strings.HasPrefix(line, change) {
+						files[kind] += line
+					}
+				}
+			}
+			if files["expand"] != c.expand || files["contract"] != c.contract {
+				t.Errorf("%s, %s:\nexpand   %s\nwant     %s\ncontract %s\nwant     %s\n%v", dialect, c.name, files["expand"], c.expand, files["contract"], c.contract, resp.Diagnostics)
+			}
 		}
 	}
 }

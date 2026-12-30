@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: golden
+given: "text columns with a maxLength of 10, 20, 255 and 3000, one of them the primary key that a foreign key names, two of them in filtered indexes, and an audited table; the sql target set to sqlserver"
+when: "generate sql is run with --unapproved"
+then: "0001_expand.sql gives each text column two byte-pairs for each character of its maxLength, and NVARCHAR(MAX) for 3000 characters; the snapshot records bytePairText; a warning says that the primary key of 255 characters can take more bytes than SQL Server keeps in it; it exits 0"
+verifies: [SA-161]

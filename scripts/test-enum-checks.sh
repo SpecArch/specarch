@@ -14,6 +14,8 @@
 # database does not have, in an enum, a default, a check and a filtered index.
 # The projects of generate-sql-enum-width-sqlserver have an enum whose longest
 # value is two emoji, each of them two byte-pairs in the width of the column.
+# The projects of generate-sql-text-width-sqlserver have text columns, and each
+# is tried with a text of maxLength emoji.
 # For mariadb the projects of generate-sql-text-mariadb are run, which hold a
 # backslash in an enum, a default, a check and the seed rows. They run in the
 # server's mode, and in NO_BACKSLASH_ESCAPES too.
@@ -300,6 +302,79 @@ sqlserver_widths() {
 		loan accept "mark ok in the older table" mark "'ok'"
 	done
 	wide
+}
+
+# member accept|refuse WHAT COLUMN VALUE inserts one member with one column of
+# its own value, or into another table when COLUMN is table.column.
+member() {
+	local want=$1 what=$2 column=$3 value=$4 table=member out got i columns=() values=()
+	count=$((count + 1))
+	case $column in
+	branch.*) table=branch column=${column#*.} columns=(name) values=("'Hall'") ;;
+	*.*) table=${column%%.*} column=${column#*.} ;;
+	*)
+		columns=(id name card place created_at created_by_user_id created_by_user_nameid last_modified_at last_modified_by_user_id last_modified_by_user_nameid)
+		values=("'33333333-3333-3333-3333-$(printf %012d "$count")'" "'Ayu'" "'c$count'" "'desk'" "SYSDATETIMEOFFSET()" "'u'" "'Ayu'" "SYSDATETIMEOFFSET()" "'u'" "'Ayu'")
+		;;
+	esac
+	for ((i = 0; i < ${#columns[@]}; i++)); do [ "${columns[i]}" != "$column" ] || break; done
+	columns[i]=$column values[i]=$value # in place of its own value, or after the last
+	out=$(printf 'INSERT INTO %s (%s) VALUES (%s);\nGO\n' "$table" "$(IFS=,; echo "${columns[*]}")" "$(IFS=,; echo "${values[*]}")" | sql sqlserver 2>&1) && got=accept || got=refuse
+	echo "sqlserver: $what: $got: $(grep -iE 'constraint|unique|Msg ' <<<"$out" | tr '\n' ' ')"
+	[ "$got" = "$want" ] || fail "sqlserver: $what: the design says $want: $out"
+}
+
+# emoji N is a text of N emoji, each by the numbers of its two byte-pairs.
+emoji() { echo "REPLICATE(CAST(NCHAR(55357) + NCHAR(56535) AS NVARCHAR(MAX)), $1)"; }
+
+# texts tries a text of maxLength emoji in each column of
+# generate-sql-text-width-sqlserver, and each index over them.
+texts() {
+	member accept "name of 20 emoji" name "$(emoji 20)"
+	holds "the row holds the 20 emoji" "(SELECT COUNT(*) FROM member_row WHERE CAST(name AS VARBINARY(100)) = CAST(CAST($(emoji 20) AS NVARCHAR(40)) AS VARBINARY(100))) = 1"
+	holds "the view has the width of the column" "(SELECT max_length FROM sys.columns WHERE object_id = OBJECT_ID('member_row') AND name = 'name') = 80"
+	member accept "place of 10 emoji" place "$(emoji 10)"
+	member accept "story of 3000 emoji" story "$(emoji 3000)"
+	member accept "created_by_user_nameid of 255 emoji" created_by_user_nameid "$(emoji 255)"
+	member accept "a branch whose key is 20 emoji" branch.code "$(emoji 20)"
+	member accept "a member of that branch" branch_code "$(emoji 20)"
+	member refuse "a member of a branch that is not there" branch_code "'gone'"
+	member accept "nickname of 20 emoji" nickname "$(emoji 20)"
+	member refuse "the same nickname again" nickname "$(emoji 20)"
+	member accept "card of 20 emoji at the desk" card "$(emoji 20)"
+	member refuse "the same card at the desk again" card "$(emoji 20)"
+	member accept "a shelf whose key is 225 emoji" shelf.label "$(emoji 225)"
+	# The engine keeps 900 bytes in a primary key; the warning says so.
+	member refuse "a shelf whose key is 226 emoji" shelf.label "$(emoji 226)"
+}
+
+# sqlserver_texts applies the migrations of both text width cases and tries
+# the words on the tables.
+sqlserver_texts() {
+	local case=spec/tests/generate-sql-text-width-sqlserver file
+	echo "== sqlserver: texts of maxLength emoji"
+	mkdir -p "$work/texts" "$work/texts-upgrade"
+	cp -R "$case/project" "$work/texts/"
+	cp -R "$case-upgrade/project" "$case-upgrade/migrations" "$work/texts-upgrade/"
+	chmod -R u+w "$work/texts" "$work/texts-upgrade"
+	generate "$work/texts" || { fail "sqlserver: generate the texts"; return; }
+	generate "$work/texts-upgrade" || { fail "sqlserver: generate the next migration of the texts"; return; }
+	database sqlserver texts || { fail "sqlserver: no database"; return; }
+	apply sqlserver "$work/texts/migrations/0001_expand.sql" && texts
+	member accept "motto of 3000 emoji" motto "$(emoji 3000)"
+
+	echo "== sqlserver: the next migration on text columns that are too narrow"
+	database sqlserver texts_older || { fail "sqlserver: no database"; return; }
+	for file in "$work/texts-upgrade"/migrations/0*.sql; do
+		apply sqlserver "$file" || return
+		case $file in */0001_*) ;; *) continue ;; esac
+		member refuse "name of 20 emoji in the older table" name "$(emoji 20)"
+		member accept "a branch in the older table" branch.code "'old'"
+		member accept "a member of it" branch_code "'old'"
+	done
+	texts
+	# The column has a default, so no migration changes it; the warning says so.
+	member refuse "motto of 3000 emoji in the older column" motto "$(emoji 3000)"
 }
 
 # A backslash of MariaDB by its number, so that no escape takes part.
@@ -700,6 +775,7 @@ for engine in "${engines[@]}"; do
 	sqlserver)
 		sqlserver_letters
 		sqlserver_widths
+		sqlserver_texts
 		;;
 	esac
 done

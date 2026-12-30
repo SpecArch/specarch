@@ -1,0 +1,44 @@
+specarch: "0.1"
+info: { title: Case, version: 1.0.0 }
+stages: [implementation]
+stakeholders:
+  owner: { description: The product owner. }
+entities:
+  Branch:
+    type: object
+    properties:
+      code: { type: string, maxLength: 20 }
+      name: { type: string, maxLength: 20 }
+    required: [code, name]
+    primaryKey: [code]
+  Member:
+    type: object
+    audited: true
+    properties:
+      id: { type: string, format: uuid }
+      name: { type: string, maxLength: 20 }
+      nickname: { type: [string, "null"], maxLength: 20 }
+      branchCode: { type: [string, "null"], maxLength: 20 }
+      card: { type: string, maxLength: 20 }
+      place: { type: string, maxLength: 10 }
+      story: { type: [string, "null"], maxLength: 3000 }
+      motto: { type: string, maxLength: 3000, default: none }
+    required: [id, name, card, place, motto]
+    primaryKey: [id]
+    relations:
+      branch: { target: Branch, kind: many-to-one, via: branchCode, onDelete: restrict }
+    constraints:
+      member_nickname_once: { kind: unique, fields: [nickname], message: A nickname belongs to one member. }
+      member_card_at_desk_once: { kind: unique, fields: [card], where: 'place == "desk"', message: A card is at the desk once. }
+  Shelf:
+    type: object
+    properties:
+      label: { type: string, maxLength: 255 }
+    required: [label]
+    primaryKey: [label]
+views:
+  MemberRow:
+    description: A member with the name of the branch.
+    from: Member
+    properties:
+      branchName: { path: branch.name }

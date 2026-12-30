@@ -361,6 +361,14 @@ func TestDifferStringEnumNew(t *testing.T) {
 				contract = statements(f.Content)
 			}
 		}
+		if dialect == "sqlserver" {
+			// The text had two byte-pairs for each character (ADR-271).
+			narrower, ok := strings.CutPrefix(contract, "ALTER TABLE books ALTER COLUMN shelf_level NVARCHAR(4) NULL;\n")
+			if !ok {
+				t.Errorf("%s: the column gets the width of the enum first: %q", dialect, contract)
+			}
+			contract = narrower
+		}
 		if len(errorsOf(resp)) > 0 || expand != "" || !strings.HasPrefix(contract, shelfAdd) || strings.Contains(contract, "\n") {
 			t.Errorf("%s: want the check in the contract file only: expand %q, contract %q, %v", dialect, expand, contract, resp.Diagnostics)
 		}

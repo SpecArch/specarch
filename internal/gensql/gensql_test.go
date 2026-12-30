@@ -79,7 +79,7 @@ func TestDialects(t *testing.T) {
 			"CHECK (((lent_on IS NULL) OR (lent_on <= CAST(loaned_at AS DATE))))", "REFERENCES members (id) ON DELETE RESTRICT",
 		},
 		"sqlserver": {
-			"full_name NVARCHAR(200) NOT NULL", "late_fee DECIMAL(10,2) NOT NULL", "loaned_at DATETIMEOFFSET NOT NULL",
+			"full_name NVARCHAR(400) NOT NULL", "late_fee DECIMAL(10,2) NOT NULL", "loaned_at DATETIMEOFFSET NOT NULL",
 			"email VARBINARY(MAX) NOT NULL", "id UNIQUEIDENTIFIER NOT NULL", "is_deleted BIT DEFAULT 0 NOT NULL",
 			"REFERENCES members (id) ON DELETE NO ACTION",
 		},
@@ -999,15 +999,16 @@ func TestDifferWiderAndRequired(t *testing.T) {
 		"mariadb":   "ALTER TABLE books MODIFY note VARCHAR(",
 		"sqlserver": "ALTER TABLE books ALTER COLUMN note NVARCHAR(",
 	} {
+		wide := map[string]string{"mariadb": "20)", "sqlserver": "40)"}[dialect] // 20 characters
 		for _, c := range []struct {
 			name             string
 			before, after    func(*Request)
 			expand, contract string // the statements that write the column in each file
 		}{
-			{"wider and made required", column(false, "10"), column(true, "20"), change + "20) NULL;", change + "20) NOT NULL;"},
+			{"wider and made required", column(false, "10"), column(true, "20"), change + wide + " NULL;", change + wide + " NOT NULL;"},
 			{"an enum with a longer value, made required", column(false, "20", "new"), column(true, "20", "new", "worn"), change + "4) NULL;", change + "4) NOT NULL;"},
-			{"wider and required before", column(true, "10"), column(true, "20"), change + "20) NOT NULL;", ""},
-			{"wider and optional", column(false, "10"), column(false, "20"), change + "20) NULL;", ""},
+			{"wider and required before", column(true, "10"), column(true, "20"), change + wide + " NOT NULL;", ""},
+			{"wider and optional", column(false, "10"), column(false, "20"), change + wide + " NULL;", ""},
 		} {
 			resp := textRun(t, dialect, file(textRun(t, dialect, "", c.before, "open"), SnapshotName), c.after, "open")
 			files := map[string]string{}
@@ -1509,7 +1510,7 @@ func TestDifferPartialUnique(t *testing.T) {
 func TestValueObjects(t *testing.T) {
 	want := map[string][]string{
 		"postgresql": {"address_street VARCHAR(200),", "address_city VARCHAR(100),", "phones JSONB,"},
-		"sqlserver":  {"address_street NVARCHAR(200),", "phones NVARCHAR(MAX),", "CHECK (ISJSON(phones) = 1)"},
+		"sqlserver":  {"address_street NVARCHAR(400),", "phones NVARCHAR(MAX),", "CHECK (ISJSON(phones) = 1)"},
 		"oracle":     {"address_street VARCHAR2(200 CHAR),", "phones CLOB,", "CHECK (phones IS JSON)"},
 		"mariadb":    {"address_street VARCHAR(200),", "phones JSON,"},
 	}

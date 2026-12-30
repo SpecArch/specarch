@@ -1,0 +1,5 @@
+arguments: [generate, sql, --unapproved, project]
+exitStatus: 0
+standardOutput: |
+  project/specarch.yaml:38:17: warning: /entities/Shelf/primaryKey: generator: the primary key of shelf can take 1020 bytes, since a character outside the basic plane, such as an emoji, takes 4, and sqlserver keeps at most 900 bytes there; it refuses a row whose key takes more (Msg 1946), so give the text of the key a shorter maxLength if it can hold such characters [generator@specarch.yaml#/entities/Shelf/primaryKey]
+plugins: [sql]

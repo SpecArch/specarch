@@ -617,6 +617,10 @@ func plainIndexColumns(def, table string) ([]string, bool) {
 	return cols, true
 }
 
+// indexTable reads the schema and the table of an index definition, which
+// indexSkeleton leaves out when they stand in quotes.
+var indexTable = regexp.MustCompile(`^CREATE INDEX ` + sqlName + ` ON (?:ONLY )?(` + sqlName + `)\.(` + sqlName + `) `)
+
 // The parts of an index definition that indexSkeleton has made simple. They
 // stand in the order in which PostgreSQL prints them: the method, the
 // elements, the included columns, NULLS NOT DISTINCT, the storage parameters
@@ -635,6 +639,10 @@ var (
 // or of another table, gets that as its reason, never a guess.
 func notPlainReason(def, table string) string {
 	unread := "the reader cannot read this definition as an index of " + table
+	on := indexTable.FindStringSubmatch(def)
+	if on == nil || unquoted(on[1])+"."+unquoted(on[2]) != table {
+		return unread
+	}
 	m := indexParts.FindStringSubmatch(indexSkeleton(def))
 	if m == nil {
 		return unread

@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/SpecArch/specarch/internal/enumvalue"
 	"github.com/SpecArch/specarch/internal/ownership"
 	"github.com/SpecArch/specarch/internal/typerows"
 )
@@ -184,13 +185,6 @@ type enumWriter struct {
 	booleans             map[string]string
 }
 
-var (
-	enumNumber   = regexp.MustCompile(`^-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]{1,3})?$`)
-	enumTime     = regexp.MustCompile(`^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\.[0-9]+)?$`)
-	enumDuration = regexp.MustCompile(`^P(?:([0-9]+)W|(?:([0-9]+)Y)?(?:([0-9]+)M)?(?:([0-9]+)D)?(?:T(?:([0-9]+)H)?(?:([0-9]+)M)?(?:([0-9]+)(\.[0-9]+)?S)?)?)$`)
-	enumUUID     = regexp.MustCompile(`^[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}$`)
-)
-
 // literal is a value as a literal of the column's type. It says why the value
 // is not of the field's type, or why the engine cannot compare the column with
 // it; the literal of a BLOB on Oracle still serves an INSERT and a default.
@@ -211,17 +205,18 @@ func (w enumWriter) literal(v string) (sql, wrong, cannot string) {
 	if singlePrecision(w.dialect, w.typ) {
 		single = "a " + w.typ + " column on " + w.dialect + " holds a number in single precision, so 0.1 in it is not equal to 0.1 in the check"
 	}
+	if !slices.Contains([]string{"boolean", "number", "integer", "string"}, w.shape.Type) {
+		return "", "", "an enum has single values, and the field holds a list or an object"
+	}
+	field := enumvalue.Field{Type: w.shape.Type, Format: w.shape.Format, Precision: w.shape.Precision, Scale: w.scale}
+	if wrong := field.Wrong(v); wrong != "" {
+		return "", wrong, ""
+	}
 	switch kind := w.shape.Format; {
 	case w.shape.Type == "boolean":
-		if v != "true" && v != "false" {
-			return "", "is not true or false", ""
-		}
 		return in(w.booleans[v], "boolean", "number")
 	case w.shape.Type == "number":
-		f, err := strconv.ParseFloat(v, 64)
-		if err != nil || !enumNumber.MatchString(v) {
-			return "", "is not a number", ""
-		}
+		f, _ := strconv.ParseFloat(v, 64)
 		if single != "" {
 			return "", "", single
 		}
@@ -234,41 +229,24 @@ func (w enumWriter) literal(v string) (sql, wrong, cannot string) {
 		}
 		return in(strconv.FormatFloat(f, 'g', -1, 64), "number")
 	case w.shape.Type == "integer", kind == "int64", kind == "uint64":
-		n, ok := wholeNumber(v)
-		if !ok || !fits(n, kind) {
-			return "", "is not an " + orInteger(kind), ""
-		}
+		n, _ := enumvalue.Whole(v)
 		return in(n.String(), "number")
 	case kind == "decimal" && w.shape.Precision != nil:
-		r, ok := new(big.Rat).SetString(v)
-		if !ok || !enumNumber.MatchString(v) {
-			return "", "is not a decimal", ""
-		}
-		most := new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(*w.shape.Precision)), nil)
-		units := new(big.Rat).Mul(r, new(big.Rat).SetInt(new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(w.scale)), nil)))
-		if !units.IsInt() || units.Num().CmpAbs(most) >= 0 {
-			return "", fmt.Sprintf("is not a decimal of %d digits with %d after the point", *w.shape.Precision, w.scale), ""
-		}
 		if single != "" {
 			return "", "", single
 		}
+		r, _ := new(big.Rat).SetString(v)
 		s := r.FloatString(w.scale)
 		if strings.Contains(s, ".") {
 			s = strings.TrimSuffix(strings.TrimRight(s, "0"), ".")
 		}
 		return in(s, "number")
 	case kind == "date":
-		if _, err := time.Parse("2006-01-02", v); err != nil {
-			return "", "is not a date, such as 2026-01-31", ""
-		}
 		if w.dialect == "sqlserver" {
 			return in(quote(v), "date")
 		}
 		return in("DATE "+quote(v), "date")
 	case kind == "time":
-		if !enumTime.MatchString(v) {
-			return "", "is not a time of day, such as 15:04:05", ""
-		}
 		if w.column == "time" || w.column == "interval" {
 			if cannot := w.tooFine("time", v); cannot != "" {
 				return "", "", cannot
@@ -289,10 +267,7 @@ func (w enumWriter) literal(v string) (sql, wrong, cannot string) {
 	case kind == "date-time":
 		return w.instant(v)
 	case kind == "duration":
-		m := enumDuration.FindStringSubmatch(v)
-		if m == nil || strings.HasSuffix(v, "P") || strings.HasSuffix(v, "T") {
-			return "", "is not an ISO 8601 duration, such as P7D or PT36H", ""
-		}
+		m := enumvalue.Duration.FindStringSubmatch(v)
 		if w.column == "interval" && m[2]+m[3] != "" {
 			return "", "", "the enum has a duration in months or years, which have no fixed length: postgresql takes a month as 30 days when it compares, and the column of oracle holds days and seconds only"
 		}
@@ -306,18 +281,12 @@ func (w enumWriter) literal(v string) (sql, wrong, cannot string) {
 		}
 		return w.daysAndSeconds(m)
 	case kind == "uuid":
-		if !enumUUID.MatchString(v) {
-			return "", "is not a UUID", ""
-		}
 		// Where the column is text, the check compares the letters, and a
 		// UUID is written in lower case (RFC 9562, section 4).
 		v = strings.ToLower(v)
 		return in(quote(v), "uuid")
 	case kind == "byte":
-		b, err := base64.StdEncoding.DecodeString(v)
-		if err != nil {
-			return "", "is not base64", ""
-		}
+		b, _ := base64.StdEncoding.DecodeString(v)
 		if w.column == "text" {
 			return quote(v), "", ""
 		}
@@ -333,19 +302,14 @@ func (w enumWriter) literal(v string) (sql, wrong, cannot string) {
 		return "HEXTORAW(" + quote(h) + ")", "", "oracle does not compare a " + w.typ + " column in a check constraint"
 	case kind == "binary":
 		return "", "", "the design does not say how a value of format binary is written; format byte is base64"
-	case w.shape.Type == "string":
-		return in(quote(v))
 	}
-	return "", "", "an enum has single values, and the field holds a list or an object"
+	return in(quote(v))
 }
 
 // instant writes a date-time in UTC, with the digits of a second that the
 // column of the dialect holds.
 func (w enumWriter) instant(v string) (sql, wrong, cannot string) {
-	at, err := time.Parse(time.RFC3339Nano, v)
-	if err != nil {
-		return "", "is not a date-time with its offset, such as 2026-01-31T09:00:00Z", ""
-	}
+	at, _ := enumvalue.Instant(v)
 	if w.column == "instant" || w.column == "text" {
 		if cannot := w.tooFine("date-time", v); cannot != "" {
 			return "", "", cannot
@@ -386,8 +350,8 @@ func (g *gen) instantDefault(field map[string]any, typ string) (literal string, 
 		text(field["atRest"]) == "encrypted" || g.stringEnum(field) || instantText(g.dialect, columnKind(typ), time.Time{}) == "" {
 		return "", false
 	}
-	at, err := time.Parse(time.RFC3339Nano, text(v))
-	if err != nil {
+	at, ok := enumvalue.Instant(text(v))
+	if !ok {
 		return "", true
 	}
 	return instantText(g.dialect, columnKind(typ), at), false
@@ -432,32 +396,6 @@ func (w enumWriter) daysAndSeconds(m []string) (sql, wrong, cannot string) {
 	}
 	n := seconds.Int64()
 	return fmt.Sprintf("INTERVAL '%d %02d:%02d:%02d' DAY TO SECOND", n/86400, n%86400/3600, n%3600/60, n%60), "", ""
-}
-
-func wholeNumber(v string) (*big.Int, bool) {
-	r, ok := new(big.Rat).SetString(v)
-	if !ok || !enumNumber.MatchString(v) || !r.IsInt() {
-		return nil, false
-	}
-	return r.Num(), true
-}
-
-// fits reports whether a whole number is one of an integer format.
-func fits(n *big.Int, format string) bool {
-	switch format {
-	case "int32":
-		return n.IsInt64() && n.Int64() == int64(int32(n.Int64()))
-	case "uint64":
-		return n.IsUint64()
-	}
-	return n.IsInt64()
-}
-
-func orInteger(format string) string {
-	if format == "" {
-		return "integer"
-	}
-	return format
 }
 
 // typedEnumProblems reports the values of an enum that no column of the

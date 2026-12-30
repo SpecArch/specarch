@@ -249,7 +249,7 @@ enums:
       page: "a navigate action names a page that does not exist, compactColumns is on a page that is not a list or names a column the list lacks, or a page gives its fields as neither or both of fields and sections, shows a field in two sections, or is a list with sections, or childRows are on a page that is not a form, name a relation twice, or name one the form's entity lacks or one that is not one-to-many"
       algorithm: an `algorithm` reference names an algorithm that does not exist
       decision: a `supersededBy` or a `restsOn` entry names a decision that does not exist, or an implementation decision reuses a design decision's ID
-      enum_value: a `valueDescriptions` key is not a value of its enum
+      enum_value: "a value of an `enum` is not of the type or the format of its field, such as text in an integer or `2026-02-30` in a date, or a `valueDescriptions` key is not a value of its enum"
       path_parameter: a `{name}` in a path has no path parameter, or a path parameter is not in the path
       duplicate_operation: two operations share an operationId
       permission_undeclared: an operation, command, page, action or role names a permission that is not declared

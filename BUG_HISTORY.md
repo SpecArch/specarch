@@ -2961,6 +2961,26 @@ in a table of an older generator, with a warning, and a person corrects the rows
 that took the older default. The tests `TestDateTimeDefault` and
 `TestDifferDateTimeDefault` pin it.
 
+## BUG-119 — validate: an enum value that is not of the type of its field gives no finding
+
+- Reported: 2026-12-30, found while fixing BUG-104
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-119`
+
+`specarch validate` did not compare an enum value with the type and the format
+of its field. `enum: [1, 2147483648]` on an int32 and `enum: ["2026-02-30"]` on
+a date passed. Only `generate sql` reported the value, and only for a field of
+an entity.
+
+Expected: an `enum_value` error at the value, in each place that lists values.
+
+To repeat: `go test ./cmd/specarch -run TestConformance/validate-enum-value-type`
+on the commit before the fix.
+
+Fix: both validator builds check each value (ADR-268, point 7). The Go build and
+`generate sql` share the check, in `internal/enumvalue`. The conformance case
+`validate-enum-value-type` pins it.
+
 ## BUG-120 — generate sql: an encrypted enum of plain strings gets no check and no warning
 
 - Reported: 2026-12-30, found while fixing BUG-104

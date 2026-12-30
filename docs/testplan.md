@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1317 design tests, 714 golden and 603 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1318 design tests, 714 golden and 604 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1317 design tests, 714 golden and 603 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1313 |
+| system | 1314 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -4875,9 +4875,9 @@ Scenario: red; level: system; verifies SA-161, SA-38.
 
 Scenario: red; level: system; verifies SA-161.
 
-- Given: an int32, a decimal, a date and a uuid enum, each with a value that is not of the field's type, and a time enum with a fraction of a second; the sql target set to mariadb
+- Given: an int32, a decimal, a date and a uuid enum, each with a value that is not of the type of the field; the sql target set to mariadb
 - When: generate sql is run with --unapproved
-- Then: it writes no file, says at each of the four fields which value is wrong and why, warns that the TIME column of mariadb gets no check, and exits 1
+- Then: it writes no file, says at each of the four values why the field cannot hold it, and exits 1
 
 #### generate-sql-value-object
 
@@ -7616,6 +7616,14 @@ Scenario: red; level: system; covers exit 1.
 - Given: a value description for a value the enum does not have
 - When: validate is run
 - Then: it reports enum_value and exits 1
+
+#### validate-enum-value-type
+
+Scenario: red; level: system; covers exit 1.
+
+- Given: enums whose values are not of the type or the format of their fields, beside enums whose values are, in an entity, a list and a parameter
+- When: validate is run
+- Then: it reports enum_value at each wrong value, says nothing of the others, and exits 1
 
 #### validate-environment
 
@@ -10655,7 +10663,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-776 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+777 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -11059,6 +11067,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-161 | acceptance 11 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 12 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 13 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 14 | golden | SA-161 names no harm |
 | requirement SA-146 | acceptance 1 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 2 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 3 | golden | SA-146 names no harm |

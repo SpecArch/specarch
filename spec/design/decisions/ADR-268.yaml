@@ -32,7 +32,11 @@ decisions:
          fraction of a second that the column does not hold. An encrypted
          enum of plain strings gets the same warning.
       7. A value that is not of the type of the field, such as `2026-02-30`
-         for a date, is an error at the field. No column can hold it.
+         for a date, is an error. No column can hold it. `specarch validate`
+         reports it at the value, with the rule `enum_value`, for each field
+         of the specification. A value of another JSON type is wrong too, such
+         as `"3"` for an integer. The generator uses the same check, and it
+         reports the value at the field.
       8. The snapshot records each such check under `valueChecks`. A field
          that has no record gets its check in a contract migration, with a
          warning if the field had the enum before. A removed value is a

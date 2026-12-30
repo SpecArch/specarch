@@ -16,7 +16,7 @@ decisions:
 
       MariaDB holds an instant as UTC text with nine digits of a second.
       The text of the design has no such digits. So the default sorts after
-      an instant that is half a second later, and it is not equal to the
+      an instant that is half a second later. It is also not equal to the
       same instant that a service writes.
     decision: |
       1. On Oracle, the default of a date-time is a TIMESTAMP literal in

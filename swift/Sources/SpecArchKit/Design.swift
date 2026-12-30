@@ -617,6 +617,12 @@ extension Checker {
                     "\(p.key.value) is not a value of enum \(name); describe only its values\(suggest(p.key.value, values))")
             }
         }
+        walk(d.root, []) { n, path in
+            guard let field = EnumField(n) else { return }
+            for (i, v) in items(n.child("enum")).enumerated() {
+                if let wrong = field.wrongValue(v) { add(v, pointer(path + ["enum", "\(i)"]), .enumValue, wrong) }
+            }
+        }
     }
 
     func checkFieldList(_ list: YNode?, _ ptr: [String], _ fields: [String: YNode], _ entity: String, _ what: String) {

@@ -677,7 +677,8 @@ of its column too (ADR-270): `TIMESTAMP '2026-07-01 00:00:00 +00:00'` on
 Oracle, and the text with nine digits on MariaDB. A default that is not a
 date-time with its offset is an error at the field there.
 An enum value that is not of the field's type, such as `2026-02-30` for a
-date, is an error at the field.
+date, is an error. `specarch validate` reports it at the value, with the rule
+`enum_value`, so `generate` stops before it writes a file.
 
 The migration has no check, and a warning at the field says why, where the
 database cannot hold one. The code that writes the field then checks each

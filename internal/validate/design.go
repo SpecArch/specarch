@@ -4,10 +4,12 @@ import (
 	"fmt"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 
 	"go.yaml.in/yaml/v3"
 
+	"github.com/SpecArch/specarch/internal/enumvalue"
 	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
 )
@@ -414,6 +416,97 @@ func (c *checker) checkEnums(d *design) {
 			}
 		}
 	}
+	walk(d.root, nil, func(n *yaml.Node, path []string) {
+		field, ok := enumField(n)
+		if !ok {
+			return
+		}
+		for i, v := range source.Items(source.Child(n, "enum")) {
+			if wrong := wrongEnumValue(field, source.Deref(v)); wrong != "" {
+				c.add(v, source.Pointer(append(path, "enum", fmt.Sprint(i))...), RuleEnumValue, "%s", wrong)
+			}
+		}
+	})
+}
+
+// maxDecimalDigits is the most digits for which the check of an enum computes
+// a decimal. No dialect has a decimal that wide, and the schema check reports
+// a precision outside its own limits.
+const maxDecimalDigits = 1000
+
+// enumField reads the type of a field that lists its values. It answers false
+// for a field without a list, and for one of no type or of more than one.
+func enumField(n *yaml.Node) (enumvalue.Field, bool) {
+	var f enumvalue.Field
+	if e := source.Deref(source.Child(n, "enum")); e == nil || e.Kind != yaml.SequenceNode {
+		return f, false
+	}
+	types := source.Child(n, "type")
+	f.Type = source.Str(types)
+	for _, t := range source.Items(types) {
+		switch name := source.Str(t); {
+		case name == "null":
+		case f.Type != "":
+			return f, false
+		default:
+			f.Type = name
+		}
+	}
+	f.Format = source.Str(source.Child(n, "format"))
+	precision, ok := source.Int(source.Child(n, "precision"))
+	scale, _ := source.Int(source.Child(n, "scale"))
+	if ok && precision > 0 && precision <= maxDecimalDigits && scale >= 0 && scale <= maxDecimalDigits {
+		p := int(precision)
+		f.Precision, f.Scale = &p, int(scale)
+	}
+	return f, f.Type != ""
+}
+
+// wrongEnumValue says why the field cannot hold a value of its enum, or "".
+// The kind of the value comes first: "3" in quotes is text, and no integer
+// is equal to it. A null and a value under a tag of its own have no kind here.
+func wrongEnumValue(f enumvalue.Field, v *yaml.Node) string {
+	if v == nil || v.Kind != yaml.ScalarNode {
+		return ""
+	}
+	shown, kind, value := v.Value, "", v.Value
+	switch v.ShortTag() {
+	case "!!str", "!!timestamp":
+		shown, kind = fmt.Sprintf("%q", v.Value), "text"
+	case "!!bool":
+		kind, value = "a boolean", strings.ToLower(v.Value)
+	case "!!int":
+		kind = "a number"
+		var whole uint64
+		if i, ok := source.Int(v); ok {
+			value = strconv.FormatInt(i, 10)
+		} else if v.Decode(&whole) == nil {
+			value = strconv.FormatUint(whole, 10)
+		} else {
+			return "" // the schema check reports a text that is no integer
+		}
+	case "!!float":
+		kind = "a number"
+		var x float64
+		if v.Decode(&x) != nil {
+			return ""
+		}
+		value = strconv.FormatFloat(x, 'g', -1, 64)
+	default:
+		return ""
+	}
+	want := map[string]string{"string": "text", "boolean": "a boolean", "integer": "a number", "number": "a number"}[f.Type]
+	switch {
+	case want == "" || kind == want:
+	case want == "text":
+		return fmt.Sprintf("the enum value %s is %s, and the type of the field is string; write the value in quotes, or correct the type", shown, kind)
+	default:
+		return fmt.Sprintf("the enum value %s is %s, and the type of the field is %s; correct the value, or the type", shown, kind, f.Type)
+	}
+	if wrong := f.Wrong(value); wrong != "" {
+		return fmt.Sprintf("the enum value %s %s, so the field cannot hold it; correct the value, or the type or the format of the field", v.Value, wrong)
+	}
+	return ""
 }
 
 func (c *checker) checkFieldList(list *yaml.Node, ptr []string, fields map[string]*yaml.Node, entity, what string) {

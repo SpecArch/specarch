@@ -272,7 +272,7 @@ func (g *goReader) schemasNotHeld() {
 			clause: first, blocks: blocks[:1], asked: blocks[0],
 		})
 		g.question("must", fmt.Sprintf("In which namespace, a name in snake_case, do the tables of the schema %s stand?", s), blocks,
-			fmt.Sprintf("An entity names the schema of its table as its namespace, in snake_case, and %s is not in snake_case. specarch generate sql refuses the mapping until the entity has a namespace and the mapping names the table alone.", s), cites...)
+			namespaceWhy(s, g.fragment), cites...)
 	}
 }
 

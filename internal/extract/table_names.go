@@ -28,6 +28,18 @@ func mappedTable(schema, name string) string {
 	return name
 }
 
+// namespaceWhy is why a reader asks for the namespace of a schema whose name
+// no namespace can hold. mapped says whether the run writes the mappings:
+// generate sql stops for such a mapping, and without one it has no schema to
+// stop for.
+func namespaceWhy(schema string, mapped bool) string {
+	why := fmt.Sprintf("An entity names the schema of its table as its namespace, in snake_case, and %s is not in snake_case. ", schema)
+	if mapped {
+		return why + "specarch generate sql refuses the mapping until the entity has a namespace and the mapping names the table alone."
+	}
+	return why + "Without a mapping of the table, specarch generate sql writes the table with no schema until the entity has a namespace."
+}
+
 // tableNamesNotHeld is what a reader that writes no implementation fragment
 // says about the tables whose names the entities do not give: generate sql
 // makes a name from the entity's own, such as desk.desk_loans for desk.loans.

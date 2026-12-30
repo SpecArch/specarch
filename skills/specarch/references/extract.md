@@ -67,6 +67,9 @@ The sources this build reads:
   `--implementation-out` asks one could question at the entities whose
   tables get another name. It gives the first of these tables, the
   name that the table would get, and the option to use.
+  Without a mapping, `specarch generate sql` also writes a table with
+  no schema when its schema cannot be a namespace, and does not stop.
+  The must question about the namespace then says so.
 
   A partition reads as the table that it is a partition of. The reader
   follows partitionOf to the table that is no partition. The partition

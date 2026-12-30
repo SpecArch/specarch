@@ -272,6 +272,9 @@ func TestExtractWithoutMappingsNamesTheTable(t *testing.T) {
 		if !strings.Contains(string(questions), "table Sales.orders: its name is physical design") {
 			t.Errorf("extract %s asks no question about the name of the table\n%s", reader.source, questions)
 		}
+		if why := "Without a mapping of the table, specarch generate sql writes the table with no schema until the entity has a namespace."; strings.Count(string(questions), why) != 2 {
+			t.Errorf("extract %s does not say at each of the two schemas: %s\n%s", reader.source, why, questions)
+		}
 		with := runs("extract", reader.source, "--implementation-out", reader.source+".mappings.yaml", "--out", "with/"+reader.source, reader.path)
 		if strings.Contains(with, "its name is physical design") {
 			t.Errorf("extract %s asks about the name of a table that its mappings hold\n%s", reader.source, with)

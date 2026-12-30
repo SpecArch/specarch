@@ -354,7 +354,7 @@ func (d *dbReader) schemasNotHeld(tables []dumpTable) {
 			fmt.Sprintf("In which namespace, a name in snake_case, do the tables of the schema %s stand?", s),
 			"decision",
 			blocks[s],
-			fmt.Sprintf("An entity names the schema of its table as its namespace, in snake_case, and %s is not in snake_case. specarch generate sql refuses the mapping until the entity has a namespace and the mapping names the table alone.", s),
+			namespaceWhy(s, d.mappings != nil),
 		)
 	}
 }

@@ -56,7 +56,7 @@ questions:
     priority: must
     blocks: ['#/entities/SalesOrders/namespace']
     decidedBy: system-owner
-    why: An entity names the schema of its table as its namespace, in snake_case, and Sales is not in snake_case. specarch generate sql refuses the mapping until the entity has a namespace and the mapping names the table alone.
+    why: An entity names the schema of its table as its namespace, in snake_case, and Sales is not in snake_case. Without a mapping of the table, specarch generate sql writes the table with no schema until the entity has a namespace.
     cites:
       - {source: code, clause: 'db/model.go:18', says: Declares Sales.orders with NewModelDBTable.}
   # specarch-problem: question: open_question: (must, decision) In which namespace, a name in snake_case, do the tables of the schema old__crm stand? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
@@ -66,7 +66,7 @@ questions:
     priority: must
     blocks: ['#/entities/OldCrmContacts/namespace', '#/entities/OldCrmVisits/namespace']
     decidedBy: system-owner
-    why: An entity names the schema of its table as its namespace, in snake_case, and old__crm is not in snake_case. specarch generate sql refuses the mapping until the entity has a namespace and the mapping names the table alone.
+    why: An entity names the schema of its table as its namespace, in snake_case, and old__crm is not in snake_case. Without a mapping of the table, specarch generate sql writes the table with no schema until the entity has a namespace.
     cites:
       - {source: code, clause: 'db/model.go:23', says: Declares old__crm.contacts with NewModelDBTable.}
       - {source: code, clause: 'db/model.go:31', says: Declares old__crm.visits with NewModelDBTable.}

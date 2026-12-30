@@ -362,16 +362,18 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 	entity := strings.TrimPrefix(at, "/entities/")
 	toEnum := g.pairTextToEnum(prevShape, specField, oldTyp, newTyp)
 	pairText := toEnum || g.isPlainText(prevShape) && g.isPlainText(specField)
-	if pairText && oldTyp != newTyp && (oldTyp == maxText || newTyp == maxText) {
-		if what := g.holdsType(f, prev); what != "" {
-			g.warn(at+"/properties/"+f, "%s is %s and must be %s %s, and sqlserver refuses that change while %s, so no migration changes it here; drop what is named, change the column and add it again in a migration of your own", col, oldTyp, newTyp, widthReason(specField), what)
-			newTyp = oldTyp
-		}
-	}
-	if toEnum && textWidth(newTyp) < textWidth(oldTyp) {
+	// The error comes before the warning that leaves the column: the expand file
+	// adds a new key or index, and SQL Server has none over NVARCHAR(MAX).
+	if (toEnum || pairText && oldTyp == maxText) && textWidth(newTyp) < textWidth(oldTyp) {
 		if what := g.indexOver(entity, f); what != "" {
 			g.cannot(at+"/properties/"+f, "%s moves from %s to %s, and sqlserver refuses a narrower column while %s reads it; drop what is named, change the column and add it again, by hand", col, oldTyp, newTyp, what)
 			return
+		}
+	}
+	if pairText && oldTyp != newTyp && (oldTyp == maxText || newTyp == maxText) {
+		if what := g.holdsType(entity, f, prev, oldTyp == maxText); what != "" {
+			g.warn(at+"/properties/"+f, "%s is %s and must be %s %s, and sqlserver refuses that change while %s, so no migration changes it here; drop what is named, change the column and add it again in a migration of your own", col, oldTyp, newTyp, widthReason(specField), what)
+			newTyp = oldTyp
 		}
 	}
 	if g.bytePairs && !g.previousBytePairs && g.isWideEnum(g.enumValues(prevShape)) && oldTyp != newTyp {

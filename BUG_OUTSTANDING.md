@@ -175,7 +175,7 @@ value has the same step.
 Expected: a contract file that SQL Server accepts, or a problem at the field
 that names what a person must drop first. `indexOver` in
 `internal/gensql/textwidth.go` finds what reads the column. Today only a text
-that gets an enum, or loses one, uses it.
+that gets an enum, or loses one, or leaves `NVARCHAR(MAX)`, uses it.
 
 To repeat: give a SQL Server project a text field with `maxLength: 40` and a
 unique constraint. Run `specarch generate sql`, change the `maxLength` to 30,

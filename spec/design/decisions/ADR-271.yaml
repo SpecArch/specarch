@@ -17,8 +17,8 @@ decisions:
       The same run shows what SQL Server lets a migration do. It makes a
       column of a primary key, a plain index or a check wider. It refuses
       that under a foreign key or a filtered index (Msg 5074). It also
-      refuses to change a column to NVARCHAR(MAX) under a check or a
-      default.
+      refuses to change a column to or from NVARCHAR(MAX) under a check or
+      a default.
     decision: |
       1. A text field with a maxLength of at most 2000 is NVARCHAR(n), and n
          is two times maxLength. A longer text is NVARCHAR(MAX), because n
@@ -37,16 +37,22 @@ decisions:
       5. Where SQL Server refuses the change, the migration leaves the
          column, and a warning at the field says why. This applies to a
          change to or from NVARCHAR(MAX) under a check or a default. A
-         warning also names a foreign key to or from the table of another
-         stakeholder.
+         change to NVARCHAR(MAX) is in the expand file, before the checks
+         change, so the checks of the last migration count. A change from
+         NVARCHAR(MAX) is in the contract file, so the checks of the design
+         now count. A warning also names a foreign key to or from the table
+         of another stakeholder.
       6. A key can now take more bytes than SQL Server keeps in an index.
          The limit is 900 bytes for a primary key and 1700 for another
          index. A warning at such a key says so.
       7. A text field that gets an enum, or loses one, changes the width of
          its column in place. The wider column is an expand step, and the
-         narrower column is a contract step (ADR-030). SQL Server refuses a
-         narrower column while a key or an index reads it (Msg 5074). That
-         is an error at the field, and a person writes the change by hand.
+         narrower column is a contract step (ADR-030). A text field that
+         gets a maxLength of at most 2000 also leaves NVARCHAR(MAX) in a
+         contract step. SQL Server refuses a narrower column while a key or
+         an index reads it (Msg 5074). It also has no key over a column of
+         NVARCHAR(MAX) (Msg 1919). In these two cases that is an error at the
+         field, and a person writes the change by hand.
       8. A project whose own rows keep {maxLength} keeps its columns.
     why: |
       Two byte-pairs for each character is the smallest width that holds

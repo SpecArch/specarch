@@ -231,13 +231,20 @@ func reads(expression, field string) bool {
 }
 
 // holdsType says what of the table keeps SQL Server from changing a column to
-// or from NVARCHAR(MAX): a default, whose name the server chose, or a check.
-func (g *gen) holdsType(field string, prev map[string]any) string {
+// or from NVARCHAR(MAX): a default, whose name the server chose, or a check. A
+// change to NVARCHAR(MAX) comes before the expand file drops and adds checks,
+// so the table has those of the last migration. A change from it is in the
+// contract file, so the table has those of the design now.
+func (g *gen) holdsType(entity, field string, prev map[string]any, fromMax bool) string {
 	if prev["default"] != nil {
 		return "the column has a default"
 	}
-	for _, c := range sortedKeys(g.previousConstraints) {
-		if con := obj0(g.previousConstraints[c]); text(con["kind"]) == "check" && reads(text(con["expression"]), field) {
+	checks := g.previousConstraints
+	if fromMax {
+		checks = obj0(obj0(obj0(g.spec["entities"])[entity])["constraints"])
+	}
+	for _, c := range sortedKeys(checks) {
+		if con := obj0(checks[c]); text(con["kind"]) == "check" && reads(text(con["expression"]), field) {
 			return "the check " + c + " reads it"
 		}
 	}
@@ -294,6 +301,6 @@ func (g *gen) widenAudit(s *steps, entity, table string) {
 // the design does not.
 func (g *gen) warnOlderText() {
 	if g.olderText {
-		g.warn("/", "the last migration's snapshot is of a specarch-gen-sql that gave a text column of sqlserver one byte-pair for each character of its maxLength, and a character outside the basic plane, such as an emoji, takes two, so a text of maxLength characters may not fit; this migration gives each such column two, and drops and adds again the foreign keys and the filtered indexes over them")
+		g.warn("/", "the last migration's snapshot is of a specarch-gen-sql that gave a text column of sqlserver one byte-pair for each character of its maxLength, and a character outside the basic plane, such as an emoji, takes two, so a text of maxLength characters may not fit; this migration gives each such column two, except a column with a warning of its own, and drops and adds again the foreign keys and the filtered indexes over them")
 	}
 }

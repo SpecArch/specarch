@@ -41,9 +41,9 @@ decisions:
       schema gets the next migrations, as ADR-030 decides. The SQL rows of
       the type-rendering idiom carry type text only, with a check beside.
       The column names of the audit, soft-delete, identifier and encryption
-      idioms sit under any. Identifiers have no quotes. So the generator
-      does not catch yet a name that is a reserved word of an engine. The
-      generator does not write indexes from a mapping's settings yet.
+      idioms sit under any. A name has quotes only where the engine refuses it
+      without them (ADR-274). The generator does not write indexes from a
+      mapping's settings yet.
     why: |
       Names derived by rule let the database gate derive the same names
       without a mapping table. A key over unbounded text is the failure a

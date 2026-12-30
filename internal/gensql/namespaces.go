@@ -20,11 +20,11 @@ type tableRef struct {
 	namespace, name string
 }
 
-// full is the name a statement uses.
+// full is the name without quotes, for a message and for another generator; a
+// statement takes sql.
 func (t tableRef) full() string { return t.in(t.name) }
 
-// in is the name of an index in the namespace of the table, where a
-// statement names it without its table.
+// in is a name in the namespace of the table.
 func (t tableRef) in(name string) string {
 	if t.namespace == "" {
 		return name
@@ -156,7 +156,7 @@ func (g *gen) createNamespaces(now, before map[string]any) []string {
 		case "sqlserver":
 			// CREATE SCHEMA is the first statement of a batch, and a
 			// migration runs as one batch.
-			out = append(out, fmt.Sprintf("IF SCHEMA_ID(%s) IS NULL EXEC(%s);", g.quote(n), g.quote("CREATE SCHEMA "+n)))
+			out = append(out, fmt.Sprintf("IF SCHEMA_ID(%s) IS NULL EXEC(%s);", g.quote(n), g.quote("CREATE SCHEMA "+g.name(n))))
 		case "oracle":
 			entity := text(now[n])
 			g.warn("/entities/"+entity+"/namespace", "the namespace %s is not created: a schema of Oracle is a user, which a person with the right to do so creates before the migration runs", n)
@@ -169,7 +169,7 @@ func (g *gen) createNamespaces(now, before map[string]any) []string {
 		default:
 			// MariaDB takes CREATE SCHEMA for CREATE DATABASE, its layer
 			// above a table.
-			out = append(out, "CREATE SCHEMA IF NOT EXISTS "+n+";")
+			out = append(out, "CREATE SCHEMA IF NOT EXISTS "+g.name(n)+";")
 		}
 	}
 	return out
@@ -180,9 +180,9 @@ func (g *gen) createNamespaces(now, before map[string]any) []string {
 // another; the other engines keep it with its table.
 func (g *gen) indexToCreate(t tableRef, name string) string {
 	if g.dialect == "oracle" {
-		return t.in(name)
+		return t.sqlIn(g.dialect, name)
 	}
-	return name
+	return g.name(name)
 }
 
 // orNone names a namespace in a message.

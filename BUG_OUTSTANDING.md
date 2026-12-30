@@ -2,7 +2,7 @@
 
 Open bugs, one entry per bug, each as `BUG-NNN — <title>` with what was
 seen, what was expected and how to repeat it. The next free number is
-BUG-140. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
+BUG-141. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
 message, the entry moves to `BUG_HISTORY.md` with the fixing commit.
 
 ## BUG-072 — Open Dependabot alert for minimatch in the library lending example's web lock
@@ -51,25 +51,6 @@ Expected: the reason names what the index has.
 To repeat: dump a database with
 `CREATE INDEX notes_by_label ON notes (label text_pattern_ops);` and run
 `specarch extract database` on the dump.
-
-## BUG-125 — generate sql: a table or a namespace whose name is a keyword of SQL gets no quotes
-
-- Reported: 2026-12-30, found while fixing BUG-107
-
-`specarch generate sql` writes the name of a table and of its namespace
-without quotes. For an entity `UserOrder` with the namespace `user` and the
-table `order`, it writes `CREATE TABLE user.order (` and
-`CREATE INDEX ix_order_placed_on ON user.order (placed_on);`. PostgreSQL
-refuses this: `syntax error at or near "user"`. The generator gives no
-warning. A mapping of `specarch extract database` can hold such a name,
-because a database can have such a table.
-
-Expected: SQL that the database accepts, or a problem at the entity that names
-the keyword.
-
-To repeat: give an entity `namespace: user` and its mapping
-`target: table order`, and run `specarch generate sql`. Then run the migration
-on PostgreSQL.
 
 ## BUG-126 — gaps --next and document: a question with no decidedBy gives an empty name
 
@@ -185,3 +166,26 @@ it (ADR-273). A table of an older generator gets the default again.
 To repeat: give a `byte` field without an enum a default, run
 `specarch generate sql` for the engine, run the expand file, and insert a row
 that takes the default.
+
+## BUG-140 — The seed data, sqlc, scripts, deploy and dxlib outputs write a keyword name without quotes
+
+- Reported: 2026-12-31, found while fixing BUG-125
+
+`specarch generate sql` writes a name such as `order` in the quotes of the
+dialect (ADR-274). The other generators that write SQL do not. Their
+statements name the same table as `order`, and the engine refuses them with a
+syntax error. The cause is read from the code:
+
+| Target | What has no quotes |
+|---|---|
+| `seed` | the table and the columns of each `INSERT` |
+| `sqlc` | the table and the columns of each query |
+| `scripts` | the table and the columns of each script |
+| `deploy` | the role in `CREATE ROLE` |
+| the dxlib tables | the name of the table and of the view |
+
+Expected: SQL that the engine accepts, as `generate sql` writes it.
+
+To repeat: give an entity the mapping `target: table order` and a seed row, and
+run `specarch generate seed`. Then run the output on PostgreSQL after the
+migration.

@@ -828,6 +828,30 @@ lending` at the entity and `table loans` in the mapping. A migration folder
 whose first file holds such a name never ran on an engine, so start a new
 folder.
 
+A migration writes a name without quotes, but for a keyword that the engine
+refuses as a bare name (ADR-274). This holds for the name of a namespace, a
+table, a view, a column, an index, a constraint and a database role. The name
+`lending.order` becomes:
+
+| Dialect | In a statement |
+|---|---|
+| PostgreSQL | `lending."order"` |
+| SQL Server | `lending.[order]` |
+| MariaDB | ``lending.`order` `` |
+| Oracle | `lending."ORDER"` |
+
+Each engine refuses other words. `limit` has quotes on PostgreSQL and MariaDB
+only, and `user` on each dialect but MariaDB. Oracle keeps a name without quotes
+in upper case, so the quoted name is in upper case too. A query that a person
+writes for such a table needs the quotes. `snapshot.yaml` keeps the name of a
+table, a column and an index without quotes. MariaDB refuses the name `primary`
+for an index or a unique constraint in quotes too, and Oracle refuses `rowid` for
+a column. Each is an error at the element, which needs another name.
+
+The generator does not write an existing migration again. If the first migration
+of a folder has such a name without quotes, the engine refused it. Start a new
+folder, or correct that file by hand.
+
 Each view becomes a SQL view, created after the tables and their foreign
 keys. It lists its entity's columns by name and joins each relation a path
 follows with a `LEFT JOIN`. So a record with no related record is still

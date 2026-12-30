@@ -3403,3 +3403,35 @@ Where the field has `lookup: hash`, do the same for `note_hash`, whose type is
 `CHAR(64)`. On MariaDB, name the default of the column too, since a `MODIFY`
 without it drops the default. For an optional field, write `DROP NOT NULL` on
 PostgreSQL and `NULL` in place of `NOT NULL` on the others.
+
+## BUG-125 — generate sql: a table or a namespace whose name is a keyword of SQL gets no quotes
+
+- Reported: 2026-12-30, found while fixing BUG-107
+- Closed: 2026-12-31, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-125`
+
+`specarch generate sql` wrote the name of a table and of its namespace
+without quotes. For an entity `UserOrder` with the namespace `user` and the
+table `order`, it wrote `CREATE TABLE user.order (` and
+`CREATE INDEX ix_order_placed_on ON user.order (placed_on);`. PostgreSQL
+refused this: `syntax error at or near "user"`. The generator gave no warning. A
+mapping of `specarch extract database` can hold such a name, because a database
+can have such a table.
+
+The other names had the same fault: a column, a view, an index, a constraint and
+the role of a policy. So had the other three dialects.
+
+Expected: SQL that the database accepts, or a problem at the entity that names
+the keyword.
+
+To repeat: give an entity `namespace: user` and its mapping
+`target: table order`, and run `specarch generate sql`. Then run the migration
+on PostgreSQL.
+
+Fix: a statement writes a name that the engine refuses bare in the quotes of the
+dialect (ADR-274). MariaDB refuses the index or unique constraint `primary` in
+quotes too, and Oracle the column `rowid`. Each is an error at its element.
+
+The cases `generate-sql-keyword-names-<dialect>` and their upgrades pin it, with
+the tests in `internal/gensql/names_test.go`. `scripts/test-sql-names.sh` applies
+these migrations to each engine. It also tries each keyword of the engine.

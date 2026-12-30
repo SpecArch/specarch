@@ -144,6 +144,8 @@ type gen struct {
 	// plainText writes each text as an older generator did, whose text may
 	// have lost letters.
 	plainText bool
+	// bareNames writes each name without quotes, as an older generator did.
+	bareNames bool
 	// widened are the columns that the expand file makes wider on SQL Server,
 	// by entity and field.
 	widened map[string]map[string]bool
@@ -589,7 +591,7 @@ type table struct {
 func (t table) create(dialect string) string {
 	var b strings.Builder
 	b.WriteString(t.marks)
-	fmt.Fprintf(&b, "CREATE TABLE %s (\n", t.full())
+	fmt.Fprintf(&b, "CREATE TABLE %s (\n", t.sql(dialect))
 	lines := append(append([]string{}, t.columns...), t.constraints...)
 	for i, l := range lines {
 		b.WriteString(t.columnMarks[i])
@@ -696,7 +698,7 @@ func (g *gen) table(entity string, e map[string]any) table {
 				field = map[string]any{"type": "string", "format": a.format}
 			}
 			typ, _, _ := g.render(field, name)
-			t.columns = append(t.columns, columnLine(name, typ, "", false))
+			t.columns = append(t.columns, g.columnLine(name, typ, "", false))
 			role := RoleCreated
 			if strings.HasPrefix(a.key, "lastModified") {
 				role = RoleModified
@@ -708,7 +710,7 @@ func (g *gen) table(entity string, e map[string]any) table {
 		name := names(g.rendering("soft-delete", "column", "any"))["deleted"]
 		field := map[string]any{"type": "boolean"}
 		typ, check, _ := g.render(field, name)
-		t.columns = append(t.columns, columnLine(name, typ, g.defaults["false"], false))
+		t.columns = append(t.columns, g.columnLine(name, typ, g.defaults["false"], false))
 		t.schema = append(t.schema, Column{Name: name, Type: typ, Role: RoleDeleted, Definition: field})
 		if check != "" {
 			ck := checkName(t.name, name)
@@ -722,7 +724,7 @@ func (g *gen) table(entity string, e map[string]any) table {
 		t.keys.Indexes = append(t.keys.Indexes, Index{Name: ix.Name, Columns: ix.Columns})
 	}
 	ps, comments := g.policies(entity, t.name, props)
-	t.policies = append(policyStatements(t.full(), ps), comments...)
+	t.policies = append(g.policyStatements(t.sql(g.dialect), ps), comments...)
 	rels := obj0(e["relations"])
 	for _, rn := range sortedKeys(rels) {
 		rel := obj0(rels[rn])
@@ -753,7 +755,7 @@ type plainIndex struct {
 }
 
 func (g *gen) createIndex(ix plainIndex, t tableRef) string {
-	return fmt.Sprintf("CREATE INDEX %s ON %s (%s)", g.indexToCreate(t, ix.Name), t.full(), strings.Join(ix.Columns, ", "))
+	return fmt.Sprintf("CREATE INDEX %s ON %s (%s)", g.indexToCreate(t, ix.Name), t.sql(g.dialect), g.names(ix.Columns))
 }
 
 // ownName is a table's own name, also where the mapping names its schema:
@@ -843,7 +845,7 @@ func (g *gen) addConstraints(t *table, at string, props map[string]any, cols map
 	}
 	if len(pk) > 0 {
 		k, _ := keyCols(pk)
-		t.constraints = append([]string{fmt.Sprintf("CONSTRAINT pk_%s PRIMARY KEY (%s)", t.name, strings.Join(k, ", "))}, t.constraints...)
+		t.constraints = append([]string{fmt.Sprintf("CONSTRAINT pk_%s PRIMARY KEY (%s)", t.name, g.names(k))}, t.constraints...)
 		g.warnKeyBytes(at+"/primaryKey", "the primary key of "+t.name, 900, pk, props)
 		t.keys.PrimaryKey = k
 	}
@@ -863,12 +865,12 @@ func (g *gen) addConstraints(t *table, at string, props map[string]any, cols map
 				// gives the same meaning.
 				var where []string
 				for _, col := range k {
-					where = append(where, col+" IS NOT NULL")
+					where = append(where, g.name(col)+" IS NOT NULL")
 				}
-				t.indexes = append(t.indexes, fmt.Sprintf("CREATE UNIQUE INDEX %s ON %s (%s) WHERE %s", name, t.full(), strings.Join(k, ", "), strings.Join(where, " AND ")))
+				t.indexes = append(t.indexes, fmt.Sprintf("CREATE UNIQUE INDEX %s ON %s (%s) WHERE %s", g.name(name), t.sql(g.dialect), g.names(k), strings.Join(where, " AND ")))
 				continue
 			}
-			t.constraints = append(t.constraints, fmt.Sprintf("CONSTRAINT %s UNIQUE (%s)", name, strings.Join(k, ", ")))
+			t.constraints = append(t.constraints, fmt.Sprintf("CONSTRAINT %s UNIQUE (%s)", g.name(name), g.names(k)))
 			t.keys.Uniques = append(t.keys.Uniques, Unique{Name: name, Columns: k, Constraint: name})
 		case "check":
 			sql, err := g.check(text(c["expression"]), props)
@@ -876,7 +878,7 @@ func (g *gen) addConstraints(t *table, at string, props map[string]any, cols map
 				g.problem(at+"/constraints/"+name, "the check %s cannot be written in %s: %s", name, g.dialect, err)
 				continue
 			}
-			t.constraints = append(t.constraints, fmt.Sprintf("CONSTRAINT %s CHECK (%s)", name, sql))
+			t.constraints = append(t.constraints, fmt.Sprintf("CONSTRAINT %s CHECK (%s)", g.name(name), sql))
 			t.keys.Checks = append(t.keys.Checks, Check{Name: name, Expression: sql, Constraint: name})
 		}
 	}
@@ -914,10 +916,10 @@ func (g *gen) partialUnique(t *table, at, name, where string, props map[string]a
 		// As for a unique constraint without a condition: SQL Server treats
 		// two NULLs as equal, the others do not.
 		for _, col := range k {
-			conds = append(conds, col+" IS NOT NULL")
+			conds = append(conds, g.name(col)+" IS NOT NULL")
 		}
 	}
-	t.indexes = append(t.indexes, fmt.Sprintf("CREATE UNIQUE INDEX %s ON %s (%s) WHERE %s", name, t.full(), strings.Join(k, ", "), strings.Join(conds, " AND ")))
+	t.indexes = append(t.indexes, fmt.Sprintf("CREATE UNIQUE INDEX %s ON %s (%s) WHERE %s", g.name(name), t.sql(g.dialect), g.names(k), strings.Join(conds, " AND ")))
 }
 
 // filterPredicate says why a condition is not one SQL Server takes in a
@@ -1012,7 +1014,7 @@ func (g *gen) foreignKey(t tableRef, rel map[string]any) string {
 	for _, f := range texts(list(obj0(obj0(g.spec["entities"])[target])["primaryKey"])) {
 		tk = append(tk, snake(f))
 	}
-	fk := fmt.Sprintf("ALTER TABLE %s ADD CONSTRAINT fk_%s_%s FOREIGN KEY (%s) REFERENCES %s (%s)", t.full(), t.name, snake(via), snake(via), g.tableOf(target).full(), strings.Join(tk, ", "))
+	fk := fmt.Sprintf("ALTER TABLE %s ADD CONSTRAINT fk_%s_%s FOREIGN KEY (%s) REFERENCES %s (%s)", t.sql(g.dialect), t.name, snake(via), g.name(snake(via)), g.tableOf(target).sql(g.dialect), g.names(tk))
 	if on := g.onDelete(text(rel["onDelete"])); on != "" {
 		fk += " " + on
 	}
@@ -1084,9 +1086,9 @@ func (g *gen) fieldColumn(tableName, at, f string, field map[string]any, require
 		}
 	}
 	g.typedEnumProblems(at, f, field, fc.typ)
-	fc.lines = append(fc.lines, columnLine(fc.name, fc.typ, g.columnDefault(field, fc.typ, fc.name), fc.nullable))
+	fc.lines = append(fc.lines, g.columnLine(fc.name, fc.typ, g.columnDefault(field, fc.typ, fc.name), fc.nullable))
 	if fc.hash != "" {
-		fc.lines = append(fc.lines, columnLine(fc.hash, names(g.rendering("encrypted-column", "column", g.dialect))["hash"], "", fc.nullable))
+		fc.lines = append(fc.lines, g.columnLine(fc.hash, names(g.rendering("encrypted-column", "column", g.dialect))["hash"], "", fc.nullable))
 	}
 	if check != "" {
 		fc.checkName, fc.checkExpression = checkName(tableName, fc.name), check
@@ -1138,8 +1140,8 @@ func (g *gen) onDelete(on string) string {
 	return "ON DELETE RESTRICT"
 }
 
-func columnLine(name, typ, def string, nullable bool) string {
-	l := name + " " + typ
+func (g *gen) columnLine(name, typ, def string, nullable bool) string {
+	l := g.name(name) + " " + typ
 	if def != "" {
 		// DEFAULT before NOT NULL: Oracle refuses the other order, and
 		// every engine takes this one.
@@ -1189,7 +1191,7 @@ func (g *gen) renderRow(field map[string]any, column string) (typ, check string,
 	}
 	repl := map[string]string{
 		"{maxLength}": text(field["maxLength"]), "{maxBytePairs}": maxBytePairs(field), "{precision}": text(field["precision"]), "{scale}": scale,
-		"{longestValue}": strconv.Itoa(longestValue(values, g.bytePairs)), "{column}": column, "{values}": strings.Join(quoted, ", "),
+		"{longestValue}": strconv.Itoa(longestValue(values, g.bytePairs)), "{column}": g.name(column), "{values}": strings.Join(quoted, ", "),
 	}
 	if strings.Contains(typ, "{items}") {
 		items, _ := obj(field["items"])
@@ -1460,9 +1462,9 @@ func (t *translator) tr(n *expr.Node, cond bool) string {
 			return t.fail("%s is %s at rest, and the engine cannot read it in a check", n.Text, at)
 		}
 		if cond && numericBool && t.isBoolean(n) {
-			return "(" + snake(n.Text) + " = 1)"
+			return "(" + t.g.name(snake(n.Text)) + " = 1)"
 		}
-		return snake(n.Text)
+		return t.g.name(snake(n.Text))
 	case expr.OpInt, expr.OpUint:
 		return n.Int.String()
 	case expr.OpDouble:
@@ -1487,7 +1489,7 @@ func (t *translator) tr(n *expr.Node, cond bool) string {
 		return "NULL"
 	case expr.OpNot:
 		if t.filter && t.isBoolean(n.Args[0]) {
-			return "(" + snake(n.Args[0].Text) + " = 0)"
+			return "(" + t.g.name(snake(n.Args[0].Text)) + " = 0)"
 		}
 		return "NOT " + t.tr(n.Args[0], true)
 	case expr.OpNeg:

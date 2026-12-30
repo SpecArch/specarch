@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-274:
+    title: A generated statement quotes a name only where the engine refuses it bare
+    status: accepted
+    date: "2026-12-31"
+    context: |
+      A table can have the name `order`, and a namespace the name `user`.
+      Both are keywords of SQL. `specarch generate sql` wrote each name
+      without quotes, so PostgreSQL refused `CREATE TABLE user.order` with a
+      syntax error. The generator gave no warning. `specarch extract
+      database` can read such a name, because a database can have it.
+
+      The four engines refuse different words. PostgreSQL refuses `limit`,
+      and Oracle takes it.
+    decision: |
+      1. The generator has one list of keywords for each dialect. The list
+         holds the words that the engine refuses as a bare name. A name is
+         of a table, a view, a column, an index, a constraint or a schema.
+         `scripts/test-sql-names.sh` asks the engine for them.
+      2. A statement writes such a name in the quotes of the dialect. That
+         is `"order"` on PostgreSQL, `[order]` on SQL Server and `"ORDER"` on
+         Oracle. MariaDB has the backtick. Each part of a full name has its
+         own quotes. Each other name stays without quotes.
+      3. A quoted name has the case that the engine gives the bare name:
+         lower case on PostgreSQL and upper case on Oracle.
+      4. A role `current_user`, `current_role` or `session_user` stays
+         without quotes in a policy, because PostgreSQL reads it as the role
+         of the session.
+      5. MariaDB refuses the name `primary` for an index or a unique
+         constraint in quotes too. Oracle refuses `rowid` for a column. The
+         generator gives an error at the element.
+      6. The snapshot keeps the names without quotes. It records the
+         condition of a check and of a policy as the table has it, with the
+         quotes. A snapshot whose conditions differ only in the quotes gives
+         no migration.
+    why: |
+      SQL reserves a keyword so that the engine can read a statement without
+      a doubt. The quotes say that the word is a name, so the statement has
+      one meaning.
+      A name without quotes keeps the output of each specification of today,
+      and a person can write a query without quotes. With the case of the
+      engine, `"order"` is the same table that a tool finds as `order`.
+    alternatives:
+      - option: Quote each name
+        why: |
+          Each migration and each snapshot of today would change. On Oracle,
+          each query would need the quotes or the upper case.
+      - option: Refuse a name that is a keyword
+        why: |
+          A table that exists can have such a name, and the specification of
+          that system must write it. The design would also change for one
+          engine.
+      - option: Quote each word that the SQL standard reserves
+        why: |
+          The engines differ from the standard and from each other. The
+          standard reserves `value`, and PostgreSQL, MariaDB and Oracle take it.
+    consequences: |
+      A new version of an engine can refuse a new word. Then a person runs
+      the script on that version and adds the word to the list.
+      The sqlc queries, the seed data, the scripts, the deployment and the
+      dxlib tables write these names by their own rules, without quotes
+      (BUG-140).
+    satisfies: [SA-37]
+    restsOn: [ADR-029, ADR-265]

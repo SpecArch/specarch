@@ -1126,7 +1126,9 @@ name. A plain index under a mapping's `indexes` is
 its own. A row security policy of a role's row policy (`rowPolicies`) is
 `rls_<table>_<role>`, the role's hyphens as underscores. It applies to the
 database role the mapping of `#/roles/<name>` gives, or the role's name with
-underscores. Identifiers are written unquoted and in lower case.
+underscores. Identifiers are written in lower case and without quotes. A
+name that the engine refuses without quotes, such as `order`, has them
+(ADR-274). [generators.md](generators.md) gives the form of each dialect.
 
 ### Types
 

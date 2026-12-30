@@ -91,10 +91,9 @@ func (g *gen) createView(name string) string {
 	}
 	var cols []string
 	taken := map[string]bool{}
-	for _, l := range g.table(from, obj0(entities[from])).columns {
-		c := strings.Fields(l)[0]
-		taken[c] = true
-		cols = append(cols, "t0."+c)
+	for _, c := range g.table(from, obj0(entities[from])).schema {
+		taken[c.Name] = true
+		cols = append(cols, "t0."+g.name(c.Name))
 	}
 	aliases := map[string]string{"": "t0"} // a path's relations, as far as a hop, to the join's alias
 	var joins []string
@@ -127,7 +126,7 @@ func (g *gen) createView(name string) string {
 				next := strings.TrimPrefix(prefix+"."+hop, ".")
 				if aliases[next] == "" {
 					aliases[next] = fmt.Sprintf("t%d", len(aliases))
-					joins = append(joins, fmt.Sprintf("LEFT JOIN %s %s ON %s.%s = %s.%s", g.tableOf(target).full(), aliases[next], aliases[next], key, aliases[prefix], snake(text(rel["via"]))))
+					joins = append(joins, fmt.Sprintf("LEFT JOIN %s %s ON %s.%s = %s.%s", g.tableOf(target).sql(g.dialect), aliases[next], aliases[next], g.name(key), aliases[prefix], g.name(snake(text(rel["via"])))))
 				}
 				cur, prefix = target, next
 			}
@@ -140,17 +139,17 @@ func (g *gen) createView(name string) string {
 				g.problem(pat+"/path", "%s ends in %s.%s, which is written and never read, and a view is only read; leave it out of the view", path, cur, last)
 				return ""
 			}
-			cols = append(cols, fmt.Sprintf("%s.%s AS %s", aliases[prefix], snake(last), snake(p)))
+			cols = append(cols, fmt.Sprintf("%s.%s AS %s", aliases[prefix], g.name(snake(last)), g.name(snake(p))))
 			continue
 		}
 		count, ok := g.count(from, text(prop["count"]), pat)
 		if !ok {
 			return ""
 		}
-		cols = append(cols, count+" AS "+snake(p))
+		cols = append(cols, count+" AS "+g.name(snake(p)))
 	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "CREATE VIEW %s AS\nSELECT\n", g.viewRef(name, v).full())
+	fmt.Fprintf(&b, "CREATE VIEW %s AS\nSELECT\n", g.viewRef(name, v).sql(g.dialect))
 	for i, c := range cols {
 		b.WriteString("    " + c)
 		if i < len(cols)-1 {
@@ -159,7 +158,7 @@ func (g *gen) createView(name string) string {
 		b.WriteString("\n")
 	}
 	// Oracle refuses AS before a table's alias; every engine takes it left out.
-	fmt.Fprintf(&b, "FROM %s t0", g.tableOf(from).full())
+	fmt.Fprintf(&b, "FROM %s t0", g.tableOf(from).sql(g.dialect))
 	for _, j := range joins {
 		b.WriteString("\n    " + j)
 	}
@@ -189,7 +188,7 @@ func (g *gen) count(from, relation, at string) (string, bool) {
 	deleted := names(g.rendering("soft-delete", "column", "any"))["deleted"]
 	notDeleted := func(entity, alias string) string {
 		if text(obj0(entities[entity])["deletion"]) == "soft" {
-			return fmt.Sprintf(" AND %s.%s = %s", alias, deleted, g.defaults["false"])
+			return fmt.Sprintf(" AND %s.%s = %s", alias, g.name(deleted), g.defaults["false"])
 		}
 		return ""
 	}
@@ -198,7 +197,7 @@ func (g *gen) count(from, relation, at string) (string, bool) {
 		if entities[target] == nil {
 			break
 		}
-		return fmt.Sprintf("(SELECT %s FROM %s c WHERE c.%s = t0.%s%s)", fn, g.tableOf(target).full(), snake(via), key, notDeleted(target, "c")), true
+		return fmt.Sprintf("(SELECT %s FROM %s c WHERE c.%s = t0.%s%s)", fn, g.tableOf(target).sql(g.dialect), g.name(snake(via)), g.name(key), notDeleted(target, "c")), true
 	case "many-to-many":
 		if entities[via] == nil || entities[target] == nil {
 			break
@@ -232,9 +231,9 @@ func (g *gen) count(from, relation, at string) (string, bool) {
 				g.problem(at+"/count", "%s's primary key is not one field; a count joins it on a key of one column", target)
 				return "", false
 			}
-			join = fmt.Sprintf(" INNER JOIN %s r ON r.%s = c.%s", g.tableOf(target).full(), tk, snake(toTarget[0]))
+			join = fmt.Sprintf(" INNER JOIN %s r ON r.%s = c.%s", g.tableOf(target).sql(g.dialect), g.name(tk), g.name(snake(toTarget[0])))
 		}
-		return fmt.Sprintf("(SELECT %s FROM %s c%s WHERE c.%s = t0.%s%s%s)", fn, g.tableOf(via).full(), join, snake(toFrom[0]), key, notDeleted(via, "c"), notDeleted(target, "r")), true
+		return fmt.Sprintf("(SELECT %s FROM %s c%s WHERE c.%s = t0.%s%s%s)", fn, g.tableOf(via).sql(g.dialect), join, g.name(snake(toFrom[0])), g.name(key), notDeleted(via, "c"), notDeleted(target, "r")), true
 	}
 	g.problem(at+"/count", "%s is not a relation of %s that leads to many records", relation, from)
 	return "", false
@@ -317,7 +316,7 @@ func (g *gen) staleViews(prev, cur map[string]any) (drop []string, create []stri
 			continue
 		}
 		if stale(name, obj0(pv[name]), pe) && !onlyRows(obj0(pv[name])) {
-			drop = append(drop, "DROP VIEW "+viewOf(name, namespaceOf(pe, text(obj0(pv[name])["from"])), pm).full())
+			drop = append(drop, "DROP VIEW "+viewOf(name, namespaceOf(pe, text(obj0(pv[name])["from"])), pm).sql(g.dialect))
 		}
 	}
 	for _, name := range sortedKeys(cv) {

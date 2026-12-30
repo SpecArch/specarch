@@ -64,6 +64,7 @@ func (g *gen) diff(prevText string) *steps {
 	pe, ce := obj0(prev["entities"]), obj0(cur["entities"])
 	pm, cm := obj0(prev["mappings"]), obj0(cur["mappings"])
 	var fks []string
+	olderRows := g.bareRows()
 	for _, stmt := range g.createNamespaces(g.namespaces(), namespacesOf(prev)) {
 		s.add(strings.TrimSuffix(stmt, ";"))
 	}
@@ -93,7 +94,7 @@ func (g *gen) diff(prevText string) *steps {
 		expand, contract := len(s.expand), len(s.contract)
 		fks = append(fks, g.diffEntity(s, name, obj0(pe[name]), e, obj0(prev["enums"]), obj0(cur["enums"]))...)
 		g.diffIndexes(s, name, list(obj0(prev["indexes"])["#/entities/"+name]), list(obj0(cur["indexes"])["#/entities/"+name]))
-		g.diffPolicies(s, g.tableOf(name), obj0(obj0(prev["rows"])["#/entities/"+name]), obj0(obj0(cur["rows"])["#/entities/"+name]))
+		g.diffPolicies(s, g.tableOf(name), obj0(obj0(prev["rows"])["#/entities/"+name]), obj0(obj0(cur["rows"])["#/entities/"+name]), obj0(olderRows["#/entities/"+name]))
 		// The marks of an entity and its fields go above the first
 		// statement that changes its table.
 		switch {
@@ -105,7 +106,7 @@ func (g *gen) diff(prevText string) *steps {
 	}
 	for _, name := range sortedKeys(pe) {
 		if ce[name] == nil && !ownedIn(prev, "entities", name) {
-			s.remove("DROP TABLE "+tableIn(name, namespaceOf(pe, name), pm).full(), "drop the table of "+name)
+			s.remove("DROP TABLE "+tableIn(name, namespaceOf(pe, name), pm).sql(g.dialect), "drop the table of "+name)
 		}
 	}
 	for _, fk := range fks {
@@ -129,7 +130,7 @@ func (g *gen) diff(prevText string) *steps {
 	if len(s.contract) > 0 && len(creates) > 0 {
 		var dropNew []string
 		for _, name := range create {
-			dropNew = append(dropNew, "DROP VIEW "+g.viewRef(name, obj0(obj0(g.spec["views"])[name])).full())
+			dropNew = append(dropNew, "DROP VIEW "+g.viewRef(name, obj0(obj0(g.spec["views"])[name])).sql(g.dialect))
 		}
 		s.contract = append(append(dropNew, s.contract...), creates...)
 	}
@@ -150,7 +151,7 @@ func ownedIn(snapshot map[string]any, section, name string) bool {
 // diffEntity compares one entity, and answers the foreign keys to add.
 func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums map[string]any) []string {
 	t := g.tableOf(name)
-	tn, ft := t.name, t.full()
+	tn, ft, alter := t.name, t.full(), "ALTER TABLE "+t.sql(g.dialect)
 	at := "/entities/" + name
 	if !reflect.DeepEqual(prev["primaryKey"], cur["primaryKey"]) {
 		g.cannot(at+"/primaryKey", "the primary key of %s changed; moving a key under live rows is a migration a person writes", name)
@@ -184,17 +185,17 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 			continue
 		}
 		for _, l := range fc.lines {
-			s.add(g.addColumn(ft, l))
+			s.add(g.addColumn(t, l))
 		}
 		if fc.check != "" {
-			s.add("ALTER TABLE " + ft + " ADD " + fc.check)
+			s.add(alter + " ADD " + fc.check)
 		}
 	}
 	for _, f := range sortedKeys(pp) {
 		if cp[f] == nil {
-			s.remove(g.dropColumn(ft, snake(f)), "drop the column "+snake(f)+" of "+ft)
+			s.remove(g.dropColumn(t, snake(f)), "drop the column "+snake(f)+" of "+ft)
 			if text(obj0(pp[f])["lookup"]) == "hash" {
-				s.remove(g.dropColumn(ft, snake(f)+names(g.rendering("encrypted-column", "column", "any"))["hashSuffix"]), "drop the hash column of "+snake(f))
+				s.remove(g.dropColumn(t, snake(f)+names(g.rendering("encrypted-column", "column", "any"))["hashSuffix"]), "drop the hash column of "+snake(f))
 			}
 		}
 	}
@@ -206,22 +207,22 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 		audit := names(g.rendering("audit-fields", "columns", "any"))
 		for _, k := range []string{"createdAt", "createdBy", "createdByName", "lastModifiedAt", "lastModifiedBy", "lastModifiedByName"} {
 			if c := audit[k]; c != "" {
-				s.remove(g.dropColumn(ft, c), "drop the audit column "+c+" of "+ft)
+				s.remove(g.dropColumn(t, c), "drop the audit column "+c+" of "+ft)
 			}
 		}
 	case cur["audited"] == true:
-		g.widenAudit(s, name, ft)
+		g.widenAudit(s, name, t)
 	}
 	deleted := names(g.rendering("soft-delete", "column", "any"))["deleted"]
 	switch {
 	case text(prev["deletion"]) != "soft" && text(cur["deletion"]) == "soft":
 		typ, check, _ := g.render(map[string]any{"type": "boolean"}, deleted)
-		s.add(g.addColumn(ft, columnLine(deleted, typ, g.defaults["false"], false)))
+		s.add(g.addColumn(t, g.columnLine(deleted, typ, g.defaults["false"], false)))
 		if check != "" {
-			s.add(fmt.Sprintf("ALTER TABLE %s ADD CONSTRAINT ck_%s_%s CHECK (%s)", ft, tn, deleted, check))
+			s.add(fmt.Sprintf("%s ADD CONSTRAINT ck_%s_%s CHECK (%s)", alter, tn, deleted, check))
 		}
 	case text(prev["deletion"]) == "soft" && text(cur["deletion"]) != "soft":
-		s.remove(g.dropColumn(ft, deleted), "drop the soft delete column of "+ft)
+		s.remove(g.dropColumn(t, deleted), "drop the soft delete column of "+ft)
 	}
 
 	specEntity := obj0(obj0(g.spec["entities"])[name])
@@ -231,7 +232,7 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 		ct := g.constraintsOnly(name, one)
 		var out []string
 		for _, con := range ct.constraints {
-			out = append(out, "ALTER TABLE "+ft+" ADD "+con)
+			out = append(out, alter+" ADD "+con)
 		}
 		return append(out, ct.indexes...)
 	}
@@ -277,7 +278,7 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 	prel, crel := relationsByVia(prev), relationsByVia(cur)
 	for _, via := range sortedKeys(prel) {
 		if (crel[via] == nil || !reflect.DeepEqual(prel[via], crel[via])) && !elsewhere(obj0(prel[via])) && !g.keyWidened(name, obj0(prel[via])) {
-			s.add(g.dropForeignKey(ft, "fk_"+tn+"_"+snake(via)))
+			s.add(g.dropForeignKey(t, "fk_"+tn+"_"+snake(via)))
 		}
 	}
 	for _, via := range sortedKeys(crel) {
@@ -319,12 +320,12 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 	// CURRENT_TIMESTAMP in an override, gets no step.
 	if now := g.defaults["currentTime"]; g.dialect == "mariadb" && text(cur["generatedDefault"]) == "currentTime" &&
 		versionBefore(g.previous, "1.4.1") && !versionBefore(g.version, "1.4.1") && now != "" && now != "CURRENT_TIMESTAMP" {
-		s.add("ALTER TABLE " + ft + " ALTER COLUMN " + col + " SET DEFAULT " + now)
+		s.add(g.setDefault(t, col, now))
 		g.warn(at+"/properties/"+f, "the last migration's snapshot is of type-rendering %s, whose currentTime on mariadb is CURRENT_TIMESTAMP, so a row whose %s it filled holds '2006-01-02 15:04:05' in the session's time zone rather than the instant's UTC text; this migration sets the default to %s, and the rows written before it are converted in a migration a person writes", orUnknown(g.previous), col, now)
 	}
 	newDefault := ""
 	if d, ok := specField["default"].(string); ok && g.lostLetters(d) && g.dialect == "mariadb" {
-		newDefault = g.setDefault(ft, col, g.quote(d))
+		newDefault = g.setDefault(t, col, g.quote(d))
 		g.warn(at+"/properties/"+f, "%s the default of %s; this migration sets the default again, and a person corrects the rows that took it", g.lostTextReason(), col)
 	} else if ok && g.lostLetters(d) {
 		g.warn(at+"/properties/"+f, "%s the default of %s; the server gave that default a name of its own, so no migration changes it here; set it to %s in a migration of your own, and correct the rows that took it", g.lostTextReason(), col, g.quote(d))
@@ -356,7 +357,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 		has := recordedValues != "" && was.literals[value] != ""
 		gets := recordedValues == "" && is.check != "" && is.literals[value] != ""
 		if !has && !gets {
-			newDefault = g.setDefault(ft, col, l)
+			newDefault = g.setDefault(t, col, l)
 			g.warn(at+"/properties/"+f, "the last migration's snapshot does not say that the default of %s is written as a literal of its column on %s, so the table can have the text of the design; this migration sets the default again, and a person corrects the rows that took it", col, g.dialect)
 		}
 	}
@@ -402,20 +403,20 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 			// MariaDB and SQL Server write NULL or NOT NULL with the type. NOT
 			// NULL fails while a row holds NULL, so a column that was nullable
 			// stays so until the contract file.
-			s.add(g.alterType(ft, col, newTyp, expandDef, prevNullable || curNullable))
+			s.add(g.alterType(t, col, newTyp, expandDef, prevNullable || curNullable))
 			g.widen(entity, f)
 			g.olderText = g.olderText || g.isPairText(prevShape) && !g.previousPairText
 		default:
 			expandTyp = oldTyp
-			s.remove(g.alterType(ft, col, newTyp, def, curNullable), "narrow "+col+" of "+ft+" to "+newTyp)
+			s.remove(g.alterType(t, col, newTyp, def, curNullable), "narrow "+col+" of "+ft+" to "+newTyp)
 		}
 	}
 	nullability := func() {
 		switch {
 		case prevNullable && !curNullable:
-			s.remove(g.setNullable(ft, col, newTyp, def, false), "make "+col+" of "+ft+" NOT NULL")
+			s.remove(g.setNullable(t, col, newTyp, def, false), "make "+col+" of "+ft+" NOT NULL")
 		case !prevNullable && curNullable:
-			s.add(g.setNullable(ft, col, expandTyp, expandDef, true))
+			s.add(g.setNullable(t, col, expandTyp, expandDef, true))
 		}
 	}
 	if wasTyped || isTyped || recordedValues != "" {
@@ -460,16 +461,16 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 		lost = newCheck != "" && strings.Contains(recorded, "{values}") && g.lostLetters(oldValues...)
 		switch {
 		case lost:
-			oldCheck = enumCheck(recorded, col, quoted(oldValues, plainQuote))
+			oldCheck = enumCheck(recorded, g.name(col), quoted(oldValues, plainQuote))
 		case known:
-			oldCheck = enumCheck(recorded, col, quoted(oldValues, g.quote))
+			oldCheck = enumCheck(recorded, g.name(col), quoted(oldValues, g.quote))
 		}
 		compares = known && newCheck != "" && recorded != now && now != plainEnumCheck
 	}
 	if oldCheck != newCheck {
 		ck := "ck_" + tn + "_" + col
 		add := func(check string) string {
-			return fmt.Sprintf("ALTER TABLE %s ADD CONSTRAINT %s CHECK (%s)", ft, ck, check)
+			return fmt.Sprintf("ALTER TABLE %s ADD CONSTRAINT %s CHECK (%s)", t.sql(g.dialect), ck, check)
 		}
 		drop := ""
 		if oldCheck != "" {
@@ -501,7 +502,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 					}
 				}
 				s.add(drop)
-				s.add(add(enumCheck(recorded, col, append(values, quoted(added, g.quote)...))))
+				s.add(add(enumCheck(recorded, g.name(col), append(values, quoted(added, g.quote)...))))
 			}
 			if drop != "" {
 				s.contract = append(s.contract, drop)
@@ -566,10 +567,10 @@ func (g *gen) diffEncryptedNullable(s *steps, t tableRef, at, f string, field ma
 	ft, col := t.full(), snake(f)
 	set := func(c, typ, def string) {
 		if nullable {
-			s.add(g.setNullable(ft, c, typ, def, true))
+			s.add(g.setNullable(t, c, typ, def, true))
 			return
 		}
-		s.remove(g.setNullable(ft, c, typ, def, false), "make "+c+" of "+ft+" NOT NULL")
+		s.remove(g.setNullable(t, c, typ, def, false), "make "+c+" of "+ft+" NOT NULL")
 	}
 	set(col, enc["ciphertext"], g.columnDefault(field, enc["ciphertext"], col))
 	if text(field["lookup"]) != "hash" {
@@ -784,7 +785,8 @@ func (g *gen) filteredUnique(c, props map[string]any, req map[string]bool) bool 
 
 // The statements, per dialect.
 
-func (g *gen) addColumn(t, line string) string {
+func (g *gen) addColumn(ref tableRef, line string) string {
+	t := ref.sql(g.dialect)
 	switch g.dialect {
 	case "oracle":
 		return "ALTER TABLE " + t + " ADD (" + line + ")"
@@ -794,12 +796,16 @@ func (g *gen) addColumn(t, line string) string {
 	return "ALTER TABLE " + t + " ADD COLUMN " + line
 }
 
-func (g *gen) dropColumn(t, c string) string { return "ALTER TABLE " + t + " DROP COLUMN " + c }
+func (g *gen) dropColumn(t tableRef, c string) string {
+	return "ALTER TABLE " + t.sql(g.dialect) + " DROP COLUMN " + g.name(c)
+}
 
 // alterType changes the type of a column. MariaDB writes the whole column again,
 // so its statement names the default def too, or "" for a column without one;
 // the other engines keep the default that the column has.
-func (g *gen) alterType(t, c, typ, def string, nullable bool) string {
+func (g *gen) alterType(ref tableRef, c, typ, def string, nullable bool) string {
+	t := ref.sql(g.dialect)
+	c = g.name(c)
 	null := " NOT NULL"
 	if nullable {
 		null = " NULL"
@@ -818,7 +824,8 @@ func (g *gen) alterType(t, c, typ, def string, nullable bool) string {
 	return "ALTER TABLE " + t + " MODIFY " + c + " " + typ + null
 }
 
-func (g *gen) setNullable(t, c, typ, def string, nullable bool) string {
+func (g *gen) setNullable(ref tableRef, column, typ, def string, nullable bool) string {
+	t, c := ref.sql(g.dialect), g.name(column)
 	switch g.dialect {
 	case "postgresql":
 		if nullable {
@@ -831,14 +838,16 @@ func (g *gen) setNullable(t, c, typ, def string, nullable bool) string {
 		}
 		return "ALTER TABLE " + t + " MODIFY (" + c + " NOT NULL)"
 	}
-	return g.alterType(t, c, typ, def, nullable)
+	return g.alterType(ref, column, typ, def, nullable)
 }
 
 func (g *gen) dropConstraint(ref tableRef, name, kind string, filtered bool) string {
-	t := ref.full()
+	t := ref.sql(g.dialect)
+	if filtered && g.dialect == "postgresql" {
+		return "DROP INDEX " + ref.sqlIn(g.dialect, name)
+	}
+	name = g.name(name)
 	switch {
-	case filtered && g.dialect == "postgresql":
-		return "DROP INDEX " + ref.in(name)
 	case filtered:
 		return "DROP INDEX " + name + " ON " + t
 	case g.dialect == "mariadb" && kind == "unique":
@@ -876,12 +885,13 @@ func (g *gen) diffIndexes(s *steps, name string, prev, cur []any) {
 // PostgreSQL and Oracle its namespace.
 func (g *gen) dropIndex(t tableRef, name string) string {
 	if g.dialect == "sqlserver" || g.dialect == "mariadb" {
-		return "DROP INDEX " + name + " ON " + t.full()
+		return "DROP INDEX " + g.name(name) + " ON " + t.sql(g.dialect)
 	}
-	return "DROP INDEX " + t.in(name)
+	return "DROP INDEX " + t.sqlIn(g.dialect, name)
 }
 
-func (g *gen) dropForeignKey(t, name string) string {
+func (g *gen) dropForeignKey(ref tableRef, name string) string {
+	t := ref.sql(g.dialect)
 	if g.dialect == "mariadb" {
 		return "ALTER TABLE " + t + " DROP FOREIGN KEY " + name
 	}

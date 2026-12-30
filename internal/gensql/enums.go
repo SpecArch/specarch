@@ -37,6 +37,7 @@ type typedEnum struct {
 // the values.
 func (g *gen) typedEnumOf(field map[string]any, typ, column string) (typedEnum, bool) {
 	e := typedEnum{literals: map[string]string{}}
+	column = g.name(column)
 	values := g.enumValues(field)
 	row, ok := typerows.Match(typerows.ShapeOf(field), g.rows)
 	if len(values) == 0 || !ok || row.Enum || g.stringEnum(field) || strings.Contains(row.Check, "{values}") {
@@ -541,10 +542,13 @@ func (g *gen) diffTypedEnum(s *steps, t tableRef, at, f string, prev, cur map[st
 	ft, col := t.full(), snake(f)
 	at += "/properties/" + f
 	_, old, _ := g.renderRow(prev, col)
+	prevTyp, before, _ := g.render(prev, col)
 	if recorded != "" {
+		if recorded == g.bareCheck(prev, col) {
+			recorded = before // only the quotes of the column are new
+		}
 		old = recorded
 	}
-	prevTyp, before, _ := g.render(prev, col)
 	typ, _, _ := g.renderRow(cur, col)
 	was, _ := g.typedEnumOf(prev, prevTyp, col)
 	is, _ := g.typedEnumOf(cur, typ, col)
@@ -553,7 +557,7 @@ func (g *gen) diffTypedEnum(s *steps, t tableRef, at, f string, prev, cur map[st
 	// check refuses, such as an instant on MariaDB without its nine digits.
 	if v := cur["default"]; v != nil && recorded == "" && is.check != "" && !g.hadDefaultLiteral(cur, typ) {
 		if l := is.literals[text(v)]; l != "" && l != g.literal(v) && g.dialect != "sqlserver" {
-			s.add(g.setDefault(ft, col, l))
+			s.add(g.setDefault(t, col, l))
 		}
 	}
 	if old == now {
@@ -593,7 +597,7 @@ func (g *gen) diffTypedEnum(s *steps, t tableRef, at, f string, prev, cur map[st
 			stmts = slices.Insert(stmts, from, g.dropConstraint(t, ck, "check", false))
 		}
 		if is != "" {
-			stmts = append(stmts, fmt.Sprintf("ALTER TABLE %s ADD CONSTRAINT %s CHECK (%s)", ft, ck, is))
+			stmts = append(stmts, fmt.Sprintf("ALTER TABLE %s ADD CONSTRAINT %s CHECK (%s)", t.sql(g.dialect), ck, is))
 		}
 		return stmts
 	}
@@ -621,11 +625,22 @@ func missing(of, in map[string]string) bool {
 
 // setDefault sets the default of a column on the dialects where a default has
 // no name of its own. SQL Server gives it one that no migration knows.
-func (g *gen) setDefault(t, c, literal string) string {
+func (g *gen) setDefault(ref tableRef, c, literal string) string {
+	t := ref.sql(g.dialect)
+	c = g.name(c)
 	if g.dialect == "oracle" {
 		return "ALTER TABLE " + t + " MODIFY (" + c + " DEFAULT " + literal + ")"
 	}
 	return "ALTER TABLE " + t + " ALTER COLUMN " + c + " SET DEFAULT " + literal
+}
+
+// bareCheck is the check of a field as an older generator wrote it, without the
+// quotes of a column that is a keyword.
+func (g *gen) bareCheck(field map[string]any, column string) string {
+	g.bareNames = true
+	_, check, _ := g.render(field, column)
+	g.bareNames = false
+	return check
 }
 
 func valueCheckKey(entity, f string) string { return "#/entities/" + entity + "/properties/" + f }

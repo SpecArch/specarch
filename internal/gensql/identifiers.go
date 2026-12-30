@@ -27,7 +27,8 @@ var identifierLimit = map[string]struct {
 
 // checkNames reports every name a table is written with that is longer than
 // the dialect takes: the table's, its columns', and its constraints',
-// indexes' and foreign keys'.
+// indexes' and foreign keys'. It reports a name that the engine refuses in
+// quotes too (refusedInQuotes).
 func (g *gen) checkNames(entity string, t table) {
 	limit, ok := identifierLimit[g.dialect]
 	if !ok {
@@ -51,18 +52,29 @@ func (g *gen) checkNames(entity string, t table) {
 	}
 	check(at+"/namespace", "namespace", t.namespace)
 	check(at, "table", t.name)
-	for _, l := range t.columns {
-		col := strings.Fields(l)[0]
-		check(g.columnAt(entity, col), "column", col)
+	refused := func(path, what, name string) {
+		if word := refusedInQuotes[g.dialect][what]; word != "" && strings.EqualFold(name, word) {
+			g.problem(path, "%s refuses the name %s for %s, also in quotes; give it another name", g.dialect, name, what)
+		}
+	}
+	for _, c := range t.schema {
+		check(g.columnAt(entity, c.Name), "column", c.Name)
+		refused(g.columnAt(entity, c.Name), "a column", c.Name)
+	}
+	for _, ix := range t.keys.Indexes {
+		refused(at, "an index", ix.Name)
+	}
+	for _, u := range t.keys.Uniques {
+		refused(at+"/constraints/"+u.Constraint, "a unique constraint", u.Name)
 	}
 	for _, l := range append(append(append(append([]string{}, t.constraints...), t.indexes...), t.policies...), t.foreignKeys...) {
 		for _, word := range []string{"CONSTRAINT ", "INDEX ", "POLICY "} {
 			if _, rest, found := strings.Cut(l, word); found {
 				name := strings.Fields(rest)[0]
 				if t.namespace != "" {
-					name = strings.TrimPrefix(name, t.namespace+".")
+					name = strings.TrimPrefix(name, g.name(t.namespace)+".")
 				}
-				check(at, "constraint", name)
+				check(at, "constraint", bareName(name))
 				break
 			}
 		}

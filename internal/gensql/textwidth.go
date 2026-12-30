@@ -199,7 +199,7 @@ func (g *gen) dropKeysOfWidened(prev, cur map[string]any) []string {
 				g.warn("/entities/"+mine, "this migration makes the column of %s that %s has wider, and another stakeholder owns %s; sqlserver refuses the step while the key stands or its two columns differ in width, so that stakeholder drops the key or gives its own column the same width first", key, mine, theirs)
 			}
 			if mine == name {
-				out = append(out, g.dropForeignKey(t.full(), key))
+				out = append(out, g.dropForeignKey(t, key))
 			}
 		}
 	}
@@ -285,7 +285,7 @@ func (g *gen) indexOver(entity, field string) string {
 
 // widenAudit makes the audit columns of an older table wider. No field of the
 // entity stands for them.
-func (g *gen) widenAudit(s *steps, entity, table string) {
+func (g *gen) widenAudit(s *steps, entity string, table tableRef) {
 	audit := names(g.rendering("audit-fields", "columns", "any"))
 	for _, k := range []string{"createdBy", "createdByName", "lastModifiedBy", "lastModifiedByName"} {
 		old, _, _ := g.renderBefore(auditText, audit[k])

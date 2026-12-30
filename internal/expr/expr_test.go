@@ -265,3 +265,17 @@ func TestShowWritesAsAnExampleDoes(t *testing.T) {
 		}
 	}
 }
+
+// The positions CEL gives: an identifier at its first character, an
+// operator at the operator, a call at its opening bracket.
+func TestPositionsFollowCEL(t *testing.T) {
+	env := Env{"count": {Kind: Int, Bits: 32}, "price": {Kind: Decimal, Scale: 2}}
+	if _, errs := Check(mustParse(t, "count * price"), env); len(errs) == 0 || errs[0].Column != 7 {
+		t.Errorf("count * price: want a type error at column 7, the operator, got %v", errs)
+	}
+	for src, column := range map[string]int{"count % 2": 7, "decimal(count, 0) * ": 21, "has(a)": 4} {
+		if _, errs := Parse(src); len(errs) == 0 || errs[0].Column != column {
+			t.Errorf("%s: want a refusal at column %d, got %v", src, column, errs)
+		}
+	}
+}

@@ -89,3 +89,16 @@ func TestStandardOf(t *testing.T) {
 		}
 	}
 }
+
+// The sentences of a text are the same with CR LF line ends as with a line
+// feed only. A quoted value can hold them, written with escapes.
+func TestSentencesOfCRLF(t *testing.T) {
+	text := "# Head\n\nOne here. Two here.\n\n- Three\n- Four\n\n```\ncode\n```\n\nFive"
+	want := Sentences(text)
+	if len(want) != 6 {
+		t.Fatalf("Sentences(%q) = %q, want 6 sentences", text, want)
+	}
+	if got := Sentences(strings.ReplaceAll(text, "\n", "\r\n")); !reflect.DeepEqual(got, want) {
+		t.Errorf("with CR LF line ends: %q, want %q", got, want)
+	}
+}

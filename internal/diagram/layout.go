@@ -857,17 +857,19 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 	// A piece whose two ends are less than half a unit apart runs
 	// straight; every other piece turns on a track of its channel.
 	channels := make([][]*piece, len(ranks))
+	straight := make([][]float64, len(ranks))
 	pieceOf := make([][]*piece, len(chains))
 	for ci, c := range chains {
 		cs := crosses[ci]
 		pieceOf[ci] = make([]*piece, len(c.vs)-1)
 		for k := 0; k+1 < len(cs); k++ {
+			r := vs[c.vs[k]].rank
 			if math.Abs(cs[k+1]-cs[k]) < 0.5 {
 				cs[k+1] = cs[k]
+				straight[r] = append(straight[r], cs[k])
 				continue
 			}
 			p := &piece{chain: ci, link: k, a: cs[k], b: cs[k+1]}
-			r := vs[c.vs[k]].rank
 			channels[r] = append(channels[r], p)
 			pieceOf[ci][k] = p
 		}
@@ -878,7 +880,7 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 	}
 	tracks := make([]int, len(ranks))
 	for r := range channels {
-		tracks[r] = assignTracks(channels[r])
+		tracks[r] = assignTracks(channels[r], straight[r])
 		widths[r] = channelWidth(rankGap, stub, tracks[r])
 	}
 	placeAlong(widths)
@@ -1016,12 +1018,11 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		lx, ly := xy(last)
 		pts := []Point{pt(outline(first, across, fx, fy, 1, cs[0]), cs[0])}
 		for k, p := range pieceOf[ci] {
-			if p == nil {
-				continue
-			}
 			r := vs[c.vs[k]].rank
-			t := rankEnd[r] + (widths[r]-trackGap*float64(tracks[r]-1))/2 + trackGap*float64(p.track)
-			pts = append(pts, pt(t, p.a), pt(t, p.b))
+			for ; p != nil; p = p.rest {
+				t := rankEnd[r] + (widths[r]-trackGap*float64(tracks[r]-1))/2 + trackGap*float64(p.track)
+				pts = append(pts, pt(t, p.a), pt(t, p.b))
+			}
 		}
 		pts = append(pts, pt(outline(last, across, lx, ly, -1, cs[len(cs)-1]), cs[len(cs)-1]))
 		pts = clean(pts)

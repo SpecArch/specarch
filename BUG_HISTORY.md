@@ -3215,3 +3215,30 @@ To repeat: `git worktree add .worktrees/other`, then
 Fix: the walk skips the folder `.worktrees`. Git ignores that folder, and a
 checkout in it runs the same tests on its own documents. The limits do not
 change.
+
+## BUG-133 — A diagram draws two edges that swap places on one line
+
+- Reported: 2026-12-30, found while fixing BUG-131
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-133`
+
+Between two ranks of a graph, one edge can go from a to b and another from b to
+a. The router then drew a part of the two edges on one line, so a reader could
+not tell them apart. The component diagram of `docs/techspec.md` had two such
+pairs: `share a line` in `TestConnectorRules`. Three or more edges that take
+each other's places in turn had the same fault.
+
+The router gave each edge one track between two ranks. An edge that leaves where
+another one arrives needs the track before it. Here each edge needs the track
+before the other, so no order is correct.
+
+Expected: no two edges share a line (`docs/diagram-style.md`, point 5, rule 3).
+
+To repeat: `go test ./internal/diagram -run
+'TestSwappedEdgesShareNoLine|TestConnectorRulesOnRandomGraphs'` on the commit
+before the fix.
+
+Fix: one of these edges changes track between the two ranks, at a place 12 units
+clear of each other line. Its first part is before the other edges and its
+second part is after them. A graph with no such edges keeps its drawing. The two
+tests pin it, on two small graphs and on 1000 random ones.

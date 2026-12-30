@@ -346,7 +346,12 @@ lays out (flowchart, state, entity):
    longest segment is not used, because the room for a mask on it is not
    known before the tracks are placed.
 3. **No shared stroke.** Each edge gets its own track in a channel, 12
-   units from the next.
+   units from the next. An edge that leaves where another one arrives runs
+   on the track before it. Where edges take each other's places (one goes
+   from a to b, another from b to a), no order of the tracks obeys this.
+   One of these edges then changes track in the channel. It does so 12
+   units clear of each other line: between its two ends where there is
+   room, else beside them.
 4. **Spread ports.** The k-th of N edges on one side of a node sits at
    `L * k / (N + 1)` along it, at least 8 units from a corner. Ports are
    ordered by where each edge meets the rank beside the node, so the
@@ -383,8 +388,8 @@ paints the zones first, then the edges, then the masks, then the nodes.
 **What changes in `layout.go`.** The ranks, the order and the positions
 of the Sugiyama method stay. `smooth`, which draws a curve through the
 points, makes way for an orthogonal router. The router runs after the
-positions are set. It gives each edge its ports, its channel track and
-its hops. The gap between two ranks grows to hold the tracks of its
+positions are set. It gives each edge its ports, its tracks in each channel
+and its hops. The gap between two ranks grows to hold the tracks of its
 channel. `spreadPorts` in `connect.go` spreads the ends of each side, as
 rule 4 says. `Path` gets a dash
 pattern in place of `Dash bool`, since the guide uses 4,3, 4,4 and 5,4.

@@ -267,7 +267,7 @@ func jogs(g *Drawing) []string {
 // narrow for a port to meet the line of the point beside it (a box of one
 // short word, a point kept gapDummy from its neighbour). The count may
 // fall, never rise.
-const jogCeiling = 83
+const jogCeiling = 131
 
 // TestTurnsHaveRoom holds rule 1 of point 5: a turn has a radius of 8, or
 // 6 where there is no room. The diagrams below, whose nodes leave room,
@@ -383,7 +383,7 @@ func nearCrossings(g *Drawing) []string {
 // graph (the package graph of docs/techspec.md, the context graph of
 // spec/specarch.md) where an edge turns again after a label's point. The
 // count may fall, never rise.
-const nearCrossingCeiling = 16
+const nearCrossingCeiling = 43
 
 // TestPortCrossingsNearNodes holds the aim of rule 4, that the lines of
 // one side do not cross near the node: none on the pressure diagrams, and

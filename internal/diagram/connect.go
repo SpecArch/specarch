@@ -153,6 +153,115 @@ type piece struct {
 	chain, link int
 	a, b        float64
 	track       int
+	// rest is the second half of a piece cut in two (cutCycles), else nil.
+	// The first half ends where rest starts, between the two tracks.
+	rest *piece
+	// second is whether this is such a second half: it leaves no rank.
+	second bool
+}
+
+// above says whether p needs a track before the one of q: p leaves the
+// rank before the channel at the cross where q arrives at the rank after.
+// On one track, or in the other order, the two would share a line there.
+func (p *piece) above(q *piece) bool {
+	return !p.second && q.rest == nil && math.Abs(p.a-q.b) < 0.5
+}
+
+// cycle is the first pieces found that each need a track before the next
+// one, and the last before the first; nil when some order of the tracks
+// keeps every piece of the channel apart.
+func cycle(ps []*piece) []*piece {
+	done := map[*piece]bool{}
+	var path []*piece
+	var walk func(p *piece) []*piece
+	walk = func(p *piece) []*piece {
+		for i, q := range path {
+			if q == p {
+				return path[i:]
+			}
+		}
+		if done[p] {
+			return nil
+		}
+		path = append(path, p)
+		for _, q := range ps {
+			if p.above(q) {
+				if found := walk(q); found != nil {
+					return found
+				}
+			}
+		}
+		path = path[:len(path)-1]
+		done[p] = true
+		return nil
+	}
+	for _, p := range ps {
+		if found := walk(p); found != nil {
+			return found
+		}
+	}
+	return nil
+}
+
+// cutPlace is where a piece from a to b is cut: a cross trackGap clear of
+// each line that runs through the channel, taken in order across it, and
+// how far it lies outside the piece. A place in the piece is the middle of
+// its widest gap between two lines; when every gap is too narrow, it is
+// the nearest place on either side.
+func cutPlace(a, b float64, lines []float64) (at, outside float64) {
+	lo, hi := math.Min(a, b), math.Max(a, b)
+	at, outside = lines[0]-trackGap, lo-lines[0]+trackGap
+	widest := 0.0
+	try := func(place, away, gap float64) {
+		if away < outside || away == outside && gap > widest {
+			at, outside, widest = place, away, gap
+		}
+	}
+	for i, l := range lines {
+		next := math.Inf(1)
+		if i+1 < len(lines) {
+			next = lines[i+1]
+		}
+		switch {
+		case next-l < 2*trackGap:
+		case next <= lo:
+			try(next-trackGap, lo-next+trackGap, next-l)
+		case l >= hi:
+			try(l+trackGap, l+trackGap-hi, next-l)
+		default:
+			try((l+next)/2, 0, next-l)
+		}
+	}
+	return at, outside
+}
+
+// cutCycles cuts one piece of each cycle of a channel in two, and returns
+// the pieces with the new halves. In a cycle, each edge leaves where the
+// next one arrives, so no order of whole pieces keeps them apart: two
+// edges that take each other's places are the shortest. The first half
+// needs only a track before the pieces it leaves beside, and the second
+// only one after those it arrives beside, so neither is in a cycle again.
+// The piece cut is the one with a place for the cut in it, or nearest to
+// it. straight is where the edges that do not turn run through.
+func cutCycles(ps []*piece, straight []float64) []*piece {
+	for c := cycle(ps); c != nil; c = cycle(ps) {
+		lines := append([]float64(nil), straight...)
+		for _, p := range ps {
+			lines = append(lines, p.a, p.b)
+		}
+		sort.Float64s(lines)
+		cut := c[0]
+		at, outside := cutPlace(cut.a, cut.b, lines)
+		for _, p := range c[1:] {
+			if t, o := cutPlace(p.a, p.b, lines); o < outside {
+				cut, at, outside = p, t, o
+			}
+		}
+		cut.rest = &piece{chain: cut.chain, link: cut.link, a: at, b: cut.b, second: true}
+		cut.b = at
+		ps = append(ps, cut.rest)
+	}
+	return ps
 }
 
 // assignTracks gives each piece of one channel that turns a track, and
@@ -160,12 +269,13 @@ type piece struct {
 // different tracks. They are ordered so that, of two pieces that go the
 // same way, the one that starts further back runs deeper, which keeps them
 // from crossing; and a piece that leaves where another arrives runs above
-// it, so the two never share a line.
-func assignTracks(ps []*piece) int {
+// it, so the two never share a line. A piece that no order keeps apart
+// from the others is cut in two, each half with its own track (cutCycles).
+func assignTracks(ps []*piece, straight []float64) int {
 	if len(ps) == 0 {
 		return 0
 	}
-	order := append([]*piece(nil), ps...)
+	order := append([]*piece(nil), cutCycles(ps, straight)...)
 	sort.SliceStable(order, func(i, j int) bool {
 		p, q := order[i], order[j]
 		pr, qr := p.b > p.a, q.b > q.a
@@ -177,12 +287,11 @@ func assignTracks(ps []*piece) int {
 		}
 		return p.a < q.a
 	})
-	above := func(p, q *piece) bool { return math.Abs(p.a-q.b) < 0.5 }
 	for round := 0; round < len(order)*len(order); round++ {
 		moved := false
 		for i := range order {
 			for j := 0; j < i; j++ {
-				if above(order[i], order[j]) && !above(order[j], order[i]) {
+				if order[i].above(order[j]) {
 					p := order[i]
 					copy(order[j+1:i+1], order[j:i])
 					order[j] = p
@@ -201,7 +310,7 @@ func assignTracks(ps []*piece) int {
 		t := 0
 		for _, q := range order[:i] {
 			qlo, qhi := span(q)
-			if lo < qhi+4 && qlo < hi+4 || above(q, p) {
+			if lo < qhi+4 && qlo < hi+4 || q.above(p) {
 				t = max(t, q.track+1)
 			}
 		}

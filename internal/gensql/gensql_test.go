@@ -1026,6 +1026,76 @@ func TestDifferWiderAndRequired(t *testing.T) {
 	}
 }
 
+// TestDifferEnumList changes the enum of a list. On PostgreSQL each item is as
+// wide as the longest value, so the column follows the enum: wider in the
+// expand file, narrower in the contract file. The other dialects keep a list
+// as JSON text, which has no such width.
+func TestDifferEnumList(t *testing.T) {
+	status := map[string]any{"$ref": "#/enums/LoanStatus"}
+	list := map[string]any{"type": "array", "items": status}
+	next := func(dialect string, field map[string]any, was, is []any) (Response, map[string]string) {
+		edit := func(values []any) func(*Request) {
+			return func(r *Request) {
+				loanStatuses(r, values...)
+				bookProps(r.Specification["entities"].(map[string]any))["states"] = field
+				r.Specification["views"] = map[string]any{"BookRow": map[string]any{"from": "Book", "properties": map[string]any{}}}
+			}
+		}
+		first := textRun(t, dialect, "", edit(was), "free")
+		if e := errorsOf(first); len(e) > 0 {
+			t.Fatalf("%s: no first migration: %v", dialect, e)
+		}
+		resp := textRun(t, dialect, file(first, SnapshotName), edit(is), "free")
+		files := map[string]string{}
+		for _, f := range resp.Files {
+			_, kind, _ := strings.Cut(strings.TrimSuffix(f.Path, ".sql"), "_")
+			files[kind] += f.Content
+		}
+		return resp, files
+	}
+	column := func(sql string) (out string) {
+		for _, line := range strings.Split(sql, "\n") {
+			if strings.HasPrefix(line, "ALTER TABLE books") && strings.Contains(line, "states") {
+				out += line
+			}
+		}
+		return out
+	}
+	const change = "ALTER TABLE books ALTER COLUMN states TYPE VARCHAR("
+	short, long := []any{"open", "lost"}, []any{"open", "lost", "returned"}
+	for _, c := range []struct {
+		name             string
+		field            map[string]any
+		was, is          []any
+		expand, contract string
+	}{
+		{"a longer value", list, short, long, change + "8)[];", ""},
+		{"a list of lists", map[string]any{"type": "array", "items": list}, short, long, change + "8)[][];", ""},
+		{"the longest value lost", list, long, short, "", change + "4)[];"},
+		{"a new value that is not longer", list, short, []any{"open", "lost", "held"}, "", ""},
+	} {
+		resp, files := next("postgresql", c.field, c.was, c.is)
+		if e, k := column(files["expand"]), column(files["contract"]); e != c.expand || k != c.contract {
+			t.Errorf("%s:\nexpand   %s\nwant     %s\ncontract %s\nwant     %s\n%v", c.name, e, c.expand, k, c.contract, resp.Diagnostics)
+		}
+		// PostgreSQL refuses to change a column that a view reads.
+		for kind, want := range map[string]string{"expand": c.expand, "contract": c.contract} {
+			sql := files[kind]
+			drop, alter, create := strings.Index(sql, "DROP VIEW book_row;"), strings.Index(sql, change), strings.Index(sql, "CREATE VIEW book_row")
+			if want != "" && (drop < 0 || drop > alter || create < alter) {
+				t.Errorf("%s: the %s file should drop book_row before the change and make it again after:\n%s", c.name, kind, sql)
+			}
+		}
+	}
+	for _, dialect := range []string{"sqlserver", "oracle", "mariadb"} {
+		for _, values := range [][2][]any{{short, long}, {long, short}} {
+			if resp, files := next(dialect, list, values[0], values[1]); len(errorsOf(resp)) > 0 || column(files["expand"]+files["contract"]) != "" {
+				t.Errorf("%s: a list as JSON text needs no step: %v\n%s", dialect, resp.Diagnostics, column(files["expand"]+files["contract"]))
+			}
+		}
+	}
+}
+
 // TestDifferBackslashConstraint writes a check constraint with a backslash
 // again for an older table. A letter outside ASCII is no fault on MariaDB.
 func TestDifferBackslashConstraint(t *testing.T) {

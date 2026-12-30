@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1319 design tests, 715 golden and 604 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1320 design tests, 716 golden and 604 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1319 design tests, 715 golden and 604 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1315 |
+| system | 1316 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -2688,6 +2688,14 @@ Scenario: golden; level: system; verifies SA-70.
 - Given: the catalogue dump of extract-database-generated-default
 - When: extract database is run on it with --implementation-out naming a new file
 - Then: it writes the generated defaults as without it, writes the fragment with a comment naming the dump, the notes table's mapping and its two plain indexes, the one named as the conventions derive with no name and the other with its own, citing the catalogue, asks no question for them, keeps the could questions for the descending and the expression index, counts the mapping and the indexes it wrote, and exits 0
+
+#### extract-database-index-quoted-names
+
+Scenario: golden; level: system; verifies SA-160, SA-70.
+
+- Given: the catalogue dump of a database whose index definitions hold names in double quotes: the schema Sales with five indexes, and the table order in the schema user, two keywords of SQL
+- When: extract database is run on it with --implementation-out naming a new file
+- Then: it writes each plain index into the mapping of its table, also the one on the column DueOn and the one of user.order, which has the derived name and gets no name; it gives the real reason for each of the three others, a name that is not in snake_case, a column that is left out and an order; and it exits 0
 
 #### extract-database-json-column
 

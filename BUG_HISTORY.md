@@ -2797,6 +2797,33 @@ question for each such schema asks for the name. The cases
 `extract-go-dxlib-schema-not-snake-case` and the test
 `TestExtractGoAndDatabaseAskOneNamespace` pin it.
 
+## BUG-107 — extract database: an index on a table in a quoted schema gets a wrong reason
+
+- Reported: 2026-12-30, found while fixing BUG-105
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-107`
+
+`specarch extract database` did not write a plain index into the mapping when
+the name of the table's schema needs quotes in SQL, such as `"Sales"`. The
+line and the could question said that the index "has an expression, a condition,
+an order, included columns or a method other than btree". It had none of them.
+The pattern `indexDefinition` did not read a quoted name. PostgreSQL also
+quotes a keyword, so an index on `"user"."order"` had the same fault. So had
+an index with a quoted name or a quoted column.
+
+Expected: the plain index stands under `indexes` of the mapping, as for any
+other table. A reason that the reader gives is the real one.
+
+To repeat: `go test ./cmd/specarch -run
+TestConformance/extract-database-index-quoted-names` on the commit before the
+fix.
+
+Fix: `extract database` and `check` read a quoted name as the name without the
+quotes. An index whose name the mapping must hold and that is not in
+snake_case gets that reason. An index on a column that the reader left out
+gets that reason. The case `extract-database-index-quoted-names` and the tests
+`TestPlainIndexColumns` and `TestCheckReadsQuotedIndexNames` pin it.
+
 ## BUG-108 — check: the derived name of a plain index holds the schema that the mapping names
 
 - Reported: 2026-12-30, found while fixing BUG-098

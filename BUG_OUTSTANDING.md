@@ -2,7 +2,7 @@
 
 Open bugs, one entry per bug, each as `BUG-NNN — <title>` with what was
 seen, what was expected and how to repeat it. The next free number is
-BUG-124. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
+BUG-126. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
 message, the entry moves to `BUG_HISTORY.md` with the fixing commit.
 
 ## BUG-072 — Open Dependabot alert for minimatch in the library lending example's web lock
@@ -33,24 +33,6 @@ glob option. `react/no-danger` with `customComponentNames` failed with
 (`eslint-plugin-react/lib/rules/no-danger.js:83`). On 2026-11-04, the owner
 chose to leave minimatch as it is until those three plug-ins take minimatch 11.
 Then move the lock to it and close this entry.
-
-## BUG-107 — extract database: an index on a table in a quoted schema gets a wrong reason
-
-- Reported: 2026-12-30, found while fixing BUG-105
-
-`specarch extract database` does not write a plain index into the mapping when
-the name of the table's schema needs quotes in SQL, such as `"Sales"`. The
-line and the could question say that the index "has an expression, a condition,
-an order, included columns or a method other than btree". It has none of them.
-The pattern `indexDefinition` in `internal/extract/database.go` does not read
-a quoted name.
-
-Expected: the plain index stands under `indexes` of the mapping, as for any
-other table. A reason that the reader gives is the real one.
-
-To repeat: dump a database with
-`CREATE INDEX ix_orders_placed_on ON "Sales".orders (placed_on);` and run
-`specarch extract database --implementation-out` on the dump.
 
 ## BUG-109 — check: the derived name of a check constraint holds the schema that the mapping names
 
@@ -152,3 +134,40 @@ Expected: the output of `extract go` says that the table is `loans`.
 To repeat: run `specarch extract go` on a module that declares the table
 `desk.loans`, add an implementation file with an `sql` target, and run
 `specarch generate sql --unapproved`.
+
+## BUG-124 — extract database: the reason for an index leaves out three things that make it not plain
+
+- Reported: 2026-12-30, found while fixing BUG-107
+
+`specarch extract database` says that an index which is not plain "has an
+expression, a condition, an order, included columns or a method other than
+btree". Such an index can have none of them. An index with a collation, as
+`(label COLLATE "C")`, an operator class, as `(label text_pattern_ops)`, or a
+storage parameter, as `WITH (fillfactor='70')`, is not plain either, and gets
+the same reason. The text is in `table` in
+`internal/extract/database.go`.
+
+Expected: the reason names what the index has.
+
+To repeat: dump a database with
+`CREATE INDEX notes_by_label ON notes (label text_pattern_ops);` and run
+`specarch extract database` on the dump.
+
+## BUG-125 — generate sql: a table or a namespace whose name is a keyword of SQL gets no quotes
+
+- Reported: 2026-12-30, found while fixing BUG-107
+
+`specarch generate sql` writes the name of a table and of its namespace
+without quotes. For an entity `UserOrder` with the namespace `user` and the
+table `order`, it writes `CREATE TABLE user.order (` and
+`CREATE INDEX ix_order_placed_on ON user.order (placed_on);`. PostgreSQL
+refuses this: `syntax error at or near "user"`. The generator gives no
+warning. A mapping of `specarch extract database` can hold such a name,
+because a database can have such a table.
+
+Expected: SQL that the database accepts, or a problem at the entity that names
+the keyword.
+
+To repeat: give an entity `namespace: user` and its mapping
+`target: table order`, and run `specarch generate sql`. Then run the migration
+on PostgreSQL.

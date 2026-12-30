@@ -51,11 +51,15 @@ The sources this build reads:
   expression is the one that the type-rendering idiom names for
   PostgreSQL, on a field of the format it fits. Any other expression
   is a could question. A plain index is a btree of plain columns with
-  no condition, and it is physical design. With
+  no condition, and it is physical design. The catalogue prints some
+  names in double quotes, such as `"Sales".orders`. The reader takes
+  such a name without the quotes. With
   `--implementation-out`, the reader writes it under the entity's
   mapping in an implementation fragment, which holds every table's
   mapping (ADR-121). Without it, and for any other index, it is a
-  could question.
+  could question. An index of a column that the reader left out is one
+  too. So is an index that the mapping must name, when its name is not
+  in snake_case. The question gives the reason.
 
   A partition reads as the table that it is a partition of. The reader
   follows partitionOf to the table that is no partition. The partition

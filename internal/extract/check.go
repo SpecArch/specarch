@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 
@@ -651,7 +652,7 @@ func compareTable(st gensql.Table, t dumpTable, ti int, at, name, dumpPath strin
 			continue
 		}
 		cols, plain := plainIndexColumns(t.Indexes[i].Definition, qualified)
-		if !plain || strings.Join(cols, ", ") != strings.Join(ix.Columns, ", ") {
+		if !plain || !slices.Equal(cols, ix.Columns) {
 			out = append(out, Difference{Rule: "index_differs", Subject: subject, Pointer: at,
 				Message: fmt.Sprintf("the index %s of %s is a plain index on %s in the mapping of entity %s and %s in the database", ix.Name, st.Name, strings.Join(ix.Columns, ", "), st.Entity, t.Indexes[i].Definition)})
 		}

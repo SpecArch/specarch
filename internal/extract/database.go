@@ -477,6 +477,10 @@ func (d *dbReader) table(t dumpTable, name string) {
 		}
 		cols, plain := plainIndexColumns(ix.Definition, qualified)
 		names, held := fieldNames(cols, fields)
+		derived := named == t.Name && ix.Name == "ix_"+t.Name+"_"+strings.Join(cols, "_")
+		for _, c := range cols {
+			derived = derived && constraintName.MatchString(c)
+		}
 		switch {
 		case ix.Unique:
 			d.gap(qualified, at, "index %s of %s, %s: a unique index without a constraint; the meta-model says uniqueness only as a unique constraint", ix.Name, qualified, ix.Definition)
@@ -484,11 +488,13 @@ func (d *dbReader) table(t dumpTable, name string) {
 			d.gap(qualified, at, "index %s of %s, %s: an index under a mapping holds plain fields, and this one has an expression, a condition, an order, included columns or a method other than btree", ix.Name, qualified, ix.Definition)
 		case !held:
 			d.gap(qualified, at, "index %s of %s, %s: a column of it is left out", ix.Name, qualified, ix.Definition)
+		case !derived && !constraintName.MatchString(ix.Name):
+			d.gap(qualified, at, "index %s of %s, %s: a mapping names an index in snake_case, and this name is not; left out", ix.Name, qualified, ix.Definition)
 		case d.mappings == nil:
 			d.gap(qualified, at, "index %s of %s, %s: an index is physical design, which an implementation file holds under the entity's mapping; run specarch extract database with --implementation-out to write it there", ix.Name, qualified, ix.Definition)
 		default:
 			n := flow(mapping("fields", names))
-			if named != t.Name || ix.Name != "ix_"+t.Name+"_"+strings.Join(cols, "_") {
+			if !derived {
 				set(n, "name", ix.Name)
 			}
 			indexes = append(indexes, n)
@@ -565,26 +571,41 @@ func (d *dbReader) table(t dumpTable, name string) {
 	d.entityFiles["design/entities/"+kebab(name)+".yaml"] = mapping("entities", mapping(name, entity))
 }
 
+// sqlName is a name as the catalogue prints it. PostgreSQL puts it in double
+// quotes when it is not in lower case, holds another character than a letter,
+// a digit or an underscore, or is a keyword; a double quote in it is doubled.
+const sqlName = `(?:[a-z_][a-z0-9_$]*|"(?:[^"]|"")+")`
+
 // A partitioned table's index is printed with ON ONLY, since the statement
 // makes it on the table alone and each partition has its own attached to
 // it; the index is the table's all the same (ADR-128).
-var indexDefinition = regexp.MustCompile(`^CREATE INDEX ([a-z_][a-z0-9_$]*) ON (?:ONLY )?([a-z_][a-z0-9_]*\.[a-z_][a-z0-9_]*) USING btree \(([^()]*)\)$`)
+var (
+	indexDefinition = regexp.MustCompile(`^CREATE INDEX ` + sqlName + ` ON (?:ONLY )?(` + sqlName + `)\.(` + sqlName + `) USING btree \((` + sqlName + `(?:, ` + sqlName + `)*)\)$`)
+	sqlNames        = regexp.MustCompile(sqlName)
+)
 
 // plainIndexColumns are the columns of an index the catalogue prints as a
 // btree of plain columns of the table, with no expression, condition,
-// order or included column; ok is false for any other.
+// order or included column; ok is false for any other. The quotes around a
+// name are the dialect's spelling and no part of the name.
 func plainIndexColumns(def, table string) ([]string, bool) {
 	m := indexDefinition.FindStringSubmatch(def)
-	if m == nil || m[2] != table {
+	if m == nil || unquoted(m[1])+"."+unquoted(m[2]) != table {
 		return nil, false
 	}
-	cols := strings.Split(m[3], ", ")
-	for _, c := range cols {
-		if !plainName.MatchString(c) {
-			return nil, false
-		}
+	cols := sqlNames.FindAllString(m[3], -1)
+	for i, c := range cols {
+		cols[i] = unquoted(c)
 	}
 	return cols, true
+}
+
+// unquoted is the name that a sqlName stands for.
+func unquoted(name string) string {
+	if !strings.HasPrefix(name, `"`) {
+		return name
+	}
+	return strings.ReplaceAll(name[1:len(name)-1], `""`, `"`)
 }
 
 // sortPairs puts a mapping's keys in the order of their names.

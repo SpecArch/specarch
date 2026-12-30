@@ -71,6 +71,13 @@ decisions:
       an order or another method. So does a unique index without a
       constraint.
 
+      PostgreSQL prints a name in double quotes when it has a capital
+      letter, a space or another such character, or when it is a keyword.
+      An example is `"Sales".orders`. extract database and check read the
+      name without the quotes. A mapping names an index in snake_case. When
+      the mapping must name an index that has another name, the index is a
+      could question that says so.
+
       extract router reads a handler that serves exactly a GET on a path,
       and a POST on that path with one literal segment added. It reads that
       as one list served two ways:
@@ -111,6 +118,12 @@ decisions:
       only when it differs from the derived one. So the database gate can
       compare names exactly. A created or dropped index loses no data, so
       neither needs destructive: true.
+
+      The quotes are the dialect's spelling of a name, and no part of it.
+      The catalogue gives the names of the tables and the columns without
+      them. So an index on such a table is as plain as any other. The name
+      of an index is not converted to snake_case, because check compares it
+      with the name in the database.
 
       The fragment holds only mappings. A catalogue does not say the stack's
       language, which a whole implementation file requires. A guess there

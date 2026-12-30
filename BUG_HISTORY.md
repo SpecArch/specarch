@@ -3170,3 +3170,24 @@ before (Msg 5074). ADR-271 gives the reasons. The tests in
 `internal/gensql/textwidth_test.go` and the cases
 `generate-sql-text-width-sqlserver` and
 `generate-sql-text-width-sqlserver-upgrade` pin it.
+
+## BUG-132 — The diagram tests count the documents of another worktree
+
+- Reported: 2026-12-30, found by the check before a landing
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-132`
+
+`eachBlock` in `internal/diagram/diagram_test.go` reads each Markdown file under
+the repository. It also read the folder `.worktrees`, which holds a second
+checkout of the repository with changes that are not on `main`. So the tests
+counted each diagram twice, and the change of one branch stopped another:
+`213 small jogs over every block, more than 83`.
+
+Expected: the tests read the files of their own checkout only.
+
+To repeat: `git worktree add .worktrees/other`, then
+`go test ./internal/diagram`.
+
+Fix: the walk skips the folder `.worktrees`. Git ignores that folder, and a
+checkout in it runs the same tests on its own documents. The limits do not
+change.

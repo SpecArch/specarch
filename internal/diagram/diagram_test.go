@@ -39,7 +39,7 @@ func eachBlock(t *testing.T, each func(path, src string)) {
 		}
 		if e.IsDir() {
 			switch e.Name() {
-			case "third_party", "history", ".git", "node_modules":
+			case "third_party", "history", ".git", ".worktrees", "node_modules":
 				return filepath.SkipDir
 			}
 			return nil

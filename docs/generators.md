@@ -714,10 +714,11 @@ statement in between fails, the client stops and its session ends.
 `snapshot.yaml` records `backslashText: true` when an entity holds such a text.
 With a snapshot that does not record it, the next migration writes each enum
 check and check constraint with such a text again in the contract file. It
-also sets each such default again, after each step that writes the type of the
-column, because a `MODIFY` of MariaDB with no `DEFAULT` drops the default. A
-warning stands at each entry. The rows that hold the changed text stay, and a
-person corrects them before the contract file runs.
+also sets each such default again. In each file that sets it, the default
+stands after the steps that write the type of the column, because a `MODIFY` of
+MariaDB with no `DEFAULT` drops the default. A warning stands at each entry.
+The rows that hold the changed text stay, and a person corrects them before the
+contract file runs.
 
 SQL Server counts the width of an `NVARCHAR` column in byte-pairs, and a
 letter outside the basic plane, such as an emoji, is two of them. The width of

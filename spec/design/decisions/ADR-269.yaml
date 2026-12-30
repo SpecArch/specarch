@@ -56,8 +56,8 @@ decisions:
       person for that reason. A wider column refuses no row, so its step
       is an expand step.
       A MODIFY of MariaDB that names no default drops the default of the
-      column. A run on the engine shows it. So the default stands after each
-      MODIFY, in the file of that MODIFY.
+      column. A run on the engine shows it. So in each file that sets the
+      default, the default stands after the MODIFY of its column.
     alternatives:
       - option: Write the backslash as CHAR(92) in a CONCAT
         why: |

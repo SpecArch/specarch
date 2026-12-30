@@ -118,13 +118,15 @@ in `internal/gensql/diff.go` writes the type and `NULL` or `NOT NULL`, and no
 and the snapshot still records the default, so no later migration sets it. An
 insert without the column is then refused, or stores NULL.
 
-Three defaults that a migration sets itself are in the same fault. Each stands
-in the expand file, and a `MODIFY` after it drops it: the `currentTime` default
-of a snapshot before type-rendering 1.4.1 (`diffField`), and the default of a
-typed enum (`diffTypedEnum` in `internal/gensql/enums.go`) when the contract
-file writes the column again. The third is the default with a backslash that
-waits for the contract file (ADR-269): when the expand file writes the column
-again, the column has no default between the two files.
+Two defaults that a migration sets itself in the expand file have the same
+fault, because a `MODIFY` after them drops them. One is the `currentTime`
+default of a snapshot before type-rendering 1.4.1 (`diffField`). The other is
+the default of a typed enum (`diffTypedEnum` in `internal/gensql/enums.go`),
+when the contract file writes the column again.
+
+The default of an enum with a backslash waits for the contract file (ADR-269).
+When the expand file writes that column again, its `MODIFY` drops the old
+default. So the column has no default between the two files.
 
 Expected: the column keeps its default after each migration file.
 

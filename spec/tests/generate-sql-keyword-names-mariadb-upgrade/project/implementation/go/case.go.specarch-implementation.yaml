@@ -7,6 +7,6 @@ mappings:
     target: table order
     indexes:
       - { fields: [to] }
-      - { fields: [to], name: by }
+      - { fields: [to, from], name: by }
 targets:
   sql: { output: ../../../migrations, dialect: mariadb, settings: { destructive: true } }

@@ -119,6 +119,7 @@ indexes:
       name: ix_order_to
     - columns:
         - to
+        - from
       name: by
 mappings:
   '#/entities/UserOrder': table order

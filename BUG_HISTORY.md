@@ -3171,6 +3171,30 @@ before (Msg 5074). ADR-271 gives the reasons. The tests in
 `generate-sql-text-width-sqlserver` and
 `generate-sql-text-width-sqlserver-upgrade` pin it.
 
+## BUG-131 — The layout of the Go implementation file leaves out packages that the code imports
+
+- Reported: 2026-12-30, found while fixing BUG-111
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-131`
+
+`internal/generate` imports 8 packages that had no entry under `layout` in
+`spec/implementation/go/specarch.go.specarch-implementation.yaml`. So its
+`dependsOn` could not name them, and the component diagram did not show them.
+The other packages had the same fault. In all, 15 imported packages had no
+entry. 8 entries also left out a package that had an entry, such as
+`internal/expr` in `internal/genui`.
+
+Expected: each package that the Go code imports has an entry, and `dependsOn`
+names each package of the module that the entry imports.
+
+To repeat: `go test -run TestLayoutMatchesImports ./cmd/specarch` on the commit
+before the fix.
+
+Fix: the 15 entries are added, and each `dependsOn` is written from the imports.
+A package that imports no other package of the module has an empty list. The
+test `TestLayoutMatchesImports` in `cmd/specarch/layout_test.go` compares the
+layout with the imports, so a new import with no entry fails the tests.
+
 ## BUG-132 — The diagram tests count the documents of another worktree
 
 - Reported: 2026-12-30, found by the check before a landing

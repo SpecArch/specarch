@@ -10,7 +10,7 @@ Version 1.9.0 of the specification: 158 requirements, 5 entities, 33 commands, 7
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
-**Problem:** warning: diagram_budget: the component diagram has 79 nodes (budget 9) and 124 arrows (budget 12); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@implementation/go/specarch.go.specarch-implementation.yaml#/layout]
+**Problem:** warning: diagram_budget: the component diagram has 94 nodes (budget 9) and 220 arrows (budget 12); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@implementation/go/specarch.go.specarch-implementation.yaml#/layout]
 
 ## 1. Introduction and goals
 
@@ -576,9 +576,15 @@ The packages of ../spec/implementation/go/specarch.go.specarch-implementation.ya
 ```mermaid
 flowchart LR
   package_cmd_specarch["cmd/specarch, implements 24"]
+  package__["."]
+  package_internal_capability["internal/capability"]
+  package_internal_disk["internal/disk"]
   package_schema["schema"]
+  package_internal_metamodel["internal/metamodel"]
   package_idioms["idioms"]
   package_internal_extract["internal/extract"]
+  package_internal_vocabulary["internal/vocabulary"]
+  package_vocabularies["vocabularies"]
   package_internal_ooxml["internal/ooxml"]
   package_internal_xlsx["internal/xlsx"]
   package_internal_facts["internal/facts"]
@@ -630,14 +636,26 @@ flowchart LR
   package_internal_semver["internal/semver"]
   package_internal_diff["internal/diff"]
   package_internal_approval["internal/approval"]
+  package_internal_verified["internal/verified"]
+  package_internal_upgrade["internal/upgrade"]
   package_internal_expr["internal/expr"]
   package_internal_generate["internal/generate, implements 1"]
+  package_internal_mdbook["internal/mdbook"]
+  package_internal_pdf["internal/pdf"]
+  package_internal_docx["internal/docx"]
+  package_internal_transition["internal/transition"]
+  package_internal_implies["internal/implies"]
+  package_internal_wirename["internal/wirename"]
   package_internal_refine["internal/refine"]
   package_internal_problems["internal/problems, implements 3"]
   package_internal_validate["internal/validate, implements 6"]
+  package_standards_bahasa_indonesia_teknik_sederhana["standards/bahasa-indonesia-teknik-sederhana"]
+  package_cmd_specarch --> package__
   package_cmd_specarch --> package_internal_approval
   package_cmd_specarch --> package_internal_canonical
+  package_cmd_specarch --> package_internal_capability
   package_cmd_specarch --> package_internal_diff
+  package_cmd_specarch --> package_internal_disk
   package_cmd_specarch --> package_internal_extract
   package_cmd_specarch --> package_internal_facts
   package_cmd_specarch --> package_internal_genbpmn
@@ -648,28 +666,47 @@ flowchart LR
   package_cmd_specarch --> package_internal_genui
   package_cmd_specarch --> package_internal_literal
   package_cmd_specarch --> package_internal_mark
+  package_cmd_specarch --> package_internal_metamodel
   package_cmd_specarch --> package_internal_problems
   package_cmd_specarch --> package_internal_refine
   package_cmd_specarch --> package_internal_semver
   package_cmd_specarch --> package_internal_source
   package_cmd_specarch --> package_internal_spec
   package_cmd_specarch --> package_internal_testpackage
+  package_cmd_specarch --> package_internal_transition
+  package_cmd_specarch --> package_internal_upgrade
   package_cmd_specarch --> package_internal_validate
+  package_cmd_specarch --> package_internal_verified
+  package_cmd_specarch --> package_internal_vocabulary
   package_cmd_specarch --> package_internal_xref
+  package_internal_metamodel --> package_internal_source
   package_internal_extract --> package_idioms
+  package_internal_extract --> package_internal_disk
   package_internal_extract --> package_internal_expr
   package_internal_extract --> package_internal_facts
   package_internal_extract --> package_internal_gensql
+  package_internal_extract --> package_internal_implies
+  package_internal_extract --> package_internal_metamodel
   package_internal_extract --> package_internal_ooxml
   package_internal_extract --> package_internal_ownership
   package_internal_extract --> package_internal_source
   package_internal_extract --> package_internal_spec
   package_internal_extract --> package_internal_validate
+  package_internal_extract --> package_internal_vocabulary
+  package_internal_extract --> package_internal_wirename
   package_internal_extract --> package_internal_xlsx
+  package_internal_vocabulary --> package_internal_expr
+  package_internal_vocabulary --> package_internal_metamodel
+  package_internal_vocabulary --> package_vocabularies
   package_internal_xlsx --> package_internal_ooxml
+  package_internal_facts --> package_internal_disk
   package_internal_facts --> package_readers
   package_internal_facts --> package_third_party_typescript_go
+  package_internal_spec --> package_internal_metamodel
   package_internal_spec --> package_internal_source
+  package_internal_spec --> package_schema
+  package_cmd_specarch_gen_sql --> package__
+  package_cmd_specarch_gen_sql --> package_internal_capability
   package_cmd_specarch_gen_sql --> package_internal_gensql
   package_internal_gensql --> package_internal_enumvalue
   package_internal_gensql --> package_internal_expr
@@ -677,76 +714,145 @@ flowchart LR
   package_internal_gensql --> package_internal_ownership
   package_internal_gensql --> package_internal_typerows
   package_internal_gensql --> package_internal_xref
+  package_cmd_specarch_gen_seed --> package__
+  package_cmd_specarch_gen_seed --> package_internal_capability
   package_cmd_specarch_gen_seed --> package_internal_genseed
   package_internal_genseed --> package_internal_expr
   package_internal_genseed --> package_internal_gensql
   package_internal_genseed --> package_internal_mark
+  package_cmd_specarch_gen_sqlc --> package__
+  package_cmd_specarch_gen_sqlc --> package_internal_capability
   package_cmd_specarch_gen_sqlc --> package_internal_gensqlc
   package_internal_gensqlc --> package_internal_gensql
   package_internal_gensqlc --> package_internal_mark
   package_internal_gensqlc --> package_internal_ownership
+  package_internal_gensqlc --> package_internal_wirename
+  package_cmd_specarch_gen_scripts --> package__
+  package_cmd_specarch_gen_scripts --> package_internal_capability
   package_cmd_specarch_gen_scripts --> package_internal_genscripts
+  package_internal_genscripts --> package_internal_expr
   package_internal_genscripts --> package_internal_gensql
   package_internal_genscripts --> package_internal_mark
   package_internal_genscripts --> package_internal_ownership
+  package_cmd_specarch_gen_openapi --> package__
+  package_cmd_specarch_gen_openapi --> package_internal_capability
   package_cmd_specarch_gen_openapi --> package_internal_genopenapi
   package_internal_genopenapi --> package_internal_mark
   package_internal_genopenapi --> package_internal_ownership
+  package_internal_genopenapi --> package_internal_wirename
   package_internal_genopenapi --> package_internal_xref
+  package_cmd_specarch_gen_go_dxlib --> package__
+  package_cmd_specarch_gen_go_dxlib --> package_internal_capability
   package_cmd_specarch_gen_go_dxlib --> package_internal_gendxlib
   package_cmd_specarch_gen_go_dxlib --> package_internal_genopenapi
+  package_cmd_specarch_gen_bpmn --> package__
+  package_cmd_specarch_gen_bpmn --> package_internal_capability
   package_cmd_specarch_gen_bpmn --> package_internal_genbpmn
+  package_cmd_specarch_gen_register --> package__
+  package_cmd_specarch_gen_register --> package_internal_capability
   package_cmd_specarch_gen_register --> package_internal_genregister
+  package_internal_genregister --> package_internal_mark
   package_internal_genregister --> package_internal_ownership
   package_internal_genregister --> package_internal_xlsx
+  package_cmd_specarch_gen_deploy --> package__
+  package_cmd_specarch_gen_deploy --> package_internal_capability
   package_cmd_specarch_gen_deploy --> package_internal_gendeploy
   package_internal_gendeploy --> package_internal_gensql
   package_internal_gendeploy --> package_internal_mark
   package_internal_genbpmn --> package_internal_diagram
   package_internal_genbpmn --> package_internal_mark
   package_internal_genbpmn --> package_internal_ownership
+  package_cmd_specarch_gen_ui --> package__
+  package_cmd_specarch_gen_ui --> package_internal_capability
   package_cmd_specarch_gen_ui --> package_internal_genui
+  package_internal_genui --> package_internal_expr
   package_internal_genui --> package_internal_mark
   package_internal_genui --> package_internal_ownership
+  package_internal_genui --> package_internal_wirename
   package_internal_genui --> package_internal_xref
+  package_cmd_specarch_gen_ui_typescript --> package__
+  package_cmd_specarch_gen_ui_typescript --> package_internal_capability
   package_cmd_specarch_gen_ui_typescript --> package_internal_genuits
   package_internal_genuits --> package_internal_genscreens
   package_internal_genuits --> package_internal_genui
   package_internal_genuits --> package_internal_ownership
+  package_internal_genuits --> package_internal_wirename
   package_internal_genuits --> package_internal_xref
+  package_cmd_specarch_gen_ui_swiftui --> package__
+  package_cmd_specarch_gen_ui_swiftui --> package_internal_capability
   package_cmd_specarch_gen_ui_swiftui --> package_internal_genswiftui
   package_internal_genswiftui --> package_internal_genscreens
   package_internal_genswiftui --> package_internal_genui
   package_internal_genswiftui --> package_internal_ownership
+  package_internal_genswiftui --> package_internal_wirename
+  package_cmd_specarch_gen_ui_vue_htm --> package__
+  package_cmd_specarch_gen_ui_vue_htm --> package_internal_capability
   package_cmd_specarch_gen_ui_vue_htm --> package_internal_genvuehtm
   package_internal_genvuehtm --> package_internal_genscreens
   package_internal_genvuehtm --> package_internal_genui
   package_internal_genvuehtm --> package_internal_ownership
+  package_internal_genvuehtm --> package_internal_wirename
+  package_internal_genvuehtm --> package_internal_xref
   package_internal_genscreens --> package_internal_expr
   package_internal_genscreens --> package_internal_genui
   package_internal_genscreens --> package_internal_mark
   package_internal_genscreens --> package_internal_ownership
+  package_internal_genscreens --> package_internal_wirename
   package_internal_genscreens --> package_internal_xref
+  package_internal_gendxlib --> package_internal_expr
   package_internal_gendxlib --> package_internal_genopenapi
   package_internal_gendxlib --> package_internal_gensql
+  package_internal_gendxlib --> package_internal_implies
   package_internal_gendxlib --> package_internal_mark
   package_internal_gendxlib --> package_internal_ownership
+  package_internal_gendxlib --> package_internal_wirename
   package_internal_gendxlib --> package_internal_xref
+  package_cmd_specarch_gen_tests_go --> package__
+  package_cmd_specarch_gen_tests_go --> package_internal_capability
   package_cmd_specarch_gen_tests_go --> package_internal_gentests
+  package_cmd_specarch_gen_tests_swift --> package__
+  package_cmd_specarch_gen_tests_swift --> package_internal_capability
   package_cmd_specarch_gen_tests_swift --> package_internal_gentests
+  package_cmd_specarch_gen_tests_dart --> package__
+  package_cmd_specarch_gen_tests_dart --> package_internal_capability
   package_cmd_specarch_gen_tests_dart --> package_internal_gentests
   package_internal_gentests --> package_internal_mark
+  package_internal_gentests --> package_internal_xref
   package_internal_testpackage --> package_internal_gentests
+  package_internal_testpackage --> package_internal_wirename
   package_internal_diff --> package_internal_semver
   package_internal_diff --> package_internal_source
+  package_internal_diff --> package_internal_spec
+  package_internal_diff --> package_internal_verified
+  package_internal_approval --> package_internal_disk
+  package_internal_approval --> package_internal_metamodel
   package_internal_approval --> package_internal_source
+  package_internal_approval --> package_internal_verified
+  package_internal_verified --> package_internal_canonical
+  package_internal_verified --> package_internal_source
+  package_internal_verified --> package_internal_spec
+  package_internal_upgrade --> package_internal_metamodel
+  package_internal_upgrade --> package_internal_source
+  package_internal_upgrade --> package_internal_verified
   package_internal_generate --> package_internal_diagram
+  package_internal_generate --> package_internal_docx
   package_internal_generate --> package_internal_gensql
+  package_internal_generate --> package_internal_implies
+  package_internal_generate --> package_internal_mdbook
+  package_internal_generate --> package_internal_metamodel
+  package_internal_generate --> package_internal_pdf
   package_internal_generate --> package_internal_problems
   package_internal_generate --> package_internal_semver
   package_internal_generate --> package_internal_source
   package_internal_generate --> package_internal_spec
+  package_internal_generate --> package_internal_transition
   package_internal_generate --> package_internal_validate
+  package_internal_generate --> package_internal_verified
+  package_internal_generate --> package_internal_wirename
+  package_internal_pdf --> package_internal_diagram
+  package_internal_pdf --> package_internal_mdbook
+  package_internal_docx --> package_internal_mdbook
+  package_internal_transition --> package_internal_source
   package_internal_refine --> package_internal_source
   package_internal_problems --> package_internal_source
   package_internal_problems --> package_internal_spec
@@ -754,11 +860,16 @@ flowchart LR
   package_internal_validate --> package_idioms
   package_internal_validate --> package_internal_enumvalue
   package_internal_validate --> package_internal_expr
+  package_internal_validate --> package_internal_implies
+  package_internal_validate --> package_internal_metamodel
   package_internal_validate --> package_internal_semver
   package_internal_validate --> package_internal_source
   package_internal_validate --> package_internal_spec
   package_internal_validate --> package_internal_typerows
+  package_internal_validate --> package_internal_verified
+  package_internal_validate --> package_internal_wirename
   package_internal_validate --> package_schema
+  package_internal_validate --> package_standards_bahasa_indonesia_teknik_sederhana
   subgraph libraries
     library_github_com_santhosh_tekuri_jsonschema_v6["github.com/santhosh-tekuri/jsonschema/v6 v6.0.3"]
     library_golang_org_x_text["golang.org/x/text v0.44.0"]
@@ -782,7 +893,7 @@ flowchart LR
   end
   classDef package stroke-width:1px
   classDef library stroke-width:1px
-  class package_cmd_specarch,package_schema,package_idioms,package_internal_extract,package_internal_ooxml,package_internal_xlsx,package_internal_facts,package_third_party_typescript_go,package_readers,package_readers_dart,package_internal_canonical,package_internal_source,package_internal_spec,package_cmd_specarch_gen_sql,package_internal_gensql,package_cmd_specarch_gen_seed,package_internal_genseed,package_cmd_specarch_gen_sqlc,package_internal_gensqlc,package_cmd_specarch_gen_scripts,package_internal_genscripts,package_internal_xref,package_internal_ownership,package_internal_mark,package_internal_diagram,package_internal_typerows,package_internal_enumvalue,package_cmd_specarch_gen_openapi,package_internal_genopenapi,package_cmd_specarch_gen_go_dxlib,package_cmd_specarch_gen_bpmn,package_cmd_specarch_gen_register,package_internal_genregister,package_cmd_specarch_gen_deploy,package_internal_gendeploy,package_internal_genbpmn,package_cmd_specarch_gen_ui,package_internal_genui,package_cmd_specarch_gen_ui_typescript,package_internal_genuits,package_cmd_specarch_gen_ui_swiftui,package_internal_genswiftui,package_cmd_specarch_gen_ui_vue_htm,package_internal_genvuehtm,package_internal_genscreens,package_internal_literal,package_internal_gendxlib,package_cmd_specarch_gen_tests_go,package_cmd_specarch_gen_tests_swift,package_cmd_specarch_gen_tests_dart,package_internal_gentests,package_internal_testpackage,package_internal_semver,package_internal_diff,package_internal_approval,package_internal_expr,package_internal_generate,package_internal_refine,package_internal_problems,package_internal_validate package
+  class package_cmd_specarch,package__,package_internal_capability,package_internal_disk,package_schema,package_internal_metamodel,package_idioms,package_internal_extract,package_internal_vocabulary,package_vocabularies,package_internal_ooxml,package_internal_xlsx,package_internal_facts,package_third_party_typescript_go,package_readers,package_readers_dart,package_internal_canonical,package_internal_source,package_internal_spec,package_cmd_specarch_gen_sql,package_internal_gensql,package_cmd_specarch_gen_seed,package_internal_genseed,package_cmd_specarch_gen_sqlc,package_internal_gensqlc,package_cmd_specarch_gen_scripts,package_internal_genscripts,package_internal_xref,package_internal_ownership,package_internal_mark,package_internal_diagram,package_internal_typerows,package_internal_enumvalue,package_cmd_specarch_gen_openapi,package_internal_genopenapi,package_cmd_specarch_gen_go_dxlib,package_cmd_specarch_gen_bpmn,package_cmd_specarch_gen_register,package_internal_genregister,package_cmd_specarch_gen_deploy,package_internal_gendeploy,package_internal_genbpmn,package_cmd_specarch_gen_ui,package_internal_genui,package_cmd_specarch_gen_ui_typescript,package_internal_genuits,package_cmd_specarch_gen_ui_swiftui,package_internal_genswiftui,package_cmd_specarch_gen_ui_vue_htm,package_internal_genvuehtm,package_internal_genscreens,package_internal_literal,package_internal_gendxlib,package_cmd_specarch_gen_tests_go,package_cmd_specarch_gen_tests_swift,package_cmd_specarch_gen_tests_dart,package_internal_gentests,package_internal_testpackage,package_internal_semver,package_internal_diff,package_internal_approval,package_internal_verified,package_internal_upgrade,package_internal_expr,package_internal_generate,package_internal_mdbook,package_internal_pdf,package_internal_docx,package_internal_transition,package_internal_implies,package_internal_wirename,package_internal_refine,package_internal_problems,package_internal_validate,package_standards_bahasa_indonesia_teknik_sederhana package
   class library_github_com_santhosh_tekuri_jsonschema_v6,library_golang_org_x_text,library_golang_org_x_image,library_go_yaml_in_yaml_v3,library_cel_dev_cel_go,library_cel_dev_expr,library_github_com_antlr4_go_antlr_v4,library_google_golang_org_protobuf,library_google_golang_org_genproto_googleapis_api,library_google_golang_org_genproto_googleapis_rpc,library_golang_org_x_exp,library_github_com_microsoft_typescript_go,library_github_com_ledongthuc_pdf,library_github_com_go_json_experiment_json,library_github_com_zeebo_xxh3,library_github_com_klauspost_cpuid_v2,library_golang_org_x_sync,library_golang_org_x_sys,library_analyzer library
 ```
 
@@ -6981,9 +7092,15 @@ Stack: language Go 1.27; toolchain go 1.27.3; platforms darwin/arm64, darwin/amd
 | Path | Holds | Implements |
 |---|---|---|
 | cmd/specarch | The command line. Argument handling, finding the specifications under folders, running plug-ins, printing the diagnostics and the exit status. | #/commands/validate, #/commands/gaps, #/commands/document, #/commands/decide, #/commands/approve, #/commands/generate, #/commands/extract, #/commands/merge, #/commands/diff, #/commands/check, #/commands/derive, #/commands/compare, #/commands/idioms, #/commands/idioms diff, #/commands/decision why, #/commands/decision rests, #/commands/try, #/commands/run, #/commands/model, #/commands/version, #/entities/SpecFile, #/entities/GeneratedFile, #/algorithms/exitStatus, #/algorithms/checkStatus |
+| . | The files at the root of the repository that the binary embeds (embed.go). They are the command definitions and the enums of the specification, the help topics, and the version number that every plug-in reports too. |   |
+| internal/capability | Tells what the program says about itself. It reads the embedded command definitions, finds the plug-ins, and gives the text of help, capabilities and guide and the agent skill. It also gives each command as a tool, and it answers --capabilities for each plug-in. |   |
+| internal/disk | Writes and removes the files of the commands. On --dry-run it lists each file that it would write or remove, and it changes nothing. |   |
 | schema | The JSON Schemas, embedded into the binary from the files editors use. |   |
+| internal/metamodel | Reads the version line of a SpecArch file and says which rules and which schema check the file. It also reads a renamed key under each of its spellings, and gives a plug-in the specification in the shape of the current version. |   |
 | idioms | The shipped idioms, one folder per concern, embedded into the binary; a release fixes the set. |   |
 | internal/extract | The readers of specarch extract: the commit read (git, run with no user or system configuration), the outline, database, router, documents, OpenAPI, permissions, pages and workflows readers, the documents reader taking Markdown, PDF, Word, PowerPoint, Excel and email messages, each format read into the same blocks (ADR-212), the tables reader of CSV, TSV and Excel registers with the dialect detected, the types inferred from every value, the template and the instructions read as the fields' statement and the questions where the files disagree (ADR-215), the Go reader on the standard library's go/parser with dxlib's registration calls and the rule that maps dxlib_module's privilege names, the Swift reader of a code-facts dump with the property lists, build settings and Core Data models it reads as data, the JavaScript and TypeScript reader of a code-facts dump with the message catalogues it reads as data, the Dart reader of a code-facts dump, the tests reader of Gherkin feature files and test sheets (ADR-235), the subset of TypeScript a page schema is read in, the subset of BPMN 2.0 a workflow is read in, the workflow table read into the same workflows (ADR-118), the check of a dump against the commit it names, the translation of SQL checks into the expression subset, and the tree writer; and the merge of their trees, with the newest commit of a repository read at several found by git's ancestry, a requirement that gives a number of days joined to the one check that names it, a question another tree answers, by giving a key or an element the asking tree gives only by name, or a question kept before it asks left out, the name a question gives written at the key it blocks once another tree declares it, a placeholder source reported, a permission granted and checked by nothing reported, an operation a printed and a parsed tree do not both give asked about, and a test read from a test script kept whole with the questions that block only it; and specarch check's comparison of a route table, a permission table, a catalogue dump and a register file with a specification, each difference with its rule and subject (ADR-124). |   |
+| internal/vocabulary | Reads a vocabulary, which holds the words of one language by which extract documents finds a commitment and reads a table of fields. merge reads a number of days with it. It reads a shipped vocabulary or a project's own file (ADR-105, ADR-240). |   |
+| vocabularies | The shipped vocabularies, English and Indonesian, embedded into the binary. |   |
 | internal/ooxml | The parts of an Office Open XML package (ISO/IEC 29500): its parts by name, an XML part decoded, a part's relationships with their targets resolved, and the package's title; shared by the Word, PowerPoint and Excel readers. |   |
 | internal/xlsx | An Excel workbook's cells (.xlsx): every worksheet in the workbook's order with its cells' references, values and kinds (text, number, boolean, a date as ISO 8601, an error), a formula's last value, and a sheet's rectangles of touching cells; for the documents reader and any reader of a workbook. It reads values, never computes a formula, and writes nothing. |   |
 | internal/facts | specarch facts: the git checks of a committed folder, its tracked files and the repository key of a dump in another repository; the JavaScript and TypeScript reader on the TypeScript compiler of third_party/typescript-go, which builds one program over the files it is given, a .vue file's script blocks among them, and writes the facts specarch extract javascript reads as a code-facts dump (ADR-089, ADR-116); the Vue reader, which splits a single-file component into its blocks and parses its template as Vue 3's compiler-sfc does; and the Swift and Dart readers written from the binary into the user's cache, built there and run. |   |
@@ -7035,11 +7152,20 @@ Stack: language Go 1.27; toolchain go 1.27.3; platforms darwin/arm64, darwin/amd
 | internal/semver | Semantic Versioning 2.0.0 versions, their precedence, and the step one needs from another, with the step before 1.0.0; the release rules and diff measure a release with it. |   |
 | internal/diff | Compares two merged specifications element by element, finds the public interface, and classifies each difference by the version step it needs. |   |
 | internal/approval | The approval record beside a specification, its digest of the specification's files, and where a version's approval stands against the files now. |   |
+| internal/verified | Reads and writes who verified an element and when, as one tick for each role with a digest of the element's content. It also takes the ticks out of a file's text, so that a tick does not change what an approval covers (ADR-262). |   |
+| internal/upgrade | Finds what specarch upgrade changes in one file: the version line, the editor hint, the renamed keys and the risks. Each change is an edit of the text at its line and column, so the rest of the file stays the same byte for byte. |   |
 | internal/expr | The expression subset. Parses with the cel-go parser, refuses what is outside the subset, type-checks with CEL's strict rules, and evaluates with exact integers and decimals; on request it records each operation and call as computed and each node's type, and writes a sub-expression and a value in the form specarch try prints (ADR-195). |   |
 | internal/generate | The document targets. techspec writes the arc42 document and its Mermaid diagrams and rewrites the regions between markers in hand-written Markdown; requirements, testplan, traceability, deployment and commissioning write the other documents; questions writes the open questions and what they hold up, the text gaps prints; comparison writes the old documents against the refined specification from origin, citations and decisions (ADR-157); html writes the whole specification as one page, with the entity diagram as SVG and the workflows and screens made in memory with internal/genbpmn and internal/genui. Every one renders why as an Insight, each citation as a Note, an element's origin as an Origin line and the open questions about it as Open question paragraphs, and marks an internal element; ForEveryone cuts the specification to what a document for everyone shows, counting what it left out. | #/algorithms/markersWellFormed |
+| internal/mdbook | Reads a set of Markdown documents into one book: the blocks of each document, each link's destination, the table of contents and the marks of the problems. The PDF writer and the Word writer both read this book, so the two files carry the same text and links (ADR-248). |   |
+| internal/pdf | Writes a book of internal/mdbook as one tagged PDF on A4 pages, with bookmarks and links. The same input gives the same bytes (ADR-248). |   |
+| internal/docx | Writes a book of internal/mdbook as one Word document on A4 pages, with heading styles, tables, bookmarks and links. The same input gives the same bytes (ADR-249). |   |
+| internal/transition | Lists what each workflow that keeps its as-is beside its to-be adds, changes and removes: the steps, the roles, the operations, the pages and the tests. The changes document and specarch diff print the same list (ADR-236). |   |
+| internal/implies | Gives every permission that a set of permissions holds through the implications that the design declares (ADR-100). |   |
+| internal/wirename | Writes a property's name as it goes on the wire, by the rule of info.wireNames, and a role's name, by the rule of info.roleNames. The validator, the readers and the generators all use it, so they agree on each name (ADR-062, ADR-099). |   |
 | internal/refine | specarch decide: the next decision ID, the decision record written for a question, with restsOn the decisions the question blocked (ADR-208), and the question's entry taken out of its file as text, with the problem marks above it and the questions key when it was the only one (ADR-155). |   |
 | internal/problems | The problems of a specification, valid or not, gathered from validate's diagnostics and the open questions into one list with ids, columns and notes, written as problems.txt and as a SARIF 2.1.0 log, and marked above their entries in the YAML files of the specification. | #/entities/Problem, #/entities/ProblemNote, #/enums/ProblemSeverity |
 | internal/validate | Schema validation with plain messages, the interface boundary, cross-references across the tree, fail-closed access, concrete integers, expressions, worked examples, tests and their derived cases with the rank of each and the cases left out, the life-cycle links and traceability warnings with the requirements another stakeholder owns exempt, the audience of what an element for everyone names, the open questions and what they cover, origin, implementation references, the records beside the specification, and the positions, resolved references and layout problems specarch model prints. | #/entities/Diagnostic, #/enums/Rule, #/enums/Severity, #/algorithms/referenceResolves, #/algorithms/permissionGranted, #/algorithms/workedExampleHolds |
+| standards/bahasa-indonesia-teknik-sederhana | Checks an Indonesian text against the rules of Bahasa Indonesia Teknik Sederhana that a program can measure. The rules and the word lists are in the same folder. |   |
 
 #### Mappings
 

@@ -6,3 +6,4 @@ date: "2026-12-31"
 specificationVersion: 1.10.0
 implementations: { go: 0.1.0 }
 includes: [CR-66, CR-67, CR-68, CR-69, CR-70, CR-71, CR-72, CR-73, CR-74, CR-75, CR-76, CR-77]
+commit: 0600a1b4204c708b9f522e5e757a0e958f4b21ea

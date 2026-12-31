@@ -3,7 +3,7 @@ specarch: "1.0.0"
 
 info:
   title: SpecArch toolchain
-  version: 1.10.0
+  version: 1.10.1-dev
   deliveryMode: scrum
   writingStandard: [ste, bits]
   program: specarch

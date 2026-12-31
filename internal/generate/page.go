@@ -212,6 +212,8 @@ type pager struct {
 	loose []string
 
 	at    map[string]bool // the pointers that have an id
+	given map[*yaml.Node]bool
+	entry []string // the names of the entry that is read
 	parts []leftPart
 }
 

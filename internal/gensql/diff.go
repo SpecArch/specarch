@@ -252,7 +252,15 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 			required = append(required, f)
 		}
 	}
-	readers := g.contractReaders(name, t, cc, cp, requiredSet(map[string]any{"required": required}), addConstraint)
+	// The expand file leaves a constraint that is the same and not in the way, so
+	// the table has the form of the last migration. It writes each other one.
+	filteredNow := func(c string) bool {
+		if !inTheWay[c] && reflect.DeepEqual(pc[c], cc[c]) {
+			return g.filteredUnique(obj0(pc[c]), pp, preq)
+		}
+		return g.filteredUnique(obj0(cc[c]), cp, requiredSet(map[string]any{"required": required}))
+	}
+	readers := g.contractReaders(name, t, cc, cp, filteredNow, addConstraint)
 	g.warnHashReaders(at, pp, cp, preq, creq, cc, readers)
 	for _, c := range sortedKeys(pc) {
 		if !inTheWay[c] && (cc[c] == nil || !reflect.DeepEqual(pc[c], cc[c])) {

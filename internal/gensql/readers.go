@@ -36,10 +36,10 @@ func (g *gen) readsOptional(con, prev, cur map[string]any, prevReq, curReq map[s
 }
 
 // contractReaders are the unique constraints and the plain indexes over the
-// columns that the contract file changes. The expand file has written those of
-// the design now, a unique constraint in the form that required gives it, and
-// they come back in the form of a first migration.
-func (g *gen) contractReaders(entity string, t tableRef, constraints, props map[string]any, required map[string]bool, add func(string) []string) readersOf {
+// columns that the contract file changes. The table has those of the design by
+// then, and filtered reports whether it has a unique constraint as a filtered
+// index. They come back in the form of a first migration.
+func (g *gen) contractReaders(entity string, t tableRef, constraints, props map[string]any, filtered func(string) bool, add func(string) []string) readersOf {
 	out := readersOf{constraints: map[string]bool{}}
 	if g.dialect != "sqlserver" || len(g.contractColumns) == 0 {
 		return out
@@ -48,7 +48,7 @@ func (g *gen) contractReaders(entity string, t tableRef, constraints, props map[
 		con := obj0(constraints[c])
 		if text(con["kind"]) == "unique" && slices.ContainsFunc(sortedKeys(props), func(f string) bool { return g.contractColumns[f] && uniqueReads(con, f) }) {
 			out.constraints[c] = true
-			out.drop = append(out.drop, g.dropConstraint(t, c, "unique", g.filteredUnique(con, props, required)))
+			out.drop = append(out.drop, g.dropConstraint(t, c, "unique", filtered(c)))
 			out.add = append(out.add, add(c)...)
 		}
 	}

@@ -445,7 +445,11 @@ func (p *pager) leftTable() PagePart {
 		}
 		pointer, place := source.Pointer(l.tokens...), ""
 		if p.in.Place != nil && l.node != nil {
-			if written, at := p.in.Place(l.node); at != "" {
+			as := l.node
+			if o := p.origin[source.Deref(as)]; o != nil {
+				as = o // a tick beside it made a copy of it
+			}
+			if written, at := p.in.Place(as); at != "" {
 				pointer, place = written, at
 			}
 		}
@@ -489,8 +493,8 @@ func written(n *yaml.Node) string {
 	return strings.TrimSpace(b.String())
 }
 
-// problemPlace is the file, line and column that a line of the problems
-// file starts with.
+// problemPlace is the file, line and column that a line or a note of the
+// problems file starts with.
 var problemPlace = regexp.MustCompile(`^[^\s:]+:\d+:\d+: `)
 
 // problemList is every problem of the problems file, in its order.
@@ -509,10 +513,18 @@ func (p *pager) problemList(listed []Listed) PagePart {
 			}
 			entry = append(entry, s)
 		}
-		// A line of the problems file starts with its file, line and column.
-		says := plainSpans(strings.Join(append([]string{l.Line}, l.Notes...), "\n"))
-		if at := problemPlace.FindString(says[0].Text); at != "" {
-			says = []PageSpan{{Text: at, Place: true}, {Text: says[0].Text[len(at):]}}
+		// A line of the problems file starts with its file, line and column,
+		// and each of its notes does too.
+		var says []PageSpan
+		for i, line := range append([]string{l.Line}, l.Notes...) {
+			if i > 0 {
+				says = append(says, PageSpan{Text: "\n"})
+			}
+			at := problemPlace.FindString(line)
+			if at != "" {
+				says = append(says, PageSpan{Text: at, Place: true})
+			}
+			says = append(says, PageSpan{Text: line[len(at):]})
 		}
 		table.Rows = append(table.Rows, PageRow{ID: p.unique("problem-" + anchor(l.ID)), Cells: [][]PageSpan{plainSpans(l.ID), plainSpans(kind), says, entry}})
 	}

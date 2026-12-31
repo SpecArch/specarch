@@ -157,10 +157,11 @@ func gather(root *yaml.Node, relRoot string, impls []Implementation, state *Stat
 		page: &Page{Language: activeLanguage(), Title: title, Version: str(get(root, "info"), "version"),
 			Header: strings.TrimSpace(d.String()), DiagramCSS: pageDiagramCSS, Words: pageWords(), Tabs: []*PageTab{}, Elements: []PageElement{}},
 		in: in, known: known, left: map[string]bool{}, ids: map[string]bool{}, dests: map[string]string{}, idDest: map[string]string{},
-		named: map[string][]*pageLine{}, first: map[int][]*pageLine{}, last: map[int][]*pageLine{},
+		named: map[string][]*pageLine{}, first: map[int][]*pageLine{}, last: map[int][]*pageLine{}, origin: map[*yaml.Node]*yaml.Node{},
 	}
 	// No document shows a tick, so the marks are put in a copy without them.
 	bare := verified.Without(root)
+	origins(p.origin, root, bare)
 	marks := &valueMarks{number: map[*yaml.Node]int{}}
 	marked := marks.copy(bare)
 	p.number, p.sources = marks.number, map[string]string{}
@@ -211,6 +212,24 @@ func gather(root *yaml.Node, relRoot string, impls []Implementation, state *Stat
 	return p
 }
 
+// origins notes each mapping that the copy without ticks made anew, with
+// the node of the specification it stands for. The place of a value is
+// known for the node as written only.
+func origins(into map[*yaml.Node]*yaml.Node, was, now *yaml.Node) {
+	was, now = source.Deref(was), source.Deref(now)
+	if was == now || was == nil || now == nil || was.Kind != yaml.MappingNode || now.Kind != yaml.MappingNode {
+		return
+	}
+	into[now] = was
+	old := map[string]*yaml.Node{}
+	for _, c := range source.Pairs(was) {
+		old[c.Key.Value] = c.Value
+	}
+	for _, c := range source.Pairs(now) {
+		origins(into, old[c.Key.Value], c.Value)
+	}
+}
+
 func reach(dests map[string]string, name, id string) {
 	if _, ok := dests[name]; !ok {
 		dests[name] = id
@@ -236,6 +255,9 @@ type pager struct {
 	loose []string
 
 	sources map[string]string // the title of each source, which a citation gives
+	// origin is, for a mapping of the copy without ticks, the node as
+	// written.
+	origin map[*yaml.Node]*yaml.Node
 
 	at    map[string]bool // the pointers that have an id
 	given map[*yaml.Node]bool

@@ -46,6 +46,6 @@ decision:
   by: specification-author
   date: "2026-12-31"
   outcome: approved
-  why: ADR-262 and SA-157. The key verified is optional in the 1.0 schemas. specarch verify writes and removes it. A changed element gets the warning verified_changed. approve leaves the tick out of its digest, so a tick voids no approval. The texts of approve and upgrade say this, and specarch diff counts a changed text of an exit code or a remedy as a major change.
+  why: ADR-262 and SA-157. The key verified is optional in the 1.0 schemas. specarch verify writes and removes it. A changed element gets the warning verified_changed. approve leaves the tick out of its digest, so a tick voids no approval. The texts of approve and upgrade say this, and specarch diff counts a changed text of an exit code or a remedy as a major change. The owner decided on 2026-12-31 that the release is 1.10.0, a minor step.
 release: 1.10.0
 status: released

@@ -32,6 +32,6 @@ decision:
   by: specification-author
   date: "2026-12-31"
   outcome: approved
-  why: ADR-121, ADR-133 and ADR-265. The readers write the namespace of each entity and the mapping of each table. Where a schema cannot be a namespace, or no mapping is written, they ask a question. check finds an index or a check whose mapping names the schema. The text of extract has one more output line, and specarch diff counts a changed text of an output as a major change.
+  why: ADR-121, ADR-133 and ADR-265. The readers write the namespace of each entity and the mapping of each table. Where a schema cannot be a namespace, or no mapping is written, they ask a question. check finds an index or a check whose mapping names the schema. The text of extract has one more output line, and specarch diff counts a changed text of an output as a major change. The owner decided on 2026-12-31 that the release is 1.10.0, a minor step.
 release: 1.10.0
 status: released

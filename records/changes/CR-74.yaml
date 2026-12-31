@@ -28,6 +28,6 @@ decision:
   by: specification-author
   date: "2026-12-31"
   outcome: approved
-  why: SA-161 and the enum Rule. The errors stakeholder and enum_value now stand at these values. A specification with such a value validated on 1.8.3 and now has an error. The value was wrong before, so the error shows a fault that was there.
+  why: SA-161 and the enum Rule. The errors stakeholder and enum_value now stand at these values. A specification with such a value validated on 1.8.3 and now has an error. The value was wrong before, so the error shows a fault that was there. The owner decided on 2026-12-31 that the release is 1.10.0, a minor step, and that the release notes name this stricter check.
 release: 1.10.0
 status: released

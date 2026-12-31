@@ -45,6 +45,6 @@ decision:
   by: specification-author
   date: "2026-12-31"
   outcome: approved
-  why: ADR-263 and SA-158. The section risks is optional in the 1.0 schemas. Each gap in a risk is a warning. approve refuses an open risk of high impact only when info.refusesOpenHighRisks is true, and its default is false. specarch upgrade changes x-risks to risks, and document has the target risks. The texts of approve and upgrade say this, and specarch diff counts a changed text of an exit code or a remedy as a major change.
+  why: ADR-263 and SA-158. The section risks is optional in the 1.0 schemas. Each gap in a risk is a warning. approve refuses an open risk of high impact only when info.refusesOpenHighRisks is true, and its default is false. specarch upgrade changes x-risks to risks, and document has the target risks. The texts of approve and upgrade say this, and specarch diff counts a changed text of an exit code or a remedy as a major change. The owner decided on 2026-12-31 that the release is 1.10.0, a minor step.
 release: 1.10.0
 status: released

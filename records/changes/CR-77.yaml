@@ -170,6 +170,6 @@ decision:
   by: specification-author
   date: "2026-12-31"
   outcome: approved
-  why: ADR-272. A comparison showed that the Go build has each command and each behaviour of the Swift build. The texts of the specification now name the validator and not a build. A Swift program that linked the library of the Swift build runs the Go program and reads its JSON output. specarch diff counts the changed text of the output of try as a major change.
+  why: ADR-272. A comparison showed that the Go build has each command and each behaviour of the Swift build. The texts of the specification now name the validator and not a build. A Swift program that linked the library of the Swift build runs the Go program and reads its JSON output. specarch diff counts the changed text of the output of try as a major change. The owner decided on 2026-12-31 that the release is 1.10.0, a minor step.
 release: 1.10.0
 status: released

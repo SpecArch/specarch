@@ -36,6 +36,6 @@ decision:
   by: specification-author
   date: "2026-12-31"
   outcome: approved
-  why: ADR-265 and SA-160. The key namespace is optional in the 1.0 schemas. generate sql now refuses a mapping that names a schema for an entity with no namespace, and names the change to make. The SQL that it gave before could not run, so no working project loses its output.
+  why: ADR-265 and SA-160. The key namespace is optional in the 1.0 schemas. generate sql now refuses a mapping that names a schema for an entity with no namespace, and names the change to make. The SQL that it gave before could not run, so no working project loses its output. The owner decided on 2026-12-31 that the release is 1.10.0, a minor step, and that the release notes name this stricter check.
 release: 1.10.0
 status: released

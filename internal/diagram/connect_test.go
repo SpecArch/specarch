@@ -5,7 +5,9 @@ import (
 	"math"
 	"math/rand"
 	"strings"
+	"sync/atomic"
 	"testing"
+	"time"
 )
 
 // connectorProblems checks a laid-out graph against the connector rules
@@ -538,6 +540,87 @@ func TestConnectorRulesOnRandomGraphs(t *testing.T) {
 			}
 		}
 	}
+}
+
+// zoned is the random graph of one seed with some of its nodes in a
+// subgraph, and the ids of those nodes.
+func zoned(seed int64) (string, map[string]bool) {
+	src := randomGraph(seed)
+	in := map[string]bool{}
+	var b strings.Builder
+	b.WriteString(src + "  subgraph g1 [\"One\"]\n")
+	for _, id := range []string{"n1", "n2", "n4", "n6", "n8"} {
+		if strings.Contains(src, "  "+id+"[") {
+			fmt.Fprintf(&b, "    %s\n", id)
+			in[id] = true
+		}
+	}
+	b.WriteString("  end\n")
+	return b.String(), in
+}
+
+// The layout of a graph with a subgraph ends, and the frame of the subgraph
+// holds only its own nodes. The layout moves a subgraph past the frames
+// before it, and a rounding error must not make it do the same move again.
+// Seed 3, drawn down, is such a graph. Which other seeds are depends on the
+// last bit of each sum, so the test takes a range of them. A layout that does
+// not end fails the test at the deadline.
+func TestLayoutWithSubgraphEnds(t *testing.T) {
+	const seeds = 200
+	var now atomic.Value
+	now.Store("no graph")
+	problems := make(chan []string, 1)
+	go func() {
+		var out []string
+		for seed := int64(0); seed < seeds; seed++ {
+			src, in := zoned(seed)
+			d, err := Parse(src)
+			if err != nil {
+				out = append(out, fmt.Sprintf("seed %d: %v\n%s", seed, err, src))
+				continue
+			}
+			for _, dir := range []string{"TD", "LR"} {
+				name := fmt.Sprintf("seed %d (%s)", seed, dir)
+				now.Store(name)
+				for _, id := range strangers(d.graph(approx, dir, Fit{}), in) {
+					out = append(out, fmt.Sprintf("%s: the frame of g1 covers %s", name, id))
+				}
+			}
+		}
+		problems <- out
+	}()
+	select {
+	case out := <-problems:
+		for _, problem := range out {
+			t.Error(problem)
+		}
+	case <-time.After(30 * time.Second):
+		t.Fatalf("the layout of %s does not end", now.Load())
+	}
+}
+
+// strangers is the nodes that lie in the frame round the nodes of in and
+// are not of them. A node that no arrow touches stands in the grid under the
+// graph, with a frame of its own there, so it is left out.
+func strangers(g *Drawing, in map[string]bool) []string {
+	linked := map[string]bool{}
+	for _, r := range g.routes {
+		linked[r.from], linked[r.to] = true, true
+	}
+	x0, y0, x1, y1 := math.Inf(1), math.Inf(1), math.Inf(-1), math.Inf(-1)
+	for _, b := range g.Boxes {
+		if in[b.ID] && linked[b.ID] {
+			x0, y0 = math.Min(x0, b.X-8), math.Min(y0, b.Y-8-zoneHead)
+			x1, y1 = math.Max(x1, b.X+b.W+8), math.Max(y1, b.Y+b.H+8)
+		}
+	}
+	var out []string
+	for _, b := range g.Boxes {
+		if !in[b.ID] && linked[b.ID] && b.X < x1 && x0 < b.X+b.W && b.Y < y1 && y0 < b.Y+b.H {
+			out = append(out, b.ID)
+		}
+	}
+	return out
 }
 
 // untouched is the diagrams where a line or a label reaches below the

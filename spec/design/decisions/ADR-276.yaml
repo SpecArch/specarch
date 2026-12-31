@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-276:
+    title: document html writes one page with a tab for each book of document books and a tab Others for what no book shows, drawn by a Python program and a template that a person can replace, and --open serves the same page on this machine, where a person can validate and tick
+    status: accepted
+    date: "2026-12-31"
+    context: |
+      The page of ADR-088 shows the specification in an order of its own. A
+      reader of the books finds another order there and other words. A
+      reader who wants the complete specification cannot see which parts no
+      book shows. One project made a page with a tab for each book as a
+      template of its own. Each other project would have to copy it.
+
+      The owner asked on 2026-12-31 for one HTML file that holds all books,
+      with the rest in a tab Others. The goal is an empty Others. The owner
+      also decided four points on that day.
+
+      - The renderer stays in Python, because the style is not settled. A
+        change of style must not need a release of SpecArch.
+      - The page has two modes. The file mode needs nothing but a browser.
+        The web server mode needs the installed program and Python.
+      - The ticks belong to the project and not to SpecArch.
+      - The tabs go to more rows on a narrow page.
+    decision: |
+      1. The page has a tab for each book. The list is the list that
+         `document books` writes, so a new book gets its tab with no other
+         change. A tab holds the documents of the book as the book prints
+         them, with the front matter and the list of problems and gaps.
+      2. The program makes the content and Python makes the HTML. The
+         program gives a JSON text with the blocks of each document, the
+         drawings, the pointers and the words in the chosen language.
+         `page/render.py` puts it into `page/template.html`, `page/page.css`
+         and `page/page.js`, and gives the page back. It uses the standard
+         library of Python only. The four files are inside the program.
+         `--template <folder>` takes a file from that folder in place of the
+         one inside the program. Without `python3`, `document html` stops
+         with the reason. Every other command works without it.
+      3. The tab Others holds what no book shows. It has the values that no
+         book prints, such as the `x-` keys, each with its pointer and its
+         file and line. It has the list of all problems, and the screens
+         that `generate ui` writes. It has the parts that the project adds.
+         The tab gives the number of values left. An empty Others is not on
+         the page.
+      4. To find what a book shows, the program writes the documents a
+         second time. In this copy, each value that is a sentence carries a
+         mark that no reader sees. The mark is in the text where the value
+         is printed. A value that is one word is looked for in the part of
+         the book that is about its element. When the program is not sure,
+         the value is in Others.
+      5. Every mapping and every list item has its pointer as an id on the
+         page, as ADR-088 gives it. The id stands at the line that shows
+         the element, or at the line of its parent. An address is `#` and
+         the id, or `#`, the name of a book, `/` and a heading of it. Both
+         open the right tab.
+      6. The page is complete without JavaScript, and in print. All books
+         then stand one after the other. The script adds the tabs, the
+         search and the choice of colours and size.
+      7. The file mode writes `index.html`. It makes no request, it saves
+         nothing, and it has no button that needs a server. Two runs write
+         the same bytes. When Chrome is installed, the program opens a new
+         page in it first, without a window. A page that does not draw does
+         not replace the last good one. Without Chrome, the page is written
+         and standard error says that nobody checked the drawing.
+         `--check` and `--dry-run` do not open Chrome.
+      8. The web server mode is `--open`. It starts `page/serve.py` with the
+         folder of one specification, on 127.0.0.1 only. It writes no page.
+         It writes the page again after a change of the specification or of
+         the template, and an open page loads itself again. A page that
+         cannot be made leaves the last good one, with the reason on it.
+      9. The server accepts a call from its own page only, by the Host and
+         the Origin of the call. The panel at the right has the button
+         Validate, and a list of the other commands. The server starts
+         `specarch mcp` one time, and offers the tools whose readOnlyHint is
+         true. It checks each input against the schema of the tool. It
+         refuses a path outside the folder of the specification.
+      10. A tick on an element is `verified` in the element (ADR-262). The
+         server writes it with `specarch verify`. A tick on another line of
+         the page, such as a heading or a drawing, is one line in
+         `verified.txt` beside the root file. That line holds the time, the
+         role, the name, the digest of the text and the name of the line.
+         The sign ` | ` stands between them. An old `x-verified` is read and shown. `specarch upgrade` renames it.
+         A tick whose text changed shows as changed. Only a person sets a
+         tick. The page as a file shows no tick.
+      11. The project adds parts in the folder `page/` beside the root file:
+         Markdown files and SVG files, in the order of their names. They
+         come in Others. A folder inside it is a tab of its own, for a book
+         that SpecArch does not write yet, and the tab says so. When
+         SpecArch writes a book with that name, the folder comes in Others.
+    why: |
+      One list of books and one text for each document keep the page and
+      the books equal. A second drawing of each chapter would drift from
+      the documents. It would also need a translation of its own.
+      The mark inside the value shows what a book prints, with no list that
+      a person must keep. A list by section says that a section is read. It
+      does not say that a key in it is printed.
+      ADR-088 gives the reason for one file that makes no request, and for
+      the pointer as id. Both hold. HTML allows an id one time in a page.
+      One document can be in two books, so its headings have the name of the
+      book before them.
+      A browser lets each website send a call to 127.0.0.1. Host and Origin
+      tell the page of the server from another website. Without this check,
+      a website could write a tick or read the specification.
+      The page as a file goes to readers outside the team. A tick holds the
+      name of a person, so ADR-262 keeps it out of every document. A tick in
+      the page would also make an approved page out of date.
+    alternatives:
+      - option: Draw each chapter in JavaScript from the model, as the page of the one project does
+        why: |
+          It has a second list of books and chapters, in English only. A
+          new chapter of a document would be missing on the page. A reader
+          without JavaScript would see nothing. The model in the page would
+          show the internal elements in a document for everyone.
+      - option: Keep the renderer in Go
+        why: |
+          A change of style would need a new build and a release. The owner
+          decided on 2026-12-31 to keep it in Python until the style is
+          settled.
+      - option: Keep the page of ADR-088 as one more tab
+        why: |
+          Each element would be on the page two times, and Others could
+          never show what the books lack.
+      - option: Let the project add parts as scripts
+        why: |
+          The page would run code that SpecArch does not know. A script can
+          also break the page. Markdown and SVG hold text, tables and
+          drawings.
+      - option: Save the colours and the size in a file of the project
+        why: |
+          Two people would change the file of one another. The browser keeps
+          them for each person, and the server writes ticks only.
+    consequences: |
+      `document html` needs Python 3.9 or later. A project whose targets
+      name html needs it for `approve` too. The page differs from the one of
+      version 1.10.0 in every line, so `--check` finds a difference one
+      time. An address with a pointer still works.
+      The page grows with the books. A document that is in two books is on
+      the page two times.
+    cites:
+      - source: rfc-6901
+        clause: "6"
+        says: "A JSON Pointer can be represented in a URI fragment identifier by encoding it into octets using UTF-8, while percent-encoding those characters not allowed by the fragment rule in RFC 3986."
+      - source: whatwg-html
+        clause: "3.2.6, the id attribute"
+        says: "The value must be unique amongst all the IDs in the element's tree and must contain at least one character. The value must not contain any ASCII whitespace."
+      - source: csp-3
+        clause: "6.1.3, default-src"
+        says: "default-src serves as a fallback for the other fetch directives."
+    weighs: [QG-2, QG-3]
+    satisfies: [SA-60, SA-162]
+    restsOn: [ADR-088, ADR-119, ADR-241, ADR-248, ADR-262]

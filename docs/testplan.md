@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1335 design tests, 730 golden and 605 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1336 design tests, 731 golden and 605 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1335 design tests, 730 golden and 605 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1331 |
+| system | 1332 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -2688,6 +2688,14 @@ Scenario: golden; level: system; verifies SA-70.
 - Given: the catalogue dump of extract-database-generated-default
 - When: extract database is run on it with --implementation-out naming a new file
 - Then: it writes the generated defaults as without it, writes the fragment with a comment naming the dump, the notes table's mapping and its two plain indexes, the one named as the conventions derive with no name and the other with its own, citing the catalogue, asks no question for them, keeps the could questions for the descending and the expression index, counts the mapping and the indexes it wrote, and exits 0
+
+#### extract-database-index-not-plain
+
+Scenario: golden; level: system; verifies SA-70.
+
+- Given: the catalogue dump of a database whose table notes has one plain index and ten that are not plain: nine have one thing each that a plain index lacks, and one has seven of them at once, with a string in its condition that looks like a storage parameter
+- When: extract database is run on it with --implementation-out naming a new file
+- Then: it writes only the plain index into the mapping of the table; the reason for each other index names each thing that the index has and nothing else: a method other than btree, an expression, a collation, an operator class, an order, included columns, NULLS NOT DISTINCT, a storage parameter or a condition; and it exits 0
 
 #### extract-database-index-quoted-names
 

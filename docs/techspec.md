@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: technical specification
 
-Version 1.9.0 of the specification: 158 requirements, 5 entities, 33 commands, 7 algorithms, 1335 tests, 257 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
+Version 1.9.0 of the specification: 158 requirements, 5 entities, 33 commands, 7 algorithms, 1336 tests, 257 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -2463,7 +2463,7 @@ The sources this build reads:
   expression is the one that the type-rendering idiom names for
   PostgreSQL, on a field of the format it fits. Any other expression
   is a could question. A plain index is a btree of plain columns with
-  no condition, and it is physical design. The catalogue prints some
+  nothing else, and it is physical design. The catalogue prints some
   names in double quotes, such as `"Sales".orders`. The reader takes
   such a name without the quotes. With
   `--implementation-out`, the reader writes it under the entity's
@@ -2471,7 +2471,21 @@ The sources this build reads:
   mapping (ADR-121). Without it, and for any other index, it is a
   could question. An index of a column that the reader left out is one
   too. So is an index that the mapping must name, when its name is not
-  in snake_case. The question gives the reason.
+  in snake_case. The question gives the reason. For an index that is
+  not plain, the reason names each thing that the index has:
+
+  - a method other than btree
+  - an expression
+  - a collation
+  - an operator class
+  - an order
+  - included columns
+  - `NULLS NOT DISTINCT`
+  - a storage parameter
+  - a condition
+
+  When the reader cannot read the definition of the index, the reason
+  says so.
 
   The mapping also holds the name of the table. Without the mapping,
   `specarch generate sql` makes the name from the entity, such as
@@ -14231,10 +14245,16 @@ extract database, given --implementation-out and a new file's name,
 writes an implementation fragment there. That is a file that holds
 only mappings: every table's as its target, and its plain btree
 indexes, each with a citation of the catalogue. Without the option, a
-plain index is a could question that names it. These stay could
-questions: an index of an expression, and an index with a condition,
-an order or another method. So does a unique index without a
-constraint.
+plain index is a could question that names it. An index
+that has one of these things is not plain, and stays a could question:
+
+- a method other than btree, or an expression;
+- a collation, an operator class or an order;
+- included columns or `NULLS NOT DISTINCT`;
+- a storage parameter or a condition.
+
+The question names each of these things that the index has. A unique
+index without a constraint also stays a could question.
 
 PostgreSQL prints a name in double quotes when it has a capital
 letter, a space or another such character. It does so for some
@@ -25918,6 +25938,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | extract-dart-txn-token | command extract | system | golden | a code-facts dump of a shelf_router server whose named handler reads accept-language from the request's headers, another reads txn-token, and a closure given at the route reads Txn-Token, which also reads PORT from Platform.environment; and a dart_frog route file whose onRequest reads txn-token only in its branch for POST | extract dart is run on the dump | it asks at each of the two shelf operations whose handler reads the Txn-Token header, in any case, and at POST /reports alone of the dart_frog route, for its transaction token and via, citing the line and the name as the code writes it, in the words extract go asks it; asks nothing of the route that reads another header or of GET /reports; reads PORT as the one setting and no header as a setting; and exits 0 |
 | extract-database-generated-default | command extract | system | golden | a repository holding a catalogue dump whose notes table has a uuid key defaulting to gen_random_uuid(), a time defaulting to CURRENT_TIMESTAMP, one defaulting to now() and a text defaulting to another expression, two plain indexes, one in descending order and one of an expression | extract database is run on the dump without --implementation-out | it writes generatedDefault identifier and currentTime on the first two fields, a could question for now() and the other expression naming the expressions the idiom names, one for each plain index saying it goes to an implementation file through --implementation-out, and one for each other index, and exits 0 |
 | extract-database-implementation-out | command extract | system | golden | the catalogue dump of extract-database-generated-default | extract database is run on it with --implementation-out naming a new file | it writes the generated defaults as without it, writes the fragment with a comment naming the dump, the notes table's mapping and its two plain indexes, the one named as the conventions derive with no name and the other with its own, citing the catalogue, asks no question for them, keeps the could questions for the descending and the expression index, counts the mapping and the indexes it wrote, and exits 0 |
+| extract-database-index-not-plain | command extract | system | golden | the catalogue dump of a database whose table notes has one plain index and ten that are not plain: nine have one thing each that a plain index lacks, and one has seven of them at once, with a string in its condition that looks like a storage parameter | extract database is run on it with --implementation-out naming a new file | it writes only the plain index into the mapping of the table; the reason for each other index names each thing that the index has and nothing else: a method other than btree, an expression, a collation, an operator class, an order, included columns, NULLS NOT DISTINCT, a storage parameter or a condition; and it exits 0 |
 | extract-database-index-quoted-names | command extract | system | golden | the catalogue dump of a database whose index definitions hold names in double quotes: the schema Sales with five indexes, and the table order with two indexes in the schema user, two keywords of SQL | extract database is run on it with --implementation-out naming a new file | it writes each plain index into the mapping of its table, also the one on the column DueOn of Sales.orders and the one on placed_on of user.order, which has the derived name and gets no name; it gives the real reason for each of the four others, a name that is not in snake_case, a column that is left out, an order, and the name ix_order_DueOn, which is not the derived one since the name derived from the field is ix_order_due_on; and it exits 0 |
 | extract-database-json-column | command extract | system | golden | a repository holding a catalogue dump whose members table has a jsonb column that is NOT NULL and a json column that may be null | extract database is run on the dump | it writes each JSON column as a field of type object, the nullable one allowing null, asks a should question at each field which schema it holds, and exits 0 |
 | extract-database-namespace | command extract | system | golden | the catalogue dump of a database with tables in the schemas public, lending and membership, two of them named notes, and foreign keys inside a schema and between two | extract database is run on it with --implementation-out naming a new file | it writes the schema as the namespace of each entity outside public, no namespace at the entity of public, and each mapping with the table alone; a plain index that has the derived name gets no name, and it asks no question and exits 0 |
@@ -27561,7 +27582,7 @@ What satisfies and what verifies each requirement. An empty cell is a gap.
 | SA-67 | enums Rule; commands document; decisions ADR-119 | tests document-audience-external; tests document-audience-marked; tests document-audience-needs-out; tests document-audience-problems-refused; tests document-audience-value-refused; tests document-brd-internal-record-roles; tests document-changes-internal-record-roles; tests document-communications-internal-record-roles; tests document-comparison-internal-record-roles; tests document-handover-internal-role-keys; tests document-html-internal-decider; tests document-html-internal-decider-problems; tests document-html-internal-record-roles; tests document-html-internal-role-keys; tests document-html-misspelled-role-keys; tests document-html-record-role-problems; tests document-html-role-keys-for-everyone; tests document-intent-internal-role-keys; tests document-progress-internal-decider; tests document-progress-internal-role-keys; tests document-questions-approval-session-roles; tests document-questions-decider-against-record; tests document-questions-each-role; tests document-questions-internal-decider; tests document-questions-internal-record-roles; tests document-questions-internal-role-wrong-form; tests document-questions-misspelled-role-keys; tests document-questions-record-role-wrong-form; tests document-questions-unknown-role; tests document-questions-unknown-role-no-internal; tests document-releases-internal-record-roles; tests document-requirements-internal-decider; tests document-requirements-internal-record-roles; tests document-requirements-internal-role-keys; tests document-requirements-unknown-role; tests document-risks-unknown-role-no-internal; tests document-techspec-approval-session-roles; tests document-techspec-internal-record-roles; tests document-techspec-internal-role-keys; tests document-testruns-internal-record-roles; tests document-timeline-internal-record-roles; tests document-timeline-internal-role-keys; tests document-timeline-misspelled-record-roles; tests document-traceability-internal-role-keys; tests validate-audience |
 | SA-68 | enums Rule; commands document; decisions ADR-119 | tests document-audience-external; tests document-audience-marked; tests gaps-references-fulfilled-by; tests validate-requirement-fulfilled-by; tests validate-requirement-owned |
 | SA-69 | enums Rule; commands gaps; decisions ADR-120 | tests document-writes-questions; tests gaps-link-missing-held; tests gaps-lists-questions; tests gaps-names-question; tests gaps-question-opened; tests validate-question-opened |
-| SA-70 | commands extract; decisions ADR-121; decisions ADR-144 | tests extract-database-generated-default; tests extract-database-implementation-out; tests extract-database-index-quoted-names; tests extract-database-namespace; tests extract-go-handlers; tests extract-go-handlers-changed; tests extract-go-handlers-crlf; tests extract-router-list-twin; tests generate-openapi-list-twin; tests generate-sql-generated-default; tests generate-sql-generated-default-mariadb; tests generate-sql-generated-default-mariadb-upgrade; tests generate-sql-generated-default-refused; tests generate-sql-index-changed; tests validate-generated-default; tests validate-index-field |
+| SA-70 | commands extract; decisions ADR-121; decisions ADR-144 | tests extract-database-generated-default; tests extract-database-implementation-out; tests extract-database-index-not-plain; tests extract-database-index-quoted-names; tests extract-database-namespace; tests extract-go-handlers; tests extract-go-handlers-changed; tests extract-go-handlers-crlf; tests extract-router-list-twin; tests generate-openapi-list-twin; tests generate-sql-generated-default; tests generate-sql-generated-default-mariadb; tests generate-sql-generated-default-mariadb-upgrade; tests generate-sql-generated-default-refused; tests generate-sql-index-changed; tests validate-generated-default; tests validate-index-field |
 | SA-71 | decisions ADR-123 | tests generate-sqlc-check-hand-written; tests generate-sqlc-dialect-refused; tests generate-sqlc-hand-written-refused; tests generate-sqlc-queries |
 | SA-72 | commands check; decisions ADR-124; decisions ADR-128 | tests check-dump-of-no-format; tests check-fails-on-a-difference; tests check-skips-a-partition; tests check-succeeds; tests check-usage-error |
 | SA-73 | enums DocumentTarget; enums Rule; commands document; decisions ADR-129; decisions ADR-136; decisions ADR-137; decisions ADR-172 | tests document-handover-links-without-infrastructure; tests document-handover-none; tests document-writes-handover; tests validate-build-task-unknown; tests validate-handover-build-missing; tests validate-handover-incomplete; tests validate-handover-missing; tests validate-handover-no-customer; tests validate-handover-source-deprecated; tests validate-handover-source-missing; tests validate-handover-source-twice; tests validate-handover-valid |

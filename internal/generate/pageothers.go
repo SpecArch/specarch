@@ -1,0 +1,538 @@
+package generate
+
+import (
+	"fmt"
+	"slices"
+	"sort"
+	"strings"
+	"unicode"
+
+	"go.yaml.in/yaml/v3"
+
+	"github.com/SpecArch/specarch/internal/mdbook"
+	"github.com/SpecArch/specarch/internal/source"
+	"github.com/SpecArch/specarch/internal/verified"
+)
+
+// leftPart is a part of the specification no book shows: a value, or a
+// whole mapping or list none of whose values is shown.
+type leftPart struct {
+	tokens   []string
+	node     *yaml.Node
+	pointers []string // the ids of what it holds
+}
+
+// span is a run of lines, from at up to end.
+type lineRange struct{ at, end int }
+
+// others finds what no book shows, gives every element its place, and adds
+// the tab Others.
+func (p *pager) others(root *yaml.Node, state *State) {
+	p.at = map[string]bool{}
+	whole := []lineRange{{0, len(p.lines)}}
+	var front []lineRange
+	for _, l := range p.lines {
+		if l.front {
+			front = append(front, lineRange{l.at, l.at + 1})
+		}
+	}
+	for _, s := range source.Pairs(source.Deref(root)) {
+		where, node := whole, source.Deref(s.Value)
+		if s.Key.Value == "info" || source.IsScalar(node) {
+			where = front
+		}
+		p.walk([]string{s.Key.Value}, node, where, nil)
+	}
+
+	tab := &PageTab{ID: p.unique("others"), Name: tr("Others"), Kind: "others", Left: len(p.parts)}
+	if len(p.parts) > 0 {
+		tab.Parts = append(tab.Parts, p.leftTable())
+	}
+	if parts := state.Site; parts != nil {
+		if len(parts.Problems) > 0 {
+			tab.Parts = append(tab.Parts, p.problemList(parts.Problems))
+		}
+		if part, ok := p.pictures("workflows", tr("Workflow diagrams"), "image", parts.Workflows); ok {
+			tab.Parts = append(tab.Parts, part)
+		}
+		part, ok := p.pictures("screens", tr("Screens"), "screen", parts.Previews)
+		var why []string
+		if parts.NoPreviews != "" {
+			why = append(why, fmt.Sprintf(tr("No screen previews: %s"), parts.NoPreviews))
+		}
+		for _, name := range sortedKeys(parts.NoPreview) {
+			why = append(why, fmt.Sprintf(tr("No preview of the page %s: %s"), name, parts.NoPreview[name]))
+		}
+		if !ok && len(why) > 0 {
+			part = PagePart{Name: "screens", Blocks: []*PageBlock{p.othersHeading("screens", tr("Screens"))}}
+		}
+		for _, w := range why {
+			part.Blocks = append(part.Blocks, &PageBlock{Kind: "paragraph", Text: plainSpans(w)})
+		}
+		if len(part.Blocks) > 0 {
+			tab.Parts = append(tab.Parts, part)
+		}
+	}
+	tab.Parts = append(tab.Parts, p.projectParts(tab.ID, "")...)
+	if len(tab.Parts) > 0 {
+		p.page.Tabs = append(p.page.Tabs, tab)
+	}
+}
+
+func sortedKeys(m map[string]string) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// walk gives the value at tokens its place and finds what of it no book
+// shows. where are the lines about what holds it, and holder the line its
+// holder stands at. It says whether a book shows any of it.
+func (p *pager) walk(tokens []string, n *yaml.Node, where []lineRange, holder *pageLine) bool {
+	n = source.Deref(n)
+	key := tokens[len(tokens)-1]
+	if n == nil || n.Kind == yaml.ScalarNode || len(n.Content) == 0 {
+		if p.shows(tokens, n, where) {
+			return true
+		}
+		p.parts = append(p.parts, leftPart{tokens: tokens, node: n})
+		return false
+	}
+	best, about := p.about(tokens, n, where)
+	if best == nil {
+		best = holder
+	}
+	if about == nil {
+		about = where
+		if len(tokens) == 2 && where != nil && tokens[0] != "info" {
+			about = nil // no line is about the entry
+		}
+	}
+	start, any := len(p.parts), false
+	ids := []string{anchor(source.Pointer(tokens...))}
+	held := map[string]*yaml.Node{}
+	if n.Kind == yaml.MappingNode {
+		for _, c := range source.Pairs(n) {
+			held[c.Key.Value] = c.Value
+		}
+	}
+	child := func(token string, v *yaml.Node) bool {
+		return p.walk(append(slices.Clone(tokens), token), v, about, best)
+	}
+	if n.Kind == yaml.MappingNode {
+		for _, c := range source.Pairs(n) {
+			if child(c.Key.Value, c.Value) {
+				any = true
+			}
+		}
+		// type: object beside properties says no more than they do.
+		if held["properties"] != nil && source.Str(held["type"]) == "object" && any {
+			p.parts = slices.DeleteFunc(p.parts, func(l leftPart) bool {
+				return len(l.tokens) == len(tokens)+1 && l.tokens[len(tokens)] == "type" && source.Pointer(l.tokens[:len(tokens)]...) == source.Pointer(tokens...)
+			})
+		}
+	} else {
+		for i, item := range n.Content {
+			if child(fmt.Sprint(i), item) {
+				any = true
+			}
+		}
+	}
+	if !any && !(len(tokens) == 1 && best != nil) {
+		// None of it is shown: it is one part, which holds what it holds.
+		for _, l := range p.parts[start:] {
+			ids = append(ids, l.pointers...)
+		}
+		p.parts = append(p.parts[:start], leftPart{tokens: tokens, node: n, pointers: ids})
+		return false
+	}
+	if best != nil {
+		p.put(best.pointers, ids...)
+	} else if start < len(p.parts) {
+		p.parts[start].pointers = append(p.parts[start].pointers, ids...)
+	} else if len(p.lines) > 0 {
+		p.put(p.lines[0].pointers, ids...)
+	}
+	_ = key
+	return true
+}
+
+func (p *pager) put(at *[]string, ids ...string) {
+	for _, id := range ids {
+		if !p.at[id] {
+			p.at[id], p.ids[id] = true, true
+			*at = append(*at, id)
+		}
+	}
+}
+
+// about finds the lines about an entry: those that start with its name, and
+// among them, when a book shows its values, those that lead to a value. The
+// best leads to the most values; a heading comes before a row.
+func (p *pager) about(tokens []string, n *yaml.Node, where []lineRange) (*pageLine, []lineRange) {
+	names := []string{tokens[len(tokens)-1]}
+	if len(tokens) == 3 && tokens[0] == "paths" {
+		names = []string{tokens[2] + " " + tokens[1], str(n, "operationId")}
+	}
+	shown := map[int]bool{}
+	var values func(*yaml.Node)
+	values = func(n *yaml.Node) {
+		n = source.Deref(n)
+		if n == nil {
+			return
+		}
+		if k, ok := p.number[n]; ok {
+			for _, l := range p.first[k] {
+				shown[l.at] = true
+			}
+		}
+		if n.Kind != yaml.ScalarNode {
+			for _, c := range n.Content {
+				values(c)
+			}
+		}
+	}
+	values(n)
+	score := func(l *pageLine) int {
+		k := 0
+		for at := range shown {
+			if at >= l.at && at < l.end {
+				k++
+			}
+		}
+		return k
+	}
+	var best *pageLine
+	most := -1
+	var with, all []lineRange
+	for _, name := range names {
+		if name = plainName(name); name == "" || !hasLetter(name) {
+			continue
+		}
+		for _, l := range p.named[name] {
+			if !within(where, l.at) {
+				continue
+			}
+			k := score(l)
+			all = append(all, lineRange{l.at, l.end})
+			if k > 0 {
+				with = append(with, lineRange{l.at, l.end})
+			}
+			if k > most || k == most && best.level == 0 && l.level > 0 {
+				best, most = l, k
+			}
+		}
+	}
+	if len(with) > 0 {
+		all = with
+	}
+	if best == nil {
+		// No line has its name: it stands where its first value does.
+		for at := range shown {
+			if within(where, at) && (best == nil || at < best.at) {
+				best = p.lines[at]
+			}
+		}
+		if best != nil {
+			all = []lineRange{{best.at, best.end}}
+		}
+	}
+	return best, all
+}
+
+func hasLetter(s string) bool { return strings.IndexFunc(s, unicode.IsLetter) >= 0 }
+
+func within(where []lineRange, at int) bool {
+	for _, r := range where {
+		if at >= r.at && at < r.end {
+			return true
+		}
+	}
+	return false
+}
+
+// shows says whether a book shows a value. A value of several words is
+// shown where both its marks are. A value of one word, a number or a
+// boolean is looked for in the lines about what holds it, and has to be a
+// telling word or to stand with its key; when that is not sure, the value
+// is not shown, so that it stands in Others.
+func (p *pager) shows(tokens []string, n *yaml.Node, where []lineRange) bool {
+	extension := slices.ContainsFunc(tokens, func(t string) bool { return strings.HasPrefix(t, "x-") })
+	if n == nil {
+		return false
+	}
+	if k, ok := p.number[n]; ok {
+		if len(p.first[k]) > 0 && len(p.last[k]) > 0 {
+			return true
+		}
+		text := plainName(n.Value)
+		return !extension && slices.ContainsFunc(p.loose, func(l string) bool { return strings.Contains(l, text) })
+	}
+	if extension {
+		return false
+	}
+	key := tokens[len(tokens)-1]
+	if _, err := fmt.Sscanf(key, "%d", new(int)); err == nil && len(tokens) > 1 {
+		key = tokens[len(tokens)-2]
+	}
+	key = strings.TrimSuffix(plainName(key), "s")
+	value := strings.TrimSpace(n.Value)
+	telling := n.Tag == "!!str" && len([]rune(value)) >= 4
+	for _, r := range where {
+		for _, l := range p.lines[r.at:r.end] {
+			withKey := key != "" && strings.Contains(plainName(l.text+" "+l.head), key)
+			switch {
+			case n.Tag == "!!bool" && value == "true":
+				if withKey {
+					return true
+				}
+			case value == "" || n.Tag == "!!null" || n.Tag == "!!bool" || n.Kind != yaml.ScalarNode:
+			case (telling || withKey) && hasWord(l.text, value):
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// hasWord says whether a text holds a word that is not part of a longer one.
+func hasWord(text, word string) bool {
+	inWord := func(s string, last bool) bool {
+		var r rune
+		for _, c := range s {
+			r = c
+			if !last {
+				break
+			}
+		}
+		return unicode.IsLetter(r) || unicode.IsDigit(r) || r == '_'
+	}
+	for from := 0; ; {
+		i := strings.Index(text[from:], word)
+		if i < 0 {
+			return false
+		}
+		i += from
+		if !inWord(text[:i], true) && !inWord(text[i+len(word):], false) {
+			return true
+		}
+		from = i + len(word)
+	}
+}
+
+func (p *pager) othersHeading(name, text string) *PageBlock {
+	return &PageBlock{Kind: "heading", Level: 1, ID: p.unique("others/" + name), Text: plainSpans(text)}
+}
+
+// leftTable lists the parts no book shows by section, each with its place.
+func (p *pager) leftTable() PagePart {
+	out := PagePart{Name: "left", Blocks: []*PageBlock{
+		p.othersHeading("left", tr("Parts that no book shows")),
+		{Kind: "paragraph", Text: plainSpans(fmt.Sprintf(tr("%d parts of the specification stand in no book of this page. Each one is here with its value and its place, so that nothing of the specification is missing. A part that a book may show in other words is here too."), len(p.parts)))},
+	}}
+	var table *PageBlock
+	section := ""
+	for _, l := range p.parts {
+		if table == nil || l.tokens[0] != section {
+			section = l.tokens[0]
+			table = &PageBlock{Kind: "table", Rows: []PageRow{{Cells: [][]PageSpan{plainSpans(tr("Part")), plainSpans(tr("Value")), plainSpans(tr("Place"))}}}}
+			out.Blocks = append(out.Blocks, &PageBlock{Kind: "heading", Level: 2, ID: p.unique("others/left/" + section), Text: plainSpans(section)}, table)
+		}
+		pointer, place := source.Pointer(l.tokens...), ""
+		if p.in.Place != nil && l.node != nil {
+			if written, at := p.in.Place(l.node); at != "" {
+				pointer, place = written, at
+			}
+		}
+		if place == "" {
+			place = tr("not written in a file")
+		}
+		table.Rows = append(table.Rows, PageRow{ID: p.unique("others" + anchor(pointer)), Cells: [][]PageSpan{
+			{{Text: pointer, Code: true}}, {{Text: written(l.node), Code: true}}, plainSpans(place)}})
+		p.put(&table.Rows[len(table.Rows)-1].Pointers, l.pointers...)
+	}
+	return out
+}
+
+// written is a value as YAML, without its comments.
+func written(n *yaml.Node) string {
+	var bare func(n *yaml.Node) *yaml.Node
+	bare = func(n *yaml.Node) *yaml.Node {
+		n = source.Deref(n)
+		if n == nil {
+			return &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!null", Value: "null"}
+		}
+		out := yaml.Node{Kind: n.Kind, Tag: n.Tag, Value: n.Value, Style: n.Style &^ yaml.TaggedStyle}
+		for _, c := range n.Content {
+			out.Content = append(out.Content, bare(c))
+		}
+		return &out
+	}
+	n = bare(n)
+	if n.Kind == yaml.ScalarNode {
+		if n.Value == "" {
+			return `""`
+		}
+		return n.Value
+	}
+	var b strings.Builder
+	e := yaml.NewEncoder(&b)
+	e.SetIndent(2)
+	if err := e.Encode(n); err != nil {
+		return fmt.Sprintf(tr("the value cannot be written as YAML: %v"), err)
+	}
+	return strings.TrimSpace(b.String())
+}
+
+// problemList is every problem of the problems file, in its order.
+func (p *pager) problemList(listed []Listed) PagePart {
+	table := &PageBlock{Kind: "table", Rows: []PageRow{{Cells: [][]PageSpan{plainSpans(tr("Problem")), plainSpans(tr("Kind")), plainSpans(tr("What it says")), plainSpans(tr("Entry"))}}}}
+	for _, l := range listed {
+		kind := l.Severity
+		if kind == "question" {
+			kind = tr("open question")
+		}
+		entry := []PageSpan{}
+		if l.Pointer != "" {
+			s := PageSpan{Text: l.Pointer, Code: true}
+			if at, ok := deepestShown(p.at, anchor(l.Pointer)); ok {
+				s.To = at
+			}
+			entry = append(entry, s)
+		}
+		table.Rows = append(table.Rows, PageRow{ID: p.unique("problem-" + anchor(l.ID)), Cells: [][]PageSpan{plainSpans(l.ID), plainSpans(kind), plainSpans(strings.Join(append([]string{l.Line}, l.Notes...), "\n")), entry}})
+	}
+	return PagePart{Name: "problems", Blocks: []*PageBlock{
+		p.othersHeading("problems", tr("All problems and open questions")),
+		{Kind: "paragraph", Text: plainSpans(tr("Every problem of the specification, as the problems file lists them, with the entry that it concerns."))},
+		table,
+	}}
+}
+
+// pictures is a part with one picture for each name.
+func (p *pager) pictures(name, title, kind string, files map[string]string) (PagePart, bool) {
+	if len(files) == 0 {
+		return PagePart{}, false
+	}
+	out := PagePart{Name: name, Blocks: []*PageBlock{p.othersHeading(name, title)}}
+	for _, k := range sortedKeys(files) {
+		out.Blocks = append(out.Blocks,
+			&PageBlock{Kind: "heading", Level: 2, ID: p.unique("others/" + name + "/" + anchor(k)), Text: plainSpans(k)},
+			&PageBlock{Kind: kind, Code: files[k], Alt: title + ": " + k})
+	}
+	return out, true
+}
+
+// project adds a tab for each folder of the project's own parts. A folder
+// with the name of a book that exists goes to the tab Others, since a
+// project's part never stands for a book.
+func (p *pager) project() {
+	var tabs []string
+	for i, part := range p.in.Parts {
+		if part.Tab == "" {
+			continue
+		}
+		if slices.ContainsFunc(p.page.Tabs, func(t *PageTab) bool { return t.Kind == "book" && t.ID == slug(part.Tab) }) {
+			p.in.Parts[i].Tab, p.in.Parts[i].Name = "", part.Tab+"/"+part.Name
+			continue
+		}
+		if !slices.Contains(tabs, part.Tab) {
+			tabs = append(tabs, part.Tab)
+		}
+	}
+	for _, name := range tabs {
+		id := p.unique("page-" + slug(name))
+		t := &PageTab{ID: id, Name: capitalise(strings.ReplaceAll(name, "-", " ")), Kind: "project"}
+		t.Parts = append([]PagePart{{Name: "notice", Blocks: []*PageBlock{{Kind: "quote", Text: plainSpans(tr("The project gives this tab. SpecArch does not write this book yet, and does not check the text."))}}}}, p.projectParts(id, name)...)
+		p.page.Tabs = append(p.page.Tabs, t)
+	}
+}
+
+// projectParts are the project's own files of a tab, as blocks.
+func (p *pager) projectParts(id, tab string) []PagePart {
+	var out []PagePart
+	for _, f := range p.in.Parts {
+		if f.Tab != tab {
+			continue
+		}
+		base := slug(strings.TrimSuffix(strings.TrimSuffix(f.Name, ".md"), ".svg"))
+		if strings.HasSuffix(f.Name, ".svg") {
+			out = append(out, PagePart{Name: f.Name, Blocks: []*PageBlock{
+				{Kind: "heading", Level: 1, ID: p.unique(id + "/" + base), Text: plainSpans(f.Name)},
+				{Kind: "image", Code: f.Text, Alt: f.Name}}})
+			continue
+		}
+		// A project's text links to the ids of the specification, and what
+		// it shows is no part of a book, so its lines are not kept.
+		b := mdbook.Prepare(mdbook.Options{Parts: []mdbook.Part{{Name: base, Markdown: f.Text}}, Slug: slug})
+		c := &blockWriter{p: p, b: b, book: id, part: base, ids: &mdbook.Book{IDDest: p.idDest}}
+		kept := len(p.lines)
+		blocks := c.blocks(b.Parts[1].Blocks, nil)
+		for name, lines := range p.named {
+			p.named[name] = slices.DeleteFunc(lines, func(l *pageLine) bool { return l.at >= kept })
+		}
+		p.lines = p.lines[:kept]
+		out = append(out, PagePart{Name: f.Name, Blocks: blocks})
+	}
+	return out
+}
+
+// elements lists what a person can tick, each with the digest of its text.
+func (p *pager) elements(root *yaml.Node) {
+	for _, e := range verified.Elements(root) {
+		digest, err := verified.Digest(e.Node)
+		id := anchor(e.Pointer())
+		if err != nil || !p.at[id] {
+			continue
+		}
+		p.page.Elements = append(p.page.Elements, PageElement{Pointer: e.Pointer(), ID: id, Digest: digest})
+	}
+}
+
+// pageWords are the words of the page's own parts.
+func pageWords() map[string]string {
+	return map[string]string{
+		"version":     tr("version %s"),
+		"contents":    tr("Contents"),
+		"books":       tr("Books"),
+		"search":      tr("Search every book"),
+		"found":       tr("%d of %d"),
+		"none":        tr("nothing found"),
+		"next":        tr("Next"),
+		"previous":    tr("Previous"),
+		"theme":       tr("Colours"),
+		"light":       tr("Light"),
+		"dark":        tr("Dark"),
+		"system":      tr("As the system"),
+		"smaller":     tr("Smaller text"),
+		"larger":      tr("Larger text"),
+		"wide":        tr("Full width"),
+		"side":        tr("Contents list"),
+		"left":        tr("%d parts that no book shows"),
+		"mark":        tr("to the list of this book"),
+		"validate":    tr("Validate"),
+		"showPanel":   tr("Show panel"),
+		"hidePanel":   tr("Hide panel"),
+		"panel":       tr("Checks of the specification"),
+		"commands":    tr("Other commands that only read"),
+		"run":         tr("Run"),
+		"running":     tr("Running %s…"),
+		"clean":       tr("No error and no warning."),
+		"counts":      tr("Errors: %d. Warnings: %d."),
+		"noAnswer":    tr("The local service does not answer: %s. Start it again with specarch document html --open."),
+		"stale":       tr("The page could not be made again. The last good page stands below. The reason: %s"),
+		"tick":        tr("Mark as checked"),
+		"untick":      tr("Take the mark away"),
+		"checked":     tr("Checked by %s on %s"),
+		"changed":     tr("The text changed after the check by %s on %s"),
+		"progress":    tr("%d of %d checked"),
+		"nextOpen":    tr("Next not checked"),
+		"oldMarks":    tr("Marks that match no line now: %d. They stay in the file %s."),
+		"notSaved":    tr("The mark is not saved: %s"),
+		"newPage":     tr("The specification changed. This is the new page."),
+		"screenTitle": tr("Screen: %s"),
+	}
+}

@@ -307,7 +307,7 @@ func TestBookMarksInEveryLanguage(t *testing.T) {
 // bookFiles are the files the books target writes as PDF.
 func bookFiles() []string {
 	var out []string
-	for _, n := range generate.BookNames {
+	for _, n := range generate.BookNames() {
 		out = append(out, n+".pdf")
 	}
 	return out

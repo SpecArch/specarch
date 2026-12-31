@@ -13,6 +13,7 @@ import http.server
 import json
 import os
 import pathlib
+import signal
 import subprocess
 import sys
 import tempfile
@@ -118,7 +119,7 @@ def check_paths(tool, name, value, folder):
     if isinstance(value, list):
         for one in value:
             check_paths(tool, name, one, folder)
-    if not isinstance(value, str) or value.startswith(("#/", "/")) and name in ("decision", "element"):
+    if not isinstance(value, str):
         return
     if value.startswith("-") or "\0" in value:
         raise Refused(400, f"{tool}: the input {name} may not start with - or hold a zero byte: {value!r}")
@@ -188,8 +189,8 @@ class Service:
                 raise Refused(500, f"specarch document html ended with exit status {ran.returncode}: {(ran.stderr or ran.stdout).strip()}")
             text = page.read_text(encoding="utf-8")
             # The page names the specification from the folder it is in.
-            away = os.path.relpath(self.folder, pathlib.Path(out).resolve()).replace(os.sep, "/")
-            text = text.replace(away, self.folder.name)
+            for place in (out, pathlib.Path(out).resolve()):
+                text = text.replace(os.path.relpath(self.folder, place).replace(os.sep, "/"), self.folder.name)
         if text.count(FILE_POLICY) != 1 or text.count('data-mode="file"') != 1:
             raise Refused(500, f"the template needs one time {FILE_POLICY} and one time data-mode=\"file\"; the service changes both for the page it serves")
         start = text.index(">", text.index('id="data"')) + 1
@@ -304,9 +305,10 @@ class Service:
     def validate(self, wanted):
         if wanted:
             raise Refused(400, "validate takes no input: it checks the folder of the page")
-        text, failed = self.tools.call("validate", {"paths": ["."]})
+        text, _ = self.tools.call("validate", {"paths": ["."]})
         try:
-            return {"diagnostics": json.loads(text).get("diagnostics") or []}
+            # What standard error said stands after the JSON.
+            return {"diagnostics": json.JSONDecoder().raw_decode(text)[0].get("diagnostics") or []}
         except ValueError:
             raise Refused(502, f"specarch validate: {text}") from None
 
@@ -426,12 +428,12 @@ def main():
     print(address, flush=True)
     print("specarch document html: the page is served on this machine only; stop it with Control-C", file=sys.stderr, flush=True)
     threading.Thread(target=service.follow, daemon=True).start()
+    for one in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(one, lambda *_: threading.Thread(target=server.shutdown, daemon=True).start())
     if not given.no_browser:
         webbrowser.open(address)
     try:
         server.serve_forever()
-    except KeyboardInterrupt:
-        pass
     finally:
         service.tools.stop()
 

@@ -179,6 +179,11 @@ func runJSON(args []string, stdout, stderr io.Writer) int {
 		// them would be no answer a client reads.
 		status = 2
 		fmt.Fprintf(&errText, "specarch mcp takes no --json: it writes JSON-RPC 2.0 on standard output itself; run specarch mcp alone\n\n%s", usage)
+	} else if commandName(args) == "document" && slices.Contains(args, "--open") {
+		// It ends only when a person stops it, so an agent's client would
+		// wait for its answer for ever.
+		status = 2
+		fmt.Fprintf(&errText, "specarch document html --open serves a page until a person stops it, so it gives no JSON and is no tool of specarch mcp; run it in a terminal, or write the page with specarch document html --out <folder>\n\n%s", usage)
 	} else if len(args) > 0 && args[0] == "try" {
 		status = tryInto(args[1:], &out, &errText, &tried, &triedOperation)
 	} else if len(args) > 0 && args[0] == "gaps" {

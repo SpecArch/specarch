@@ -214,15 +214,23 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "%s\n\n%s", msg, usage)
 		return 2
 	}
+	page, args, msg := pageArgs(args)
+	if msg != "" {
+		fmt.Fprintf(stderr, "%s\n\n%s", msg, usage)
+		return 2
+	}
 	if firstPositional(args) == "pdf" {
-		fmt.Fprintf(stderr, "specarch document has no target pdf: the four books are specarch document books (pdf by default, --format docx for Word), and any document as PDF is specarch document <target> --format pdf\n\n%s", usage)
+		fmt.Fprintf(stderr, "specarch document has no target pdf: the books are specarch document books (pdf by default, --format docx for Word), and any document as PDF is specarch document <target> --format pdf\n\n%s", usage)
 		return 2
 	}
 	target, out, check, paths, set, msg := parseTargetArgs("document", documentTargets, []string{"dry-run"}, args)
 	if msg == "" && given != nil {
 		given, msg = formatsFor(target, given)
 	}
-	if msg == "" && language != generate.DefaultLanguage && out == "" {
+	if msg == "" {
+		msg = page.misfit(target, out, check || set["dry-run"], everyone)
+	}
+	if msg == "" && language != generate.DefaultLanguage && out == "" && !page.open {
 		msg = fmt.Sprintf("specarch document --language %s needs --out: the folder the implementation files name holds the documents in English, which approve compares, and a document in another language is written beside them, not over them", language)
 	}
 	if msg == "" && everyone && target == "problems" {
@@ -258,6 +266,9 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 	specs, estates, invalid, status := readInputs(paths, "document", stdout, stderr, nil)
 	if status != 0 {
 		return status
+	}
+	if page.open {
+		return serveHTML(specs, page, language, stdout, stderr)
 	}
 	var plan []planned
 	if target == "techspec" {
@@ -304,7 +315,7 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 		if everyone {
 			root = l.forEveryone(root, impls, st)
 		}
-		files, err := documentFiles(target, formats, root, relSlash(folder, l.spec.RootFile), folder, impls, st)
+		files, err := l.documentFiles(target, formats, root, folder, impls, st, page.template, stderr)
 		if err != nil {
 			fmt.Fprintf(stderr, "specarch document %s: %v\n", target, err)
 			return 2
@@ -348,6 +359,11 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 	if check {
 		status = checkPlan("document", plan, stdout, stderr)
 	} else {
+		if target == "html" && !w.Dry() {
+			if status = checkDrawn(plan, stderr); status != 0 {
+				return status
+			}
+		}
 		status = writePlan("document", plan, w, stderr)
 	}
 	if status == 0 && invalid {
@@ -359,13 +375,19 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 
 // documentFiles are the files a document target writes into folder in
 // each of formats: the Markdown document, the same document as a book in
-// docx or pdf, or the four books of the books target (ADR-248, ADR-249).
+// docx or pdf, the books of the books target (ADR-248, ADR-249), or the
+// page of the html target (ADR-276).
 // An error names the target's file, the format and what the writer said.
-func documentFiles(target string, formats []string, root *yaml.Node, relRoot, folder string, impls []generate.Implementation, st *generate.State) ([]planned, error) {
-	var out []planned
-	if len(formats) == 0 {
-		formats = []string{""} // the one file of html
+func (l loaded) documentFiles(target string, formats []string, root *yaml.Node, folder string, impls []generate.Implementation, st *generate.State, template string, stderr io.Writer) ([]planned, error) {
+	relRoot := relSlash(folder, l.spec.RootFile)
+	if target == "html" {
+		text, err := l.page(root, relRoot, impls, st, template, stderr)
+		if err != nil {
+			return nil, fmt.Errorf("cannot make the page %s: %v", filepath.Join(folder, generate.DocumentName(target)), err)
+		}
+		return []planned{{path: filepath.Join(folder, generate.DocumentName(target)), content: text}}, nil
 	}
+	var out []planned
 	for _, format := range formats {
 		switch {
 		case target == "books":
@@ -376,7 +398,7 @@ func documentFiles(target string, formats []string, root *yaml.Node, relRoot, fo
 			for _, b := range books {
 				out = append(out, planned{path: filepath.Join(folder, b.Name), content: string(b.Data), binary: true})
 			}
-		case format == "md" || format == "":
+		case format == "md":
 			text, _ := generate.Document(target, root, relRoot, impls, st)
 			out = append(out, planned{path: filepath.Join(folder, generate.DocumentName(target)), content: text})
 		default:

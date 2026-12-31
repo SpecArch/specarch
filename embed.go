@@ -21,3 +21,9 @@ var Commands embed.FS
 //
 //go:embed docs/help/*.txt
 var Help embed.FS
+
+// Page holds what document html draws the page with, and serves it with
+// (ADR-276): plain files, which --template replaces one by one.
+//
+//go:embed page/render.py page/serve.py page/template.html page/page.css page/page.js
+var Page embed.FS

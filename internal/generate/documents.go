@@ -60,8 +60,6 @@ func Document(target string, root *yaml.Node, relRoot string, impls []Implementa
 		return TestRuns(root, relRoot, state), true
 	case "progress":
 		return Progress(root, relRoot, state), true
-	case "html":
-		return Site(root, relRoot, impls, state), true
 	default:
 		return "", false
 	}

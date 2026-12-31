@@ -47,8 +47,15 @@ func bookDefs() []bookDef {
 }
 
 // BookNames are the base names of the files the books target writes, in
-// order; each is written as <name>.pdf or <name>.docx.
-var BookNames = []string{"business-requirements", "requirements-specification", "technical-specification", "test-document"}
+// order; each is written as <name>.pdf or <name>.docx, and is a tab of the
+// html target.
+func BookNames() []string {
+	var out []string
+	for _, def := range bookDefs() {
+		out = append(out, def.name)
+	}
+	return out
+}
 
 // File is one file a target writes.
 type File struct {
@@ -56,7 +63,7 @@ type File struct {
 	Data []byte
 }
 
-// Books writes the four books of the books target in format, pdf or docx.
+// Books writes the books of the books target in format, pdf or docx.
 func Books(format string, root *yaml.Node, relRoot string, impls []Implementation, state *State) ([]File, error) {
 	if state == nil {
 		state = &State{}

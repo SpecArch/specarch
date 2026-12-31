@@ -1,0 +1,68 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-71
+title: Generate SQL that each engine accepts and that keeps each value
+raisedBy: specification-author
+raised: "2026-12-29"
+phase: development
+type: perfective
+urgency: normal
+reason: The generated SQL failed on some engines, or it lost a part of a value. Examples are a name that is a keyword, a default of a date on Oracle, a backslash on MariaDB and an emoji on SQL Server. Some enum columns accepted a value that is not in the enum.
+cause: wrong
+affects:
+  adds:
+    - "#/decisions/ADR-266"
+    - "#/decisions/ADR-267"
+    - "#/decisions/ADR-268"
+    - "#/decisions/ADR-269"
+    - "#/decisions/ADR-270"
+    - "#/decisions/ADR-271"
+    - "#/decisions/ADR-273"
+    - "#/decisions/ADR-274"
+    - "#/decisions/ADR-275"
+    - "#/requirements/SA-161"
+    - "#/tests/generate-sql-default-mariadb-upgrade"
+    - "#/tests/generate-sql-enum-check-mariadb-upgrade"
+    - "#/tests/generate-sql-enum-check-sqlserver-upgrade"
+    - "#/tests/generate-sql-enum-check-upgrade-refused"
+    - "#/tests/generate-sql-enum-narrower"
+    - "#/tests/generate-sql-enum-width-sqlserver"
+    - "#/tests/generate-sql-enum-width-sqlserver-upgrade"
+    - "#/tests/generate-sql-keyword-names-mariadb"
+    - "#/tests/generate-sql-keyword-names-mariadb-upgrade"
+    - "#/tests/generate-sql-keyword-names-oracle"
+    - "#/tests/generate-sql-keyword-names-oracle-upgrade"
+    - "#/tests/generate-sql-keyword-names-postgresql"
+    - "#/tests/generate-sql-keyword-names-postgresql-upgrade"
+    - "#/tests/generate-sql-keyword-names-sqlserver"
+    - "#/tests/generate-sql-keyword-names-sqlserver-upgrade"
+    - "#/tests/generate-sql-read-column-sqlserver"
+    - "#/tests/generate-sql-read-column-sqlserver-upgrade"
+    - "#/tests/generate-sql-text-mariadb"
+    - "#/tests/generate-sql-text-mariadb-upgrade"
+    - "#/tests/generate-sql-text-sqlserver"
+    - "#/tests/generate-sql-text-sqlserver-upgrade"
+    - "#/tests/generate-sql-text-width-sqlserver"
+    - "#/tests/generate-sql-text-width-sqlserver-upgrade"
+    - "#/tests/generate-sql-typed-enum-mariadb"
+    - "#/tests/generate-sql-typed-enum-oracle"
+    - "#/tests/generate-sql-typed-enum-postgresql"
+    - "#/tests/generate-sql-typed-enum-sqlserver"
+    - "#/tests/generate-sql-typed-enum-upgrade"
+    - "#/tests/generate-sql-typed-enum-upgrade-refused"
+    - "#/tests/generate-sql-typed-enum-value-refused"
+  changes:
+    - "#/decisions/ADR-029"
+    - "#/decisions/ADR-030"
+    - "#/decisions/ADR-167"
+    - "#/requirements/SA-37"
+    - "#/requirements/SA-38"
+    - "#/tests/generate-sql-generated-default-mariadb-upgrade"
+impact: minor
+decision:
+  by: specification-author
+  date: "2026-12-31"
+  outcome: approved
+  why: ADR-266 to ADR-271, ADR-273 to ADR-275 and SA-161. Each change was tried on the engines it names. A project with an older snapshot gets the new checks and widths in its next migration. A step that can lose data still waits for destructive in the settings of the sql target.
+release: 1.10.0
+status: released

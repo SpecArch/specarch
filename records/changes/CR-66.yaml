@@ -1,0 +1,27 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-66
+title: Draw every diagram in one style, and warn at a drawing that is too large
+raisedBy: specification-author
+raised: "2026-12-20"
+phase: development
+type: perfective
+urgency: normal
+reason: The diagrams of the documents had no common style, and a large diagram could not be read. A reader could not see what kind of thing a node is.
+cause: omitted
+affects:
+  adds:
+    - "#/decisions/ADR-261"
+    - "#/tests/document-problems-diagram-budget"
+  changes:
+    - "#/decisions/ADR-088"
+    - "#/enums/Rule"
+    - "#/requirements/SA-149"
+impact: minor
+decision:
+  by: specification-author
+  date: "2026-12-31"
+  outcome: approved
+  why: ADR-261. The pdf, the workflow SVG and the site draw each diagram in one style, with a kind at each node and rounded connectors. The Mermaid text writes the kind too. The warning diagram_budget stands at an element whose drawing is too large. It is a warning, so no build stops on a drawing.
+release: 1.10.0
+status: released

@@ -1,0 +1,50 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-68
+title: Hold the risks of a project in one section
+raisedBy: specification-author
+raised: "2026-12-26"
+phase: development
+type: additive
+urgency: normal
+reason: A specification had no place for what can go wrong. Authors wrote their risks under an extension key that no check read and no document showed.
+cause: omitted
+affects:
+  adds:
+    - "#/decisions/ADR-263"
+    - "#/requirements/SA-158"
+    - "#/tests/approve-goes-on-with-open-high-risk"
+    - "#/tests/approve-refuses-open-high-risk"
+    - "#/tests/document-requirements-risks"
+    - "#/tests/document-risks"
+    - "#/tests/document-risks-for-everyone"
+    - "#/tests/document-risks-none"
+    - "#/tests/document-techspec-risks"
+    - "#/tests/gaps-risks"
+    - "#/tests/upgrade-risks"
+    - "#/tests/upgrade-risks-dry-run"
+    - "#/tests/upgrade-risks-left"
+    - "#/tests/upgrade-risks-moved"
+    - "#/tests/upgrade-risks-second-run"
+    - "#/tests/validate-risk-accepted-by"
+    - "#/tests/validate-risk-from"
+    - "#/tests/validate-risk-happened"
+    - "#/tests/validate-risk-reference"
+    - "#/tests/validate-risk-scenario"
+    - "#/tests/validate-risk-unmitigated"
+    - "#/tests/validate-risks"
+  changes:
+    - "#/commands/approve"
+    - "#/commands/document"
+    - "#/commands/gaps"
+    - "#/commands/upgrade"
+    - "#/enums/DocumentTarget"
+    - "#/enums/Rule"
+impact: minor
+decision:
+  by: specification-author
+  date: "2026-12-31"
+  outcome: approved
+  why: ADR-263 and SA-158. The section risks is optional in the 1.0 schemas. Each gap in a risk is a warning. approve refuses an open risk of high impact only when info.refusesOpenHighRisks is true, and its default is false. specarch upgrade changes x-risks to risks, and document has the target risks. The texts of approve and upgrade say this, and specarch diff counts a changed text of an exit code or a remedy as a major change.
+release: 1.10.0
+status: released

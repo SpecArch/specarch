@@ -1,0 +1,42 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-69
+title: Hold the working principles of a specification in one section
+raisedBy: specification-author
+raised: "2026-12-28"
+phase: development
+type: additive
+urgency: normal
+reason: A specification could not state the rules that its design and its code follow. A person who builds a work package did not see them.
+cause: omitted
+affects:
+  adds:
+    - "#/decisions/ADR-264"
+    - "#/requirements/SA-159"
+    - "#/tests/document-handover-principles"
+    - "#/tests/document-handover-principles-for-everyone"
+    - "#/tests/document-handover-principles-incomplete"
+    - "#/tests/document-html-principles"
+    - "#/tests/document-html-principles-for-everyone"
+    - "#/tests/document-techspec-principle-rule-incomplete"
+    - "#/tests/document-techspec-principles"
+    - "#/tests/document-techspec-principles-for-everyone"
+    - "#/tests/document-techspec-principles-incomplete"
+    - "#/tests/document-techspec-principles-language-id"
+    - "#/tests/plan-brief-principles"
+    - "#/tests/plan-brief-principles-incomplete"
+    - "#/tests/validate-principle-references"
+    - "#/tests/validate-principle-rule-incomplete"
+    - "#/tests/validate-principles"
+  changes:
+    - "#/commands/document"
+    - "#/commands/plan"
+    - "#/enums/Rule"
+impact: minor
+decision:
+  by: specification-author
+  date: "2026-12-31"
+  outcome: approved
+  why: ADR-264 and SA-159. The section principles is optional in the 1.0 schemas, so a specification without it reads as before. Each rule says how the design follows it, what it means for the code and what checks it. The technical specification, the handover document, the site and the brief of a work package show the rules.
+release: 1.10.0
+status: released

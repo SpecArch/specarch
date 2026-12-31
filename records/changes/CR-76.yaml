@@ -1,0 +1,24 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-76
+title: Write the same bytes of a pdf and an SVG on each processor
+raisedBy: specification-author
+raised: "2026-12-26"
+phase: development
+type: perfective
+urgency: normal
+reason: A pdf or an SVG had other bytes on an amd64 machine than on an arm64 machine. So document --check could fail on a second machine with no change in the specification.
+cause: wrong
+affects:
+  adds:
+    - "#/decisions/ADR-261"
+  changes:
+    - "#/decisions/ADR-248"
+impact: patch
+decision:
+  by: specification-author
+  date: "2026-12-31"
+  outcome: approved
+  why: ADR-248 and ADR-261. The writers round each number in the same way on each processor. A file written before can differ in its last digits, and document writes it again.
+release: 1.10.0
+status: released

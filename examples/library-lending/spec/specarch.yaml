@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/SpecArch/specarch/v1.9.0/schema/specarch-design-1.0.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/SpecArch/specarch/v1.10.0/schema/specarch-design-1.0.schema.json
 # specarch-problem: warning: diagram_budget: the context diagram has 10 nodes (budget 9); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@specarch.yaml#/]
 specarch: "1.0.0"
 

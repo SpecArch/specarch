@@ -1,0 +1,51 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-67
+title: Record in each element who verified it and when
+raisedBy: specification-author
+raised: "2026-12-26"
+phase: development
+type: additive
+urgency: normal
+reason: A person who read an element could not say so in the specification. The next reader could not see which elements a person had read, and which had changed since.
+cause: omitted
+affects:
+  adds:
+    - "#/commands/verify"
+    - "#/decisions/ADR-262"
+    - "#/requirements/SA-157"
+    - "#/tests/diff-ignores-ticks"
+    - "#/tests/document-verified-for-everyone"
+    - "#/tests/gaps-unreadable-entry"
+    - "#/tests/gaps-verified"
+    - "#/tests/generate-after-tick"
+    - "#/tests/generate-after-tick-and-change"
+    - "#/tests/upgrade-verified"
+    - "#/tests/upgrade-verified-left"
+    - "#/tests/validate-verified"
+    - "#/tests/validate-verified-not-a-tick"
+    - "#/tests/validate-verified-scope-lock"
+    - "#/tests/verify-dry-run"
+    - "#/tests/verify-earlier-meta-model"
+    - "#/tests/verify-leaves-elements"
+    - "#/tests/verify-succeeds"
+    - "#/tests/verify-undo"
+    - "#/tests/verify-unreadable-entry"
+    - "#/tests/verify-unreadable-file"
+    - "#/tests/verify-usage-error"
+  changes:
+    - "#/commands/approve"
+    - "#/commands/diff"
+    - "#/commands/document"
+    - "#/commands/gaps"
+    - "#/commands/upgrade"
+    - "#/enums/Rule"
+    - "#/requirements/SA-20"
+impact: minor
+decision:
+  by: specification-author
+  date: "2026-12-31"
+  outcome: approved
+  why: ADR-262 and SA-157. The key verified is optional in the 1.0 schemas. specarch verify writes and removes it. A changed element gets the warning verified_changed. approve leaves the tick out of its digest, so a tick voids no approval. The texts of approve and upgrade say this, and specarch diff counts a changed text of an exit code or a remedy as a major change.
+release: 1.10.0
+status: released

@@ -1,0 +1,36 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-73
+title: Read a broken file, a byte order mark and CR LF line ends as the file means them
+raisedBy: specification-author
+raised: "2026-12-26"
+phase: development
+type: perfective
+urgency: normal
+reason: validate lost the syntax error of some broken entries, or named the wrong line. A file with a byte order mark or with CR LF line ends did not read as the same file with a line feed only.
+cause: wrong
+affects:
+  adds:
+    - "#/tests/extract-go-handlers-crlf"
+    - "#/tests/upgrade-byte-order-mark"
+    - "#/tests/validate-handler-source-crlf"
+    - "#/tests/validate-yaml-byte-order-mark"
+    - "#/tests/validate-yaml-crlf"
+    - "#/tests/validate-yaml-crlf-parses"
+    - "#/tests/validate-yaml-directive-without-start"
+    - "#/tests/validate-yaml-empty-value-of-question-key"
+    - "#/tests/validate-yaml-second-document-line"
+    - "#/tests/validate-yaml-syntax-unnamed-line"
+    - "#/tests/validate-yaml-version-directive"
+  changes:
+    - "#/decisions/ADR-080"
+    - "#/decisions/ADR-144"
+    - "#/decisions/ADR-177"
+impact: patch
+decision:
+  by: specification-author
+  date: "2026-12-31"
+  outcome: approved
+  why: ADR-080, ADR-144 and ADR-177. Each line that does not parse gets its error at its place, and the entries around it are still read. A file that parsed before gives the same specification.
+release: 1.10.0
+status: released

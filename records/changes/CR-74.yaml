@@ -1,0 +1,33 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-74
+title: Check who decided a decision, the type of an enum value and a question with no kind
+raisedBy: specification-author
+raised: "2026-12-29"
+phase: development
+type: perfective
+urgency: normal
+reason: validate gave no problem for a decidedBy that names no stakeholder, or for an enum value that is not of the type of its field. A question with no kind gave the text (must, ) in a document and in gaps.
+cause: omitted
+affects:
+  adds:
+    - "#/decisions/ADR-268"
+    - "#/decisions/ADR-270"
+    - "#/requirements/SA-161"
+    - "#/tests/document-questions-question-no-kind"
+    - "#/tests/document-requirements-question-no-kind"
+    - "#/tests/document-techspec-question-no-kind"
+    - "#/tests/gaps-next-question-no-kind"
+    - "#/tests/generate-sql-typed-enum-value-refused"
+    - "#/tests/validate-decision-decided-by-unknown"
+    - "#/tests/validate-enum-value-type"
+  changes:
+    - "#/enums/Rule"
+impact: minor
+decision:
+  by: specification-author
+  date: "2026-12-31"
+  outcome: approved
+  why: SA-161 and the enum Rule. The errors stakeholder and enum_value now stand at these values. A specification with such a value validated on 1.8.3 and now has an error. The value was wrong before, so the error shows a fault that was there.
+release: 1.10.0
+status: released

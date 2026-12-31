@@ -1,0 +1,37 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-72
+title: Read more of a database, of Go code and of a module's layout with extract
+raisedBy: specification-author
+raised: "2026-12-30"
+phase: development
+type: perfective
+urgency: normal
+reason: extract database and extract go lost the schema of a table and its name in the code, so generate sql made other tables than the source has. A reason for an index that is not plain left out a part, and a layout entry lost the arrow to the root package of a module.
+cause: wrong
+affects:
+  adds:
+    - "#/decisions/ADR-265"
+    - "#/requirements/SA-160"
+    - "#/tests/check-catalogue-mapped-schema"
+    - "#/tests/extract-database-index-not-plain"
+    - "#/tests/extract-database-index-quoted-names"
+    - "#/tests/extract-database-namespace"
+    - "#/tests/extract-database-schema-not-snake-case"
+    - "#/tests/extract-go-dxlib-schema-not-snake-case"
+    - "#/tests/extract-go-dxlib-table-mappings"
+    - "#/tests/extract-go-layout-root-package"
+    - "#/tests/extract-go-layout-root-package-in-folder"
+  changes:
+    - "#/commands/extract"
+    - "#/decisions/ADR-121"
+    - "#/decisions/ADR-133"
+    - "#/tests/extract-go-dxlib-tables-seeds"
+impact: minor
+decision:
+  by: specification-author
+  date: "2026-12-31"
+  outcome: approved
+  why: ADR-121, ADR-133 and ADR-265. The readers write the namespace of each entity and the mapping of each table. Where a schema cannot be a namespace, or no mapping is written, they ask a question. check finds an index or a check whose mapping names the schema. The text of extract has one more output line, and specarch diff counts a changed text of an output as a major change.
+release: 1.10.0
+status: released

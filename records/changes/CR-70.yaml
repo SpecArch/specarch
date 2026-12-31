@@ -1,0 +1,41 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-70
+title: Let an entity name the namespace of its table
+raisedBy: specification-author
+raised: "2026-12-28"
+phase: development
+type: additive
+urgency: normal
+reason: An entity could not say in which schema its table stands. A mapping that named the schema gave constraint names that no engine reads, and the command exited 0.
+cause: omitted
+affects:
+  adds:
+    - "#/decisions/ADR-265"
+    - "#/requirements/SA-160"
+    - "#/tests/check-catalogue-namespace"
+    - "#/tests/generate-go-dxlib-namespace"
+    - "#/tests/generate-scripts-namespace"
+    - "#/tests/generate-seed-namespace"
+    - "#/tests/generate-sql-namespace"
+    - "#/tests/generate-sql-namespace-changed"
+    - "#/tests/generate-sql-namespace-mapping-refused"
+    - "#/tests/generate-sql-namespace-mariadb"
+    - "#/tests/generate-sql-namespace-oracle"
+    - "#/tests/generate-sql-namespace-sqlserver"
+    - "#/tests/generate-sql-namespace-upgrade"
+    - "#/tests/generate-sql-schema-without-namespace-refused"
+    - "#/tests/generate-sqlc-namespace"
+    - "#/tests/validate-entity-namespace"
+    - "#/tests/validate-entity-namespace-malformed"
+  changes:
+    - "#/commands/document"
+    - "#/commands/plan"
+impact: minor
+decision:
+  by: specification-author
+  date: "2026-12-31"
+  outcome: approved
+  why: ADR-265 and SA-160. The key namespace is optional in the 1.0 schemas. generate sql now refuses a mapping that names a schema for an entity with no namespace, and names the change to make. The SQL that it gave before could not run, so no working project loses its output.
+release: 1.10.0
+status: released

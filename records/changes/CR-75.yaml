@@ -1,0 +1,72 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-75
+title: Name no internal role in a document for everyone
+raisedBy: specification-author
+raised: "2026-12-27"
+phase: development
+type: perfective
+urgency: normal
+reason: A document with --audience external named internal roles at some keys, in some records and in the text of some problems.
+cause: wrong
+affects:
+  adds:
+    - "#/decisions/ADR-262"
+    - "#/decisions/ADR-263"
+    - "#/requirements/SA-157"
+    - "#/tests/document-brd-internal-record-roles"
+    - "#/tests/document-changes-internal-record-roles"
+    - "#/tests/document-communications-internal-record-roles"
+    - "#/tests/document-comparison-internal-record-roles"
+    - "#/tests/document-handover-internal-role-keys"
+    - "#/tests/document-html-internal-decider"
+    - "#/tests/document-html-internal-decider-problems"
+    - "#/tests/document-html-internal-record-roles"
+    - "#/tests/document-html-internal-role-keys"
+    - "#/tests/document-html-misspelled-role-keys"
+    - "#/tests/document-html-record-role-problems"
+    - "#/tests/document-html-role-keys-for-everyone"
+    - "#/tests/document-intent-internal-role-keys"
+    - "#/tests/document-progress-internal-decider"
+    - "#/tests/document-progress-internal-role-keys"
+    - "#/tests/document-questions-approval-session-roles"
+    - "#/tests/document-questions-decider-against-record"
+    - "#/tests/document-questions-each-reader"
+    - "#/tests/document-questions-each-role"
+    - "#/tests/document-questions-internal-decider"
+    - "#/tests/document-questions-internal-reader"
+    - "#/tests/document-questions-internal-record-roles"
+    - "#/tests/document-questions-internal-role-wrong-form"
+    - "#/tests/document-questions-misspelled-role-keys"
+    - "#/tests/document-questions-record-role-wrong-form"
+    - "#/tests/document-questions-unknown-role"
+    - "#/tests/document-questions-unknown-role-no-internal"
+    - "#/tests/document-releases-internal-record-roles"
+    - "#/tests/document-requirements-internal-decider"
+    - "#/tests/document-requirements-internal-reader"
+    - "#/tests/document-requirements-internal-record-roles"
+    - "#/tests/document-requirements-internal-role-keys"
+    - "#/tests/document-requirements-unknown-role"
+    - "#/tests/document-risks-unknown-role-no-internal"
+    - "#/tests/document-techspec-approval-session-roles"
+    - "#/tests/document-techspec-internal-record-roles"
+    - "#/tests/document-techspec-internal-role-keys"
+    - "#/tests/document-testruns-internal-record-roles"
+    - "#/tests/document-timeline-internal-record-roles"
+    - "#/tests/document-timeline-internal-role-keys"
+    - "#/tests/document-timeline-misspelled-record-roles"
+    - "#/tests/document-traceability-internal-role-keys"
+    - "#/tests/validate-unknown-role"
+    - "#/tests/validate-verified-internal-reader"
+  changes:
+    - "#/commands/document"
+    - "#/decisions/ADR-119"
+    - "#/requirements/SA-67"
+impact: patch
+decision:
+  by: specification-author
+  date: "2026-12-31"
+  outcome: approved
+  why: ADR-119, ADR-262, ADR-263 and SA-67. The document says an internal stakeholder at each key that holds one, in the specification, in an implementation file and in a record. It leaves out a problem whose text gives such a role. A document for the team does not change.
+release: 1.10.0
+status: released

@@ -3634,3 +3634,37 @@ minimum.
 
 Fix: `go.mod` says `go 1.27.5`. A program that `go install` builds then uses
 go1.27.5 or a later version.
+
+## BUG-147 — Two steps of the CI job `check` compare with text that is older than the output
+
+- Reported: 2026-12-31, found while fixing BUG-146
+- Closed: 2026-12-31, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-147`
+
+Two steps of `.github/workflows/ci.yml` failed although the output of the program
+is right:
+
+| Step | What it expected | What the program writes |
+|---|---|---|
+| The estate example | `0 warnings` for `examples/estate/gateway` | One warning, `stakeholders_unconfirmed` |
+| The notice board | `secret: true` at most two lines below `boardDatabasePassword` | The mark of `secret_unprotected` between them, so three lines below |
+
+The estate step failed on `main` from 2026-11-03. From 2026-11-14, BUG-146
+stopped the job before the two steps.
+
+Why the output is right:
+
+- The gateway lists no stakeholders. Then `validate` warns at line 1 of the root
+  file (ADR-234, the case `validate-stakeholders-none`).
+- The password is a secret setting with no `rotation`. Then `validate` warns at
+  the `secret` of the setting (ADR-247, the case
+  `validate-security-secret-unprotected`). The mark of a problem is a comment line
+  above the entry (ADR-066).
+
+Expected: each step passes on the right output and fails on another one.
+
+To repeat: run the two steps on the commit before the fix.
+
+Fix: the estate step expects exactly one warning and names its rule and its place.
+The notice board step reads only the lines of that one setting, so a
+`secret: true` of another setting does not pass.

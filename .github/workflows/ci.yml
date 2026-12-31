@@ -259,7 +259,7 @@ jobs:
           grep -F 'Does the database hold table board.notice?' "$RUNNER_TEMP/board-one/gaps.txt"
           grep -F 'admin is granted EVERYTHING' "$RUNNER_TEMP/board-one/gaps.txt"
           grep -F 'The check RequireSession runs only when the setting NOTICE_BOARD_SESSIONS_ON is true' "$RUNNER_TEMP/board-one/gaps.txt"
-          grep -A2 '^  boardDatabasePassword:$' "$RUNNER_TEMP/board-one/spec/deployment/configuration.yaml" | grep -q '^    secret: true$'
+          sed -n '/^  boardDatabasePassword:$/,/^  [^ ]/p' "$RUNNER_TEMP/board-one/spec/deployment/configuration.yaml" | grep -q '^    secret: true$'
       - name: The reading list extracts from the code-facts dumps of its Swift app and server the same twice, and validates
         # The dumps are committed, so this step needs no Swift toolchain.
         # The app gives six screens, a link labelled Reviews, its SwiftData
@@ -325,8 +325,9 @@ jobs:
           grep -q 'path: "/catalogue/books"' examples/estate/reading-room/web/request-book.js
           grep -q '^  lending_desk -->|"catalogue, written against 0.1.0"| catalogue_service$' examples/estate/docs/estate.md
           grep -q '^  library_gateway -->|"loans, written against 0.1.0"| lending_desk$' examples/estate/docs/estate.md
-          go run ./cmd/specarch validate examples/estate/gateway 2> "$RUNNER_TEMP/gateway.txt"
-          grep -q '^specarch: 1 input checked: 0 errors, 0 warnings, 2 unresolved references$' "$RUNNER_TEMP/gateway.txt"
+          go run ./cmd/specarch validate examples/estate/gateway > "$RUNNER_TEMP/gateway.txt" 2>&1
+          grep -q '^specarch: 1 input checked: 0 errors, 1 warning, 2 unresolved references$' "$RUNNER_TEMP/gateway.txt"
+          grep -q '^examples/estate/gateway/specarch.yaml:1:1: warning: /stakeholders: stakeholders_unconfirmed: ' "$RUNNER_TEMP/gateway.txt"
       - name: The estate's gateway table extracts the same twice, and the gateway's specification and its table agree
         # examples/estate/sources/gateway/gateway-table.json is the table
         # tools/gateways/dump-gateway.sh wrote around the gateway's own

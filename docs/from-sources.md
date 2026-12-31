@@ -46,7 +46,7 @@ approval.
 The repository being specified pins one exact build of `specarch`, so
 that every run of the agent and every reviewer sees the same rules.
 
-With Go 1.27.3 or later, install by release tag:
+With Go 1.27.5 or later, install by release tag:
 
     go install github.com/SpecArch/specarch/cmd/specarch@v1.9.0
 

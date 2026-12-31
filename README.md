@@ -430,7 +430,7 @@ no tool checks is a defect in the roadmap, not an accepted state.
 
 ### Install
 
-With Go 1.27.3 or later:
+With Go 1.27.5 or later:
 
     go install github.com/SpecArch/specarch/cmd/specarch@v1.9.0
 

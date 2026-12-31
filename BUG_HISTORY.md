@@ -3605,3 +3605,32 @@ Fix: the loop makes a move only when it is larger than the one before. Each fram
 gives one value, so the loop ends. A diagram whose layout ended before the fix
 keeps its drawing. The test pins it, on 200 random graphs with a subgraph, down
 and across.
+
+## BUG-146 — The module builds with Go 1.27.3, which has five known vulnerabilities that the code reaches
+
+- Reported: 2026-12-31, from the CI run of `main`
+- Closed: 2026-12-31, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-146`
+
+The step Vulnerabilities of the CI job `check` failed on `main` from 2026-12-28.
+The 20 steps after it did not run. `govulncheck ./...` found five
+vulnerabilities of the Go standard library in go1.27.3:
+
+| Vulnerability | Package | Fixed in |
+|---|---|---|
+| GO-2026-6859 | `net/http` | go1.27.4 |
+| GO-2026-7038 | `encoding/json` | go1.27.5 |
+| GO-2026-7049 | `net/http` | go1.27.5 |
+| GO-2026-7051 | `net/http` | go1.27.5 |
+| GO-2026-7052 | `net/http/internal/http2` | go1.27.5 |
+
+CI takes its Go version from `go.mod`, which said `go 1.27.3`.
+
+Expected: `govulncheck ./...` finds no vulnerability that the code reaches.
+
+To repeat: `GOTOOLCHAIN=go1.27.3 govulncheck ./...` on the commit before the
+fix. A newer Go on the computer hides the fault, because `go.mod` gives only the
+minimum.
+
+Fix: `go.mod` says `go 1.27.5`. A program that `go install` builds then uses
+go1.27.5 or a later version.

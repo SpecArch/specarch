@@ -86,7 +86,7 @@ format and its printer's contract. Every code reader takes `--source-key
 ## The commands
 
 These commands run in zsh and in bash, from the project's root. They assume
-Go 1.27.3 or later, git, and Podman for the database and permission dumps.
+Go 1.27.5 or later, git, and Podman for the database and permission dumps.
 Give your own paths in place of `docs/`, `code/`, `web/`, `workflows/` and
 the others. Any layout works, since every path is an argument. Leave out the
 lines of a source that your project does not have. In sections 2 and 3, the

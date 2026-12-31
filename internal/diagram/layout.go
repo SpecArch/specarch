@@ -575,12 +575,16 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 				f.m0 -= title
 			}
 		}
+		// The shift only grows, and each frame gives one value for it, so the
+		// loop ends. After the move past a frame, a rounding error can leave
+		// f.c0+shift under that frame's limit; the same shift is then no move.
 		shift := 0.0
 		for moved := true; moved; {
 			moved = false
 			for _, o := range placed {
-				if f.m0 < o.m1+8 && o.m0 < f.m1+8 && f.c0+shift < o.c1+12 && o.c0 < f.c1+shift+12 {
-					shift = o.c1 + 12 - f.c0
+				past := o.c1 + 12 - f.c0
+				if past > shift && f.m0 < o.m1+8 && o.m0 < f.m1+8 && f.c0+shift < o.c1+12 && o.c0 < f.c1+shift+12 {
+					shift = past
 					moved = true
 				}
 			}

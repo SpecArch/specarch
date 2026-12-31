@@ -3553,3 +3553,30 @@ new names are a collation, an operator class, a storage parameter and `NULLS
 NOT DISTINCT`. When the reader cannot read the definition, the reason says so.
 The case `extract-database-index-not-plain` and the test `TestNotPlainReason`
 pin it.
+
+## BUG-145 — document: the layout of a diagram with a subgraph can run for ever
+
+- Reported: 2026-12-30, found while fixing BUG-134
+- Closed: 2026-12-31, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-145`
+
+`specarch document` could run for ever on a normal diagram with a subgraph. It
+gave no message and no output. The check of BUG-134 found this in 389 of 20,000
+layouts of random graphs. One is seed 3 of `randomGraph` in
+`internal/diagram/connect_test.go`, with `n1`, `n2`, `n4`, `n6` and `n8` in a
+subgraph, drawn down.
+
+The layout moves a subgraph past each frame before it, until it covers none. The
+move is the limit of that frame less the start of the subgraph. After the move,
+the start plus the move can be less than the limit, because of a rounding error.
+The loop then found the same frame again and set the same move again.
+
+Expected: the layout ends, and the frame of a subgraph holds only its own nodes.
+
+To repeat: `go test ./internal/diagram -run TestLayoutWithSubgraphEnds` on the
+commit before the fix. The test fails at its deadline of 30 seconds.
+
+Fix: the loop makes a move only when it is larger than the one before. Each frame
+gives one value, so the loop ends. A diagram whose layout ended before the fix
+keeps its drawing. The test pins it, on 200 random graphs with a subgraph, down
+and across.

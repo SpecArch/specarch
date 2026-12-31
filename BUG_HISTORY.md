@@ -3725,9 +3725,9 @@ Expected: no open alert for `minimatch`.
 To repeat: `gh api 'repos/SpecArch/specarch/dependabot/alerts?state=open&per_page=100'`,
 or `osv-scanner scan source --lockfile pnpm-lock.yaml` in the example's folder.
 
-Fix: the lock takes `typescript-eslint` 8.75.0, the first version that asks for
-minimatch 11, and `minimatch` 11.0.25. Version 11.0.8 ends the two advisories,
-but six later ones cover it, and 11.0.25 is the first version outside all of
-them. The copy 3.1.5 stays for the plug-ins, which cannot load minimatch 11. The
-accepted entry for GHSA-g3hv-75wg-m249 is gone from
-`.dependency-allowlist.json`.
+Fix: the lock takes `typescript-eslint` 8.75.0 and `minimatch` 11.0.25.
+`typescript-eslint` 8.73.0 was the first version that asks for minimatch 11.
+minimatch 11.0.8 ends the two advisories, but six later ones cover it, and
+11.0.25 is the first version outside all of them. The copy 3.1.5 stays for the
+plug-ins, which cannot load minimatch 11. The accepted entry for
+GHSA-g3hv-75wg-m249 is gone from `.dependency-allowlist.json`.

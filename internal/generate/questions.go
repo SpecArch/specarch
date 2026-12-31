@@ -346,7 +346,7 @@ func roleOrNone(by string) string {
 // openParagraph writes one open question: its ID, priority and kind, what
 // it is on, its text and who decides it.
 func (d *doc) openParagraph(q question, on string) {
-	d.para(fmt.Sprintf(tr("**Open question %s%s:** %s %s"), q.label(), on, oneParagraph(str(q.node, "question")), q.decider()))
+	d.para(fmt.Sprintf(tr(openQuestionText), q.label(), on, oneParagraph(str(q.node, "question")), q.decider()))
 }
 
 // Questions writes the open questions document, which specarch gaps also

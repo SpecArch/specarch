@@ -124,7 +124,24 @@ type PageInput struct {
 }
 
 // PageContent gathers the content of the page.
+//
+// What no book shows is the same in every language, so it is found in the
+// English books: a translated word, such as the one for a kind, does not
+// hold the value that it gives. The caller holds the language in use, so
+// it can be put aside here.
 func PageContent(root *yaml.Node, relRoot string, impls []Implementation, state *State, in PageInput) *Page {
+	var left map[string]bool
+	if own := active; own != nil {
+		active = nil
+		left = gather(root, relRoot, impls, state, PageInput{}, nil).left
+		active = own
+	}
+	return gather(root, relRoot, impls, state, in, left).page
+}
+
+// gather makes the page. known are the pointers of the values no book
+// shows, nil to find them.
+func gather(root *yaml.Node, relRoot string, impls []Implementation, state *State, in PageInput, known map[string]bool) *pager {
 	if state == nil {
 		state = &State{}
 	}
@@ -136,14 +153,17 @@ func PageContent(root *yaml.Node, relRoot string, impls []Implementation, state 
 	p := &pager{
 		page: &Page{Language: activeLanguage(), Title: title, Version: str(get(root, "info"), "version"),
 			Header: strings.TrimSpace(d.String()), DiagramCSS: pageDiagramCSS, Words: pageWords(), Tabs: []*PageTab{}, Elements: []PageElement{}},
-		in: in, ids: map[string]bool{}, dests: map[string]string{}, idDest: map[string]string{},
+		in: in, known: known, left: map[string]bool{}, ids: map[string]bool{}, dests: map[string]string{}, idDest: map[string]string{},
 		named: map[string][]*pageLine{}, first: map[int][]*pageLine{}, last: map[int][]*pageLine{},
 	}
 	// No document shows a tick, so the marks are put in a copy without them.
 	bare := verified.Without(root)
 	marks := &valueMarks{number: map[*yaml.Node]int{}}
 	marked := marks.copy(bare)
-	p.number = marks.number
+	p.number, p.sources = marks.number, map[string]string{}
+	for _, s := range pairs(bare, "sources") {
+		p.sources[s.Key.Value] = str(s.Value, "title")
+	}
 
 	defs := bookDefs()
 	texts, shadows := map[string]string{}, map[string]string{}
@@ -184,7 +204,7 @@ func PageContent(root *yaml.Node, relRoot string, impls []Implementation, state 
 	if state.Withheld == nil {
 		p.elements(root)
 	}
-	return p.page
+	return p
 }
 
 func reach(dests map[string]string, name, id string) {
@@ -211,16 +231,22 @@ type pager struct {
 	// says nothing: a value is looked for in them by its text.
 	loose []string
 
+	sources map[string]string // the title of each source, which a citation gives
+
 	at    map[string]bool // the pointers that have an id
 	given map[*yaml.Node]bool
 	entry []string // the names of the entry that is read
 	parts []leftPart
+	// left are the pointers of the values no book shows; known are those
+	// that are found already, nil for none.
+	left, known map[string]bool
 }
 
 // pageLine is a heading, a table row, a list item, a paragraph or a code
 // block of a book.
 type pageLine struct {
 	text     string
+	names    []string
 	head     string    // the head of the table a row stands in
 	pointers *[]string // the ids of the elements that stand here
 	level    int       // of a heading, else 0
@@ -239,7 +265,7 @@ func (p *pager) unique(id string) string {
 }
 
 func (p *pager) line(pointers *[]string, level int, text string, names ...string) *pageLine {
-	l := &pageLine{text: text, pointers: pointers, level: level, at: len(p.lines), end: len(p.lines) + 1}
+	l := &pageLine{text: text, names: names, pointers: pointers, level: level, at: len(p.lines), end: len(p.lines) + 1}
 	p.lines = append(p.lines, l)
 	seen := map[string]bool{"": true}
 	for _, n := range names {
@@ -328,7 +354,14 @@ func (c *blockWriter) blocks(in, shadow []mdbook.Block) []*PageBlock {
 		if len(shadow) == len(in) && shadow[i].Kind == in[i].Kind {
 			s = shadow[i]
 		}
+		from := len(c.p.lines)
 		out = append(out, c.block(&in[i], &s))
+		// What Parameters: says is the table or the list after it.
+		if i > 0 && in[i-1].Kind == mdbook.ParagraphBlock && in[i-1].Mark == nil && from > 0 && (in[i].Kind == mdbook.TableBlock || in[i].Kind == mdbook.ListBlock) {
+			if before := c.p.lines[from-1]; strings.HasSuffix(strings.TrimSpace(before.text), ":") {
+				before.end = len(c.p.lines)
+			}
+		}
 	}
 	return out
 }
@@ -349,13 +382,21 @@ func (c *blockWriter) block(b, shadow *mdbook.Block) *PageBlock {
 			out.Kind = "quote"
 		}
 		if b.Mark != nil {
-			// A mark quotes what it is about; it does not show it.
 			out.ID, out.Back = p.unique(c.book+"/"+b.Mark.Dest), c.book+"/"+b.Mark.Back
+			// The mark of an open question shows the question. Each other
+			// mark quotes what it is about, and does not show it.
+			text := mdbook.PlainText(b.Text)
+			if rest, ok := strings.CutPrefix(text, questionLead()+" "); ok {
+				id, _, _ := strings.Cut(rest, " ")
+				p.see(p.line(&out.Pointers, 0, text, id), mdbook.PlainText(shadow.Text))
+			}
 			return out
 		}
 		text := mdbook.PlainText(b.Text)
 		name, _, _ := strings.Cut(text, ":")
-		p.see(p.line(&out.Pointers, 0, text, name), mdbook.PlainText(shadow.Text))
+		// Origin on LEND-1: is about LEND-1.
+		on := name[strings.LastIndexByte(name, ' ')+1:]
+		p.see(p.line(&out.Pointers, 0, text, name, on), mdbook.PlainText(shadow.Text))
 	case mdbook.TableBlock:
 		out.Kind, out.Rows = "table", make([]PageRow, len(b.Rows))
 		head := ""
@@ -401,8 +442,10 @@ func (c *blockWriter) block(b, shadow *mdbook.Block) *PageBlock {
 			text := mdbook.PlainText(it.Text)
 			name, _, _ := strings.Cut(text, ":")
 			w.Label, w.Text = it.Label, c.spans(it.Text, "")
-			p.see(p.line(&w.Pointers, 0, text, name), mdbook.PlainText(s.Text))
+			l := p.line(&w.Pointers, 0, text, name)
+			p.see(l, mdbook.PlainText(s.Text))
 			w.Sub = c.blocks(it.Sub, s.Sub)
+			l.end = len(p.lines)
 		}
 	case mdbook.CodeBlock:
 		out.Kind, out.Code = "code", b.Code

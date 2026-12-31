@@ -84,7 +84,7 @@ func (p *pager) others(root *yaml.Node, state *State) {
 // holder stands at. It says whether a book shows any of it.
 func (p *pager) walk(tokens []string, n *yaml.Node, where []lineRange, holder *pageLine) bool {
 	n = source.Deref(n)
-	if p.given[n] {
+	if p.given[n] && !p.known[source.Pointer(tokens...)] {
 		// Its holder's line gives the whole of it.
 		if holder != nil && n.Kind != yaml.ScalarNode {
 			p.putAll(holder.pointers, tokens, n)
@@ -92,9 +92,11 @@ func (p *pager) walk(tokens []string, n *yaml.Node, where []lineRange, holder *p
 		return true
 	}
 	if n == nil || n.Kind == yaml.ScalarNode || len(n.Content) == 0 {
-		if p.shows(tokens, n, where) {
+		pointer := source.Pointer(tokens...)
+		if p.known != nil && !p.known[pointer] || p.known == nil && p.shows(tokens, n, where) {
 			return true
 		}
+		p.left[pointer] = true
 		p.parts = append(p.parts, leftPart{tokens: tokens, node: n})
 		return false
 	}
@@ -120,8 +122,12 @@ func (p *pager) walk(tokens []string, n *yaml.Node, where []lineRange, holder *p
 		}
 	}
 	p.said(n, about)
+	name := source.Deref(held["name"])
 	if e := entryNames(tokens, n); e != nil {
 		p.entry = e
+	}
+	if best != nil && name != nil && slices.ContainsFunc(best.names, func(s string) bool { return s == strings.TrimSpace(name.Value) }) {
+		p.given[name] = true // the line it stands at has its name
 	}
 	child := func(token string, v *yaml.Node) bool {
 		return p.walk(append(slices.Clone(tokens), token), v, about, best)
@@ -168,7 +174,7 @@ func (p *pager) walk(tokens []string, n *yaml.Node, where []lineRange, holder *p
 func entryNames(tokens []string, n *yaml.Node) []string {
 	switch {
 	case len(tokens) == 3 && tokens[0] == "paths":
-		return []string{plainName(tokens[2] + tokens[1]), plainName(str(n, "operationId"))}
+		return []string{plainName(tokens[2] + tokens[1]), plainName(tokens[1] + tokens[2]), plainName(str(n, "operationId"))}
 	case len(tokens) == 2 && tokens[0] != "paths" && !spec.IsOneObject(tokens[0]):
 		return []string{plainName(tokens[1])}
 	case len(tokens) == 1:
@@ -185,16 +191,19 @@ func (p *pager) said(n *yaml.Node, where []lineRange) {
 	if n.Kind != yaml.MappingNode || get(n, "type") == nil && get(n, "$ref") == nil {
 		return
 	}
-	for _, write := range []func(*yaml.Node) string{typeText, limits} {
+	for i, write := range []func(*yaml.Node) string{typeText, limits} {
 		text := write(n)
-		if text == "" || !p.stands(text, where) {
+		// The books print a pattern as code, without the signs around it.
+		if text == "" || !p.stands(strings.ReplaceAll(text, "`", ""), where) {
 			continue
 		}
-		for i := 0; i+1 < len(n.Content); i += 2 {
+		for k := 0; k+1 < len(n.Content); k += 2 {
 			without := *n
-			without.Content = slices.Concat(n.Content[:i], n.Content[i+2:])
-			if write(&without) != text {
-				p.given[source.Deref(n.Content[i+1])] = true
+			without.Content = slices.Concat(n.Content[:k], n.Content[k+2:])
+			// The word for a type gives the type, also where the format
+			// alone makes the word, such as uuid.
+			if i == 0 && n.Content[k].Value == "type" || write(&without) != text {
+				p.given[source.Deref(n.Content[k+1])] = true
 			}
 		}
 	}
@@ -248,7 +257,7 @@ func (p *pager) about(tokens []string, n *yaml.Node, where []lineRange) (*pageLi
 	if len(tokens) == 3 && tokens[0] == "paths" {
 		names = []string{tokens[2] + " " + tokens[1], str(n, "operationId")}
 	}
-	if name := str(n, "name"); name != "" && !hasLetter(names0(names)) {
+	if name := str(n, "name"); name != "" && len(names) > 0 && !hasLetter(names[0]) {
 		names = append(names, name) // an item of a list is known by its name
 	}
 	shown := map[int]bool{}
@@ -281,7 +290,7 @@ func (p *pager) about(tokens []string, n *yaml.Node, where []lineRange) (*pageLi
 	}
 	var best *pageLine
 	most := -1
-	var with, all []lineRange
+	var with, all, titled []lineRange
 	for _, name := range names {
 		if name == "" || !hasLetter(name) && !(len(tokens) > 2 && tokens[len(tokens)-2] == "responses") {
 			continue
@@ -303,6 +312,8 @@ func (p *pager) about(tokens []string, n *yaml.Node, where []lineRange) (*pageLi
 			all = append(all, lineRange{l.at, l.end})
 			if k > 0 {
 				with = append(with, lineRange{l.at, l.end})
+			} else if l.head == "" && len(tokens) == 2 {
+				titled = append(titled, lineRange{l.at, l.end})
 			}
 			if k > most || k == most && best.level == 0 && l.level > 0 {
 				best, most = l, k
@@ -310,7 +321,7 @@ func (p *pager) about(tokens []string, n *yaml.Node, where []lineRange) (*pageLi
 		}
 	}
 	if len(with) > 0 {
-		all = with
+		all = append(with, titled...)
 	}
 	if best == nil {
 		// No line has its name: it stands where its first value does.
@@ -321,13 +332,6 @@ func (p *pager) about(tokens []string, n *yaml.Node, where []lineRange) (*pageLi
 		}
 	}
 	return best, all
-}
-
-func names0(names []string) string {
-	if len(names) == 0 {
-		return "a"
-	}
-	return names[0]
 }
 
 func hasLetter(s string) bool { return strings.IndexFunc(s, unicode.IsLetter) >= 0 }
@@ -368,6 +372,9 @@ func (p *pager) shows(tokens []string, n *yaml.Node, where []lineRange) bool {
 	key = strings.TrimSuffix(plainName(key), "s")
 	value := strings.TrimSpace(n.Value)
 	telling := n.Tag == "!!str" && len([]rune(value)) >= 4
+	if title := p.sources[value]; title != "" && key == "source" && p.stands(title, where) {
+		return true
+	}
 	for _, r := range where {
 		for _, l := range p.lines[r.at:r.end] {
 			withKey := key != "" && strings.Contains(plainName(l.text+" "+l.head), key)

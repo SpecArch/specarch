@@ -74,7 +74,7 @@ def heading(block, words):
 def paragraph(block, words):
     if block.get("back"):
         back = f' <a class="back" href="#{esc(block["back"])}" title="{esc(words["mark"])}">↑</a>'
-        return f'<p class="mark"{identity(block)}>{spans(block["text"])}{back}</p>'
+        return f'<p class="mark"{identity(block)}>{places(block.get("pointers"))}{spans(block["text"])}{back}</p>'
     return f'<p{identity(block)}>{places(block.get("pointers"))}{spans(block["text"])}</p>'
 
 

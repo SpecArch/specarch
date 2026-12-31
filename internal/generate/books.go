@@ -170,7 +170,7 @@ func markLeads() []string {
 	var out []string
 	for _, f := range []string{
 		"**Problem%s:** %s: %s: %s [%s]",
-		"**Open question %s%s:** %s %s",
+		openQuestionText,
 		"**Open change request %s%s%s:** %s %s",
 		"**Draft:** %s concerns this document (%s); see the open questions document, or run specarch gaps.",
 		"**Gap:** %s",
@@ -183,6 +183,16 @@ func markLeads() []string {
 		out = append(out, strings.TrimRight(lead, " :"))
 	}
 	return out
+}
+
+// openQuestionText marks an open question at the element it is about.
+const openQuestionText = "**Open question %s%s:** %s %s"
+
+// questionLead is what the mark of an open question starts with, in the
+// active language.
+func questionLead() string {
+	lead, _, _ := strings.Cut(strings.TrimPrefix(tr(openQuestionText), "**"), "%")
+	return strings.TrimSpace(lead)
 }
 
 // isMark says whether a paragraph whose bold lead is lead marks a problem

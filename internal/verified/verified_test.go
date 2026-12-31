@@ -140,6 +140,8 @@ func TestStrip(t *testing.T) {
 		"list at the key's own depth": {"design/d.yaml", "enums:\n  A:\n    verified:\n    - by: a\n    type: string\n", "enums:\n  A:\n    type: string\n"},
 		"flow, last, both keys":       {"design/d.yaml", "enums:\n  A: { type: string, verified: { name: \"a, }\" }, x-verified: 1 }\n", "enums:\n  A: { type: string }\n"},
 		"flow, between":               {"design/d.yaml", "enums:\n  A: { type: string, x-verified: [1, 2], enum: [a] }\n", "enums:\n  A: { type: string, enum: [a] }\n"},
+		"flow, alone":                 {"design/d.yaml", "enums:\n  A: { verified: { by: a } }\n", "enums:\n  A: {  }\n"},
+		"flow, more than one byte":    {"design/d.yaml", "enums:\n  A: { title: \"é𝄞\", verified: { name: \"É\" }, type: string }\n", "enums:\n  A: { title: \"é𝄞\", type: string }\n"},
 		"a test":                      {"tests/one/test.yaml", "level: unit\nverified: { by: a }\n", "level: unit\n"},
 		"a property of that name":     {"design/d.yaml", "entities:\n  A:\n    properties:\n      verified: { type: boolean }\n", ""},
 		"a section of that name":      {"design/d.yaml", "enums:\n  verified:\n    type: string\n", ""},
@@ -149,6 +151,7 @@ func TestStrip(t *testing.T) {
 		"carriage returns":            {"design/d.yaml", "enums:\r\n  A:\r\n    verified:\r\n      by: a\r\n    type: string\r\n", "enums:\r\n  A:\r\n    type: string\r\n"},
 		"an unquoted time":            {"design/d.yaml", "enums:\n  A:\n    verified: { at: 2026-12-25T23:50:00+07:00 }\n    type: string\n", "enums:\n  A:\n    type: string\n"},
 		"the key twice":               {"design/d.yaml", "enums:\n  A:\n    verified: 1\n    type: string\n    verified: 2\n", "enums:\n  A:\n    type: string\n"},
+		"an alias":                    {"design/d.yaml", "enums:\n  A: &a\n    verified: 1\n    type: string\n  B: *a\n", "enums:\n  A: &a\n    type: string\n  B: *a\n"},
 		"unreadable":                  {"design/d.yaml", "enums:\n  A:\n    verified: 1\n    type: string\n  B: [\n", ""},
 	} {
 		t.Run(name, func(t *testing.T) {

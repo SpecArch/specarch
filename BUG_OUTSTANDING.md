@@ -151,6 +151,26 @@ To repeat: give an entity the mapping `target: table order` and a seed row, and
 run `specarch generate seed`. Then run the output on PostgreSQL after the
 migration.
 
+## BUG-141 — extract swift: a dump with a call that has no plain name is refused whole
+
+- Reported: 2026-12-31, found while removing the Swift build of the command
+
+`specarch facts swift` writes a call whose callee is not a name or a member as
+its text only, `{"text": ...}` (`callObject` in
+`readers/swift/Sources/code-facts-swift/main.swift`). A call of a closure or of
+the result of another call is one. `swCall` in `internal/extract/swift.go` has
+no field `text`, and the dump is read with unknown fields refused. So `specarch
+extract swift` reads nothing of the dump. It exits with 1 and prints
+`is not a code-facts dump: json: unknown field "text"`.
+
+Expected: the dump is read. A call that the reader cannot name is left out or
+is a question, and the rest of the dump gives its result.
+
+To repeat, on a Mac with Swift:
+
+    specarch facts swift examples/library-lending/ios facts.json
+    specarch extract swift --dry-run --out out facts.json
+
 ## BUG-143 — generate sql: more digits of an indexed decimal fail on SQL Server
 
 - Reported: 2026-12-31, found while fixing BUG-129

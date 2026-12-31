@@ -17,11 +17,23 @@ decisions:
       commands and behaviour already in the golang version".
 
       A comparison ran each build on each case of spec/tests and on each
-      specification of spec/ and examples/. Standard output, the exit
-      status and the files written are the same in each run. Standard error
-      differs only in the usage text, the help text and the detail line of
-      the YAML parser, which ADR-177 allows. Each test of the Swift build
-      has a Go test or a case of spec/tests that checks the same thing.
+      specification of spec/ and examples/. The files written are the same
+      in each run. Standard output and the exit status are the same in each
+      run except the three cases of help. Standard error differs only in
+      the usage text, the refusal of a help topic and the detail line of the
+      YAML parser, which ADR-177 allows.
+
+      The Swift build had no help topics. It printed its usage text for
+      each help command and exited with 0, also for a topic that does not
+      exist. The Go build prints the topic. For a topic that does not
+      exist, it names the topics on standard error and exits with 2. The Go
+      build is right, because the help command of this specification has
+      these topics and this refusal.
+
+      Each test of the Swift build has a Go test or a case of spec/tests
+      that checks the same thing. The tests of the embedded files and of
+      the SHA-256 digest are the exception. The Go toolchain embeds the
+      files, and the standard library of Go computes the digest.
     decision: |
       1. The Go build is the only build of the specarch command. The folder
          swift/ and the implementation file of the Swift build are removed.

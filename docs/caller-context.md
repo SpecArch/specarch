@@ -854,9 +854,8 @@ example needs to validate end to end.
    table and the call diagram in the techspec. The item is done when these
    hold. A tree with the three-hop example in one module derives the chain,
    deputy, audience and version cases. Each has its event. Each refusal of
-   the rules has a red case with the same output. A
-   `txn_token` with `aud` written is refused. A 0.2 file is read with the
-   version warning.
+   the rules has a red case. A `txn_token` with `aud` written is refused. A
+   0.2 file is read with the version warning.
 4. The identity module and the induction, after the estate's item 6
    (ADR-107, ADR-111). Add `trustDomain`, the three reference targets and
    `through`, `via` and `callers` by reference. A module alone counts

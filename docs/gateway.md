@@ -634,10 +634,9 @@ server.
    implementation file places it, so the estate's module map, context and
    deployment diagrams show it. The item is done when these hold. The
    estate's gateway validates with its token and two forwards. Each refusal
-   of the rule has a red case with the same output. Removing
-   the gateway server's link to the catalogue's server warns at the gateway
-   server. `const` on its `aud` is the error. A specification with no
-   gateway renders byte for byte as before.
+   of the rule has a red case. Removing the gateway server's link to the
+   catalogue's server warns at the gateway server. `const` on its `aud` is
+   the error. A specification with no gateway renders byte for byte as before.
 3. **The gateway table** (ADR-142, SA-76). Add
    `tools/gateways/dump-gateway.sh`, `extract gateway` with
    `--implementation-out`, and the reader's rules of section 2 in

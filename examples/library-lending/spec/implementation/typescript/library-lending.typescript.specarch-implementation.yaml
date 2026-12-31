@@ -18,7 +18,7 @@ implements:
 
 stack:
   language: { name: TypeScript, version: "6.0" }
-  toolchain: { name: pnpm, version: "12.9.1" }
+  toolchain: { name: pnpm, version: "12.10.0" }
 
 libraries:
   next: { version: 16.4.5, licence: MIT, purpose: "The app router, the server components and the build." }

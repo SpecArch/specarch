@@ -3699,3 +3699,35 @@ the progress document does. A paragraph says `No role is named to answer it
 `decidedBy` first. In the counts of the questions document, these questions
 come last. Eight cases with `no-decider` in their names and the tests
 `TestNextTextNoDecider` and `TestTakersNoDecider` pin it.
+
+## BUG-072 — Open Dependabot alert for minimatch in the library lending example's web lock
+
+- Reported: 2026-11-03 by the owner, from the repository's security tab (alert 100), against 1.5.0
+- Closed: 2027-01-01, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-072`
+
+Dependabot alert 124 (medium, GHSA-g3hv-75wg-m249, denial of service through
+globparts amplification) was open for `minimatch` in
+`examples/library-lending/web-nextjs/pnpm-lock.yaml`. GitHub withdrew the first
+alert, 100, and showed the same advisory as alert 124. Alert 134
+(GHSA-c859-jr93-m5j4) came later for the same package. The lock had two copies,
+10.2.6 and 3.1.5. Each one is a lint-time tool of the example, and none is in
+the built screens.
+
+The entry waited for `eslint-plugin-react`, `eslint-plugin-import` and
+`eslint-plugin-jsx-a11y` to take minimatch 11, because the advisory then covered
+every version below 11.0.1. They still ask for `^3.1.2`. The two advisories now
+start at 7.0.0 and at 7.4.0, so the copy 3.1.5 is not in them. Only 10.2.6 was,
+and only `@typescript-eslint/typescript-estree` held it.
+
+Expected: no open alert for `minimatch`.
+
+To repeat: `gh api 'repos/SpecArch/specarch/dependabot/alerts?state=open&per_page=100'`,
+or `osv-scanner scan source --lockfile pnpm-lock.yaml` in the example's folder.
+
+Fix: the lock takes `typescript-eslint` 8.75.0, the first version that asks for
+minimatch 11, and `minimatch` 11.0.25. Version 11.0.8 ends the two advisories,
+but six later ones cover it, and 11.0.25 is the first version outside all of
+them. The copy 3.1.5 stays for the plug-ins, which cannot load minimatch 11. The
+accepted entry for GHSA-g3hv-75wg-m249 is gone from
+`.dependency-allowlist.json`.

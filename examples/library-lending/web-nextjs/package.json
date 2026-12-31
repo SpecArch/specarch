@@ -2,7 +2,7 @@
   "name": "library-lending-web",
   "private": true,
   "license": "Apache-2.0",
-  "packageManager": "pnpm@12.9.1",
+  "packageManager": "pnpm@12.10.0",
   "scripts": {
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",

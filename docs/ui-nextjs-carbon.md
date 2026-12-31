@@ -238,7 +238,7 @@ components use one keeps it inside its own library, behind the override.
 ## The libraries, checked
 
 The example's web application, `examples/library-lending/web-nextjs`, pins
-these. Its lock file resolves 453 packages (pnpm 12.9.1), scanned with syft,
+these. Its lock file resolves 454 packages (pnpm 12.10.0), scanned with syft,
 grype and osv-scanner. The implementation file's `libraries` records them
 with the reason for each version held back.
 

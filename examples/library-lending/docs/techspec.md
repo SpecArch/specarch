@@ -1708,7 +1708,7 @@ end of one stack as a deliverable of its own; the stub of the library
 and the application around the pages are in
 examples/library-lending/web-nextjs.
 
-Stack: language TypeScript 6.0; toolchain pnpm 12.9.1.
+Stack: language TypeScript 6.0; toolchain pnpm 12.10.0.
 
 #### Libraries
 
@@ -1779,7 +1779,7 @@ the application around the generated pages (the layout, the styles,
 the package and its configuration) is written by hand in
 examples/library-lending/web-nextjs/carbon.
 
-Stack: language TypeScript 6.0; toolchain pnpm 12.9.1.
+Stack: language TypeScript 6.0; toolchain pnpm 12.10.0.
 
 #### Libraries
 

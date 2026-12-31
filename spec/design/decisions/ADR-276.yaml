@@ -40,7 +40,8 @@ decisions:
          file and line. It has the list of all problems, and the screens
          that `generate ui` writes. It has the parts that the project adds.
          The tab gives the number of values left. An empty Others is not on
-         the page.
+         the page. The values of the implementation files are not compared,
+         because a pointer of the page is a pointer of the specification.
       4. To find what a book shows, the program writes the documents a
          second time. In this copy, each value that is a sentence carries a
          mark that no reader sees. The mark is in the text where the value
@@ -83,7 +84,8 @@ decisions:
          tick. The page as a file shows no tick.
       11. The project adds parts in the folder `page/` beside the root file:
          Markdown files and SVG files, in the order of their names. They
-         come in Others. A folder inside it is a tab of its own, for a book
+         come in Others. The validator accepts this folder and reads
+         nothing in it. A text links to an element with `#` and its pointer. A folder inside it is a tab of its own, for a book
          that SpecArch does not write yet, and the tab says so. When
          SpecArch writes a book with that name, the folder comes in Others.
     why: |

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: red
+covers: [usage error]
+given: "a valid specification"
+when: "document html with --port and no --open is run"
+then: "the usage error says that --port goes with --open. It writes nothing and exits 2"
+verifies: [SA-162]

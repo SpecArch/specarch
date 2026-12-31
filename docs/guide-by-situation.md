@@ -502,8 +502,10 @@ see one, the sooner they say what is missing.
 
 SpecArch writes documents for an incomplete specification, and marks each
 problem and each open question at its element. `document html` is the whole
-specification as one page that needs no server, with each generated screen
-in it. `generate --unapproved` makes code from a specification not yet
+specification as one page that needs no server, with a tab for each book and
+each generated screen in the tab Others. With `--open` in place of `--out`,
+you read the same page while you write: it follows each change of the files,
+and you validate and tick there. `generate --unapproved` makes code from a specification not yet
 approved, every file marked a draft. An environment whose entry says
 `trace: true` gives a build that shows the trace. The web UI names the
 element of each page, section, field, column and action. It draws an overlay

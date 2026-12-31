@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"go.yaml.in/yaml/v3"
 
@@ -377,7 +378,7 @@ func (p *pager) shows(tokens []string, n *yaml.Node, where []lineRange) bool {
 	}
 	for _, r := range where {
 		for _, l := range p.lines[r.at:r.end] {
-			withKey := key != "" && strings.Contains(plainName(l.text+" "+l.head), key)
+			withKey := key != "" && strings.Contains(l.plain(), key)
 			switch {
 			case n.Tag == "!!bool" && value == "true":
 				if withKey {
@@ -397,8 +398,7 @@ func (p *pager) shows(tokens []string, n *yaml.Node, where []lineRange) bool {
 	}
 	for _, l := range p.lines {
 		if hasWord(l.text, value) {
-			line := plainName(l.text + " " + l.head)
-			if slices.ContainsFunc(p.entry, func(e string) bool { return e != "" && strings.Contains(line, e) }) {
+			if slices.ContainsFunc(p.entry, func(e string) bool { return e != "" && strings.Contains(l.plain(), e) }) {
 				return true
 			}
 		}
@@ -408,15 +408,8 @@ func (p *pager) shows(tokens []string, n *yaml.Node, where []lineRange) bool {
 
 // hasWord says whether a text holds a word that is not part of a longer one.
 func hasWord(text, word string) bool {
-	inWord := func(s string, last bool) bool {
-		var r rune
-		for _, c := range s {
-			r = c
-			if !last {
-				break
-			}
-		}
-		return unicode.IsLetter(r) || unicode.IsDigit(r) || r == '_'
+	inWord := func(r rune, size int) bool {
+		return size > 0 && (unicode.IsLetter(r) || unicode.IsDigit(r) || r == '_')
 	}
 	for from := 0; ; {
 		i := strings.Index(text[from:], word)
@@ -424,7 +417,7 @@ func hasWord(text, word string) bool {
 			return false
 		}
 		i += from
-		if !inWord(text[:i], true) && !inWord(text[i+len(word):], false) {
+		if !inWord(utf8.DecodeLastRuneInString(text[:i])) && !inWord(utf8.DecodeRuneInString(text[i+len(word):])) {
 			return true
 		}
 		from = i + len(word)
@@ -439,7 +432,7 @@ func (p *pager) othersHeading(name, text string) *PageBlock {
 func (p *pager) leftTable() PagePart {
 	out := PagePart{Name: "left", Blocks: []*PageBlock{
 		p.othersHeading("left", tr("Parts that no book shows")),
-		{Kind: "paragraph", Text: plainSpans(fmt.Sprintf(tr("%d parts of the specification stand in no book of this page. Each one is here with its value and its place, so that nothing of the specification is missing. A part that a book may show in other words is here too."), len(p.parts)))},
+		{Kind: "paragraph", Text: plainSpans(fmt.Sprintf(tr("%d parts of the specification stand in no book of this page. Each one is here with its value and its place, so that nothing of the specification is missing. A part that a book may show in other words is here too. The values of the implementation files are not compared, so they are not in this list."), len(p.parts)))},
 	}}
 	var table *PageBlock
 	section := ""
@@ -534,10 +527,10 @@ func (p *pager) pictures(name, title, kind string, files map[string]string) (Pag
 	return out, true
 }
 
-// project adds a tab for each folder of the project's own parts. A folder
-// with the name of a book that exists goes to the tab Others, since a
-// project's part never stands for a book.
-func (p *pager) project() {
+// folders are the folders of the project's own parts, each a tab. The parts
+// of a folder with the name of a book that exists go to the tab Others,
+// since a project's part never stands for a book.
+func (p *pager) folders() []string {
 	var tabs []string
 	for i, part := range p.in.Parts {
 		if part.Tab == "" {
@@ -551,11 +544,20 @@ func (p *pager) project() {
 			tabs = append(tabs, part.Tab)
 		}
 	}
-	for _, name := range tabs {
+	return tabs
+}
+
+// project adds the tabs of the folders after the books.
+func (p *pager) project(folders []string) {
+	at := slices.IndexFunc(p.page.Tabs, func(t *PageTab) bool { return t.Kind == "others" })
+	if at < 0 {
+		at = len(p.page.Tabs)
+	}
+	for i, name := range folders {
 		id := p.unique("page-" + slug(name))
 		t := &PageTab{ID: id, Name: capitalise(strings.ReplaceAll(name, "-", " ")), Kind: "project"}
 		t.Parts = append([]PagePart{{Name: "notice", Blocks: []*PageBlock{{Kind: "quote", Text: plainSpans(tr("The project gives this tab. SpecArch does not write this book yet, and does not check the text."))}}}}, p.projectParts(id, name)...)
-		p.page.Tabs = append(p.page.Tabs, t)
+		p.page.Tabs = slices.Insert(p.page.Tabs, at+i, t)
 	}
 }
 

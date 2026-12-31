@@ -197,10 +197,12 @@ A specification is structured data, so what shows it is made from it and
 does not drift from it:
 
 - `specarch document html` writes the whole specification as one page to
-  open from the disk. It has the overview, every element under its own
-  anchor, the entity diagram and the workflows. It has the generated
-  screens, the traceability matrix, the open questions and the problems. It
-  links each both ways with the entries it marks.
+  open from the disk. It has a tab for each book of `document books`. The
+  tab Others has what no book shows, the generated screens and every
+  problem. Each element has its own address, and a search finds text in
+  every tab.
+- `specarch document html --open` serves the same page on your machine. You
+  can validate there, and tick the parts you have read.
 - `specarch document techspec` draws Mermaid diagrams from the YAML: entity
   relations, state machines, request sequences and flows. Each workflow is
   also written as BPMN 2.0.
@@ -534,7 +536,7 @@ The document targets, each written into the folder the implementation file names
 | `timeline` | `timeline.md`: every event in one time order, from the records |
 | `testruns` | `testruns.md`: the test runs and their failure trend, from the records |
 | `progress` | `progress.md`: the progress report: size by stage, open questions, unheard roles, effort and a burn-up per release |
-| `html` | `index.html`: the whole specification as one page to open from the disk |
+| `html` | `index.html`: the whole specification as one page to open from the disk, with a tab for each book and the tab Others for what no book shows; it needs Python 3.9 or later |
 | `manual` | `manual.md`: the user manual |
 | `operations` | `operations.md`: the operations guide |
 | `brd` | `brd.md`: the business requirements document, in the order of ISO/IEC/IEEE 29148 |
@@ -710,12 +712,50 @@ wherever the specification says why an element is so or cites a standard. It
 shows an Origin line wherever the specification says how an element is
 known. It shows the question wherever an open question blocks an element.
 
-`specarch document html` writes `index.html`, the whole specification as one
-page to open from the disk. It shows the overview first, then every element
-with its pointer as its id. So `index.html#/entities/Loan` opens at it. It
-has the entity diagram, the workflows, the generated screens and the
-problems linked to the entries they mark. It needs no server and makes no
-request. The examples keep theirs in `site/`.
+### The page with every book
+
+`specarch document html` gives the whole specification as one page, with a
+tab for each book of `specarch document books`. The tab Others holds what no
+book shows: each value that no book prints, with its pointer, file and line,
+and how many are left. It also holds every problem, the generated screens and
+the parts that the project adds. An element has its pointer as its id, so
+`index.html#/entities/Loan` opens the right tab at that entity.
+
+The page has two modes:
+
+| Mode | Command | A reader needs | It can |
+|---|---|---|---|
+| File | `specarch document html --out site spec` | a browser, and nothing else | show, search and print; it saves nothing and makes no request |
+| Web server | `specarch document html --open --by <stakeholder> spec` | the installed `specarch`, Python 3 and the folder of the specification | do the same, and also validate, run the commands that only read, and tick what a person has checked |
+
+- **Python.** `document html` draws the page with Python 3.9 or later and its
+  standard library. Without `python3` it stops with the reason. Every other
+  command and document works without Python.
+- **Chrome.** With Chrome on the machine, the command opens a changed page
+  first, without a window. A page that does not draw does not replace the
+  last good one. Without Chrome it writes the page and says that nobody
+  checked the drawing. `CHROME` names the program to use, or `off` for none.
+- **Your own style.** The page is made from `render.py`, `serve.py`,
+  `template.html`, `page.css` and `page.js`. They are in the folder `page/`
+  of this repository and inside the program. Copy the files you want to
+  change into a folder and give it with `--template <folder>`. A file that is
+  not there comes from the program. With `--open`, a change of these files
+  shows at once, except a change of `serve.py`, which needs a new start. A
+  `page.js` of your own must set `data-drawn="yes"` on the `html` element at
+  its end, because the check in Chrome reads it.
+- **Your own parts.** The Markdown and SVG files in the folder `page/` beside
+  `specarch.yaml` come in the tab Others. A folder in it is a tab of its own,
+  for a book that SpecArch does not write yet.
+- **Ticks.** `--by` gives the stakeholder who ticks, and `--name` the name,
+  else the `user.name` of git. A tick on an element is its `verified`, as
+  `specarch verify` writes it. A tick on another line, such as a heading or a
+  drawing, is in `verified.txt` beside `specarch.yaml`. A tick is for one
+  text: when the text changes, the page shows it as changed. The page as a
+  file shows no tick.
+- **The server** listens on 127.0.0.1 only and accepts a call from its own
+  page only. It writes nothing but ticks. Stop it with Control-C.
+
+The examples keep their pages in `site/`.
 
 You can write every Markdown document above as Word or PDF too. Use
 `--format docx`, `--format pdf`, several separated by commas, or

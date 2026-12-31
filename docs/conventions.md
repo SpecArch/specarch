@@ -20,12 +20,15 @@ file `specarch.yaml`, and one folder per life-cycle stage it keeps.
       commissioning/                 checks, signoff
       operation/                     monitors, backup, restore
       <stage>/questions.yaml         the open questions about that stage, in any stage folder
+      page/                          the Markdown and SVG files the project adds to the page of `document html`; no stage, and never read as a section
+      verified.txt                   the marks of the people who read that page, on the lines that are no element
 
 The rules, each of which the validator checks under the rule `layout`:
 
 - The root file lists the stages it keeps under `stages`, in life-cycle
   order. A listed stage has a folder of that name. The validator refuses a
-  folder that is not a listed stage, and a listed stage without a folder.
+  folder that is neither a listed stage nor `page/`, and a listed stage
+  without a folder.
 - A stage that is not listed has no folder. Its sections, if it has any,
   are written in the root file itself; an implementation file then sits
   beside the root file. So a tiny specification is one file, and a project
@@ -764,8 +767,7 @@ in `restsOn` that does not exist (`decision`). A superseded decision there is
 a warning (`decision_superseded`).
 
 The technical specification shows the principles in chapter 1, under Working
-principles, as one table with a row for each rule. The html page has a group
-for them. `specarch plan --brief` and the handover document give each rule,
+principles, as one table with a row for each rule. `specarch plan --brief` and the handover document give each rule,
 what it means for the code and what checks it, because their readers write
 code. An implementation file holds no principles.
 

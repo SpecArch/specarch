@@ -24,12 +24,12 @@ import (
 
 var update = flag.Bool("update", false, "write AGENTS.md's guide section from the program")
 
-// noPlugins puts an empty folder and git's on PATH, so what the program
-// says about itself does not depend on the plug-ins installed on this
-// machine.
+// noPlugins puts a folder with python3 alone, which draws the html target,
+// and git's on PATH, so what the program says about itself does not depend
+// on the plug-ins installed on this machine.
 func noPlugins(t *testing.T) {
 	t.Helper()
-	path := t.TempDir()
+	path := pythonFolder(t)
 	if git, err := exec.LookPath("git"); err == nil {
 		path += string(os.PathListSeparator) + filepath.Dir(git)
 	}
@@ -137,11 +137,12 @@ var commandFiles = map[string][]string{
 	"try.go":         {"try"},
 	"problems.go":    {"document"},
 	"site.go":        {"document"},
+	"page.go":        {"document"},
 	"self.go":        {"help", "guide", "capabilities"},
 	"mcp.go":         {"mcp"},
 	"skill.go":       {"skill"},
 	"main.go":        {"validate", "version"},
-	"json.go":        {},
+	"json.go":        {"document"}, // it refuses --open
 }
 
 // globalOptions are taken before any command, or by every command.

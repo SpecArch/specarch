@@ -199,8 +199,9 @@ func gather(root *yaml.Node, relRoot string, impls []Implementation, state *Stat
 	for i, def := range defs {
 		p.book(def, books[i], fronts[i], shadows)
 	}
-	p.project()
+	folders := p.folders()
 	p.others(bare, state)
+	p.project(folders)
 	if state.Withheld == nil {
 		p.elements(root)
 	}
@@ -252,6 +253,16 @@ type pageLine struct {
 	level    int       // of a heading, else 0
 	at, end  int       // its place in lines, and the first line after what it heads
 	front    bool      // in the front matter, or at the start of a document
+	letters  string    // what plain gives, once it was asked
+}
+
+// plain is the plain name of the line with the head of its table. Every
+// value is looked for in it, so it is made one time.
+func (l *pageLine) plain() string {
+	if l.letters == "" {
+		l.letters = plainName(l.text + " " + l.head)
+	}
+	return l.letters
 }
 
 // unique gives an id once.
@@ -491,6 +502,14 @@ func (c *blockWriter) spans(in []mdbook.Span, self string) []PageSpan {
 // resolve is where a link of a document goes: its own book first, then the
 // first book that holds the target.
 func (c *blockWriter) resolve(target string) (to, uri string) {
+	if strings.HasPrefix(target, "#/") {
+		// A part of the project links to an element by its pointer.
+		for _, id := range []string{target[1:], anchor(target[1:])} {
+			if c.p.at[id] {
+				return id, ""
+			}
+		}
+	}
 	dest, uri := c.b.Resolve(c.part, target)
 	if uri != "" {
 		return "", uri

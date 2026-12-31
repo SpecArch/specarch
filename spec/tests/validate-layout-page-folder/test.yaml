@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "a page/ folder beside specarch.yaml, with a Markdown file and a YAML file that names an entity"
+when: "validate is run"
+then: "it accepts the folder, reads nothing in it, reports no layout and no problem of that entity, and exits 0"
+verifies: [SA-11]

@@ -388,6 +388,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             size = self.headers.get("Content-Length") or ""
             if not size.isdigit() or int(size) > LIMIT:
                 self.close_connection = True
+                if size.isdigit():
+                    self.rfile.read(min(int(size), 2 * LIMIT))  # else the page gets a broken connection and no reason
                 raise Refused(413, f"a call says its length, up to {LIMIT} bytes; this one says {size!r}")
             wanted = json.loads(self.rfile.read(int(size)).decode("utf-8"))
             if not isinstance(wanted, dict):
@@ -413,7 +415,6 @@ def main():
     words.add_argument("--port", type=int, default=0)
     words.add_argument("--by", default="")
     words.add_argument("--name", default="")
-    words.add_argument("--no-browser", action="store_true")
     given = words.parse_args()
     service = Service(given)
     service.make()
@@ -430,8 +431,7 @@ def main():
     threading.Thread(target=service.follow, daemon=True).start()
     for one in (signal.SIGINT, signal.SIGTERM):
         signal.signal(one, lambda *_: threading.Thread(target=server.shutdown, daemon=True).start())
-    if not given.no_browser:
-        webbrowser.open(address)
+    webbrowser.open(address)
     try:
         server.serve_forever()
     finally:

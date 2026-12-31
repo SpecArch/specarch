@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: red
+covers: [usage error]
+given: "a valid specification"
+when: "document techspec with --template is run"
+then: "the usage error says that --template is for the html target. It writes nothing and exits 2"
+verifies: [SA-162]

@@ -273,25 +273,25 @@ arguments, options, files, output and exit statuses, each with its remedy.
 `operations` writes `operations.md` for the people who run it, with what a
 person does with an item a job keeps apart (ADR-160, ADR-166).
 
-`html` writes `index.html`, the whole specification as one page (ADR-088).
-It opens from the disk and makes no request. Its styles, script and diagrams
-are inside it, and a Content-Security-Policy allows nothing else. It starts
-with an overview, then every section in life-cycle order. It has an SVG
-diagram of the entities, the same drawing the pdf makes of the entity
-erDiagram, in the site's light or dark theme, with each box a link to its
-entity, the permissions each role grants and a table of the
-HTTP operations. It has each workflow as `generate bpmn` draws it. It has
-each list page's screen as `generate ui` writes it in plain JavaScript,
-without its scripts, and the traceability matrix. It ends with the problems
-in the order of the problems file. Every element has an id that is its
-pointer in the URI fragment form of RFC 6901. So `index.html#/entities/Loan`
-opens at the entity, and a tester names what a remark is about by the
-pointer beside it. Each problem links to the element it marks and the
-element links back; an element an open question blocks links to the
-question. A search box narrows the page to the elements that hold a text.
-The colours follow the system's light or dark setting, with a button to
-switch. The diagrams and screens are made in memory with the plug-ins' own
-logic, so the page needs nothing on PATH.
+`html` writes `index.html`, the whole specification as one page (ADR-088,
+ADR-276). It opens from the disk and makes no request. Its styles, script
+and diagrams are inside it, and a Content-Security-Policy allows nothing
+else. It has a tab for each book of the `books` target, with the text and
+the drawings of that book. The tab Others comes last. It holds each value of
+the specification that no book shows, with its pointer, its file and its
+line. It holds the problems in the order of the problems file, each with a
+link to its entry. It holds each workflow as `generate bpmn` draws it, and
+each page's screen as `generate ui` writes it in plain JavaScript, without
+its scripts. The Markdown and SVG files of the project's folder `page/` come
+there too. Every element has an id that is its pointer in the URI fragment
+form of RFC 6901. So `index.html#/entities/Loan` opens the tab and the line
+of the entity, and a tester names what a remark is about by that pointer. A
+search finds text in every tab. The colours follow the system's light or
+dark setting, with a choice on the page. The diagrams and screens are made in
+memory with the plug-ins' own logic. Python 3.9 or later draws the page, so
+this target needs `python3` on PATH, and no other target does. `--open`
+serves the page on this machine, where a person validates and ticks. The
+README describes both modes, `--template` and the check in Chrome.
 
 In every document, an element's `why` is a paragraph that starts with
 **Insight:** and each citation one that starts with **Note:**. They go under

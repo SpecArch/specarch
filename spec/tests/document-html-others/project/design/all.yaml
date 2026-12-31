@@ -1,0 +1,10 @@
+entities:
+  Book:
+    type: object
+    description: A copy a member can borrow.
+    properties:
+      id: { type: string, format: uuid }
+      onShelf: { type: boolean, x-default-of-old-system: true }
+    required: [id]
+    primaryKey: [id]
+    x-table-size: 40000 rows

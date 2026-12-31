@@ -18,7 +18,7 @@ import (
 // Markdown carries the entity diagram and the workflow as Mermaid blocks,
 // the pdf draws both with their labels as text and prints no Mermaid
 // source, and the html draws the entity diagram as SVG and the workflow
-// as its BPMN picture, with no Mermaid source either.
+// both as a drawing and as its BPMN picture, with no Mermaid source either.
 func TestDiagramsInEveryFormat(t *testing.T) {
 	cases := filepath.Join("..", "..", "spec", "tests")
 	md, err := os.ReadFile(filepath.Join(cases, "document-diagrams-drawn-in-pdf", "expected", "docs", "techspec.md"))
@@ -81,22 +81,19 @@ func TestDiagramsInEveryFormat(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{`<svg class="er"`, `<text class="fill-ink type-node-name"`, "Member", "Waiver", `alt="The workflow waiver as BPMN 2.0"`,
-		`<p class="diagram-title">Entity relationship diagram</p>`, `.diagram-title{margin:0 0 8px;font:400 28px/1.2 'Instrument Serif',serif}`,
-		`<a href="#/entities/Member"><title>Member</title><rect class="er-link"`, `<a href="#/entities/Waiver"><title>Waiver</title><rect class="er-link"`} {
+	for _, want := range []string{`<svg class="drawing"`, `aria-label="Entity diagram of `, `aria-label="Flowchart of `, "Member", "Waiver", `alt="The workflow waiver as BPMN 2.0"`} {
 		if !bytes.Contains(html, []byte(want)) {
 			t.Errorf("index.html does not draw %q", want)
 		}
 	}
-	// The title's face is named, never loaded (docs/diagram-style.md,
-	// point 2).
+	// A face is named, never loaded (docs/diagram-style.md, point 2).
 	for _, font := range []string{"@font-face", "<link", "fonts.googleapis"} {
 		if bytes.Contains(html, []byte(font)) {
 			t.Errorf("index.html loads a font: %q", font)
 		}
 	}
 	// The entity SVG keeps its contrast in both skins.
-	start := bytes.Index(html, []byte(`<svg class="er"`))
+	start := bytes.Index(html, []byte(`<svg class="drawing"`))
 	end := bytes.Index(html[max(start, 0):], []byte("</svg>"))
 	if start < 0 || end < 0 {
 		t.Fatal("index.html has no entity SVG")

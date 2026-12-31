@@ -93,7 +93,8 @@ anchors, their id links and the marks they list are the same.
 | Mermaid diagrams | the source, drawn by a Markdown viewer | drawn, each a tagged figure | the source, labelled |
 | Same bytes for the same input | yes | yes | yes |
 
-The `html` document draws the entity diagram and the workflows.
+The `html` document draws every Mermaid diagram as the pdf does. It also has
+each workflow as BPMN 2.0, in the tab Others.
 
 ## Diagrams in the pdf
 

@@ -36,6 +36,11 @@ const TestFile = "test.yaml"
 // commissioning run or approval.
 const RecordsFolder = "records"
 
+// PageFolder is the folder in a specification's folder that holds the parts
+// a project adds to the page of document html (ADR-276). It is no stage and
+// no section, so nothing in it is read as one.
+const PageFolder = "page"
+
 // Stages lists the life-cycle stages in order; each is a folder name.
 var Stages = []string{"requirements", "design", "implementation", "tests", "deployment", "commissioning", "operation"}
 
@@ -259,6 +264,7 @@ func Load(dir string) *Spec {
 		present[e.Name()] = true
 		if !listed[e.Name()] {
 			switch stage := Sections[e.Name()]; {
+			case e.Name() == PageFolder:
 			case isStage(e.Name()):
 				s.problem(s.RootFile, 1, "/stages", "layout", "the folder %s/ exists but stages in %s does not list %s; add it to stages, or move its files into %s", e.Name(), RootFile, e.Name(), RootFile)
 			case stage != "" && listed[stage]:

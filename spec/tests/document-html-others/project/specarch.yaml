@@ -1,0 +1,24 @@
+specarch: "1.0.0"
+info: { title: Night shelf, version: 1.0.0, description: "Members leave a book at night.", deliveryMode: scrum }
+stages: [design]
+problem: { statement: Members cannot give a book back after closing time. }
+stakeholders:
+  member: { description: A person who borrows books. }
+  night-guard: { description: Guards the building at night., audience: internal, x-watch: the guard counts the shelf }
+stakeholdersComplete: { by: member, date: "2026-12-31" }
+needs:
+  NEED-1: { statement: A member wants to give a book back at night., stakeholders: [member], status: accepted }
+requirements:
+  CASE-1:
+    statement: The desk shall take a book back at any hour.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [A book left at night is marked returned.]
+    verification: test
+    needs: [NEED-1]
+    x-demand: asked twice a week
+x-shelf:
+  open: true
+  places: 12
+  label: Night shelf

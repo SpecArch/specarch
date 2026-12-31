@@ -347,6 +347,11 @@ func runCase(t *testing.T, src string, builder *plugins) {
 		// own folder is added.
 		t.Setenv("PATH", os.Getenv("PATH")+string(os.PathListSeparator)+gitDir)
 	}
+	if len(c.Arguments) > 0 && (c.Arguments[0] == "document" || c.Arguments[0] == "approve") && python != "" {
+		// The html target draws the page with Python; only python3 is
+		// added, not the folder it is in.
+		t.Setenv("PATH", os.Getenv("PATH")+string(os.PathListSeparator)+pythonFolder(t))
+	}
 	var stdout, stderr bytes.Buffer
 	input := ""
 	if c.StandardInput != nil {

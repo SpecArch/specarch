@@ -1,8 +1,8 @@
 # The style of the diagrams SpecArch draws
 
 SpecArch draws every diagram that its documents carry. The pdf of a
-document draws each Mermaid block (ADR-250). The html site draws the entity
-diagram as an SVG, and `specarch-gen-bpmn` draws each workflow as an SVG.
+document draws each Mermaid block (ADR-250). The html page has
+the same drawings as SVG, and `specarch-gen-bpmn` draws each workflow as an SVG.
 This file is the design that gives all of them one style. The style is the one of
 diagram-design, an open style guide for technical diagrams. It has role
 colours in a light and a dark skin, and type roles. It also has node kinds
@@ -167,9 +167,9 @@ and stands for the guide's weight 600.
 **The title and the serif.** The guide's `title` is the page's H1, above
 the SVG, not inside it. In a pdf the document's own heading above the
 figure is that title, in the book's face. So the pdf draws no title inside
-a figure, and it needs no serif font. The html site and a BPMN SVG that
-stands alone set their title in the `title` role, with the font stack
-`'Instrument Serif', serif`. They ship no font file: a viewer without
+a figure, and it needs no serif font. The html page does the same. A BPMN
+SVG that stands alone sets its title in the `title` role, with the font stack
+`'Instrument Serif', serif`. It ships no font file: a viewer without
 Instrument Serif gets its own serif, as the guide's `system` font source
 does. The guide keeps the `callout` role for an editorial aside, at most
 two per drawing. No diagram that SpecArch draws has one: a sequence note is

@@ -1,0 +1,32 @@
+<!doctype html>
+{{HEADER}}
+<html lang="{{LANGUAGE}}" data-mode="file">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>{{TITLE}}</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header id="bar">
+<h1><a href="#">{{TITLE}}</a></h1> <span id="version">{{VERSION}}</span>
+<form id="find" role="search" class="script"><input id="search" type="search" placeholder="{{WORD search}}" aria-label="{{WORD search}}" autocomplete="off"><button type="button" id="previous" title="{{WORD previous}}" aria-label="{{WORD previous}}">↑</button><button type="submit" id="next" title="{{WORD next}}" aria-label="{{WORD next}}">↓</button> <span id="found" role="status"></span></form>
+<div id="view" class="script"><button type="button" id="sidebutton" aria-pressed="true">{{WORD side}}</button> <button type="button" id="smaller" title="{{WORD smaller}}" aria-label="{{WORD smaller}}">A−</button><button type="button" id="larger" title="{{WORD larger}}" aria-label="{{WORD larger}}">A+</button> <button type="button" id="wide" aria-pressed="false">{{WORD wide}}</button> <select id="theme" aria-label="{{WORD theme}}"><option value="">{{WORD system}}</option><option value="light">{{WORD light}}</option><option value="dark">{{WORD dark}}</option></select></div>
+<div id="service" class="served"><span id="progress"></span> <button type="button" id="nextopen">{{WORD nextOpen}}</button> <button type="button" id="validate">{{WORD validate}}</button> <button type="button" id="panelbutton" aria-expanded="false" aria-controls="panel">{{WORD showPanel}}</button></div>
+<nav id="books" aria-label="{{WORD books}}">
+{{TABS}}
+</nav>
+</header>
+<nav id="side" aria-label="{{WORD contents}}">
+{{SIDE}}
+</nav>
+<main>
+<p id="notice" role="status" hidden></p>
+{{BOOKS}}
+</main>
+<aside id="panel" class="served" aria-label="{{WORD panel}}" hidden><h2>{{WORD panel}}</h2><div id="result" role="status"></div><h3>{{WORD commands}}</h3><div id="tools"></div><div id="answer" role="status"></div></aside>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

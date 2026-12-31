@@ -3,7 +3,6 @@ package generate
 import (
 	"fmt"
 	"slices"
-	"sort"
 	"strings"
 	"unicode"
 
@@ -11,6 +10,7 @@ import (
 
 	"github.com/SpecArch/specarch/internal/mdbook"
 	"github.com/SpecArch/specarch/internal/source"
+	"github.com/SpecArch/specarch/internal/spec"
 	"github.com/SpecArch/specarch/internal/verified"
 )
 
@@ -22,7 +22,7 @@ type leftPart struct {
 	pointers []string // the ids of what it holds
 }
 
-// span is a run of lines, from at up to end.
+// lineRange is a run of lines, from at up to end.
 type lineRange struct{ at, end int }
 
 // others finds what no book shows, gives every element its place, and adds
@@ -79,21 +79,11 @@ func (p *pager) others(root *yaml.Node, state *State) {
 	}
 }
 
-func sortedKeys(m map[string]string) []string {
-	out := make([]string, 0, len(m))
-	for k := range m {
-		out = append(out, k)
-	}
-	sort.Strings(out)
-	return out
-}
-
 // walk gives the value at tokens its place and finds what of it no book
 // shows. where are the lines about what holds it, and holder the line its
 // holder stands at. It says whether a book shows any of it.
 func (p *pager) walk(tokens []string, n *yaml.Node, where []lineRange, holder *pageLine) bool {
 	n = source.Deref(n)
-	key := tokens[len(tokens)-1]
 	if n == nil || n.Kind == yaml.ScalarNode || len(n.Content) == 0 {
 		if p.shows(tokens, n, where) {
 			return true
@@ -104,6 +94,9 @@ func (p *pager) walk(tokens []string, n *yaml.Node, where []lineRange, holder *p
 	best, about := p.about(tokens, n, where)
 	if best == nil {
 		best = holder
+	}
+	if len(tokens) == 1 && !spec.IsOneObject(tokens[0]) {
+		about = where // its entries stand in every document
 	}
 	if about == nil {
 		about = where
@@ -156,7 +149,6 @@ func (p *pager) walk(tokens []string, n *yaml.Node, where []lineRange, holder *p
 	} else if len(p.lines) > 0 {
 		p.put(p.lines[0].pointers, ids...)
 	}
-	_ = key
 	return true
 }
 
@@ -232,12 +224,12 @@ func (p *pager) about(tokens []string, n *yaml.Node, where []lineRange) (*pageLi
 	if best == nil {
 		// No line has its name: it stands where its first value does.
 		for at := range shown {
-			if within(where, at) && (best == nil || at < best.at) {
-				best = p.lines[at]
+			if within(where, at) {
+				all = append(all, lineRange{at, p.lines[at].end})
+				if best == nil || at < best.at {
+					best = p.lines[at]
+				}
 			}
-		}
-		if best != nil {
-			all = []lineRange{{best.at, best.end}}
 		}
 	}
 	return best, all
@@ -525,14 +517,11 @@ func pageWords() map[string]string {
 		"noAnswer":    tr("The local service does not answer: %s. Start it again with specarch document html --open."),
 		"stale":       tr("The page could not be made again. The last good page stands below. The reason: %s"),
 		"tick":        tr("Mark as checked"),
-		"untick":      tr("Take the mark away"),
 		"checked":     tr("Checked by %s on %s"),
 		"changed":     tr("The text changed after the check by %s on %s"),
 		"progress":    tr("%d of %d checked"),
 		"nextOpen":    tr("Next not checked"),
 		"oldMarks":    tr("Marks that match no line now: %d. They stay in the file %s."),
 		"notSaved":    tr("The mark is not saved: %s"),
-		"newPage":     tr("The specification changed. This is the new page."),
-		"screenTitle": tr("Screen: %s"),
 	}
 }

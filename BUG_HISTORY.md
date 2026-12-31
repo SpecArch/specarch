@@ -3612,8 +3612,8 @@ and across.
 - Closed: 2026-12-31, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-146`
 
-The step Vulnerabilities of the CI job `check` failed on `main` from 2026-12-28.
-The 20 steps after it did not run. `govulncheck ./...` found five
+The step Vulnerabilities of the CI job `check` failed on `main` from 2026-11-14.
+The 19 steps after it did not run. `govulncheck ./...` found five
 vulnerabilities of the Go standard library in go1.27.3:
 
 | Vulnerability | Package | Fixed in |

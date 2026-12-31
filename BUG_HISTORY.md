@@ -3467,3 +3467,66 @@ the commit before the fix.
 Fix: the grid starts 24 units below the lowest node, line and label, and each
 cell has room for the loops of its node. The test pins it, on the 8 random
 graphs and on 4 small ones.
+
+## BUG-129 — generate sql: a shorter maxLength of an indexed column fails on SQL Server
+
+- Reported: 2026-12-30, found while fixing BUG-128
+- Closed: 2026-12-31, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-129`
+
+A shorter `maxLength` makes the column narrower in the contract file, with
+`ALTER TABLE ... ALTER COLUMN`. SQL Server refused this step while an index
+read the column: `Msg 5074`, `The index 'ix_a2' is dependent on column
+'code'`. A run on SQL Server 2022 showed this for a primary key, a unique
+constraint, a plain index and a filtered index. A check and a default do not
+stop the step. The generator gave no warning. An enum that lost its longest
+value, and a decimal with fewer digits, had the same step.
+
+Expected: a contract file that SQL Server accepts, or a problem at the field
+that names what a person must drop first.
+
+To repeat: give a SQL Server project a text field with `maxLength: 40` and a
+unique constraint. Run `specarch generate sql`, change the `maxLength` to 30,
+and run it again with `destructive: true`. Then run both migrations.
+
+Fix: the contract file drops each unique constraint and plain index that reads
+the column, changes the column, and adds each again (ADR-275). A primary key or a
+foreign key over the column is an error at the field that names the key.
+
+The case `generate-sql-read-column-sqlserver-upgrade` pins it, with the tests in
+`internal/gensql/readers_test.go`. `scripts/test-column-changes.sh` applies the
+migrations to SQL Server and compares the table with that of a first migration.
+
+## BUG-142 — generate sql: a unique or indexed field that becomes required or optional fails on SQL Server
+
+- Reported: 2026-12-31, found while fixing BUG-135
+- Closed: 2026-12-31, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-142`
+
+Two changes of a field that is not encrypted gave a table that differs from the
+design:
+
+| Change | What the migration did | What SQL Server did |
+|---|---|---|
+| The field becomes required | `ALTER COLUMN ... NOT NULL` in the contract file | It refused the step while a unique constraint or an index read the column (Msg 5074) |
+| A unique field becomes optional | It left the unique constraint | It refused the second row with NULL (Msg 2627) |
+
+In the second case a later migration that dropped the constraint wrote
+`DROP INDEX`, which the server refuses for a constraint (Msg 3723). The server
+also refused a field that becomes optional while the condition of a unique
+constraint read it. The generator gave no warning.
+
+Expected: a migration that SQL Server accepts, and the constraints and indexes
+that a first migration of the same design writes.
+
+To repeat: give a SQL Server project an optional text field with a unique
+constraint. Run `specarch generate sql`, make the field required, and run it
+again with `destructive: true`. Then run both migrations.
+
+Fix: the migration drops what reads the column first, and adds it again in the
+form that a first migration gives it (ADR-275). The same tests as for BUG-129 pin
+it.
+
+A project that ran the older generator over a unique field that became optional
+still has the unique constraint. `docs/generators.md` has a query that finds it
+and the two statements that replace it.

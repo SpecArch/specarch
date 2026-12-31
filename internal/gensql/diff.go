@@ -162,11 +162,18 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 	specProps := obj0(obj0(obj0(g.spec["entities"])[name])["properties"])
 	pc, cc := obj0(prev["constraints"]), obj0(cur["constraints"])
 	g.previousConstraints = pc
-	inTheWay := map[string]bool{} // the filtered indexes that are dropped before a column gets wider
+	contractFrom := len(s.contract)
+	g.contractColumns = map[string]bool{}
+	// inTheWay are the unique constraints that are dropped before the columns
+	// change: a filtered index over a column that gets wider, and one that
+	// readsOptional names.
+	inTheWay := map[string]bool{}
 	for _, c := range sortedKeys(pc) {
-		if con := obj0(pc[c]); g.filteredUnique(con, pp, preq) && g.readsWidened(name, con) {
+		con := obj0(pc[c])
+		filtered := g.filteredUnique(con, pp, preq)
+		if filtered && g.readsWidened(name, con) || g.readsOptional(con, pp, cp, preq, creq) {
 			inTheWay[c] = true
-			s.add(g.dropConstraint(t, c, "unique", true))
+			s.add(g.dropConstraint(t, c, "unique", filtered))
 		}
 	}
 
@@ -237,6 +244,16 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 		return append(out, ct.indexes...)
 	}
 	addConstraint := func(c string) []string { return addConstraintOver(c, specEntity["required"]) }
+	// Until the contract file, a column that becomes required can hold NULL, so
+	// a unique constraint of the expand file has the form for that.
+	var required []any
+	for _, f := range list(specEntity["required"]) {
+		if pp[text(f)] == nil || preq[text(f)] {
+			required = append(required, f)
+		}
+	}
+	readers := g.contractReaders(name, t, cc, cp, requiredSet(map[string]any{"required": required}), addConstraint)
+	g.warnHashReaders(at, pp, cp, preq, creq, cc, readers)
 	for _, c := range sortedKeys(pc) {
 		if !inTheWay[c] && (cc[c] == nil || !reflect.DeepEqual(pc[c], cc[c])) {
 			s.add(g.dropConstraint(t, c, text(obj0(pc[c])["kind"]), g.filteredUnique(obj0(pc[c]), pp, preq)))
@@ -244,17 +261,15 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 	}
 	for _, c := range sortedKeys(cc) {
 		if pc[c] == nil || !reflect.DeepEqual(pc[c], cc[c]) {
-			for _, stmt := range addConstraint(c) {
+			for _, stmt := range addConstraintOver(c, required) {
 				s.add(stmt)
 			}
 			continue
 		}
 		if inTheWay[c] {
-			// The index keeps the form that it had until the contract file: a
-			// column that becomes required holds NULL until then, and an older
-			// text of its condition is corrected there.
+			// An older text of its condition is corrected in the contract file.
 			g.plainText = g.wrotePlainText() && g.constraintHoldsSpecialText(obj0(cc[c]))
-			for _, stmt := range addConstraintOver(c, prev["required"]) {
+			for _, stmt := range addConstraintOver(c, required) {
 				s.add(stmt)
 			}
 			g.plainText = false
@@ -268,11 +283,14 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 		if pc[c] == nil || !reflect.DeepEqual(pc[c], cc[c]) || !g.wrotePlainText() || !g.constraintHoldsSpecialText(con) {
 			continue
 		}
-		s.contract = append(s.contract, g.dropConstraint(t, c, text(con["kind"]), g.filteredUnique(con, pp, preq)))
-		s.contract = append(s.contract, addConstraint(c)...)
+		if !readers.constraints[c] {
+			s.contract = append(s.contract, g.dropConstraint(t, c, text(con["kind"]), g.filteredUnique(con, pp, preq)))
+			s.contract = append(s.contract, addConstraint(c)...)
+		}
 		s.destructive = append(s.destructive, "write "+c+" of "+ft+" with every letter of its text")
 		g.warn(at+"/constraints/"+c, "%s %s; this migration writes the constraint again in the contract file, and that step fails while the table holds rows that the constraint refuses, so correct those rows first", g.lostTextReason(), c)
 	}
+	s.contract = append(slices.Insert(s.contract, contractFrom, readers.drop...), readers.add...)
 
 	var fks []string
 	prel, crel := relationsByVia(prev), relationsByVia(cur)
@@ -333,7 +351,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 	prevNullable, curNullable := !prevReq || nullType(prev), !curReq || nullType(specField)
 	if text(cur["atRest"]) == "encrypted" {
 		if prevNullable != curNullable {
-			g.diffEncryptedNullable(s, t, at, f, specField, curNullable)
+			g.diffEncryptedNullable(s, t, f, specField, curNullable)
 		}
 		if newDefault != "" {
 			s.add(newDefault)
@@ -407,13 +425,19 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 			g.widen(entity, f)
 			g.olderText = g.olderText || g.isPairText(prevShape) && !g.previousPairText
 		default:
+			if what := g.keyOver(entity, f); what != "" && g.dialect == "sqlserver" {
+				g.cannot(at+"/properties/"+f, "%s gets narrower, from %s to %s, and sqlserver refuses that while %s reads it (Msg 5074); drop what is named, change the column and add it again, by hand", col, oldTyp, newTyp, what)
+				return
+			}
 			expandTyp = oldTyp
+			g.contractColumns[f] = true
 			s.remove(g.alterType(t, col, newTyp, def, curNullable), "narrow "+col+" of "+ft+" to "+newTyp)
 		}
 	}
 	nullability := func() {
 		switch {
 		case prevNullable && !curNullable:
+			g.contractColumns[f] = true
 			s.remove(g.setNullable(t, col, newTyp, def, false), "make "+col+" of "+ft+" NOT NULL")
 		case !prevNullable && curNullable:
 			s.add(g.setNullable(t, col, expandTyp, expandDef, true))
@@ -562,7 +586,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, cur, specField
 // diffEncryptedNullable writes whether the column of an encrypted field, and the
 // hash beside it, can be NULL now. NOT NULL fails while a row holds NULL, so it
 // is a step of the contract file.
-func (g *gen) diffEncryptedNullable(s *steps, t tableRef, at, f string, field map[string]any, nullable bool) {
+func (g *gen) diffEncryptedNullable(s *steps, t tableRef, f string, field map[string]any, nullable bool) {
 	enc := names(g.rendering("encrypted-column", "column", g.dialect))
 	ft, col := t.full(), snake(f)
 	set := func(c, typ, def string) {
@@ -577,20 +601,6 @@ func (g *gen) diffEncryptedNullable(s *steps, t tableRef, at, f string, field ma
 		return
 	}
 	hash := col + names(g.rendering("encrypted-column", "column", "any"))["hashSuffix"]
-	if g.dialect == "sqlserver" && !nullable {
-		// Only a unique constraint reads the hash: a plain index is over the
-		// ciphertext, and no condition can read an encrypted field.
-		var over []string
-		constraints := obj0(obj0(obj0(g.spec["entities"])[strings.TrimPrefix(at, "/entities/")])["constraints"])
-		for _, c := range sortedKeys(constraints) {
-			if con := obj0(constraints[c]); text(con["kind"]) == "unique" && slices.Contains(texts(list(con["fields"])), f) {
-				over = append(over, c)
-			}
-		}
-		if len(over) > 0 {
-			g.warn(at+"/properties/"+f, "the contract file makes %s NOT NULL, and sqlserver refuses that step while a unique constraint reads the column (Msg 5074), here %s; drop each one before the contract file runs, and add it again after it, in the form that a first migration gives it", hash, strings.Join(over, " and "))
-		}
-	}
 	set(hash, enc["hash"], "")
 }
 
@@ -772,15 +782,12 @@ func (g *gen) filteredUnique(c, props map[string]any, req map[string]bool) bool 
 	if text(c["where"]) != "" {
 		return true // a partial unique index on the engines that write one
 	}
-	if g.dialect != "sqlserver" {
-		return false
-	}
-	for _, f := range texts(list(c["fields"])) {
-		if !req[f] || nullType(obj0(props[f])) {
-			return true
-		}
-	}
-	return false
+	return g.dialect == "sqlserver" && nullableKey(c, props, req)
+}
+
+// nullableKey reports whether a column of a unique constraint can hold NULL.
+func nullableKey(c, props map[string]any, req map[string]bool) bool {
+	return slices.ContainsFunc(texts(list(c["fields"])), func(f string) bool { return !req[f] || nullType(obj0(props[f])) })
 }
 
 // The statements, per dialect.

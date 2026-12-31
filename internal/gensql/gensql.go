@@ -149,6 +149,9 @@ type gen struct {
 	// widened are the columns that the expand file makes wider on SQL Server,
 	// by entity and field.
 	widened map[string]map[string]bool
+	// contractColumns are the fields of the entity that is compared whose
+	// column the contract file makes narrower or NOT NULL (readers.go).
+	contractColumns map[string]bool
 	// olderText says that this migration makes a column wider only since the
 	// last one counted its characters.
 	olderText bool

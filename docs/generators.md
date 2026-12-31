@@ -803,6 +803,45 @@ A warning at the entry says where SQL Server cannot do this:
 | A foreign key to or from the table of another stakeholder | That stakeholder drops the key or changes its column first |
 | A primary key that can take more than 900 bytes, or another index that can take more than 1700 | SQL Server refuses a row whose key takes more, such as a primary key of 226 emoji |
 
+SQL Server refuses to make a column narrower or `NOT NULL` while a unique
+constraint or an index reads it (Msg 5074). So the contract file drops each of
+these first, changes the column, and adds each again after the last change of
+the table (ADR-275). It does so for a shorter `maxLength`, fewer digits, an enum
+that loses its longest value and a field that becomes required. The expand file
+does the same for a unique constraint over a field that becomes optional: SQL
+Server takes one `NULL` in a unique constraint, so it becomes a unique index
+with `WHERE code IS NOT NULL`. Each has the form that a first migration gives it.
+
+While the constraint is away, the server takes a second row with the same value.
+The last step then fails, so run the contract file while nothing writes to the
+table.
+
+| Where | What happens |
+|---|---|
+| A narrower column that a primary key or a foreign key reads | An error at the field that names the key, and a person writes the change by hand |
+| The hash of an encrypted field that becomes required, in a unique constraint | A warning at the field, and a person drops the constraint and adds it again |
+
+An older generator left the unique constraint as it was when its field became
+optional. `snapshot.yaml` does not show that, and no later migration looks for
+it. A later migration that drops the constraint writes `DROP INDEX`, which the
+server refuses (Msg 3723). So look for a unique constraint over an optional field:
+
+```sql
+SELECT i.name, t.name, c.name
+FROM sys.indexes i
+JOIN sys.tables t ON t.object_id = i.object_id
+JOIN sys.index_columns k ON k.object_id = i.object_id AND k.index_id = i.index_id
+JOIN sys.columns c ON c.object_id = k.object_id AND c.column_id = k.column_id
+WHERE i.is_unique_constraint = 1 AND c.is_nullable = 1;
+```
+
+Replace each one in a migration of your own:
+
+```sql
+ALTER TABLE part DROP CONSTRAINT part_code_once;
+CREATE UNIQUE INDEX part_code_once ON part (code) WHERE code IS NOT NULL;
+```
+
 An entity with a `namespace` has its table in it, and each statement names the
 table in full, as `lending.loans` (ADR-265). The names of its constraints,
 indexes and policies stay without it. A view stands in the namespace of the

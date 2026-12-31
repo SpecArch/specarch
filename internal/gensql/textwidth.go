@@ -210,7 +210,7 @@ func (g *gen) dropKeysOfWidened(prev, cur map[string]any) []string {
 // wider, in its key or in its condition.
 func (g *gen) readsWidened(entity string, con map[string]any) bool {
 	for f := range g.widened[entity] {
-		if slices.Contains(texts(list(con["fields"])), f) || reads(text(con["where"]), f) {
+		if uniqueReads(con, f) {
 			return true
 		}
 	}
@@ -262,13 +262,13 @@ func widthReason(field map[string]any) string {
 // indexOver names a key or an index of the design that reads a column. SQL
 // Server refuses to make the column narrower while it stands (Msg 5074).
 func (g *gen) indexOver(entity, field string) string {
-	e := obj0(obj0(g.spec["entities"])[entity])
-	if slices.Contains(texts(list(e["primaryKey"])), field) {
-		return "the primary key"
+	if key := g.keyOver(entity, field); key != "" {
+		return key
 	}
+	e := obj0(obj0(g.spec["entities"])[entity])
 	constraints := obj0(e["constraints"])
 	for _, c := range sortedKeys(constraints) {
-		if con := obj0(constraints[c]); text(con["kind"]) == "unique" && (slices.Contains(texts(list(con["fields"])), field) || reads(text(con["where"]), field)) {
+		if con := obj0(constraints[c]); text(con["kind"]) == "unique" && uniqueReads(con, field) {
 			return "the unique constraint " + c
 		}
 	}
@@ -276,9 +276,6 @@ func (g *gen) indexOver(entity, field string) string {
 		if slices.Contains(ix.Columns, snake(field)) {
 			return "the index " + ix.Name
 		}
-	}
-	if relationsByVia(e)[field] != nil {
-		return "the foreign key fk_" + ownName(g.tableName(entity)) + "_" + snake(field)
 	}
 	return ""
 }

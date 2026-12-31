@@ -154,7 +154,7 @@ func TestDifferReadColumn(t *testing.T) {
 		"an enum that loses its longest value": {
 			readerState{fields: state("open", "closed"), required: []string{"code"}, constraints: once}, readerState{fields: state("open"), required: []string{"code"}, constraints: once},
 			[]string{"ALTER TABLE members DROP CONSTRAINT ck_members_code;"},
-			[]string{dropCode, alterCode + "NVARCHAR(4) NOT NULL;", "ALTER TABLE members ADD CONSTRAINT ck_members_code CHECK (code COLLATE Latin1_General_BIN2 IN ('open') AND code NOT LIKE '% ');", addCode}},
+			[]string{dropCode, alterCode + "NVARCHAR(4) NOT NULL;", "ALTER TABLE members ADD CONSTRAINT ck_members_code CHECK (code COLLATE Latin1_General_100_BIN2 IN ('open') AND code NOT LIKE '% ');", addCode}},
 		"required under a unique constraint": {
 			readerState{fields: code("40"), constraints: once}, readerState{fields: code("40"), required: []string{"code"}, constraints: once},
 			nil, []string{dropFilter, alterCode + "NVARCHAR(80) NOT NULL;", addCode}},

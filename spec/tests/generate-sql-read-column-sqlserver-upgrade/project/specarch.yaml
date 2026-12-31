@@ -1,0 +1,48 @@
+specarch: "0.1"
+info: { title: Case, version: 1.0.0 }
+stages: [implementation]
+stakeholders:
+  owner: { description: The product owner. }
+entities:
+  Branch:
+    type: object
+    properties:
+      code: { type: string, maxLength: 20 }
+    required: [code]
+    primaryKey: [code]
+  Part:
+    type: object
+    properties:
+      id: { type: string, format: uuid }
+      code: { type: string, maxLength: 30 }
+      label: { type: string, maxLength: 30 }
+      shelf: { type: string, maxLength: 30 }
+      size: { type: string, format: decimal, precision: 5, scale: 2 }
+      bin: { type: string, maxLength: 10 }
+      place: { type: string, maxLength: 5 }
+      state: { type: string, enum: [open] }
+      serial: { type: string, maxLength: 20 }
+      maker: { type: string, maxLength: 20 }
+      grade: { type: string, maxLength: 50 }
+      ticket: { type: string, maxLength: 20 }
+      branchCode: { type: string, maxLength: 20 }
+      batch: { type: string, maxLength: 20 }
+      tag: { type: string, maxLength: 20 }
+      lot: { type: string, maxLength: 20 }
+      crate: { type: string, maxLength: 20 }
+    required: [id, code, size, bin, place, state, serial, maker, grade, ticket, branchCode, tag]
+    primaryKey: [id]
+    relations:
+      branch: { target: Branch, kind: many-to-one, via: branchCode, onDelete: restrict }
+    constraints:
+      part_code_once: { kind: unique, fields: [code], message: A code belongs to one part. }
+      part_label_once: { kind: unique, fields: [label], message: A label belongs to one part. }
+      part_bin_at_desk_once: { kind: unique, fields: [bin], where: 'place == "desk"', message: A bin is at the desk once. }
+      part_state_once: { kind: unique, fields: [state, code], message: A state of a code belongs to one part. }
+      part_serial_once: { kind: unique, fields: [serial], message: A serial belongs to one part. }
+      part_grade_once: { kind: unique, fields: [grade], message: A grade belongs to one part. }
+      part_ticket_once: { kind: unique, fields: [ticket], message: A ticket belongs to one part. }
+      part_branch_once: { kind: unique, fields: [branchCode, serial], message: A serial is in a branch once. }
+      part_batch_once: { kind: unique, fields: [batch], message: A batch belongs to one part. }
+      part_tag_in_lot_once: { kind: unique, fields: [tag], where: 'lot == "a"', message: A tag is in the lot once. }
+      part_crate_once: { kind: unique, fields: [crate], message: A crate belongs to one part. }

@@ -32,8 +32,9 @@ decisions:
          file, with one warning. The file first drops each foreign key and
          filtered index over such a column. It adds them again after the
          column is wider, and it makes each view over the table again. Such
-         an index comes back in the form that it had. A change that can
-         refuse a row stays in the contract file (ADR-267).
+         an index comes back in the form for the columns that the expand
+         file leaves (ADR-275). A change that can refuse a row stays in the
+         contract file (ADR-267).
       5. Where SQL Server refuses the change, the migration leaves the
          column, and a warning at the field says why. This applies to a
          change to or from NVARCHAR(MAX) under a check or a default. A
@@ -52,7 +53,8 @@ decisions:
          contract step. SQL Server refuses a narrower column while a key or
          an index reads it (Msg 5074). It also has no key over a column of
          NVARCHAR(MAX) (Msg 1919). In these two cases that is an error at the
-         field, and a person writes the change by hand.
+         field, and a person writes the change by hand. ADR-275 decides each
+         other narrower column.
       8. A project whose own rows keep {maxLength} keeps its columns.
     why: |
       Two byte-pairs for each character is the smallest width that holds

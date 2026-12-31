@@ -2,7 +2,7 @@
 
 Open bugs, one entry per bug, each as `BUG-NNN — <title>` with what was
 seen, what was expected and how to repeat it. The next free number is
-BUG-141. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
+BUG-145. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
 message, the entry moves to `BUG_HISTORY.md` with the fixing commit.
 
 ## BUG-072 — Open Dependabot alert for minimatch in the library lending example's web lock
@@ -74,27 +74,6 @@ place for the name, as it has `<answer>` for the answer.
 To repeat: take `decidedBy` out of `Q-1` in
 `spec/tests/gaps-next-question-no-kind/project/specarch.yaml` and run
 `specarch gaps --next` and `specarch document techspec` on that folder.
-
-## BUG-129 — generate sql: a shorter maxLength of an indexed column fails on SQL Server
-
-- Reported: 2026-12-30, found while fixing BUG-128
-
-A shorter `maxLength` makes the column narrower in the contract file, with
-`ALTER TABLE ... ALTER COLUMN`. SQL Server refuses this step while an index
-reads the column: `Msg 5074`, `The index 'ix_a2' is dependent on column
-'code'`. A run on SQL Server 2022 shows this for a primary key, a unique
-constraint, a plain index and a filtered index. A check and a default do not
-stop the step. The generator gives no warning. An enum that loses its longest
-value has the same step.
-
-Expected: a contract file that SQL Server accepts, or a problem at the field
-that names what a person must drop first. `indexOver` in
-`internal/gensql/textwidth.go` finds what reads the column. Today only a text
-that gets an enum, or loses one, or leaves `NVARCHAR(MAX)`, uses it.
-
-To repeat: give a SQL Server project a text field with `maxLength: 40` and a
-unique constraint. Run `specarch generate sql`, change the `maxLength` to 30,
-and run it again with `destructive: true`. Then run both migrations.
 
 ## BUG-130 — generate sql: two texts that differ only in their emoji are equal on SQL Server
 
@@ -189,3 +168,40 @@ Expected: SQL that the engine accepts, as `generate sql` writes it.
 To repeat: give an entity the mapping `target: table order` and a seed row, and
 run `specarch generate seed`. Then run the output on PostgreSQL after the
 migration.
+
+## BUG-143 — generate sql: more digits of an indexed decimal fail on SQL Server
+
+- Reported: 2026-12-31, found while fixing BUG-129
+
+More digits in the `precision` of a decimal field make the column wider in the
+expand file, with `ALTER TABLE ... ALTER COLUMN`. SQL Server refuses this step
+while a unique constraint, a plain index or a filtered index reads the column:
+`Msg 5074`. A run on SQL Server 2022 shows it from `DECIMAL(5,2)` to
+`DECIMAL(9,2)`. It accepts the step for a wider text under a unique constraint
+or a plain index. The generator gives no warning.
+
+Expected: the expand file drops what reads the column first and adds it again,
+as it does for a wider text under a filtered index (ADR-271).
+
+To repeat: give a SQL Server project a `decimal` field with `precision: 5` and a
+unique constraint. Run `specarch generate sql`, change the `precision` to 9, and
+run it again. Then run both migrations.
+
+## BUG-144 — generate sql: a unique encrypted field that becomes optional takes one NULL on SQL Server
+
+- Reported: 2026-12-31, found while fixing BUG-129
+
+An encrypted field with `lookup: hash` and a unique constraint goes from
+required to optional. The expand file makes the column and its hash column
+nullable, and leaves the unique constraint. A unique constraint of SQL Server
+takes one row with NULL, so the server refuses the second one: `Msg 2627`. A
+first migration writes a filtered index there. The generator gives no warning.
+The cause is read from the code. A field that is not encrypted had the same
+fault (BUG-142).
+
+Expected: the filtered index of a first migration, or a warning at the field, as
+for such a field that becomes required (BUG-135).
+
+To repeat: give a SQL Server project a required text field with
+`atRest: encrypted`, `lookup: hash` and a unique constraint. Run
+`specarch generate sql`, make the field optional, and run it again.

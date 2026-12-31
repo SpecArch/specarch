@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: golden
+given: "an entity with required and optional fields, each read by a unique constraint, by the condition of one, by a plain index or by a foreign key; the sql target set to sqlserver"
+when: "generate sql is run with --unapproved"
+then: "0001_expand.sql writes a unique constraint where each field of the key is required, and a unique index with IS NOT NULL where one is optional; it exits 0"
+verifies: [SA-161]

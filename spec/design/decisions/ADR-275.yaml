@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-275:
+    title: On SQL Server a migration drops what reads a column before it changes the column
+    status: accepted
+    date: "2026-12-31"
+    context: |
+      A run on SQL Server 2022 shows what the server refuses while something
+      reads a column (Msg 5074). `scripts/test-column-changes.sh` runs it
+      again.
+
+      | What reads the column | Narrower | NOT NULL | NULL |
+      |---|---|---|---|
+      | a unique constraint, or the key of a plain or a filtered index | refused | refused | accepted |
+      | the condition of a filtered index | refused | refused | refused |
+      | a primary key | refused | it is NOT NULL | not possible |
+      | a foreign key | refused | accepted | accepted |
+      | a check or a default | accepted | accepted | accepted |
+
+      The generator wrote the change of the column alone, so the server
+      refused the migration.
+
+      A unique constraint of SQL Server takes only one row with NULL. So a
+      first migration writes a filtered index where a field of the key is
+      optional. A field that became optional kept its unique constraint. The
+      server then refused the second row without a value.
+    decision: |
+      1. The contract file makes a column narrower or NOT NULL. Before that,
+         it drops each unique constraint and each plain index that reads such
+         a column, also in a condition. After the last change of the table it
+         adds each again, once.
+      2. The expand file does the same for a column that becomes optional.
+         This applies to a unique constraint whose condition reads the
+         column. It also applies to one whose key gets its first optional
+         field.
+      3. Each comes back in the form that a first migration gives it. That is
+         a filtered index while a column of its key can hold NULL, and a
+         unique constraint when none can. A field that becomes required can
+         hold NULL until the contract file. So the expand file writes a new
+         unique constraint over it as a filtered index.
+      4. A narrower column that a primary key or a foreign key reads is an
+         error at the field. The error names the key, and a person writes
+         the change by hand.
+      5. A unique constraint over the hash of an encrypted field keeps the
+         warning at the field. A person drops it and adds it again.
+    why: |
+      The contract file already waits until the older version of the service
+      has stopped, and it can already fail on the rows. So the index can go
+      there for the time of one file. An index and a unique constraint hold
+      no data, so no row is lost.
+
+      The foreign keys of other tables name a primary key. They change
+      together, in one order, and each needs time on a large table. A person
+      plans that.
+    alternatives:
+      - option: Give an error at the field for each index too
+        why: |
+          A person then writes by hand what the generator knows in full: the
+          name, the columns and the condition of each index.
+      - option: Keep the unique constraint on a field that becomes optional, and give a warning
+        why: |
+          The table then differs from a first migration of the same design,
+          and refuses rows that the design allows. The next migration cannot
+          know which form the table has.
+      - option: Write each unique constraint as a filtered index from the start
+        why: |
+          Each table of today then gets a migration, also a table whose
+          design does not change.
+    consequences: |
+      Between the two steps, the server does not refuse a second row with the
+      same value. If such a row comes in, the last step fails, and a person
+      corrects the rows first. The server also reads the table again for each
+      index, so a person plans the time for a large table.
+
+      A table that an older generator changed can still have a unique
+      constraint on an optional field. The snapshot does not show this, and
+      `docs/generators.md` says what a person writes there.
+    weighs: [QG-1, QG-3]
+    satisfies: [SA-38, SA-161]
+    restsOn: [ADR-271, ADR-267, ADR-030]

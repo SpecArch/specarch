@@ -300,6 +300,14 @@ func TestDifferReadColumnEncrypted(t *testing.T) {
 	if !slices.Equal(contract, want[2:4]) || messages(resp, warns) != 1 {
 		t.Errorf("only the encrypted field: %v\n%s", resp.Diagnostics, strings.Join(contract, "\n"))
 	}
+	// The expand file leaves the constraint of an encrypted field that becomes
+	// optional, so the contract file drops a constraint and not an index.
+	shorter := map[string]any{"code": textField("30"), "note": note}
+	resp, _, contract = readerChange(t, "sqlserver", readerState{fields: fields, required: []string{"code", "note"}, constraints: mixed}, readerState{fields: shorter, required: []string{"code"}, constraints: mixed})
+	want = []string{dropCode, alterCode + "NVARCHAR(60) NOT NULL;", "CREATE UNIQUE INDEX code_once ON members (code, note_hash) WHERE code IS NOT NULL AND note_hash IS NOT NULL;"}
+	if len(errorsOf(resp)) > 0 || !slices.Equal(contract, want) {
+		t.Errorf("a narrower field beside an encrypted one that becomes optional: %v\n%s\nwant\n%s", resp.Diagnostics, strings.Join(contract, "\n"), strings.Join(want, "\n"))
+	}
 }
 
 // TestDifferReadColumnOlderText writes a condition with every letter once, when

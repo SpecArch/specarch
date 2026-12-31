@@ -92,7 +92,9 @@ type PageItem struct {
 }
 
 // PageSpan is a run of text in one style; To is the id it links to, URI an
-// address outside the page.
+// address outside the page. Place says that the text is a file and a line.
+// A line added above moves it, so it is no part of the text that a person
+// ticks.
 type PageSpan struct {
 	Text   string `json:"text"`
 	Strong bool   `json:"strong,omitempty"`
@@ -100,6 +102,7 @@ type PageSpan struct {
 	Code   bool   `json:"code,omitempty"`
 	To     string `json:"to,omitempty"`
 	URI    string `json:"uri,omitempty"`
+	Place  bool   `json:"place,omitempty"`
 }
 
 // PageElement is an element with the digest of its text (ADR-262).

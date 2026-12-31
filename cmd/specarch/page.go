@@ -404,18 +404,20 @@ func serveHTML(specs []loaded, o pageOptions, language string, stdout, stderr io
 		return fail("%v", err)
 	}
 	defer remove()
-	args := []string{"-I", "-B", filepath.Join(files, "serve.py"), "--specarch", program, "--folder", folder, "--port", strconv.Itoa(o.port), "--by", o.by, "--name", o.name}
+	var more []string
 	if o.template != "" {
 		template, err := filepath.Abs(o.template)
 		if err != nil {
 			return fail("%v", err)
 		}
-		args = append(args, "--template", template)
+		more = append(more, "--template", template)
 	}
 	if language != generate.DefaultLanguage {
-		args = append(args, "--language", language)
+		more = append(more, "--language", language)
 	}
-	cmd := exec.Command(python, args...)
+	// The options of serve.py stand in the call, since they are no options
+	// of this program.
+	cmd := exec.Command(python, append([]string{"-I", "-B", filepath.Join(files, "serve.py"), "--specarch", program, "--folder", folder, "--port", strconv.Itoa(o.port), "--by", o.by, "--name", o.name}, more...)...)
 	cmd.Stdout, cmd.Stderr = stdout, stderr
 	stop := make(chan os.Signal, 1)
 	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)

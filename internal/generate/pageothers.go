@@ -2,6 +2,7 @@ package generate
 
 import (
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 	"unicode"
@@ -452,7 +453,7 @@ func (p *pager) leftTable() PagePart {
 			place = tr("not written in a file")
 		}
 		table.Rows = append(table.Rows, PageRow{ID: p.unique("others" + anchor(pointer)), Cells: [][]PageSpan{
-			{{Text: pointer, Code: true}}, {{Text: written(l.node), Code: true}}, plainSpans(place)}})
+			{{Text: pointer, Code: true}}, {{Text: written(l.node), Code: true}}, {{Text: place, Place: true}}}})
 		p.put(&table.Rows[len(table.Rows)-1].Pointers, l.pointers...)
 	}
 	return out
@@ -488,6 +489,10 @@ func written(n *yaml.Node) string {
 	return strings.TrimSpace(b.String())
 }
 
+// problemPlace is the file, line and column that a line of the problems
+// file starts with.
+var problemPlace = regexp.MustCompile(`^[^\s:]+:\d+:\d+: `)
+
 // problemList is every problem of the problems file, in its order.
 func (p *pager) problemList(listed []Listed) PagePart {
 	table := &PageBlock{Kind: "table", Rows: []PageRow{{Cells: [][]PageSpan{plainSpans(tr("Problem")), plainSpans(tr("Kind")), plainSpans(tr("What it says")), plainSpans(tr("Entry"))}}}}
@@ -504,7 +509,12 @@ func (p *pager) problemList(listed []Listed) PagePart {
 			}
 			entry = append(entry, s)
 		}
-		table.Rows = append(table.Rows, PageRow{ID: p.unique("problem-" + anchor(l.ID)), Cells: [][]PageSpan{plainSpans(l.ID), plainSpans(kind), plainSpans(strings.Join(append([]string{l.Line}, l.Notes...), "\n")), entry}})
+		// A line of the problems file starts with its file, line and column.
+		says := plainSpans(strings.Join(append([]string{l.Line}, l.Notes...), "\n"))
+		if at := problemPlace.FindString(says[0].Text); at != "" {
+			says = []PageSpan{{Text: at, Place: true}, {Text: says[0].Text[len(at):]}}
+		}
+		table.Rows = append(table.Rows, PageRow{ID: p.unique("problem-" + anchor(l.ID)), Cells: [][]PageSpan{plainSpans(l.ID), plainSpans(kind), says, entry}})
 	}
 	return PagePart{Name: "problems", Blocks: []*PageBlock{
 		p.othersHeading("problems", tr("All problems and open questions")),

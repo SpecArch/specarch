@@ -157,9 +157,9 @@ def plain(runs):
 
 
 def without_places(value):
-    """Blocks without their ids and links, which say where a text stands and not what it says."""
+    """Blocks without their ids and links, and without the file and line of a value: they say where a text stands and not what it says."""
     if isinstance(value, list):
-        return [without_places(one) for one in value]
+        return [without_places(one) for one in value if not (isinstance(one, dict) and one.get("place"))]
     if isinstance(value, dict):
         return {key: without_places(one) for key, one in value.items() if key not in ("id", "to", "pointers", "back", "line")}
     return value

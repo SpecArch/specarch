@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: business requirements document
 
-Version 1.10.0 of the specification: why the system is built, for whom, and what the business asks of it, 6 stakeholders, 10 needs and 159 requirements, in the order of the business requirements specification of ISO/IEC/IEEE 29148. How each requirement is designed and verified is in the requirements specification.
+Version 1.10.1-dev of the specification: why the system is built, for whom, and what the business asks of it, 6 stakeholders, 10 needs and 159 requirements, in the order of the business requirements specification of ISO/IEC/IEEE 29148. How each requirement is designed and verified is in the requirements specification.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 

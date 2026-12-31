@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: technical specification
 
-Version 1.10.0 of the specification: 159 requirements, 5 entities, 33 commands, 7 algorithms, 1352 tests, 259 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
+Version 1.10.1-dev of the specification: 159 requirements, 5 entities, 33 commands, 7 algorithms, 1352 tests, 259 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 

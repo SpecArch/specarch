@@ -727,11 +727,10 @@ each gives the reader.
    folder with a layout problem is printed with it. A reference's `to` is a
    pointer the problems file would use.
 2. **The context diagram** (ADR-134, ADR-135). Add `kind`, `protocol` and
-   `carriedBy` in the design schema, its fragments and the Swift embed. Add
-   the rules `channel` and the extended `dependency`, and the
-   `context` marker in `document techspec`. Key the library-lending
-   example's dependencies and channels. Replace its hand-drawn picture, and
-   move the convention's rows. The item is done when these hold. The
+   `carriedBy` in the design schema and its fragments. Add the rules
+   `channel` and the extended `dependency`, and the `context` marker in
+   `document techspec`. Key the library-lending example's dependencies and
+   channels. Replace its hand-drawn picture, and move the convention's rows. The item is done when these hold. The
    example's techspec draws its registry, ledger, broker and people. A
    channel with a wrong `carriedBy` entry is an error at the entry. A
    specification without the keys renders byte for byte as before.

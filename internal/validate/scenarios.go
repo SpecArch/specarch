@@ -108,9 +108,9 @@ func (c *checker) checkScenarios(d *design) {
 	}
 }
 
-// uncoveredMessage is the message of scenario_uncovered, the same in both
-// validators; uncoveredStrict is what it adds when info.scenarioCoverage
-// makes it an error.
+// uncoveredMessage is the message of scenario_uncovered;
+// uncoveredStrict is what it adds when info.scenarioCoverage makes it an
+// error.
 const (
 	uncoveredMessage = "requirement %s has priority must and no step of any scenario names it, so no case shows it in sequence with the operations it runs through; add %s to the requirements of the scenario step that exercises it, or write a scenario for it"
 	uncoveredStrict  = "(info.scenarioCoverage is error)"

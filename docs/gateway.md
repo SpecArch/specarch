@@ -620,10 +620,10 @@ server.
    and `design`, validates with no `question_block` or `question_stage`
    error. `Any` and the plain registrations read as today.
 2. **The element** (ADR-141, SA-75), after 0.3's step 4 and the diagram
-   keywords' items 2 and 4. Add `gateways` in the design schema, its
-   fragment schema and the Swift embed, and in the implementation schema's
-   `designRef`. Add the rule `gateway`, the extension of `token_audience`,
-   and `link_missing`'s gateway leg, with cases. Add the
+   keywords' items 2 and 4. Add `gateways` in the design schema and its
+   fragment schema, and in the `designRef` of the implementation schema.
+   Add the rule `gateway`, the extension of `token_audience`, and
+   `link_missing`'s gateway leg, with cases. Add the
    derived cases in `derive` and the rank table of
    `docs/test-generation.md`. Move the fallback question of item 1 to block
    `gateways`. Add the context diagram's edges and the chapter 6 section in

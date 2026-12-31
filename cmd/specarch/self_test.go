@@ -417,8 +417,8 @@ func TestHelpTopics(t *testing.T) {
 }
 
 // TestStartExampleIsACase checks that the example of specarch help start is
-// the specification of the conformance case that validates it in both
-// builds, so the example a newcomer copies is one that validates.
+// the specification of the conformance case that validates it, so the
+// example a newcomer copies is one that validates.
 func TestStartExampleIsACase(t *testing.T) {
 	topic := helpTopics()["start"]
 	data, err := os.ReadFile(filepath.Join(conformanceDir, "validate-profile-lean-missing-tests", "specarch.yaml"))

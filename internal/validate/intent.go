@@ -153,6 +153,5 @@ func ProblemMissing(root *yaml.Node) bool {
 		!d.mustBlocked("problem") && !metamodel.Design.IsEarlier(d.metaModelVersion())
 }
 
-// problemMissing is the message of problem_missing, the same in both
-// validators.
+// problemMissing is the message of problem_missing.
 const problemMissing = "the specification has requirements and no problem, so nothing says what the system is for, and no goal or requirement can be judged against it; add problem with statement, the problem the system solves in plain words, and, when they are known, the stakeholders it hurts, how things stand today and why"

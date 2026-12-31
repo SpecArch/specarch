@@ -192,10 +192,10 @@ func secondDocument(text string) int {
 	return line
 }
 
-// lineBreak is a line break of YAML 1.1, by which both parsers count lines.
+// lineBreak is a line break of YAML 1.1, by which the parser counts lines.
 var lineBreak = regexp.MustCompile(`\r\n|[\n\r\x{85}\x{2028}\x{2029}]`)
 
-// splitLines is a text's lines as both parsers count them.
+// splitLines is a text's lines as the parser counts them.
 func splitLines(text string) []string {
 	return lineBreak.Split(text, -1)
 }

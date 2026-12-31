@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1333 design tests, 728 golden and 605 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1335 design tests, 730 golden and 605 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1333 design tests, 728 golden and 605 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1329 |
+| system | 1331 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -4862,6 +4862,22 @@ Scenario: golden; level: system; verifies SA-46.
 - Given: an output folder whose migrations created the authors and books tables, a specification that now marks Author as owned by the catalogue team and adds a field to Author and one to Book, and specarch-gen-sql built from this repository on PATH
 - When: generate sql is run with --unapproved
 - Then: it writes 0002_expand.sql with the new column of books and the view made again, no statement about authors and no drop, and a snapshot that lists Author under owned, and exits 0
+
+#### generate-sql-read-column-sqlserver
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: an entity with required and optional fields, each read by a unique constraint, by the condition of one, by a plain index or by a foreign key; the sql target set to sqlserver
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql writes a unique constraint where each field of the key is required, and a unique index with IS NOT NULL where one is optional; it exits 0
+
+#### generate-sql-read-column-sqlserver-upgrade
+
+Scenario: golden; level: system; verifies SA-38, SA-161.
+
+- Given: the specification of generate-sql-read-column-sqlserver; in the output folder, the migration and the snapshot of an older design with a longer maxLength, a decimal with more digits, an enum with a longer value, optional fields that are required now and required fields that are optional now; destructive steps allowed
+- When: generate sql is run with --unapproved
+- Then: 0002_expand.sql and 0003_contract.sql drop each unique constraint and each index that SQL Server does not allow over a changed column, change the columns, and add each again as 0001_expand.sql of generate-sql-read-column-sqlserver writes it; it exits 0
 
 #### generate-sql-reference
 

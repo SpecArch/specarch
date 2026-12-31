@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: technical specification
 
-Version 1.9.0 of the specification: 158 requirements, 5 entities, 33 commands, 7 algorithms, 1333 tests, 256 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
+Version 1.9.0 of the specification: 158 requirements, 5 entities, 33 commands, 7 algorithms, 1335 tests, 257 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -25380,8 +25380,9 @@ Decision: 1. A text field with a maxLength of at most 2000 is NVARCHAR(n), and n
    file, with one warning. The file first drops each foreign key and
    filtered index over such a column. It adds them again after the
    column is wider, and it makes each view over the table again. Such
-   an index comes back in the form that it had. A change that can
-   refuse a row stays in the contract file (ADR-267).
+   an index comes back in the form for the columns that the expand
+   file leaves (ADR-275). A change that can refuse a row stays in the
+   contract file (ADR-267).
 5. Where SQL Server refuses the change, the migration leaves the
    column, and a warning at the field says why. This applies to a
    change to or from NVARCHAR(MAX) under a check or a default. A
@@ -25400,7 +25401,8 @@ Decision: 1. A text field with a maxLength of at most 2000 is NVARCHAR(n), and n
    contract step. SQL Server refuses a narrower column while a key or
    an index reads it (Msg 5074). It also has no key over a column of
    NVARCHAR(MAX) (Msg 1919). In these two cases that is an error at the
-   field, and a person writes the change by hand.
+   field, and a person writes the change by hand. ADR-275 decides each
+   other narrower column.
 8. A project whose own rows keep {maxLength} keeps its columns.
 
 Consequences: Each SQL Server project with a text column gets one expand migration.
@@ -25518,6 +25520,70 @@ dxlib tables write these names by their own rules, without quotes
 (BUG-140).
 
 **Insight:** SQL reserves a keyword so that the engine can read a statement without a doubt. The quotes say that the word is a name, so the statement has one meaning. A name without quotes keeps the output of each specification of today, and a person can write a query without quotes. With the case of the engine, `"order"` is the same table that a tool finds as `order`.
+
+### ADR-275: On SQL Server a migration drops what reads a column before it changes the column
+
+Status: accepted, 2026-12-31.
+
+Rests on: [ADR-271](#adr-271-on-sql-server-a-text-column-has-two-byte-pairs-for-each-character-of-its-maxlength), [ADR-267](#adr-267-on-sql-server-text-with-a-letter-outside-ascii-has-the-n-prefix-and-other-text-stays-plain), [ADR-030](#adr-030-the-next-migration-is-an-expand-file-and-a-contract-file-only-when-allowed).
+
+Quality goals weighed, highest rank first: QG-1 (rank 1, functional-suitability), QG-3 (rank 3, maintainability).
+
+Alternatives not taken: Give an error at the field for each index too: A person then writes by hand what the generator knows in full: the
+name, the columns and the condition of each index. Keep the unique constraint on a field that becomes optional, and give a warning: The table then differs from a first migration of the same design,
+and refuses rows that the design allows. The next migration cannot
+know which form the table has. Write each unique constraint as a filtered index from the start: Each table of today then gets a migration, also a table whose
+design does not change.
+
+Context: A run on SQL Server 2022 shows what the server refuses while something
+reads a column (Msg 5074). `scripts/test-column-changes.sh` runs it
+again.
+
+| What reads the column | Narrower | NOT NULL | NULL |
+|---|---|---|---|
+| a unique constraint, or the key of a plain or a filtered index | refused | refused | accepted |
+| the condition of a filtered index | refused | refused | refused |
+| a primary key | refused | it is NOT NULL | not possible |
+| a foreign key | refused | accepted | accepted |
+| a check or a default | accepted | accepted | accepted |
+
+The generator wrote the change of the column alone, so the server
+refused the migration.
+
+A unique constraint of SQL Server takes only one row with NULL. So a
+first migration writes a filtered index where a field of the key is
+optional. A field that became optional kept its unique constraint. The
+server then refused the second row without a value.
+
+Decision: 1. The contract file makes a column narrower or NOT NULL. Before that,
+   it drops each unique constraint and each plain index that reads such
+   a column, also in a condition. After the last change of the table it
+   adds each again, once.
+2. The expand file does the same for a column that becomes optional.
+   This applies to a unique constraint whose condition reads the
+   column. It also applies to one whose key gets its first optional
+   field.
+3. Each comes back in the form that a first migration gives it. That is
+   a filtered index while a column of its key can hold NULL, and a
+   unique constraint when none can. A field that becomes required can
+   hold NULL until the contract file. So the expand file writes a new
+   unique constraint over it as a filtered index.
+4. A narrower column that a primary key or a foreign key reads is an
+   error at the field. The error names the key, and a person writes
+   the change by hand.
+5. A unique constraint over the hash of an encrypted field keeps the
+   warning at the field. A person drops it and adds it again.
+
+Consequences: Between the two steps, the server does not refuse a second row with the
+same value. If such a row comes in, the last step fails, and a person
+corrects the rows first. The server also reads the table again for each
+index, so a person plans the time for a large table.
+
+A table that an older generator changed can still have a unique
+constraint on an optional field. The snapshot does not show this, and
+`docs/generators.md` says what a person writes there.
+
+**Insight:** The contract file already waits until the older version of the service has stopped, and it can already fail on the rows. So the index can go there for the time of one file. An index and a unique constraint hold no data, so no row is lost. The foreign keys of other tables name a primary key. They change together, in one order, and each needs time on a large table. A person plans that.
 
 ## 10. Quality requirements
 
@@ -26123,6 +26189,8 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | generate-sql-namespace-upgrade | command generate | system | golden | the specification of generate-sql-namespace with its first migration and snapshot in the output folder; a new entity in a new namespace, billing; an entity, a unique constraint, a unique constraint with a condition, an index and a row policy taken out; destructive steps allowed | generate sql is run with --unapproved | the next migrations create the namespace billing only, and name each table, dropped index and policy with its namespace; no namespace is dropped |
 | generate-sql-owned | command generate | system | golden | a specification whose Author entity the implementation file marks as owned by the catalogue team, a Book entity with a foreign key to it and a view that joins it, and specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | it writes no table for Author, the books table with its foreign key to authors and the view joining authors, and a snapshot that keeps Author's shape and lists it under owned, and exits 0 |
 | generate-sql-owned-handed-over | command generate | system | golden | an output folder whose migrations created the authors and books tables, a specification that now marks Author as owned by the catalogue team and adds a field to Author and one to Book, and specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | it writes 0002_expand.sql with the new column of books and the view made again, no statement about authors and no drop, and a snapshot that lists Author under owned, and exits 0 |
+| generate-sql-read-column-sqlserver | command generate | system | golden | an entity with required and optional fields, each read by a unique constraint, by the condition of one, by a plain index or by a foreign key; the sql target set to sqlserver | generate sql is run with --unapproved | 0001_expand.sql writes a unique constraint where each field of the key is required, and a unique index with IS NOT NULL where one is optional; it exits 0 |
+| generate-sql-read-column-sqlserver-upgrade | command generate | system | golden | the specification of generate-sql-read-column-sqlserver; in the output folder, the migration and the snapshot of an older design with a longer maxLength, a decimal with more digits, an enum with a longer value, optional fields that are required now and required fields that are optional now; destructive steps allowed | generate sql is run with --unapproved | 0002_expand.sql and 0003_contract.sql drop each unique constraint and each index that SQL Server does not allow over a changed column, change the columns, and add each again as 0001_expand.sql of generate-sql-read-column-sqlserver writes it; it exits 0 |
 | generate-sql-reference | command generate | system | golden | a specification whose entity keeps the key of another specification's entity, through a many-to-one relation whose target is a reference through a dependency, an implementation file in Go whose sql target is PostgreSQL, and specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | it writes the table with the column that keeps the key and no foreign key, a comment naming the other specification, its version and the dependency, and snapshot.yaml beside it, and exits 0 |
 | generate-sql-refuses-draft-migration | command generate | system | red | an approved specification whose migrations folder holds a migration a draft wrote, and specarch-gen-sql on PATH | generate sql is run | it reports that the migration was written by a draft and the approved schema starts in a new folder, writes nothing and exits 1 |
 | generate-sql-schema-without-namespace-refused | command generate | system | red | three entities without a namespace, and a mapping for each that names its table with a schema, one with one dot, one with two, and one whose schema is not in snake_case | generate sql is run with --unapproved | it refuses each mapping at their entities, says what to write instead, writes nothing and exits 1 |
@@ -27461,7 +27529,7 @@ What satisfies and what verifies each requirement. An empty cell is a gap.
 | SA-35 | decisions ADR-026 | tests validate-jobs-menus; tests validate-jobs-menus-valid |
 | SA-36 | decisions ADR-027; decisions ADR-062 | tests generate-openapi; tests generate-openapi-ref-siblings; tests generate-openapi-view-ref-path; tests generate-openapi-wire-names |
 | SA-37 | decisions ADR-029; decisions ADR-061; decisions ADR-274 | tests generate-sql; tests generate-sql-keyword-names-mariadb; tests generate-sql-keyword-names-mariadb-upgrade; tests generate-sql-keyword-names-oracle; tests generate-sql-keyword-names-oracle-upgrade; tests generate-sql-keyword-names-postgresql; tests generate-sql-keyword-names-postgresql-upgrade; tests generate-sql-keyword-names-sqlserver; tests generate-sql-keyword-names-sqlserver-upgrade |
-| SA-38 | decisions ADR-030 | tests generate-sql-default-mariadb-upgrade; tests generate-sql-enum-check-upgrade-refused; tests generate-sql-enum-narrower; tests generate-sql-expand; tests generate-sql-generated-default-mariadb-upgrade; tests generate-sql-typed-enum-upgrade-refused |
+| SA-38 | decisions ADR-030; decisions ADR-275 | tests generate-sql-default-mariadb-upgrade; tests generate-sql-enum-check-upgrade-refused; tests generate-sql-enum-narrower; tests generate-sql-expand; tests generate-sql-generated-default-mariadb-upgrade; tests generate-sql-read-column-sqlserver-upgrade; tests generate-sql-typed-enum-upgrade-refused |
 | SA-39 | decisions ADR-031 | tests generate-openapi-dxlib; tests generate-openapi-dxlib-ref-siblings; tests generate-openapi-dxlib-ref-siblings-refused |
 | SA-40 | decisions ADR-032; decisions ADR-078 | tests generate-go-dxlib; tests generate-go-dxlib-envelope-stream; tests generate-go-dxlib-session; tests generate-go-dxlib-value-objects; tests generate-openapi-dxlib-envelope-stream |
 | SA-41 | enums Rule; decisions ADR-033; decisions ADR-070 | tests validate-question-covers-namespace; tests validate-views; tests validate-views-valid |
@@ -27581,7 +27649,7 @@ What satisfies and what verifies each requirement. An empty cell is a gap.
 | SA-158 | enums DocumentTarget; enums Rule; commands approve; commands document; commands gaps; decisions ADR-263 | tests approve-goes-on-with-open-high-risk; tests approve-refuses-open-high-risk; tests document-requirements-risks; tests document-risks; tests document-risks-for-everyone; tests document-risks-none; tests document-techspec-risks; tests gaps-risks; tests upgrade-risks; tests upgrade-risks-dry-run; tests upgrade-risks-left; tests upgrade-risks-moved; tests upgrade-risks-second-run; tests validate-risk-accepted-by; tests validate-risk-from; tests validate-risk-happened; tests validate-risk-reference; tests validate-risk-scenario; tests validate-risk-unmitigated; tests validate-risks |
 | SA-159 | enums Rule; decisions ADR-264 | tests document-handover-principles; tests document-handover-principles-for-everyone; tests document-handover-principles-incomplete; tests document-html-principles; tests document-html-principles-for-everyone; tests document-techspec-principle-rule-incomplete; tests document-techspec-principles; tests document-techspec-principles-for-everyone; tests document-techspec-principles-incomplete; tests document-techspec-principles-language-id; tests plan-brief-principles; tests plan-brief-principles-incomplete; tests validate-principle-references; tests validate-principle-rule-incomplete; tests validate-principles |
 | SA-160 | decisions ADR-265 | tests check-catalogue-mapped-schema; tests check-catalogue-namespace; tests document-html-principles; tests document-techspec-principles; tests document-techspec-principles-for-everyone; tests document-techspec-principles-language-id; tests extract-database-index-quoted-names; tests extract-database-namespace; tests extract-database-schema-not-snake-case; tests extract-go-dxlib-schema-not-snake-case; tests extract-go-dxlib-table-mappings; tests extract-go-dxlib-tables-seeds; tests generate-go-dxlib-namespace; tests generate-scripts-namespace; tests generate-seed-namespace; tests generate-sql-namespace; tests generate-sql-namespace-changed; tests generate-sql-namespace-mapping-refused; tests generate-sql-namespace-mariadb; tests generate-sql-namespace-oracle; tests generate-sql-namespace-sqlserver; tests generate-sql-namespace-upgrade; tests generate-sql-schema-without-namespace-refused; tests generate-sqlc-namespace; tests validate-entity-namespace; tests validate-entity-namespace-malformed |
-| SA-161 | decisions ADR-266; decisions ADR-267; decisions ADR-268; decisions ADR-269; decisions ADR-270; decisions ADR-271; decisions ADR-273 | tests generate-sql-enum-check-mariadb-upgrade; tests generate-sql-enum-check-sqlserver-upgrade; tests generate-sql-enum-check-upgrade-refused; tests generate-sql-enum-width-sqlserver; tests generate-sql-enum-width-sqlserver-upgrade; tests generate-sql-text-mariadb; tests generate-sql-text-mariadb-upgrade; tests generate-sql-text-sqlserver; tests generate-sql-text-sqlserver-upgrade; tests generate-sql-text-width-sqlserver; tests generate-sql-text-width-sqlserver-upgrade; tests generate-sql-typed-enum-mariadb; tests generate-sql-typed-enum-oracle; tests generate-sql-typed-enum-postgresql; tests generate-sql-typed-enum-sqlserver; tests generate-sql-typed-enum-upgrade; tests generate-sql-typed-enum-upgrade-refused; tests generate-sql-typed-enum-value-refused; tests validate-enum-value-type |
+| SA-161 | decisions ADR-266; decisions ADR-267; decisions ADR-268; decisions ADR-269; decisions ADR-270; decisions ADR-271; decisions ADR-273; decisions ADR-275 | tests generate-sql-enum-check-mariadb-upgrade; tests generate-sql-enum-check-sqlserver-upgrade; tests generate-sql-enum-check-upgrade-refused; tests generate-sql-enum-width-sqlserver; tests generate-sql-enum-width-sqlserver-upgrade; tests generate-sql-read-column-sqlserver; tests generate-sql-read-column-sqlserver-upgrade; tests generate-sql-text-mariadb; tests generate-sql-text-mariadb-upgrade; tests generate-sql-text-sqlserver; tests generate-sql-text-sqlserver-upgrade; tests generate-sql-text-width-sqlserver; tests generate-sql-text-width-sqlserver-upgrade; tests generate-sql-typed-enum-mariadb; tests generate-sql-typed-enum-oracle; tests generate-sql-typed-enum-postgresql; tests generate-sql-typed-enum-sqlserver; tests generate-sql-typed-enum-upgrade; tests generate-sql-typed-enum-upgrade-refused; tests generate-sql-typed-enum-value-refused; tests validate-enum-value-type |
 
 ## Sources
 

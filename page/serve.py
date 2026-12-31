@@ -124,8 +124,8 @@ def check_paths(tool, name, value, folder):
     if value.startswith("-") or "\0" in value:
         raise Refused(400, f"{tool}: the input {name} may not start with - or hold a zero byte: {value!r}")
     # Each text is read as a path, for a name without a folder is one inside
-    # it. The whole text and what stands after an = or a : are checked.
-    for text in {value, value.partition("=")[2], value.partition(":")[2]}:
+    # it. The whole text and what stands after each = and each : are checked.
+    for text in {value, *(value[at + 1:] for at, sign in enumerate(value) if sign in "=:")}:
         path = (folder / os.path.expanduser(text)).resolve()
         if path != folder and folder not in path.parents:
             raise Refused(403, f"{tool}: the input {name} leads outside the folder of the specification {folder}: {value}")
@@ -391,7 +391,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 if size.isdigit():
                     self.rfile.read(min(int(size), 2 * LIMIT))  # else the page gets a broken connection and no reason
                 raise Refused(413, f"a call says its length, up to {LIMIT} bytes; this one says {size!r}")
-            wanted = json.loads(self.rfile.read(int(size)).decode("utf-8"))
+            try:
+                wanted = json.loads(self.rfile.read(int(size)).decode("utf-8"))
+            except ValueError as fault:
+                raise Refused(400, f"a call brings a JSON object, and this is no JSON: {fault}") from None
             if not isinstance(wanted, dict):
                 raise Refused(400, "a call brings a JSON object")
             return "application/json", json.dumps(does(wanted))

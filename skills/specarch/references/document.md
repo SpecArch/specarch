@@ -1,7 +1,7 @@
 # specarch document
 
 ```
-specarch document <target> [--out <out>] [--check] [--audience <audience>] [--language <language>] [--format <format>] [--dry-run] <paths>...
+specarch document <target> [--out <out>] [--check] [--audience <audience>] [--language <language>] [--format <format>] [--open] [--template <template>] [--port <port>] [--by <by>] [--name <name>] [--dry-run] <paths>...
 ```
 
 Write a document from a specification.
@@ -397,47 +397,51 @@ same bytes. With `--check`, it compares the marked files like any
 output.
 
 The html target writes `index.html`: the whole specification as one
-page. The page holds its styles, script and diagrams inside it. Its
-Content-Security-Policy allows no request, so it opens from the disk
-and works offline (ADR-088). It starts with an overview: the title,
-version and description, and the draft and approval notices. The
-overview gives the count of errors, warnings and open questions, and
-what each section holds. Then every section follows, in life-cycle
-order. Each element of a section of named elements is a card with its
-name and its pointer. Each table of named entries is a table with a
-row per entry. Every mapping and list item inside has an id. The id of
-an element is its pointer in the URI fragment form of RFC 6901. Every
-byte that a fragment cannot hold is percent-encoded, so
+page (ADR-276). The page holds its styles, script and diagrams inside
+it. Its Content-Security-Policy allows no request, so it opens from
+the disk and works offline (ADR-088). Its title is info.title. The
+page has these tabs:
+
+- a tab for each book of the books target, in the same order. It
+  holds the documents of the book, its front matter and its list of
+  problems and gaps, with the same text;
+- a tab for each folder in `page/` beside the root file. It is a book
+  that SpecArch does not write yet, and the tab says so;
+- the tab Others, for what no book shows. It has the values that no
+  book prints, each with its pointer and its file and line. It has
+  the problems in the order of the problems file. It has the screens
+  that specarch-gen-ui writes, without their scripts, and the
+  Markdown and SVG files that stand in `page/`. The tab gives how many
+  values are left. An empty Others is not on the page.
+
+Every mapping and list item has an id. The id of an element is its
+pointer in the URI fragment form of RFC 6901. Every byte that a
+fragment cannot hold is percent-encoded, so
 `/paths/~1loans~1{loanId}` is `/paths/~1loans~1%7BloanId%7D`. A reader
-links to it with `#` and the id. A reader names the element by its
-pointer, shown beside its name. An element shows its Origin, Insight
-and Notes. The page shows no tick of an element (ADR-262). A value that
-names an element links to it.
+links to it with `#` and the id, and the page opens the tab and the
+line. A search finds text in every tab. In print and without
+JavaScript, all tabs stand one after the other. The page follows the
+system's light or dark colours, with a choice of colours, size and
+width that the browser keeps. The page shows no tick (ADR-262).
 
-The sections of the page hold these parts:
+The page is made with Python 3.9 or later, from the files render.py,
+template.html, page.css and page.js inside the program. `--template`
+names a folder, and a file with one of these names in it is used in
+place of the one inside the program. Before it writes a page that
+changed, the command opens it in Chrome, without a window. When the
+page does not draw, the file on disk stays. Without Chrome it writes
+the page and says on standard error that the drawing was not checked.
+`CHROME` in the environment names the program to use, or `off` for
+none.
 
-- the data section starts with an SVG diagram of the entities, their
-  fields and relations;
-- the roles and permissions, with which role grants which
-  permission. For each separation of duties, it gives the roles never
-  to give to one person;
-- the operations, with a table of every HTTP operation and its
-  permission;
-- each workflow with its diagram, as specarch-gen-bpmn draws it;
-- each page with its screen, as specarch-gen-ui writes it, without
-  its scripts. It uses the first implementation file whose ui target
-  is for the web in plain JavaScript. Else a line says why the page
-  has none;
-- each requirement with what satisfies and verifies it;
-- the traceability matrix, after the tests.
-
-The page ends with the problems in the order of the problems file.
-Each has its line and notes, and a link to the deepest element on the
-page that holds its pointer. A mark there links back. An element that
-an open question blocks says so, with a link to the question. It gives
-who decides the question, or says that no role is named. A search box
-hides the elements that do not hold the text. The page follows the
-system's light or dark colours, with a button to switch.
+With `--open`, the html target writes no page. It serves the page of
+one specification on 127.0.0.1, opens it in the browser, and runs
+until it is stopped. The page then has a panel at the right with
+Validate and the commands that only read. A person can tick an
+element or a line as verified. The server writes a tick on an element
+with `specarch verify`, and any other tick in `verified.txt` beside
+the root file. It writes nothing else. It makes the page again after
+a change of the specification or of the template.
 
 The brd target writes `brd.md`: the business requirements document, in
 the order of the business requirements specification of ISO/IEC/IEEE
@@ -618,6 +622,11 @@ verifies it.
 - `--audience <audience>` (one of `external`): external writes a document for everyone, without the internal elements (ADR-119). Needs --out, a folder other than the one the implementation files name for the target; not for the problems target.
 - `--language <language>` (one of `en`, `id`): The language the documents are written in, en (the default) or id (Indonesian), with the technical terms practitioners say in English kept (ADR-241). A language other than en needs --out, a folder other than the one the implementation files name for the target.
 - `--format <format>`: The formats to write: md, docx or pdf, several of them separated by commas, or all for every format that the target writes (ADR-249). It writes <target>.md, <target>.docx and <target>.pdf in the target's folder, in that order. Without it, it writes the formats that the target's entry under targets lists in formats, where the implementation files that name them agree. Without that, it writes md. The books target writes pdf (by default) and docx. html and problems take no --format.
+- `--open`: For the html target, serve the page of one specification on this machine, and write no page. Not with --out, --check, --dry-run or --audience.
+- `--template <template>`: For the html target, a folder with files to use in place of render.py, template.html, page.css, page.js and serve.py inside the program.
+- `--port <port>`: The port of --open. A free port when not given.
+- `--by <by>`: The role that ticks on the page of --open, a stakeholder by key. Without it, the page saves no tick.
+- `--name <name>`: The name of the person who ticks on the page of --open. The user.name of git when not given.
 - `--dry-run`: Make the documents in memory and write nothing; print each file it would write, the problem marks in the specification included, as would write <path>. Not with --check.
 
 ## Reads
@@ -626,13 +635,17 @@ verifies it.
 - `specarch.md`: The hand-written document beside each root file, when there is one.
 - `records/ beside each specification's folder`: The change, defect and release records, for the changes and releases targets. Every record, for the communications, timeline and progress targets. The test-run and defect records, for the testruns target.
 - `{out}`: The current output, with `--check`.
+- `page/ beside the root file`: The Markdown and SVG files that the project adds, for the html target.
+- `{template}`: The files used in place of those inside the program, for the html target.
+- `verified.txt beside the root file`: The ticks of lines that are no element, with --open.
 
 ## Writes
 
 - `{out}/<target>.md`: The document, in the md format. Nothing is written with `--check`.
 - `{out}/<target>.docx`: The document as a Word book of its own, in the docx format: front matter, contents, the document and its problems and gaps. Nothing is written with `--check`.
 - `{out}/<target>.pdf`: The document as a PDF book of its own, in the pdf format. Nothing is written with `--check`.
-- `{out}/index.html`: The page, for the html target. Nothing is written with `--check`.
+- `{out}/index.html`: The page, for the html target. Nothing is written with `--check` or `--open`.
+- `the elements of the specification, and verified.txt beside the root file`: The ticks of a person on the page of --open, and nothing else.
 - `{out}/business-requirements.pdf`: The business requirements book, for the books target, with requirements-specification, technical-specification and test-document beside it, each .pdf, or .docx in the docx format. Nothing is written with `--check`.
 - `specarch.md`: Only the regions between markers. Nothing is written with `--check`.
 - `{out}/problems.txt`: The problems, for the problems target, written whether or not the specification is valid. Nothing is written with `--check`.
@@ -651,10 +664,10 @@ missing.
 
 ## Standard error
 
-A usage message on a usage error, the reason a file cannot be read or written, for html the reason a workflow diagram or screen preview could not be made, and a one-line count at the end.
+A usage message on a usage error, the reason a file cannot be read or written, for html the reason a drawing or a screen could not be made and whether Chrome checked the page, with --open the address of the page, and a one-line count at the end.
 
 ## Exit status
 
 - 0: written, or with `--check` the output is current.
 - 1: a specification has an error (after document writes its files, or with `--check` compares them). Or a marker is wrong, or with `--check` the output differs. Then: Settle the errors and the markers it prints; with --check, run it once without --check to write the current output, then run it again.
-- 2: usage error. Or this build does not offer the target. Or --format has a value other than md, docx, pdf or all. Or the target does not write the format. Or for html or problems, the implementation files of one name different formats for the target. Or --audience has a value other than external. Or --audience comes without --out or for the problems target. Or --language has a value other than en or id. Or a language other than en comes without --out. Or --audience external or such a language has an --out that the implementation files name for the target. Or no specification given names an output folder (or, for the handover target, holds a handover). Or the implementation files of one name different output folders. Or a file could not be read or written. Then: Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again.
+- 2: usage error. Or this build does not offer the target. Or --format has a value other than md, docx, pdf or all. Or the target does not write the format. Or for html or problems, the implementation files of one name different formats for the target. Or --audience has a value other than external. Or --audience comes without --out or for the problems target. Or --language has a value other than en or id. Or a language other than en comes without --out. Or --audience external or such a language has an --out that the implementation files name for the target. Or no specification given names an output folder (or, for the handover target, holds a handover). Or for html, python3 is missing or the page could not be made. Or --open, --template, --port, --by or --name comes with another target. Or --open comes with an option that it does not take, or with more than one specification. Or the implementation files of one name different output folders. Or a file could not be read or written. Then: Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again.

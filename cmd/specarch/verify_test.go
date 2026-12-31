@@ -154,12 +154,12 @@ func TestVerifyExamples(t *testing.T) {
 			}
 		}
 	}
-	// The page gives the line of each problem, which a tick above it moves;
-	// nothing else on it changes.
+	// The page gives the line of each problem and of each part in Others,
+	// which a tick above it moves; nothing else on it changes.
 	if status, _, stderr := command("document", "html", "examples"); status != 0 {
 		t.Errorf("document html exits %d\n%s", status, stderr)
 	}
-	lines := regexp.MustCompile(`\.yaml:\d+:\d+: `)
+	lines := regexp.MustCompile(`\.yaml:\d+(:\d+: |<)`)
 	pages := 0
 	for p, page := range snapshot(t, "examples") {
 		if filepath.Base(p) != "index.html" {
@@ -167,7 +167,7 @@ func TestVerifyExamples(t *testing.T) {
 		}
 		pages++
 		if lines.ReplaceAllString(page, ".yaml: ") != lines.ReplaceAllString(before[p], ".yaml: ") {
-			t.Errorf("%s shows more than other lines of its problems", p)
+			t.Errorf("%s shows more than other lines of its problems and of its parts in Others", p)
 		}
 		if err := os.WriteFile(filepath.Join("examples", p), []byte(before[p]), 0o644); err != nil {
 			t.Fatal(err)

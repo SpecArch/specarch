@@ -81,7 +81,7 @@ func TestDiagramsInEveryFormat(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{`<svg class="drawing"`, `aria-label="Entity diagram of `, `aria-label="Flowchart of `, "Member", "Waiver", `alt="The workflow waiver as BPMN 2.0"`} {
+	for _, want := range []string{`<svg class="drawing"`, `aria-label="Entity diagram of `, `aria-label="Flowchart of `, "Member", "Waiver", `alt="Workflow diagrams: waiver"`} {
 		if !bytes.Contains(html, []byte(want)) {
 			t.Errorf("index.html does not draw %q", want)
 		}

@@ -628,7 +628,7 @@ func pageWords() map[string]string {
 		"hidePanel": tr("Hide panel"),
 		"panel":     tr("Checks of the specification"),
 		"commands":  tr("Other commands that only read"),
-		"run":       tr("Run"),
+		"run":       tr("Run it"),
 		"running":   tr("Running %s…"),
 		"clean":     tr("No error and no warning."),
 		"counts":    tr("Errors: %d. Warnings: %d."),

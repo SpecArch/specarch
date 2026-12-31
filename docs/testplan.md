@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.10.1-dev of the specification: 1346 design tests, 733 golden and 613 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.10.0 of the specification: 1352 design tests, 735 golden and 617 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.10.1-dev of the specification: 1346 design tests, 733 golden and 613 r
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1342 |
+| system | 1348 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1357,6 +1357,46 @@ Scenario: golden; level: system; verifies SA-67.
 - Given: a specification with an internal stakeholder. The nine keys that hold a stakeholder, the acceptedBy of a risk, the ownedBy of a mapping, an incident, a session and a gate sign-off give its role with a typing error. One need gives the role in the wrong form, and one gives it with no list. A need and an incident give a role that is near no other
 - When: document html is run with --audience external
 - Then: the page says an internal stakeholder at each of the nine keys and at the two needs with a wrong form. It leaves out the acceptedBy and each problem at such a role, and exits 1
+
+#### document-html-open-json
+
+Scenario: red; level: system; covers usage error; verifies SA-162.
+
+- Given: a valid specification
+- When: document html with --open and --json is run
+- Then: the usage error says that --open serves a page until a person stops it, so it gives no JSON. It exits 2
+
+#### document-html-open-out
+
+Scenario: red; level: system; covers usage error; verifies SA-162.
+
+- Given: a valid specification
+- When: document html with --open and --out is run
+- Then: the usage error says that --open writes no page and goes with no --out. It writes nothing, starts no server and exits 2
+
+#### document-html-options-of-another-target
+
+Scenario: red; level: system; covers usage error; verifies SA-162.
+
+- Given: a valid specification
+- When: document techspec with --template is run
+- Then: the usage error says that --template is for the html target. It writes nothing and exits 2
+
+#### document-html-others
+
+Scenario: golden; level: system; verifies SA-60.
+
+- Given: keys x- at two elements, at a field and at the root, in two files. A page folder with a Markdown file, an SVG file, a folder for a book that SpecArch does not write and a folder with the name of one it writes
+- When: document html is run
+- Then: each book has its tab. The tab Others holds each key x- with its pointer, value, file and line, and the number of parts left. It holds the two files of the project and the file in the folder with the name of a book. The folder of the other book is a tab, which says that SpecArch does not write it. It exits 0
+
+#### document-html-port-without-open
+
+Scenario: red; level: system; covers usage error; verifies SA-162.
+
+- Given: a valid specification
+- When: document html with --port and no --open is run
+- Then: the usage error says that --port goes with --open. It writes nothing and exits 2
 
 #### document-html-principles
 
@@ -8512,6 +8552,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-11.
 - When: validate is run
 - Then: it reports layout naming the stage folders there are and exits 1
 
+#### validate-layout-page-folder
+
+Scenario: golden; level: system; verifies SA-11.
+
+- Given: a page/ folder beside specarch.yaml, with a Markdown file and a YAML file that names an entity
+- When: validate is run
+- Then: it accepts the folder, reads nothing in it, reports no layout and no problem of that entity, and exits 0
+
 #### validate-layout-records-in-spec
 
 Scenario: red; level: system; covers exit 1; verifies SA-23.
@@ -10878,7 +10926,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-764 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+779 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -11320,6 +11368,14 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-60 | acceptance 3 | golden | SA-60 names no harm |
 | requirement SA-60 | acceptance 4 | golden | SA-60 names no harm |
 | requirement SA-60 | acceptance 5 | golden | SA-60 names no harm |
+| requirement SA-60 | acceptance 6 | golden | SA-60 names no harm |
+| requirement SA-60 | acceptance 7 | golden | SA-60 names no harm |
+| requirement SA-60 | acceptance 8 | golden | SA-60 names no harm |
+| requirement SA-60 | acceptance 9 | golden | SA-60 names no harm |
+| requirement SA-60 | acceptance 10 | golden | SA-60 names no harm |
+| requirement SA-60 | acceptance 11 | golden | SA-60 names no harm |
+| requirement SA-60 | acceptance 12 | golden | SA-60 names no harm |
+| requirement SA-60 | acceptance 13 | golden | SA-60 names no harm |
 | requirement SA-61 | acceptance 1 | golden | SA-61 names no harm |
 | requirement SA-61 | acceptance 2 | golden | SA-61 names no harm |
 | requirement SA-61 | acceptance 3 | golden | SA-61 names no harm |
@@ -11366,6 +11422,13 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-149 | acceptance 6 | golden | SA-149 names no harm |
 | requirement SA-149 | acceptance 7 | golden | SA-149 names no harm |
 | requirement SA-149 | acceptance 8 | golden | SA-149 names no harm |
+| requirement SA-162 | acceptance 1 | golden | SA-162 names no harm |
+| requirement SA-162 | acceptance 2 | golden | SA-162 names no harm |
+| requirement SA-162 | acceptance 3 | golden | SA-162 names no harm |
+| requirement SA-162 | acceptance 4 | golden | SA-162 names no harm |
+| requirement SA-162 | acceptance 5 | golden | SA-162 names no harm |
+| requirement SA-162 | acceptance 6 | golden | SA-162 names no harm |
+| requirement SA-162 | acceptance 7 | golden | SA-162 names no harm |
 | requirement SA-32 | acceptance 1 | golden | SA-32 names no harm |
 | requirement SA-32 | acceptance 2 | golden | SA-32 names no harm |
 | requirement SA-32 | acceptance 3 | golden | SA-32 names no harm |

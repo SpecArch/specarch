@@ -343,7 +343,7 @@ Error codes of --json:
   exit 1: a check fails, there is no release record for the new version, or
   a specification has errors.
   exit 2: usage error, or a path that could not be read.
-- `specarch document <target> [--out <out>] [--check] [--audience <audience>] [--language <language>] [--format <format>] [--dry-run] <paths>...`
+- `specarch document <target> [--out <out>] [--check] [--audience <audience>] [--language <language>] [--format <format>] [--open] [--template <template>] [--port <port>] [--by <by>] [--name <name>] [--dry-run] <paths>...`
   Write a document from a specification.
   exit 0: written, or with `--check` the output is current.
   exit 1: a specification has an error (after document writes its files, or
@@ -358,7 +358,10 @@ Error codes of --json:
   comes without --out. Or --audience external or such a language has an
   --out that the implementation files name for the target. Or no
   specification given names an output folder (or, for the handover target,
-  holds a handover). Or the implementation files of one name different
+  holds a handover). Or for html, python3 is missing or the page could not
+  be made. Or --open, --template, --port, --by or --name comes with another
+  target. Or --open comes with an option that it does not take, or with more
+  than one specification. Or the implementation files of one name different
   output folders. Or a file could not be read or written.
 - `specarch extract <source> --out <out> [--implementation <implementation>] [--facts <facts>] [--routes <routes>] [--language <language>] [--vocabulary <vocabulary>] [--given-outside] [--entity <entity>] [--template <template>] [--instructions <instructions>] [--implementation-out <implementation-out>] [--table] [--source-key <source-key>] [--dry-run] <paths>...`
   Write a specification from existing code or documents.

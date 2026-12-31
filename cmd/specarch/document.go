@@ -220,7 +220,7 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 	if firstPositional(args) == "pdf" {
-		fmt.Fprintf(stderr, "specarch document has no target pdf: the books are specarch document books (pdf by default, --format docx for Word), and any document as PDF is specarch document <target> --format pdf\n\n%s", usage)
+		fmt.Fprintf(stderr, "specarch document has no target pdf: the four books are specarch document books (pdf by default, --format docx for Word), and any document as PDF is specarch document <target> --format pdf\n\n%s", usage)
 		return 2
 	}
 	target, out, check, paths, set, msg := parseTargetArgs("document", documentTargets, []string{"dry-run"}, args)

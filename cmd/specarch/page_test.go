@@ -137,30 +137,55 @@ func section(t *testing.T, page, name string) string {
 	return m
 }
 
-// TestPageShowsATableOfADescription writes a Markdown table into the
-// description of an entity, between two sentences. The book that prints the
-// description shows the table as a table, with the sentences around it, and
-// no tab shows a row of it as text with its signs.
-func TestPageShowsATableOfADescription(t *testing.T) {
+// TestPageShowsATableOfAText writes a Markdown table into two texts,
+// between two sentences: the description of an entity, which a book prints
+// as a paragraph of its own, and the why of a requirement, which the books
+// print after the label Insight. Each book that prints the text shows the
+// table as a table, with the sentences around it, and no tab shows a row
+// of it as text with its signs. The Markdown document has the same table.
+func TestPageShowsATableOfAText(t *testing.T) {
 	folder := pageProject(t, "document-html-others")
-	const was = "    description: A copy a member can borrow.\n"
-	text := snapshot(t, folder)["design/all.yaml"]
-	if !strings.Contains(text, was) {
-		t.Fatalf("design/all.yaml has no %q", was)
+	before := snapshot(t, folder)
+	for file, change := range map[string][2]string{
+		"design/all.yaml": {"    description: A copy a member can borrow.\n",
+			"    description: |\n      A copy a member can borrow.\n\n      | Shelf | Hours |\n      | --- | --- |\n      | Night shelf | 20:00 to 08:00 |\n      | Day shelf | 08:00 to 20:00 |\n\n      The desk takes each book back.\n"},
+		"specarch.yaml": {"    statement: The desk shall take a book back at any hour.\n",
+			"    statement: The desk shall take a book back at any hour.\n    why: |\n      The hours differ by the day.\n\n      | Day | Open |\n      | --- | --- |\n      | Monday | 08:00 |\n\n      The desk tells each change.\n"},
+	} {
+		if !strings.Contains(before[file], change[0]) {
+			t.Fatalf("%s has no %q", file, change[0])
+		}
+		writeFiles(t, folder, map[string]string{file: strings.Replace(before[file], change[0], change[1], 1)})
 	}
-	with := "    description: |\n      A copy a member can borrow.\n\n      | Shelf | Hours |\n      | --- | --- |\n      | Night shelf | 20:00 to 08:00 |\n      | Day shelf | 08:00 to 20:00 |\n\n      The desk takes each book back.\n"
-	writeFiles(t, folder, map[string]string{"design/all.yaml": strings.Replace(text, was, with, 1)})
 	page := writePage(t, folder)
-	book := section(t, page, "technical-specification")
-	for _, want := range []string{"<th>Shelf</th><th>Hours</th>", "<td>Night shelf</td><td>20:00 to 08:00</td>", "<td>Day shelf</td><td>08:00 to 20:00</td>", "A copy a member can borrow.</p>", "The desk takes each book back.</p>"} {
-		if !strings.Contains(book, want) {
-			t.Errorf("the technical specification lacks %q", want)
+	for book, wants := range map[string][]string{
+		"technical-specification":    {"<th>Shelf</th><th>Hours</th>", "<td>Night shelf</td><td>20:00 to 08:00</td>", "<td>Day shelf</td><td>08:00 to 20:00</td>", "A copy a member can borrow.</p>", "The desk takes each book back.</p>"},
+		"requirements-specification": {"The hours differ by the day.</p>", "<th>Day</th><th>Open</th>", "<td>Monday</td><td>08:00</td>", "The desk tells each change.</p>"},
+		"business-requirements":      {"The hours differ by the day.</p>", "<th>Day</th><th>Open</th>", "<td>Monday</td><td>08:00</td>", "The desk tells each change.</p>"},
+	} {
+		tab := section(t, page, book)
+		for _, want := range wants {
+			if !strings.Contains(tab, want) {
+				t.Errorf("the tab %s lacks %q", book, want)
+			}
 		}
 	}
 	for _, name := range append(generate.BookNames(), "others") {
-		if words := plainWords(section(t, page, name)); strings.Contains(words, "| Shelf") || strings.Contains(words, "Shelf |") || strings.Contains(words, "---") {
-			t.Errorf("the tab %s shows a row of the table as text", name)
+		words := plainWords(section(t, page, name))
+		for _, sign := range []string{"| Shelf", "Shelf |", "| Day", "Day |", "---"} {
+			if strings.Contains(words, sign) {
+				t.Errorf("the tab %s shows a row of a table as text: it has %q", name, sign)
+			}
 		}
+	}
+	out := t.TempDir()
+	var stdout, stderr bytes.Buffer
+	if status := run([]string{"document", "requirements", "--out", out, folder}, &stdout, &stderr); status == 2 {
+		t.Fatalf("document requirements: exit 2: %s%s", stdout.String(), stderr.String())
+	}
+	const want = "**Insight:** The hours differ by the day.\n\n| Day | Open |\n| --- | --- |\n| Monday | 08:00 |\n\nThe desk tells each change.\n"
+	if text := snapshot(t, out)["requirements.md"]; !strings.Contains(text, want) {
+		t.Errorf("requirements.md lacks\n%s\nIt has:\n%s", want, text)
 	}
 }
 

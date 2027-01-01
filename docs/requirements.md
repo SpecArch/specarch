@@ -1585,7 +1585,7 @@ Acceptance criteria:
 - The page is one index.html with its styles, its script and its diagrams inside it. It has a Content-Security-Policy that allows no request, and the generated-from header after its doctype. Two runs write the same bytes.
 - The tabs are the books of document books, in that order. Each tab holds the text of the book of the same name, in both languages.
 - A value that no book shows is in Others with its pointer and its file and line. The tab gives how many are left. With nothing left, there is no tab Others.
-- A value of an implementation file that no book shows is in Others too, under the name of its file. Others holds the same parts for every output folder.
+- A value of an implementation file that no book shows is in Others too, under the name of its file. Others holds the same parts for every output folder, also for a folder whose path to a file is a short word or one dot.
 - Every mapping and list item has an id equal to its pointer, with what an id or a fragment cannot hold percent-encoded. No id appears twice. An address with such an id opens the tab and the line.
 - A search finds text in every book. In print and without JavaScript, all books stand one after the other.
 - At 700, 1280 and 1800 pixels wide, each tab can be clicked and the bar has no sideways scroll bar.
@@ -1754,6 +1754,7 @@ Acceptance criteria:
 - The panel lists the tools of specarch mcp whose readOnlyHint is true, and no other. The server refuses an input that the schema of the tool does not allow, and a path outside the folder of the specification.
 - A tick on an element is written with specarch verify, with the role and the name given at the start. A tick on another line is written in verified.txt. The server writes nothing else. A tick for a text that changed since the page was made is refused.
 - When the text of an element changes while its tick is written, the server takes the tick back and refuses the call. The page follows each change that is not the tick.
+- When the server cannot read the ticks again after it wrote one, it takes that tick back and refuses the call with the reason. When it cannot take the tick back, the refusal names the file that holds it.
 - An x-verified and a line of verified.txt that exist are read without a loss. A tick that matches no line of the page is listed in the panel with its time, role, name, digest and line.
 - The server does not start when --by is no stakeholder of the specification. The error names the keys that exist.
 - The page is made again after a change of the specification or of the template. A page that cannot be made leaves the last good one, with the reason on it.

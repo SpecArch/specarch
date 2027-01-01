@@ -1,7 +1,6 @@
 package generate
 
 import (
-	"cmp"
 	"fmt"
 	"math"
 	"slices"
@@ -163,20 +162,24 @@ func gather(root *yaml.Node, relRoot string, impls []Implementation, state *Stat
 		impls: impls, fileNames: map[string]string{},
 	}
 	// The documents name the files they are made from as the output folder
-	// sees them. Such a path is a place and no text of the specification.
-	p.places = []string{relRoot, state.RecordsRel}
-	for _, i := range impls {
-		p.places = append(p.places, i.Rel)
+	// sees them. Such a path is a place and no text of the specification. So
+	// the documents that a value is looked for in are written apart from
+	// those that the page shows, with a fence around each path, and what
+	// stands between two fences is left out. What no book shows is then the
+	// same for every output folder.
+	fencedRoot, fencedState := fencedPath(relRoot), *state
+	fencedState.RecordsRel = fencedPath(state.RecordsRel)
+	fencedImpls := slices.Clone(impls)
+	for i := range fencedImpls {
+		fencedImpls[i].Rel = fencedPath(impls[i].Rel)
 	}
-	p.places = slices.DeleteFunc(p.places, func(s string) bool { return s == "" })
-	slices.SortFunc(p.places, func(a, b string) int { return cmp.Or(cmp.Compare(len(b), len(a)), cmp.Compare(a, b)) })
 	// No document shows a tick, so the marks are put in a copy without them.
 	bare := verified.Without(root)
 	origins(p.origin, root, bare)
 	marks := &valueMarks{number: map[*yaml.Node]int{}}
 	marked := marks.copy(bare)
 	// The values of the implementation files carry marks too.
-	markedImpls := slices.Clone(impls)
+	markedImpls := slices.Clone(fencedImpls)
 	for i := range markedImpls {
 		markedImpls[i].Node = marks.copy(impls[i].Node)
 	}
@@ -191,8 +194,9 @@ func gather(root *yaml.Node, relRoot string, impls []Implementation, state *Stat
 		for _, t := range def.targets {
 			if _, ok := texts[t]; !ok {
 				texts[t], _ = Document(t, bare, relRoot, impls, state)
-				shadow, _ := Document(t, marked, relRoot, markedImpls, state)
-				shadows[t] = p.align(texts[t], shadow)
+				fenced, _ := Document(t, bare, fencedRoot, fencedImpls, &fencedState)
+				shadow, _ := Document(t, marked, fencedRoot, markedImpls, &fencedState)
+				shadows[t] = p.align(fenced, shadow)
 			}
 		}
 	}
@@ -204,7 +208,8 @@ func gather(root *yaml.Node, relRoot string, impls []Implementation, state *Stat
 			parts = append(parts, mdbook.Part{Name: t, Markdown: texts[t]})
 		}
 		front := frontMatter(bare, relRoot, state, title+": "+def.title, def, "html")
-		fronts[i] = p.align(front, frontMatter(marked, relRoot, state, title+": "+def.title, def, "html"))
+		fronts[i] = p.align(frontMatter(bare, fencedRoot, &fencedState, title+": "+def.title, def, "html"),
+			frontMatter(marked, fencedRoot, &fencedState, title+": "+def.title, def, "html"))
 		books[i] = mdbook.Prepare(mdbook.Options{FrontMatter: front, Parts: parts, IDs: elementIDs(bare), Slug: slug, IsMark: isMark})
 		p.ids[def.name] = true
 		// A link to what its own book does not hold goes to the first book
@@ -270,11 +275,7 @@ type pager struct {
 	// says nothing: a value is looked for in them by its text.
 	loose []string
 
-	// places are the paths of the files as the output folder sees them. A
-	// value is not looked for in them, so that what no book shows is the
-	// same for every output folder.
-	places []string
-	impls  []Implementation
+	impls []Implementation
 	// fileNames is the name each implementation file is listed by.
 	fileNames map[string]string
 
@@ -324,19 +325,46 @@ func (p *pager) unique(id string) string {
 	return free
 }
 
-// placeless is a text without the paths of the files it is made from.
-func (p *pager) placeless(text string) string {
-	for _, place := range p.places {
-		text = strings.ReplaceAll(text, place, "")
+// The fences of a path (ADR-276): two characters that Unicode keeps for the
+// use inside a program, so no text of a specification is taken for a path.
+// The fence that opens ends with a slash. The name that a document takes
+// from a fenced path with path.Base then keeps the closing fence alone, for
+// every output folder, and is no path.
+const (
+	fenceOpen  = "\uFDD0/"
+	fenceClose = "\uFDD1"
+)
+
+// fencedPath is a path as the documents that are searched print it.
+func fencedPath(path string) string {
+	if path == "" {
+		return ""
 	}
-	return text
+	return fenceOpen + path + fenceClose
 }
 
-func (p *pager) line(pointers *[]string, level int, text string, names ...string) *pageLine {
-	text = p.placeless(text)
-	for i, n := range names {
-		names[i] = p.placeless(n)
+// placeless is a text without each path that stands between two fences. The
+// name of a file, which keeps one fence, stays.
+func placeless(text string) string {
+	for {
+		from := strings.Index(text, fenceOpen)
+		if from < 0 {
+			break
+		}
+		to := strings.Index(text[from:], fenceClose)
+		if to < 0 {
+			break
+		}
+		text = text[:from] + text[from+to+len(fenceClose):]
 	}
+	return strings.ReplaceAll(text, fenceClose, "")
+}
+
+// searched is the text that a value is looked for in: the text of a shadow
+// without its marks and without its paths.
+func searched(shadow string) string { return placeless(stripMarks(shadow)) }
+
+func (p *pager) line(pointers *[]string, level int, text string, names ...string) *pageLine {
 	l := &pageLine{text: text, names: names, pointers: pointers, level: level, at: len(p.lines), end: len(p.lines) + 1}
 	p.lines = append(p.lines, l)
 	seen := map[string]bool{"": true}
@@ -418,11 +446,13 @@ type blockWriter struct {
 	book, part string
 }
 
-// blocks takes the blocks and the same blocks with the values marked.
+// blocks takes the blocks that the page shows and their shadow: the same
+// blocks with the values marked and the paths fenced. A block without a
+// shadow is its own.
 func (c *blockWriter) blocks(in, shadow []mdbook.Block) []*PageBlock {
 	out := make([]*PageBlock, 0, len(in))
 	for i := range in {
-		s := mdbook.Block{}
+		s := in[i]
 		if len(shadow) == len(in) && shadow[i].Kind == in[i].Kind {
 			s = shadow[i]
 		}
@@ -444,31 +474,32 @@ func (c *blockWriter) block(b, shadow *mdbook.Block) *PageBlock {
 	case mdbook.HeadingBlock:
 		out.Kind, out.Level, out.ID = "heading", b.Level, p.unique(c.book+"/"+b.Dest)
 		out.Text = c.spans(b.Text, c.book+"/"+b.Dest)
-		text := mdbook.PlainText(b.Text)
+		marked := mdbook.PlainText(shadow.Text)
+		text := searched(marked)
 		before, _, _ := strings.Cut(text, ":")
 		short, _, _ := strings.Cut(text, " (")
-		p.see(p.line(&out.Pointers, b.Level, text, text, before, short), mdbook.PlainText(shadow.Text))
+		p.see(p.line(&out.Pointers, b.Level, text, text, before, short), marked)
 	case mdbook.ParagraphBlock, mdbook.QuoteBlock:
 		out.Kind, out.Text = "paragraph", c.spans(b.Text, "")
 		if b.Kind == mdbook.QuoteBlock {
 			out.Kind = "quote"
 		}
+		marked := mdbook.PlainText(shadow.Text)
+		text := searched(marked)
 		if b.Mark != nil {
 			out.ID, out.Back = p.unique(c.book+"/"+b.Mark.Dest), c.book+"/"+b.Mark.Back
 			// The mark of an open question shows the question. Each other
 			// mark quotes what it is about, and does not show it.
-			text := mdbook.PlainText(b.Text)
 			if rest, ok := strings.CutPrefix(text, questionLead()+" "); ok {
 				id, _, _ := strings.Cut(rest, " ")
-				p.see(p.line(&out.Pointers, 0, text, id), mdbook.PlainText(shadow.Text))
+				p.see(p.line(&out.Pointers, 0, text, id), marked)
 			}
 			return out
 		}
-		text := mdbook.PlainText(b.Text)
 		name, _, _ := strings.Cut(text, ":")
 		// Origin on LEND-1: is about LEND-1.
 		on := name[strings.LastIndexByte(name, ' ')+1:]
-		p.see(p.line(&out.Pointers, 0, text, name, on), mdbook.PlainText(shadow.Text))
+		p.see(p.line(&out.Pointers, 0, text, name, on), marked)
 	case mdbook.TableBlock:
 		out.Kind, out.Rows = "table", make([]PageRow, len(b.Rows))
 		head := ""
@@ -479,10 +510,15 @@ func (c *blockWriter) block(b, shadow *mdbook.Block) *PageBlock {
 				self = c.book + "/" + b.RowDest[r]
 				w.ID = p.unique(self)
 			}
+			// The cells of the shadow, or the row's own without one.
+			cells := row
+			if r < len(shadow.Rows) && len(shadow.Rows[r]) == len(row) {
+				cells = shadow.Rows[r]
+			}
 			text := make([]string, len(row))
 			w.Cells = make([][]PageSpan, len(row))
 			for i, cell := range row {
-				w.Cells[i], text[i] = c.spans(cell, self), mdbook.PlainText(cell)
+				w.Cells[i], text[i] = c.spans(cell, self), searched(mdbook.PlainText(cells[i]))
 			}
 			if r == 0 {
 				head = strings.Join(text, "\n")
@@ -507,15 +543,16 @@ func (c *blockWriter) block(b, shadow *mdbook.Block) *PageBlock {
 	case mdbook.ListBlock:
 		out.Kind, out.Ordered, out.Items = "list", b.Ordered, make([]PageItem, len(b.Items))
 		for i := range b.Items {
-			it, w, s := &b.Items[i], &out.Items[i], mdbook.Item{}
+			it, w, s := &b.Items[i], &out.Items[i], b.Items[i]
 			if i < len(shadow.Items) {
 				s = shadow.Items[i]
 			}
-			text := mdbook.PlainText(it.Text)
+			marked := mdbook.PlainText(s.Text)
+			text := searched(marked)
 			name, _, _ := strings.Cut(text, ":")
 			w.Label, w.Text = it.Label, c.spans(it.Text, "")
 			l := p.line(&w.Pointers, 0, text, name)
-			p.see(l, mdbook.PlainText(s.Text))
+			p.see(l, marked)
 			w.Sub = c.blocks(it.Sub, s.Sub)
 			l.end = len(p.lines)
 		}
@@ -524,7 +561,7 @@ func (c *blockWriter) block(b, shadow *mdbook.Block) *PageBlock {
 		if b.Lang == "mermaid" {
 			draw(out, b.Code)
 		}
-		p.see(p.line(&out.Pointers, 0, b.Code), shadow.Code)
+		p.see(p.line(&out.Pointers, 0, searched(shadow.Code)), shadow.Code)
 	default:
 		out.Kind = "rule"
 	}
@@ -694,7 +731,7 @@ func (p *pager) align(text, shadow string) string {
 		if same := with[l]; len(same) > 0 {
 			lines[i], with[l] = same[0], same[1:]
 		} else if strings.TrimSpace(l) != "" {
-			p.loose = append(p.loose, plainName(p.placeless(l)))
+			p.loose = append(p.loose, plainName(placeless(l)))
 		}
 	}
 	return strings.Join(lines, "\n")

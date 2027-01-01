@@ -306,7 +306,10 @@ class Service:
             else:
                 self.note(name, on, now)
             after = self.stamp()
-            ticks, text_now = self.read_ticks(self.data)
+            try:
+                ticks, text_now = self.read_ticks(self.data)
+            except (Refused, OSError, ValueError, subprocess.SubprocessError) as fault:
+                return self.not_read(name, pointer, on, now, fault)
             # specarch verify wrote the digest of the file as it was then. A
             # change between the reading and the writing gives another digest:
             # the person did not read that text, so the tick goes away again.
@@ -320,6 +323,33 @@ class Service:
             if text_now == self.text and self.only_tick(before, after, self.notes if pointer is None else None):
                 self.seen = after
         return self.state()
+
+    def not_read(self, name, pointer, on, now, fault):
+        """What follows when the marks cannot be read again after one was written or taken out."""
+        why = str(fault) or type(fault).__name__
+        if not on:
+            # The mark is out of its file, and no text waits to be compared.
+            # What the page was made from stays as it was seen, so the page
+            # is made again at once: that reads the marks again, or shows
+            # the reason on the page.
+            print(f"specarch document html: the mark of {self.by} on {pointer or name} is out of its file, and the marks are not read again: {why}", file=sys.stderr, flush=True)
+            kept = {line: [one for one in marks if line != name or one["by"] != self.by] for line, marks in self.ticks_of.items()}
+            self.ticks_of = {line: marks for line, marks in kept.items() if marks}
+            return self.state()
+        # The text of the mark was not compared with the text that the
+        # person read, so the mark does not stay.
+        try:
+            if pointer is None:
+                self.note(name, False, now)
+                left = ""
+            else:
+                back = self.run("verify", str(self.folder), "--by", self.by, "--name", self.name, "--element", "#" + pointer, "--undo")
+                left = "" if back.returncode == 0 else f"specarch verify --undo ended with exit status {back.returncode}: {(back.stderr or back.stdout).strip()}"
+        except (OSError, subprocess.SubprocessError) as second:
+            left = f"{type(second).__name__}: {second}"
+        file = self.notes.name if pointer is None else "its file"
+        end = "so the mark is taken back; mark it again" if not left else f"and the mark cannot be taken back, so it is in {file} and its text is not compared; take it out by hand: {left}"
+        raise Refused(getattr(fault, "status", 500), f"the marks cannot be read again after the mark on {pointer or name} was written: {why}; {end}") from fault
 
     def only_tick(self, before, after, notes):
         """Whether one file changed between two stamps: verified.txt for a mark on a line, else one YAML file of the specification."""

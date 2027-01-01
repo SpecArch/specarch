@@ -137,6 +137,33 @@ func section(t *testing.T, page, name string) string {
 	return m
 }
 
+// TestPageShowsATableOfADescription writes a Markdown table into the
+// description of an entity, between two sentences. The book that prints the
+// description shows the table as a table, with the sentences around it, and
+// no tab shows a row of it as text with its signs.
+func TestPageShowsATableOfADescription(t *testing.T) {
+	folder := pageProject(t, "document-html-others")
+	const was = "    description: A copy a member can borrow.\n"
+	text := snapshot(t, folder)["design/all.yaml"]
+	if !strings.Contains(text, was) {
+		t.Fatalf("design/all.yaml has no %q", was)
+	}
+	with := "    description: |\n      A copy a member can borrow.\n\n      | Shelf | Hours |\n      | --- | --- |\n      | Night shelf | 20:00 to 08:00 |\n      | Day shelf | 08:00 to 20:00 |\n\n      The desk takes each book back.\n"
+	writeFiles(t, folder, map[string]string{"design/all.yaml": strings.Replace(text, was, with, 1)})
+	page := writePage(t, folder)
+	book := section(t, page, "technical-specification")
+	for _, want := range []string{"<th>Shelf</th><th>Hours</th>", "<td>Night shelf</td><td>20:00 to 08:00</td>", "<td>Day shelf</td><td>08:00 to 20:00</td>", "A copy a member can borrow.</p>", "The desk takes each book back.</p>"} {
+		if !strings.Contains(book, want) {
+			t.Errorf("the technical specification lacks %q", want)
+		}
+	}
+	for _, name := range append(generate.BookNames(), "others") {
+		if words := plainWords(section(t, page, name)); strings.Contains(words, "| Shelf") || strings.Contains(words, "Shelf |") || strings.Contains(words, "---") {
+			t.Errorf("the tab %s shows a row of the table as text", name)
+		}
+	}
+}
+
 // TestOthersHoldsWhatNoBookShows compares the parts in the tab Others with
 // a list written by hand from the specification and the books: each key x-,
 // a value of one word, a value false or true, a number, and a mapping none

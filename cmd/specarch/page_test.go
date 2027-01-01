@@ -55,8 +55,17 @@ func (c *changeAtVerify) apply(when string) {
 	}
 }
 
+// modelStops names a file. When it exists, the test binary that runs as
+// specarch model removes it and ends with exit status 1. A test stops the
+// reading of the ticks one time with it.
+const modelStops = "SPECARCH_TEST_MODEL_STOPS"
+
 func TestMain(m *testing.M) {
 	if os.Getenv(asProgram) != "" {
+		if file := os.Getenv(modelStops); file != "" && len(os.Args) > 1 && os.Args[1] == "model" && os.Remove(file) == nil {
+			fmt.Fprintln(os.Stderr, "the test stops specarch model one time")
+			os.Exit(1)
+		}
 		var change *changeAtVerify
 		if text := os.Getenv(atVerify); text != "" && len(os.Args) > 1 && os.Args[1] == "verify" && !slices.Contains(os.Args, "--undo") {
 			change = &changeAtVerify{}
@@ -184,31 +193,80 @@ func othersRows(t *testing.T, page string) []string {
 }
 
 // TestOthersIsTheSameForEveryOutputFolder writes the page of one
-// specification into two folders. The books name the root file as each
-// folder sees it, and one of the two paths holds the name of the
-// specification. What no book shows is the same for both.
+// specification into folders that see its files in different ways. The
+// books name the root file and the folder of the records as each folder
+// sees them. One path holds the name of the specification. One is the name
+// of the root file alone, which the address of a source ends with. The path
+// of the records is one dot for its own folder, and the word records for
+// the folder above it, which is also the name of an entity in the second
+// specification. What no book shows is the same for all.
 func TestOthersIsTheSameForEveryOutputFolder(t *testing.T) {
-	folder := filepath.Join(t.TempDir(), "lending-desk")
-	if err := os.CopyFS(folder, os.DirFS("../../examples/lending-desk")); err != nil {
-		t.Fatal(err)
-	}
-	var pages []string
-	for _, out := range []string{filepath.Join(folder, "site"), filepath.Join(t.TempDir(), "far", "away")} {
-		var stdout, stderr bytes.Buffer
-		if status := run([]string{"document", "html", "--out", out, filepath.Join(folder, "spec")}, &stdout, &stderr); status == 2 {
-			t.Fatalf("document html --out %s: exit 2: %s%s", out, stdout.String(), stderr.String())
+	// others writes the page of a copy of the specification into the folder
+	// that out names, and gives the rows of Others and the page.
+	others := func(t *testing.T, from, name, into string, change map[string][2]string, out func(folder string) string) ([]string, string) {
+		t.Helper()
+		folder := filepath.Join(t.TempDir(), name)
+		if err := os.CopyFS(filepath.Join(folder, into), os.DirFS(from)); err != nil {
+			t.Fatal(err)
 		}
-		pages = append(pages, snapshot(t, out)["index.html"])
+		for file, words := range change {
+			text := snapshot(t, folder)[file]
+			if !strings.Contains(text, words[0]) {
+				t.Fatalf("%s has no %q", file, words[0])
+			}
+			writeFiles(t, folder, map[string]string{file: strings.ReplaceAll(text, words[0], words[1])})
+		}
+		to := out(folder)
+		var stdout, stderr bytes.Buffer
+		if status := run([]string{"document", "html", "--out", to, filepath.Join(folder, "spec")}, &stdout, &stderr); status == 2 {
+			t.Fatalf("document html --out %s: exit 2: %s%s", to, stdout.String(), stderr.String())
+		}
+		page := snapshot(t, to)["index.html"]
+		return othersRows(t, page), page
 	}
-	near, far := othersRows(t, pages[0]), othersRows(t, pages[1])
-	if !strings.Contains(pages[0], "../spec/specarch.yaml") || !strings.Contains(pages[1], "/lending-desk/spec/specarch.yaml") {
-		t.Fatal("the two pages do not name the root file as their folders see it")
+	far := func(string) string { return filepath.Join(t.TempDir(), "far", "away") }
+	folders := []struct {
+		what  string
+		out   func(folder string) string
+		names string // how the page names the root file from this folder
+	}{
+		{"a folder beside the specification", func(folder string) string { return filepath.Join(folder, "site") }, "from ../spec/specarch.yaml, version"},
+		{"the folder of the root file", func(folder string) string { return filepath.Join(folder, "spec") }, "from specarch.yaml, version"},
+		{"the folder of the records", func(folder string) string { return filepath.Join(folder, "records") }, "from ../spec/specarch.yaml, version"},
+		{"the folder above the specification and the records", func(folder string) string { return folder }, "from spec/specarch.yaml, version"},
 	}
-	if !slices.Equal(near, far) {
-		t.Errorf("Others holds %d parts for one output folder and %d for the other:\n%s\nand\n%s", len(near), len(far), strings.Join(near, "\n"), strings.Join(far, "\n"))
-	}
-	if want := "/info/name | lending-desk | specarch.yaml:"; !slices.ContainsFunc(far, func(row string) bool { return strings.HasPrefix(row, want) }) {
-		t.Errorf("Others lacks %q, which no book shows", want)
+	for _, c := range []struct {
+		what, from, name, into string
+		change                 map[string][2]string
+		lacks, holds           string // a row that Others must not have, and one that it has
+	}{
+		{"an example", "../../examples/lending-desk", "lending-desk", "", nil,
+			"/sources/estate-gateway/url", "/info/name | lending-desk | specarch.yaml:"},
+		{"an entity with the name records", "../../spec/tests/document-html-others/project", "night-shelf", "spec",
+			map[string][2]string{"spec/design/all.yaml": {"  Book:", "  records:"}, "spec/implementation/go/night-shelf.go.specarch-implementation.yaml": {"#/entities/Book", "#/entities/records"}},
+			"/entities/records/required", "/entities/records/x-table-size | 40000 rows | design/all.yaml:"},
+	} {
+		t.Run(c.what, func(t *testing.T) {
+			want, page := others(t, c.from, c.name, c.into, c.change, far)
+			if !strings.Contains(page, "/"+c.name+"/spec/specarch.yaml") {
+				t.Fatal("the page of the folder far away does not name the root file as that folder sees it")
+			}
+			if !slices.ContainsFunc(want, func(row string) bool { return strings.HasPrefix(row, c.holds) }) {
+				t.Errorf("Others lacks %q, which no book shows:\n%s", c.holds, strings.Join(want, "\n"))
+			}
+			if slices.ContainsFunc(want, func(row string) bool { return strings.HasPrefix(row, c.lacks) }) {
+				t.Errorf("Others holds a row %q, which a book shows:\n%s", c.lacks, strings.Join(want, "\n"))
+			}
+			for _, f := range folders {
+				got, page := others(t, c.from, c.name, c.into, c.change, f.out)
+				if !strings.Contains(page, f.names) {
+					t.Errorf("%s: the page does not name its files with %q", f.what, f.names)
+				}
+				if !slices.Equal(got, want) {
+					t.Errorf("%s: Others holds %d parts, and %d for a folder far away:\n%s\nand\n%s", f.what, len(got), len(want), strings.Join(got, "\n"), strings.Join(want, "\n"))
+				}
+			}
+		})
 	}
 }
 
@@ -1013,6 +1071,102 @@ func TestServedPageTickDuringChange(t *testing.T) {
 			}
 			if good := len(ticks) == 1 && ticks[0].Text == now; good != same {
 				t.Errorf("the page shows the element as checked: %v", good)
+			}
+		})
+	}
+}
+
+// TestServedPageTickNotReadAgain stops the reading of the ticks one time,
+// right after the server wrote a tick or took one out. The text of a tick
+// that was written is not compared then, so the server takes the tick back
+// and gives the reason. A tick that a person took out stays out. The page
+// goes on after each.
+func TestServedPageTickNotReadAgain(t *testing.T) {
+	const element = "/entities/Book"
+	for _, c := range []struct {
+		what string
+		line bool // a line of the page that is no element
+		on   bool // the tick that is not read again is written, or else taken out
+	}{
+		{"a tick on an element is written", false, true},
+		{"a tick on a line is written", true, true},
+		{"a tick on an element is taken out", false, false},
+		{"a tick on a line is taken out", true, false},
+	} {
+		t.Run(c.what, func(t *testing.T) {
+			folder := pageProject(t, "document-html-others")
+			stop := filepath.Join(t.TempDir(), "stop")
+			s := openWith(t, []string{modelStops + "=" + stop}, folder, "--by", "member", "--name", "Alex Example")
+			page, before := pageData(t, s.page()), snapshot(t, folder)
+			name, text, file := element, page.Elements[element][1], "design/all.yaml"
+			if c.line {
+				name, file = "", "verified.txt"
+				for line := range page.Lines {
+					if name == "" || line < name {
+						name = line
+					}
+				}
+				text = page.Lines[name]
+			}
+			if name == "" || text == "" {
+				t.Fatalf("the page has no such line: %q with the text %q", name, text)
+			}
+			tick := func(on bool) (int, string) {
+				t.Helper()
+				status, answer, _ := s.ask("POST", "tick", fmt.Sprintf(`{"name": %q, "on": %v, "text": %q}`, name, on, text), nil)
+				return status, answer
+			}
+			// stored says whether the file holds the tick.
+			stored := func() bool {
+				now := snapshot(t, folder)[file]
+				if c.line {
+					return strings.Contains(now, " | "+name+"\n")
+				}
+				return strings.Contains(now, " verified:")
+			}
+			if !c.on {
+				if status, answer := tick(true); status != 200 || !stored() {
+					t.Fatalf("the tick before the test: HTTP %d, in the file: %v: %s", status, stored(), answer)
+				}
+			}
+			// The server has seen every file now, so the next specarch model
+			// is the one that reads the ticks after this tick.
+			writeFiles(t, filepath.Dir(stop), map[string]string{"stop": ""})
+			status, answer := tick(c.on)
+			if _, err := os.Stat(stop); err == nil {
+				t.Fatalf("the reading of the ticks was not stopped: HTTP %d: %s", status, answer)
+			}
+			if stored() {
+				t.Errorf("after HTTP %d the file holds the tick:\n%s", status, snapshot(t, folder)[file])
+			}
+			if c.on {
+				for _, want := range []string{"the marks cannot be read again after the mark on " + name + " was written", "specarch model ended with exit status 1", "the test stops specarch model one time", "so the mark is taken back"} {
+					if status != 500 || !strings.Contains(answer, want) {
+						t.Errorf("HTTP %d, want 500 with %q: %s", status, want, answer)
+					}
+				}
+				if !c.line && snapshot(t, folder)[file] != before[file] {
+					t.Errorf("the tick that is taken back leaves %s as\n%s", file, snapshot(t, folder)[file])
+				}
+			} else {
+				var state stateOfPage
+				if err := json.Unmarshal([]byte(answer), &state); err != nil || status != 200 || len(state.Ticks[name]) > 0 {
+					t.Errorf("HTTP %d, want 200 and no tick on %s: %v: %s", status, name, err, answer)
+				}
+				if said := s.said.text(); !strings.Contains(said, "is out of its file, and the marks are not read again: specarch model ended with exit status 1") {
+					t.Errorf("the server does not say on standard error that the ticks were not read again: %s", said)
+				}
+			}
+			if ticks := s.state().Ticks[name]; len(ticks) > 0 {
+				t.Errorf("the state has the tick: %+v", ticks)
+			}
+			// The page goes on: the same tick is written and read now.
+			if status, answer := tick(true); status != 200 || !stored() {
+				t.Fatalf("the tick after the stop: HTTP %d, in the file: %v: %s", status, stored(), answer)
+			}
+			state := s.until("the tick that was written after the stop", func(now stateOfPage) bool { return len(now.Ticks[name]) == 1 })
+			if state.Fault != "" || state.Ticks[name][0].Text != text {
+				t.Errorf("after the stop the page has the fault %q and the tick %+v, want the text %s", state.Fault, state.Ticks[name], text)
 			}
 		})
 	}

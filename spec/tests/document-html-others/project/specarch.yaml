@@ -1,6 +1,6 @@
 specarch: "1.0.0"
 info: { title: Night shelf, version: 1.0.0, description: "Members leave a book at night.", deliveryMode: scrum }
-stages: [design]
+stages: [design, implementation]
 problem: { statement: Members cannot give a book back after closing time. }
 stakeholders:
   member: { description: A person who borrows books. }

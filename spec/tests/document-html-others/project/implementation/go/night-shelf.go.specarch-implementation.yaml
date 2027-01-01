@@ -1,0 +1,10 @@
+specarchImplementation: "1.0.0"
+info: { title: Night shelf in Go, version: 1.0.0 }
+implements: { file: ../../specarch.yaml, version: 1.0.0 }
+stack:
+  language: { name: Go, version: "1.26" }
+mappings:
+  "#/entities/Book":
+    target: table books
+    x-hidden-choice: one row for each copy
+x-pool: 4

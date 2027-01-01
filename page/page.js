@@ -166,8 +166,14 @@ if (root.dataset.mode === 'served') part('service', () => {
       }
     }
     byId('progress').textContent = say(WORDS.progress, done, boxes.size);
-    const known = Object.keys(state.ticks).filter((name) => !boxes.has(name)).length;
-    tell([trouble, state.fault && say(WORDS.stale, state.fault), known && say(WORDS.oldMarks, known, state.file)].filter(Boolean).join('\n'));
+    // A mark for a line that the page does not have stays in its file. The
+    // panel shows each one whole, so that none is lost from sight.
+    const lost = Object.entries(state.ticks).filter(([name]) => !boxes.has(name)).flatMap(([name, ticks]) => ticks.map((one) => [one.at, one.by, one.name, one.text, name]));
+    if (byId('lost')) { // a template of a person may have no place for the list
+      byId('lost').hidden = !lost.length;
+      byId('lostlist').replaceChildren(...lost.sort().map((cells) => make('tr', {}, ...cells.map((text) => make('td', { textContent: text })))));
+    }
+    tell([trouble, state.fault && say(WORDS.stale, state.fault), lost.length && say(WORDS.oldMarks, lost.length, state.file)].filter(Boolean).join('\n'));
   };
   const read = async () => {
     try {

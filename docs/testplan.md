@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.10.1-dev of the specification: 1352 design tests, 735 golden and 617 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.10.1-dev of the specification: 1353 design tests, 735 golden and 618 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.10.1-dev of the specification: 1352 design tests, 735 golden and 617 r
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1348 |
+| system | 1349 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1300,7 +1300,7 @@ Scenario: golden; level: system; verifies SA-149.
 
 - Given: a specification with two related entities and a workflow with two approvals and an operation
 - When: document html is run
-- Then: index.html draws the entity diagram as SVG, a box per entity linked to it and a line per relation, and the workflow as its BPMN diagram, prints no Mermaid source, and it exits 0
+- Then: index.html draws the entity diagram as SVG, with a box for each entity and a line for each relation. It draws the workflow as its BPMN diagram in the tab Others. It prints no Mermaid source, and it exits 0
 
 #### document-html-integer-forms
 
@@ -1348,7 +1348,7 @@ Scenario: red; level: system; verifies SA-60.
 
 - Given: the same specification with a permission no role grants, which is an error
 - When: document html is run
-- Then: it prints the error, writes site/index.html all the same with an Invalid notice, the error listed under Problems with a link to the permission, and the permission's row marked with a link back to the problem, and exits 1
+- Then: it prints the error and writes site/index.html all the same. The error is in the list of all problems in the tab Others, with a link to the permission. A Problem mark stands at the permission in the book that shows it, with a link to the list of that book. It exits 1
 
 #### document-html-misspelled-role-keys
 
@@ -1374,6 +1374,14 @@ Scenario: red; level: system; covers usage error; verifies SA-162.
 - When: document html with --open and --out is run
 - Then: the usage error says that --open writes no page and goes with no --out. It writes nothing, starts no server and exits 2
 
+#### document-html-open-unknown-role
+
+Scenario: red; level: system; covers usage error; verifies SA-162.
+
+- Given: a valid specification with the stakeholder owner
+- When: document html with --open and --by nobody-known is run
+- Then: the usage error says that nobody-known is no stakeholder of the specification, and names the key owner. It starts no server, writes nothing and exits 2
+
 #### document-html-options-of-another-target
 
 Scenario: red; level: system; covers usage error; verifies SA-162.
@@ -1386,9 +1394,9 @@ Scenario: red; level: system; covers usage error; verifies SA-162.
 
 Scenario: golden; level: system; verifies SA-60.
 
-- Given: keys x- at two elements, at a field and at the root, in two files. A page folder with a Markdown file, an SVG file, a folder for a book that SpecArch does not write and a folder with the name of one it writes
+- Given: keys x- at two elements, at a field and at the root, in two files. An implementation file with a key x- at its root and at a mapping. A page folder with a Markdown file, an SVG file, a folder for a book that SpecArch does not write and a folder with the name of one it writes
 - When: document html is run
-- Then: each book has its tab. The tab Others holds each key x- with its pointer, value, file and line, and the number of parts left. It holds the two files of the project and the file in the folder with the name of a book. The folder of the other book is a tab, which says that SpecArch does not write it. It exits 0
+- Then: each book has its tab. The tab Others holds each key x- with its pointer, value, file and line, and the number of parts left. The parts of the implementation file stand under the name of that file. It holds the two files of the project and the file in the folder with the name of a book. The folder of the other book is a tab, which says that SpecArch does not write it. It exits 0
 
 #### document-html-port-without-open
 
@@ -1404,7 +1412,7 @@ Scenario: golden; level: system; verifies SA-159, SA-160.
 
 - Given: three principles, one internal and one whose rule names an internal test and an internal decision; two entities in a namespace, one mapped to its table, and one entity with none
 - When: document html is run
-- Then: the page has a group for the principles, and the entity diagram and each entity show the table with its namespace
+- Then: the tab of the technical specification has the principles under Working principles, and the entity diagram and the mapped entity show the table with its namespace
 
 #### document-html-principles-for-everyone
 
@@ -2580,7 +2588,7 @@ Scenario: golden; level: system; verifies SA-60.
 
 - Given: a specification with a requirement, three entities, two of them related, a decision, a permission a role grants, and must and could questions that block an entity, a field and a requirement's keys
 - When: document html is run
-- Then: it writes site/index.html, one page with the overview first, the entity diagram as SVG, every element under an id that is its pointer, a mark at each element a question blocks linking to the question, and each question in the problems linked to its entry, and exits 0
+- Then: it writes site/index.html, one page with a tab for each book and the tab Others, the entity diagram as SVG, every element under an id that is its pointer, a mark at each element that a question blocks, with a link to the list of its book, and each question in the list of all problems with a link to its entry, and exits 0
 
 #### document-writes-manual
 
@@ -10926,7 +10934,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-779 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+782 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -11376,6 +11384,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-60 | acceptance 11 | golden | SA-60 names no harm |
 | requirement SA-60 | acceptance 12 | golden | SA-60 names no harm |
 | requirement SA-60 | acceptance 13 | golden | SA-60 names no harm |
+| requirement SA-60 | acceptance 14 | golden | SA-60 names no harm |
 | requirement SA-61 | acceptance 1 | golden | SA-61 names no harm |
 | requirement SA-61 | acceptance 2 | golden | SA-61 names no harm |
 | requirement SA-61 | acceptance 3 | golden | SA-61 names no harm |
@@ -11429,6 +11438,8 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-162 | acceptance 5 | golden | SA-162 names no harm |
 | requirement SA-162 | acceptance 6 | golden | SA-162 names no harm |
 | requirement SA-162 | acceptance 7 | golden | SA-162 names no harm |
+| requirement SA-162 | acceptance 8 | golden | SA-162 names no harm |
+| requirement SA-162 | acceptance 9 | golden | SA-162 names no harm |
 | requirement SA-32 | acceptance 1 | golden | SA-32 names no harm |
 | requirement SA-32 | acceptance 2 | golden | SA-32 names no harm |
 | requirement SA-32 | acceptance 3 | golden | SA-32 names no harm |

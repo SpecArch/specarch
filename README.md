@@ -717,8 +717,9 @@ known. It shows the question wherever an open question blocks an element.
 `specarch document html` gives the whole specification as one page, with a
 tab for each book of `specarch document books`. The tab Others holds what no
 book shows: each value that no book prints, with its pointer, file and line,
-and how many are left. It also holds every problem, the generated screens and
-the parts that the project adds. An element has its pointer as its id, so
+and how many are left. The values of the implementation files are compared
+too, and each one stands under the name of its file. It also holds every
+problem, the generated screens and the parts that the project adds. An element has its pointer as its id, so
 `index.html#/entities/Loan` opens the right tab at that entity.
 
 The page has two modes:
@@ -747,11 +748,15 @@ The page has two modes:
   `specarch.yaml` come in the tab Others. A folder in it is a tab of its own,
   for a book that SpecArch does not write yet.
 - **Ticks.** `--by` gives the stakeholder who ticks, and `--name` the name,
-  else the `user.name` of git. A tick on an element is its `verified`, as
-  `specarch verify` writes it. A tick on another line, such as a heading or a
-  drawing, is in `verified.txt` beside `specarch.yaml`. A tick is for one
-  text: when the text changes, the page shows it as changed. The page as a
-  file shows no tick.
+  else the `user.name` of git. The server does not start when `--by` is no
+  stakeholder of the specification, and it names the keys that exist. A tick
+  on an element is its `verified`, as `specarch verify` writes it. A tick on
+  another line, such as a heading or a drawing, is in `verified.txt` beside
+  `specarch.yaml`. A tick is for one text: when the text changes, the page
+  shows it as changed. When the text changes while a tick is written, the
+  server takes the tick back and says so. A tick whose line the page does
+  not have stays in its file, and the panel lists it. The page as a file
+  shows no tick.
 - **The server** listens on 127.0.0.1 only and accepts a call from its own
   page only. It writes nothing but ticks. Stop it with Control-C.
 

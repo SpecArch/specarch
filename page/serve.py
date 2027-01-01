@@ -131,6 +131,23 @@ def check_paths(tool, name, value, folder):
             raise Refused(403, f"{tool}: the input {name} leads outside the folder of the specification {folder}: {value}")
 
 
+TICK = ("by", "name", "at", "text")
+
+
+def is_ticks(value):
+    """Whether a value under verified is a tick or a list of ticks."""
+    return all(isinstance(one, dict) and all(isinstance(one.get(key), str) for key in TICK) for one in (value if isinstance(value, list) else [value]))
+
+
+def without_ticks(value):
+    """A value of the model without its ticks: a tick is no part of the text that a person reads."""
+    if isinstance(value, dict):
+        return {key: without_ticks(one) for key, one in value.items() if not (key in ("verified", "x-verified") and is_ticks(one))}
+    if isinstance(value, list):
+        return [without_ticks(one) for one in value]
+    return value
+
+
 class Service:
     def __init__(self, given):
         self.program, self.folder = given.specarch, pathlib.Path(given.folder).resolve()
@@ -139,8 +156,10 @@ class Service:
         self.notes = self.folder / "verified.txt"
         self.tools = Tools(self.program, self.folder)
         self.html, self.version, self.fault, self.data = "", "", "", {"elements": {}, "lines": {}}
-        self.ticks_of = {}
-        self.making, self.writing, self.seen = threading.Lock(), threading.Lock(), None
+        self.ticks_of, self.text = {}, ""
+        # A tick holds making too, so that no page is made between its
+        # reading and its writing.
+        self.making, self.writing, self.seen = threading.RLock(), threading.Lock(), None
 
     def run(self, *words):
         return subprocess.run([self.program, *words], cwd=self.folder, capture_output=True, encoding="utf-8", errors="replace", timeout=300)
@@ -195,26 +214,31 @@ class Service:
             raise Refused(500, f"the template needs one time {FILE_POLICY} and one time data-mode=\"file\"; the service changes both for the page it serves")
         start = text.index(">", text.index('id="data"')) + 1
         data = json.loads(text[start:text.index("</script>", start)])
-        return text.replace(FILE_POLICY, SERVED_POLICY).replace('data-mode="file"', 'data-mode="served"'), data, self.read_ticks(data)
+        return text.replace(FILE_POLICY, SERVED_POLICY).replace('data-mode="file"', 'data-mode="served"'), data, *self.read_ticks(data)
 
-    def take(self, html, data, ticks):
-        self.html, self.data, self.ticks_of = html, data, ticks
+    def take(self, html, data, ticks, text):
+        self.html, self.data, self.ticks_of, self.text = html, data, ticks, text
         self.version = hashlib.sha256(html.encode()).hexdigest()[:16]
 
     def follow(self):
         while True:
             time.sleep(1)
             if self.stamp() != self.seen:
-                self.make()
+                with self.making:  # a tick that is written now has ended
+                    if self.stamp() != self.seen:
+                        self.make()
 
     # The ticks.
 
     def read_ticks(self, data):
+        """The ticks of the files as they are now, and the text of the specification without them."""
         ticks = {}
         model = self.run("model", str(self.folder))
         try:
-            document = json.loads(model.stdout)["specifications"][0]["document"]
-        except (ValueError, KeyError, IndexError) as fault:
+            specification = json.loads(model.stdout)["specifications"][0]
+            document = specification["document"]
+            files = [document, *(one.get("document") for one in specification.get("implementations") or [])]
+        except (ValueError, KeyError, IndexError, AttributeError) as fault:
             raise Refused(500, f"specarch model ended with exit status {model.returncode}: {model.stderr.strip() or fault}") from fault
         for name, (pointer, digest) in data["elements"].items():
             element = document
@@ -228,14 +252,14 @@ class Service:
             for key in ("verified", "x-verified"):
                 found = element.get(key)
                 for one in found if isinstance(found, list) else [found]:
-                    if isinstance(one, dict) and all(isinstance(one.get(k), str) for k in ("by", "name", "at", "text")):
+                    if is_ticks(one):
                         text = digest if key == "x-verified" and one["text"] == before else one["text"]
                         ticks.setdefault(name, []).append({"by": one["by"], "name": one["name"], "at": one["at"], "text": text})
         for one in self.read_notes():
             if one[0] is not None:
                 at, by, name, text, line = one[0]
                 ticks.setdefault(line, []).append({"by": by, "name": name, "at": at, "text": text})
-        return ticks
+        return ticks, json.dumps(without_ticks(files), sort_keys=True, ensure_ascii=False)
 
     def read_notes(self):
         """Each line of verified.txt: what it says, or None when it is no mark, and the line as written."""
@@ -260,7 +284,7 @@ class Service:
             raise Refused(400, "a mark needs name, on and text, and nothing else")
         if not self.by:
             raise Refused(403, self.state()["why"])
-        with self.writing:
+        with self.writing, self.making:
             if self.stamp() != self.seen:
                 self.make()  # the text that the person read is compared with the text of now
             if self.fault:
@@ -273,17 +297,39 @@ class Service:
                 raise Refused(404, f"the page has no line {name}")
             if on and text != now:
                 raise Refused(409, f"the text of {pointer or name} changed after the page was opened; read it again")
+            before = self.seen
             if pointer is not None:
-                words = ["verify", str(self.folder), "--by", self.by, "--name", self.name, "--element", "#" + pointer] + ([] if on else ["--undo"])
-                ran = self.run(*words)
+                words = ["verify", str(self.folder), "--by", self.by, "--name", self.name, "--element", "#" + pointer]
+                ran = self.run(*words, *([] if on else ["--undo"]))
                 if ran.returncode != 0:
                     raise Refused(409, f"specarch verify ended with exit status {ran.returncode}: {(ran.stderr or ran.stdout).strip()}")
             else:
                 self.note(name, on, now)
-            with self.making:
-                self.ticks_of = self.read_ticks(self.data)
-                self.seen = self.stamp()
+            after = self.stamp()
+            ticks, text_now = self.read_ticks(self.data)
+            # specarch verify wrote the digest of the file as it was then. A
+            # change between the reading and the writing gives another digest:
+            # the person did not read that text, so the tick goes away again.
+            if on and pointer is not None and not any(one["by"] == self.by and one["text"] == text for one in ticks.get(name, [])):
+                back = self.run(*words, "--undo")
+                left = "" if back.returncode == 0 else f"; specarch verify --undo ended with exit status {back.returncode}, so take the mark out of the file by hand: {(back.stderr or back.stdout).strip()}"
+                raise Refused(409, f"the text of {pointer} changed while the mark was written, so the mark is taken back; the page shows the new text in a moment; read it again{left}")
+            self.ticks_of = ticks
+            # Only the tick changed: the page is still the specification of
+            # now. After any other change the page is made again.
+            if text_now == self.text and self.only_tick(before, after, self.notes if pointer is None else None):
+                self.seen = after
         return self.state()
+
+    def only_tick(self, before, after, notes):
+        """Whether one file changed between two stamps: verified.txt for a mark on a line, else one YAML file of the specification."""
+        changed = {pathlib.Path(folder, name) for folder, name, *_ in set(before or []) ^ set(after)}
+        if len(changed) != 1:
+            return False
+        file = changed.pop()
+        if notes is not None:
+            return file == notes
+        return self.folder in file.parents and file.suffix in (".yaml", ".yml")
 
     def note(self, name, on, text):
         """One mark of a role on a line; every other line stays as it is."""

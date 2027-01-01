@@ -482,7 +482,7 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
 <section class="book others" id="others" aria-label="Others">
 <p class="bookname">Others</p>
 <article><h2 id="others/left">Parts that no book shows</h2>
-<p>5 parts of the specification stand in no book of this page. Each one is here with its value and its place, so that nothing of the specification is missing. A part that a book may show in other words is here too. The values of the implementation files are not compared, so they are not in this list.</p>
+<p>5 parts of the specification stand in no book of this page. Each one is here with its value and its place, so that nothing of the specification is missing. A part that a book shows in other words, or in a drawing only, is here too. A part of an implementation file stands under the name of its file.</p>
 <h3 id="others/left/info">info</h3>
 <div class="scroll"><table><thead><tr><th>Part</th><th>Value</th><th>Place</th></tr></thead><tbody>
 <tr id="others/info/deliveryMode"><td><span class="at" id="/info"></span><code>/info/deliveryMode</code></td><td><code>scrum</code></td><td>specarch.yaml:2</td></tr>
@@ -504,8 +504,8 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
 </tbody></table></div></article>
 </section>
 </main>
-<aside id="panel" class="served" aria-label="Checks of the specification" hidden><h2>Checks of the specification</h2><div id="result" role="status"></div><h3>Other commands that only read</h3><div id="tools"></div><div id="answer" role="status"></div></aside>
-<script type="application/json" id="data">{"elements": {}, "lines": {}, "words": {"books": "Books", "changed": "The text changed after the check by %s on %s", "checked": "Checked by %s on %s", "clean": "No error and no warning.", "commands": "Other commands that only read", "contents": "Contents", "counts": "Errors: %d. Warnings: %d.", "dark": "Dark", "found": "%d of %d", "hidePanel": "Hide panel", "larger": "Larger text", "left": "%d parts that no book shows", "light": "Light", "mark": "to the list of this book", "next": "Next", "nextOpen": "Next not checked", "noAnswer": "The local service does not answer: %s. Start it again with specarch document html --open.", "none": "nothing found", "notSaved": "The mark is not saved: %s", "oldMarks": "Marks that match no line now: %d. They stay in the file %s.", "panel": "Checks of the specification", "previous": "Previous", "progress": "%d of %d checked", "run": "Run it", "running": "Running %s…", "search": "Search every book", "showPanel": "Show panel", "side": "Contents list", "smaller": "Smaller text", "stale": "The page could not be made again. The last good page stands below. The reason: %s", "system": "As the system", "theme": "Colours", "tick": "Mark as checked", "validate": "Validate", "version": "version %s", "wide": "Full width"}}</script>
+<aside id="panel" class="served" aria-label="Checks of the specification" hidden><h2>Checks of the specification</h2><div id="result" role="status"></div><h3>Other commands that only read</h3><div id="tools"></div><div id="answer" role="status"></div><section id="lost" hidden><h3>Marks that match no line now</h3><p>Each mark is in its file as it was written. The page has no line with its name now, so it shows no tick for it.</p><div class="scroll"><table><thead><tr><th>Time</th><th>Role</th><th>Person</th><th>Digest of the text</th><th>Line</th></tr></thead><tbody id="lostlist"></tbody></table></div></section></aside>
+<script type="application/json" id="data">{"elements": {}, "lines": {}, "words": {"books": "Books", "changed": "The text changed after the check by %s on %s", "checked": "Checked by %s on %s", "clean": "No error and no warning.", "commands": "Other commands that only read", "contents": "Contents", "counts": "Errors: %d. Warnings: %d.", "dark": "Dark", "found": "%d of %d", "hidePanel": "Hide panel", "larger": "Larger text", "left": "%d parts that no book shows", "light": "Light", "lostAt": "Time", "lostBy": "Role", "lostLine": "Line", "lostMarks": "Marks that match no line now", "lostName": "Person", "lostText": "Digest of the text", "lostWhy": "Each mark is in its file as it was written. The page has no line with its name now, so it shows no tick for it.", "mark": "to the list of this book", "next": "Next", "nextOpen": "Next not checked", "noAnswer": "The local service does not answer: %s. Start it again with specarch document html --open.", "none": "nothing found", "notSaved": "The mark is not saved: %s", "oldMarks": "Marks that match no line now: %d. They stay in the file %s, and the panel lists them.", "panel": "Checks of the specification", "previous": "Previous", "progress": "%d of %d checked", "run": "Run it", "running": "Running %s…", "search": "Search every book", "showPanel": "Show panel", "side": "Contents list", "smaller": "Smaller text", "stale": "The page could not be made again. The last good page stands below. The reason: %s", "system": "As the system", "theme": "Colours", "tick": "Mark as checked", "validate": "Validate", "version": "version %s", "wide": "Full width"}}</script>
 <script>// The page of specarch document html: the tabs, the search and the view. The
 // text of the page is complete without this file. When the page comes from
 // specarch document html --open, it also has the ticks and the panel.
@@ -674,8 +674,14 @@ if (root.dataset.mode === 'served') part('service', () => {
       }
     }
     byId('progress').textContent = say(WORDS.progress, done, boxes.size);
-    const known = Object.keys(state.ticks).filter((name) => !boxes.has(name)).length;
-    tell([trouble, state.fault && say(WORDS.stale, state.fault), known && say(WORDS.oldMarks, known, state.file)].filter(Boolean).join('\n'));
+    // A mark for a line that the page does not have stays in its file. The
+    // panel shows each one whole, so that none is lost from sight.
+    const lost = Object.entries(state.ticks).filter(([name]) => !boxes.has(name)).flatMap(([name, ticks]) => ticks.map((one) => [one.at, one.by, one.name, one.text, name]));
+    if (byId('lost')) { // a template of a person may have no place for the list
+      byId('lost').hidden = !lost.length;
+      byId('lostlist').replaceChildren(...lost.sort().map((cells) => make('tr', {}, ...cells.map((text) => make('td', { textContent: text })))));
+    }
+    tell([trouble, state.fault && say(WORDS.stale, state.fault), lost.length && say(WORDS.oldMarks, lost.length, state.file)].filter(Boolean).join('\n'));
   };
   const read = async () => {
     try {

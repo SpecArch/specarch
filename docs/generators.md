@@ -279,7 +279,8 @@ and diagrams are inside it, and a Content-Security-Policy allows nothing
 else. It has a tab for each book of the `books` target, with the text and
 the drawings of that book. The tab Others comes last. It holds each value of
 the specification that no book shows, with its pointer, its file and its
-line. It holds the problems in the order of the problems file, each with a
+line. A value of an implementation file stands there under the name of its
+file. It holds the problems in the order of the problems file, each with a
 link to its entry. It holds each workflow as `generate bpmn` draws it, and
 each page's screen as `generate ui` writes it in plain JavaScript, without
 its scripts. The Markdown and SVG files of the project's folder `page/` come

@@ -333,8 +333,9 @@ Error codes of --json:
   holds a handover). Or for html, python3 is missing or the page could not
   be made. Or --open, --template, --port, --by or --name comes with another
   target. Or --open comes with an option that it does not take, or with more
-  than one specification. Or the implementation files of one name different
-  output folders. Or a file could not be read or written.
+  than one specification. Or --by is no stakeholder of the specification. Or
+  the implementation files of one name different output folders. Or a file
+  could not be read or written.
 - `specarch extract <source> --out <out> [--implementation <implementation>] [--facts <facts>] [--routes <routes>] [--language <language>] [--vocabulary <vocabulary>] [--given-outside] [--entity <entity>] [--template <template>] [--instructions <instructions>] [--implementation-out <implementation-out>] [--table] [--source-key <source-key>] [--dry-run] <paths>...`
   Write a specification from existing code or documents.
   exit 0: the specification was written.

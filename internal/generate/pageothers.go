@@ -2,6 +2,7 @@ package generate
 
 import (
 	"fmt"
+	"path"
 	"regexp"
 	"slices"
 	"strings"
@@ -19,6 +20,7 @@ import (
 // leftPart is a part of the specification no book shows: a value, or a
 // whole mapping or list none of whose values is shown.
 type leftPart struct {
+	file     string // the implementation file it stands in, "" for the design
 	tokens   []string
 	node     *yaml.Node
 	pointers []string // the ids of what it holds
@@ -44,6 +46,9 @@ func (p *pager) others(root *yaml.Node, state *State) {
 			where = front
 		}
 		p.walk([]string{s.Key.Value}, node, where, nil)
+	}
+	for _, impl := range p.impls {
+		p.implementation(impl, whole)
 	}
 
 	tab := &PageTab{ID: p.unique("others"), Name: tr("Others"), Kind: "others", Left: len(p.parts)}
@@ -169,6 +174,164 @@ func (p *pager) walk(tokens []string, n *yaml.Node, where []lineRange, holder *p
 		p.put(p.lines[0].pointers, ids...)
 	}
 	return true
+}
+
+// implementation finds what no book shows of an implementation file. A
+// pointer of the page is one of the design, so a value of the file gets no
+// id: each part stands under the name of its file, with its line. A value
+// of one word is looked for in the lines that name what holds it. With no
+// such line it is not shown, so that it stands in Others.
+func (p *pager) implementation(impl Implementation, whole []lineRange) {
+	root := source.Deref(impl.Node)
+	if root == nil || root.Kind != yaml.MappingNode {
+		return
+	}
+	p.entry = nil
+	name := path.Base(impl.Rel)
+	if p.in.Place != nil {
+		for _, s := range source.Pairs(root) {
+			if _, at := p.in.Place(s.Value); at != "" {
+				name = at[:strings.LastIndexByte(at, ':')]
+				break
+			}
+		}
+	}
+	p.fileNames[impl.Rel] = name
+	// What a book says of the file itself stands under the heading with
+	// its title, before the first heading below that one.
+	var lead []lineRange
+	if title := str(get(root, "info"), "title"); title != "" {
+		for _, l := range p.lines {
+			if l.level > 0 && hasWord(l.text, title) {
+				end := l.at + 1
+				for end < l.end && p.lines[end].level == 0 {
+					end++
+				}
+				lead = append(lead, lineRange{l.at, end})
+			}
+		}
+	}
+	for _, s := range source.Pairs(root) {
+		tokens, node := []string{s.Key.Value}, source.Deref(s.Value)
+		switch {
+		case s.Key.Value == "implements" || source.IsScalar(node):
+			// No book says which file and version the file implements,
+			// nor its meta-model: only a mark shows such a value.
+			p.fileWalk(impl.Rel, tokens, node, nil, nil, nil)
+		case s.Key.Value == "info":
+			p.fileWalk(impl.Rel, tokens, node, lead, nil, lead)
+		default:
+			p.fileWalk(impl.Rel, tokens, node, whole, nil, nil)
+		}
+	}
+}
+
+// fileWalk finds what no book shows of the value at tokens in an
+// implementation file. whole are the lines of the page the file can stand
+// in, where the lines about what holds the value, and under the lines that
+// what holds it was looked for in, when those are not the whole page. It
+// says whether a book shows any of it.
+func (p *pager) fileWalk(file string, tokens []string, n *yaml.Node, whole, under, where []lineRange) bool {
+	n = source.Deref(n)
+	key := file + "#" + source.Pointer(tokens...)
+	if n == nil || n.Kind == yaml.ScalarNode || len(n.Content) == 0 {
+		if p.known != nil && !p.known[key] || p.known == nil && (p.given[n] || p.shows(tokens, n, where)) {
+			return true
+		}
+		p.left[key] = true
+		p.parts = append(p.parts, leftPart{file: file, tokens: tokens, node: n})
+		return false
+	}
+	// The lines with the name of the entry are looked for under the
+	// headings of what holds it. A key of the root and its entries stand
+	// in every document, so they are looked for on the whole page. That is
+	// sure only where a line shows a sentence of the entry.
+	look, next := whole, []lineRange(nil)
+	if where != nil && (len(tokens) > 2 || !p.marked(n)) {
+		// A heading that only has the word of the holder in it can lead
+		// away, so the lines the holder was looked for in count too.
+		look = append(p.near(where), under...)
+		next = look
+	}
+	best, about := p.about(tokens, n, look)
+	if len(about) > 0 {
+		where = about
+	}
+	p.said(n, where)
+	if name := source.Deref(get(n, "name")); n.Kind == yaml.MappingNode && name != nil && name.Kind == yaml.ScalarNode && strings.TrimSpace(name.Value) != "" {
+		// A line gives a name when it starts with it, or when it has it
+		// beside the key of what holds it, as language Go 1.26. Such a
+		// line gives each other value of the mapping that stands in it.
+		value, holder := strings.TrimSpace(name.Value), tokens[len(tokens)-1]
+		if !hasLetter(holder) && len(tokens) > 1 {
+			holder = tokens[len(tokens)-2]
+		}
+		holder = strings.TrimSuffix(plainName(holder), "s")
+		if best != nil && slices.Contains(best.names, value) {
+			p.given[name] = true
+		}
+		for _, r := range where {
+			for _, l := range p.lines[r.at:r.end] {
+				if holder == "" || !hasWord(l.text, value) || !strings.Contains(l.plain(), holder) {
+					continue
+				}
+				p.given[name] = true
+				for _, c := range source.Pairs(n) {
+					if c.Value.Kind == yaml.ScalarNode && len(strings.TrimSpace(c.Value.Value)) > 1 && hasWord(l.text, strings.TrimSpace(c.Value.Value)) {
+						p.given[c.Value] = true
+					}
+				}
+			}
+		}
+	}
+	start, any := len(p.parts), false
+	if n.Kind == yaml.MappingNode {
+		for _, c := range source.Pairs(n) {
+			if p.fileWalk(file, append(slices.Clone(tokens), c.Key.Value), c.Value, whole, next, where) {
+				any = true
+			}
+		}
+	} else {
+		for i, item := range n.Content {
+			if p.fileWalk(file, append(slices.Clone(tokens), fmt.Sprint(i)), item, whole, next, where) {
+				any = true
+			}
+		}
+	}
+	if !any {
+		// None of it is shown: it is one part.
+		p.parts = append(p.parts[:start], leftPart{file: file, tokens: tokens, node: n})
+		return false
+	}
+	return true
+}
+
+// marked says whether a line of the page shows a sentence of a value.
+func (p *pager) marked(n *yaml.Node) bool {
+	n = source.Deref(n)
+	if n == nil {
+		return false
+	}
+	if k, ok := p.number[n]; ok && len(p.first[k]) > 0 {
+		return true
+	}
+	return n.Kind != yaml.ScalarNode && slices.ContainsFunc(n.Content, p.marked)
+}
+
+// near are the lines under the headings that lines stand under.
+func (p *pager) near(where []lineRange) []lineRange {
+	var out []lineRange
+	for _, r := range where {
+		under := r
+		for at := r.at; at >= 0; at-- {
+			if h := p.lines[at]; h.level > 0 && h.end > r.at {
+				under = lineRange{h.at, h.end}
+				break
+			}
+		}
+		out = append(out, under)
+	}
+	return out
 }
 
 // entryNames are the names a line can give an entry by, nil for what is no
@@ -433,15 +596,21 @@ func (p *pager) othersHeading(name, text string) *PageBlock {
 func (p *pager) leftTable() PagePart {
 	out := PagePart{Name: "left", Blocks: []*PageBlock{
 		p.othersHeading("left", tr("Parts that no book shows")),
-		{Kind: "paragraph", Text: plainSpans(fmt.Sprintf(tr("%d parts of the specification stand in no book of this page. Each one is here with its value and its place, so that nothing of the specification is missing. A part that a book may show in other words is here too. The values of the implementation files are not compared, so they are not in this list."), len(p.parts)))},
+		{Kind: "paragraph", Text: plainSpans(fmt.Sprintf(tr("%d parts of the specification stand in no book of this page. Each one is here with its value and its place, so that nothing of the specification is missing. A part that a book shows in other words, or in a drawing only, is here too. A part of an implementation file stands under the name of its file."), len(p.parts)))},
 	}}
 	var table *PageBlock
-	section := ""
+	section, first := "", true
 	for _, l := range p.parts {
-		if table == nil || l.tokens[0] != section {
-			section = l.tokens[0]
+		// A section of the design, or an implementation file.
+		of, row := l.tokens[0], "others"
+		if l.file != "" {
+			of = p.fileNames[l.file]
+			row = "others/" + anchor(of)
+		}
+		if first || of != section {
+			section, first = of, false
 			table = &PageBlock{Kind: "table", Rows: []PageRow{{Cells: [][]PageSpan{plainSpans(tr("Part")), plainSpans(tr("Value")), plainSpans(tr("Place"))}}}}
-			out.Blocks = append(out.Blocks, &PageBlock{Kind: "heading", Level: 2, ID: p.unique("others/left/" + section), Text: plainSpans(section)}, table)
+			out.Blocks = append(out.Blocks, &PageBlock{Kind: "heading", Level: 2, ID: p.unique("others/left/" + anchor(section)), Text: plainSpans(section)}, table)
 		}
 		pointer, place := source.Pointer(l.tokens...), ""
 		if p.in.Place != nil && l.node != nil {
@@ -456,7 +625,7 @@ func (p *pager) leftTable() PagePart {
 		if place == "" {
 			place = tr("not written in a file")
 		}
-		table.Rows = append(table.Rows, PageRow{ID: p.unique("others" + anchor(pointer)), Cells: [][]PageSpan{
+		table.Rows = append(table.Rows, PageRow{ID: p.unique(row + anchor(pointer)), Cells: [][]PageSpan{
 			{{Text: pointer, Code: true}}, {{Text: written(l.node), Code: true}}, {{Text: place, Place: true}}}})
 		p.put(&table.Rows[len(table.Rows)-1].Pointers, l.pointers...)
 	}
@@ -661,7 +830,14 @@ func pageWords() map[string]string {
 		"changed":   tr("The text changed after the check by %s on %s"),
 		"progress":  tr("%d of %d checked"),
 		"nextOpen":  tr("Next not checked"),
-		"oldMarks":  tr("Marks that match no line now: %d. They stay in the file %s."),
+		"oldMarks":  tr("Marks that match no line now: %d. They stay in the file %s, and the panel lists them."),
+		"lostMarks": tr("Marks that match no line now"),
+		"lostWhy":   tr("Each mark is in its file as it was written. The page has no line with its name now, so it shows no tick for it."),
+		"lostAt":    tr("Time"),
+		"lostBy":    tr("Role"),
+		"lostName":  tr("Person"),
+		"lostText":  tr("Digest of the text"),
+		"lostLine":  tr("Line"),
 		"notSaved":  tr("The mark is not saved: %s"),
 	}
 }

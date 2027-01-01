@@ -4,5 +4,5 @@ level: system
 scenario: golden
 given: "three principles, one internal and one whose rule names an internal test and an internal decision; two entities in a namespace, one mapped to its table, and one entity with none"
 when: "document html is run"
-then: "the page has a group for the principles, and the entity diagram and each entity show the table with its namespace"
+then: "the tab of the technical specification has the principles under Working principles, and the entity diagram and the mapped entity show the table with its namespace"
 verifies: [SA-159, SA-160]

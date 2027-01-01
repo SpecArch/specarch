@@ -1,8 +1,10 @@
 package generate
 
 import (
+	"cmp"
 	"fmt"
 	"math"
+	"slices"
 	"strings"
 	"unicode"
 
@@ -158,12 +160,26 @@ func gather(root *yaml.Node, relRoot string, impls []Implementation, state *Stat
 			Header: strings.TrimSpace(d.String()), DiagramCSS: pageDiagramCSS, Words: pageWords(), Tabs: []*PageTab{}, Elements: []PageElement{}},
 		in: in, known: known, left: map[string]bool{}, ids: map[string]bool{}, dests: map[string]string{}, idDest: map[string]string{},
 		named: map[string][]*pageLine{}, first: map[int][]*pageLine{}, last: map[int][]*pageLine{}, origin: map[*yaml.Node]*yaml.Node{},
+		impls: impls, fileNames: map[string]string{},
 	}
+	// The documents name the files they are made from as the output folder
+	// sees them. Such a path is a place and no text of the specification.
+	p.places = []string{relRoot, state.RecordsRel}
+	for _, i := range impls {
+		p.places = append(p.places, i.Rel)
+	}
+	p.places = slices.DeleteFunc(p.places, func(s string) bool { return s == "" })
+	slices.SortFunc(p.places, func(a, b string) int { return cmp.Or(cmp.Compare(len(b), len(a)), cmp.Compare(a, b)) })
 	// No document shows a tick, so the marks are put in a copy without them.
 	bare := verified.Without(root)
 	origins(p.origin, root, bare)
 	marks := &valueMarks{number: map[*yaml.Node]int{}}
 	marked := marks.copy(bare)
+	// The values of the implementation files carry marks too.
+	markedImpls := slices.Clone(impls)
+	for i := range markedImpls {
+		markedImpls[i].Node = marks.copy(impls[i].Node)
+	}
 	p.number, p.sources = marks.number, map[string]string{}
 	for _, s := range pairs(bare, "sources") {
 		p.sources[s.Key.Value] = str(s.Value, "title")
@@ -175,7 +191,7 @@ func gather(root *yaml.Node, relRoot string, impls []Implementation, state *Stat
 		for _, t := range def.targets {
 			if _, ok := texts[t]; !ok {
 				texts[t], _ = Document(t, bare, relRoot, impls, state)
-				shadow, _ := Document(t, marked, relRoot, impls, state)
+				shadow, _ := Document(t, marked, relRoot, markedImpls, state)
 				shadows[t] = p.align(texts[t], shadow)
 			}
 		}
@@ -254,6 +270,14 @@ type pager struct {
 	// says nothing: a value is looked for in them by its text.
 	loose []string
 
+	// places are the paths of the files as the output folder sees them. A
+	// value is not looked for in them, so that what no book shows is the
+	// same for every output folder.
+	places []string
+	impls  []Implementation
+	// fileNames is the name each implementation file is listed by.
+	fileNames map[string]string
+
 	sources map[string]string // the title of each source, which a citation gives
 	// origin is, for a mapping of the copy without ticks, the node as
 	// written.
@@ -300,7 +324,19 @@ func (p *pager) unique(id string) string {
 	return free
 }
 
+// placeless is a text without the paths of the files it is made from.
+func (p *pager) placeless(text string) string {
+	for _, place := range p.places {
+		text = strings.ReplaceAll(text, place, "")
+	}
+	return text
+}
+
 func (p *pager) line(pointers *[]string, level int, text string, names ...string) *pageLine {
+	text = p.placeless(text)
+	for i, n := range names {
+		names[i] = p.placeless(n)
+	}
 	l := &pageLine{text: text, names: names, pointers: pointers, level: level, at: len(p.lines), end: len(p.lines) + 1}
 	p.lines = append(p.lines, l)
 	seen := map[string]bool{"": true}
@@ -658,7 +694,7 @@ func (p *pager) align(text, shadow string) string {
 		if same := with[l]; len(same) > 0 {
 			lines[i], with[l] = same[0], same[1:]
 		} else if strings.TrimSpace(l) != "" {
-			p.loose = append(p.loose, plainName(l))
+			p.loose = append(p.loose, plainName(p.placeless(l)))
 		}
 	}
 	return strings.Join(lines, "\n")

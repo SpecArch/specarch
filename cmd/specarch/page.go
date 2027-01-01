@@ -175,6 +175,9 @@ func (l loaded) placeOf() func(n *yaml.Node) (string, string) {
 		}
 	}
 	walk(l.spec.Root, nil, l.spec.RootFile, 0)
+	for _, i := range l.impls {
+		walk(i.Node, nil, i.Path, 0)
+	}
 	return func(n *yaml.Node) (string, string) {
 		p := places[source.Deref(n)]
 		return p.pointer, p.at
@@ -379,6 +382,20 @@ func serveHTML(specs []loaded, o pageOptions, language string, stdout, stderr io
 	}
 	if len(specs) != 1 {
 		return fail("it serves one specification, and the folders given hold %d; name the folder of one", len(specs))
+	}
+	if o.by != "" {
+		// A tick of a role that is no stakeholder is a warning of validate
+		// at an element, and nothing names it at a line of the page.
+		var keys []string
+		for _, s := range source.Pairs(source.Child(specs[0].spec.Root, "stakeholders")) {
+			keys = append(keys, s.Key.Value)
+		}
+		switch {
+		case len(keys) == 0:
+			return fail("--by %s is no stakeholder of %s, which names no stakeholder; add the role under stakeholders, and start it again", o.by, specs[0].spec.Dir)
+		case !slices.Contains(keys, o.by):
+			return fail("--by %s is no stakeholder of %s; the keys are %s", o.by, specs[0].spec.Dir, strings.Join(keys, ", "))
+		}
 	}
 	python, err := findPython()
 	if err != nil {

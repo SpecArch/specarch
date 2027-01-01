@@ -31,9 +31,43 @@ const asProgram = "SPECARCH_TEST_AS_PROGRAM"
 // those of this file opens Chrome.
 var python, chrome string
 
+// atVerify names a change of a file that the test binary makes when it runs
+// as specarch verify, so that a test can change the specification while a
+// tick is written. It is a JSON text of a changeAtVerify.
+const atVerify = "SPECARCH_TEST_AT_VERIFY"
+
+// changeAtVerify replaces Old by New in File, one time, before or after the
+// first specarch verify that writes a tick.
+type changeAtVerify struct{ When, File, Old, New string }
+
+func (c *changeAtVerify) apply(when string) {
+	if c == nil || c.When != when {
+		return
+	}
+	data, err := os.ReadFile(c.File)
+	if err != nil {
+		panic(err)
+	}
+	if strings.Contains(string(data), c.Old) {
+		if err := os.WriteFile(c.File, []byte(strings.Replace(string(data), c.Old, c.New, 1)), 0o600); err != nil {
+			panic(err)
+		}
+	}
+}
+
 func TestMain(m *testing.M) {
 	if os.Getenv(asProgram) != "" {
-		os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
+		var change *changeAtVerify
+		if text := os.Getenv(atVerify); text != "" && len(os.Args) > 1 && os.Args[1] == "verify" && !slices.Contains(os.Args, "--undo") {
+			change = &changeAtVerify{}
+			if err := json.Unmarshal([]byte(text), change); err != nil {
+				panic(err)
+			}
+		}
+		change.apply("before")
+		status := run(os.Args[1:], os.Stdout, os.Stderr)
+		change.apply("after")
+		os.Exit(status)
 	}
 	python, _ = exec.LookPath("python3")
 	chrome, _ = findChrome()
@@ -97,24 +131,26 @@ func section(t *testing.T, page, name string) string {
 // TestOthersHoldsWhatNoBookShows compares the parts in the tab Others with
 // a list written by hand from the specification and the books: each key x-,
 // a value of one word, a value false or true, a number, and a mapping none
-// of whose values is shown, each at its file and line.
+// of whose values is shown, each at its file and line. The implementation
+// file gives its keys x-, the file it implements and its meta-model, which
+// no book prints; its title, its stack and the target of its mapping stand
+// in the technical specification, so they are not in the list.
 func TestOthersHoldsWhatNoBookShows(t *testing.T) {
 	page := writePage(t, pageProject(t, "document-html-others"))
-	var got []string
 	others := section(t, page, "others")
-	for _, row := range regexp.MustCompile(`(?s)<tr[^>]*>(.*?)</tr>`).FindAllStringSubmatch(others, -1) {
-		if cells := tabLines(row[1]); len(cells) == 3 && strings.HasPrefix(cells[0], "/") {
-			got = append(got, strings.Join(cells, " | "))
-		}
-	}
+	got := othersRows(t, page)
 	slices.Sort(got)
 	want := []string{
 		"/entities/Book/properties/onShelf/x-default-of-old-system | true | design/all.yaml:7",
 		"/entities/Book/x-table-size | 40000 rows | design/all.yaml:10",
+		"/implements | {file: ../../specarch.yaml, version: 1.0.0} | implementation/go/night-shelf.go.specarch-implementation.yaml:3",
 		"/info/deliveryMode | scrum | specarch.yaml:2",
+		"/mappings/#~1entities~1Book/x-hidden-choice | one row for each copy | implementation/go/night-shelf.go.specarch-implementation.yaml:9",
 		"/requirements/CASE-1/x-demand | asked twice a week | specarch.yaml:20",
+		"/specarchImplementation | 1.0.0 | implementation/go/night-shelf.go.specarch-implementation.yaml:1",
 		"/stakeholders/night-guard/x-watch | the guard counts the shelf | specarch.yaml:7",
 		"/stakeholdersComplete/date | 2026-12-31 | specarch.yaml:8",
+		"/x-pool | 4 | implementation/go/night-shelf.go.specarch-implementation.yaml:10",
 		"/x-shelf | open: true places: 12 label: Night shelf | specarch.yaml:21",
 	}
 	if !slices.Equal(got, want) {
@@ -132,6 +168,47 @@ func TestOthersHoldsWhatNoBookShows(t *testing.T) {
 	handbook := section(t, page, "page-operations-handbook")
 	if !strings.Contains(handbook, "SpecArch does not write this book yet") || !strings.Contains(handbook, "Lock the drawer") {
 		t.Error("the folder of a book that SpecArch does not write is no tab that says so")
+	}
+}
+
+// othersRows are the parts in the tab Others: pointer, value and place.
+func othersRows(t *testing.T, page string) []string {
+	t.Helper()
+	var got []string
+	for _, row := range regexp.MustCompile(`(?s)<tr[^>]*>(.*?)</tr>`).FindAllStringSubmatch(section(t, page, "others"), -1) {
+		if cells := tabLines(row[1]); len(cells) == 3 && strings.HasPrefix(cells[0], "/") {
+			got = append(got, strings.Join(cells, " | "))
+		}
+	}
+	return got
+}
+
+// TestOthersIsTheSameForEveryOutputFolder writes the page of one
+// specification into two folders. The books name the root file as each
+// folder sees it, and one of the two paths holds the name of the
+// specification. What no book shows is the same for both.
+func TestOthersIsTheSameForEveryOutputFolder(t *testing.T) {
+	folder := filepath.Join(t.TempDir(), "lending-desk")
+	if err := os.CopyFS(folder, os.DirFS("../../examples/lending-desk")); err != nil {
+		t.Fatal(err)
+	}
+	var pages []string
+	for _, out := range []string{filepath.Join(folder, "site"), filepath.Join(t.TempDir(), "far", "away")} {
+		var stdout, stderr bytes.Buffer
+		if status := run([]string{"document", "html", "--out", out, filepath.Join(folder, "spec")}, &stdout, &stderr); status == 2 {
+			t.Fatalf("document html --out %s: exit 2: %s%s", out, stdout.String(), stderr.String())
+		}
+		pages = append(pages, snapshot(t, out)["index.html"])
+	}
+	near, far := othersRows(t, pages[0]), othersRows(t, pages[1])
+	if !strings.Contains(pages[0], "../spec/specarch.yaml") || !strings.Contains(pages[1], "/lending-desk/spec/specarch.yaml") {
+		t.Fatal("the two pages do not name the root file as their folders see it")
+	}
+	if !slices.Equal(near, far) {
+		t.Errorf("Others holds %d parts for one output folder and %d for the other:\n%s\nand\n%s", len(near), len(far), strings.Join(near, "\n"), strings.Join(far, "\n"))
+	}
+	if want := "/info/name | lending-desk | specarch.yaml:"; !slices.ContainsFunc(far, func(row string) bool { return strings.HasPrefix(row, want) }) {
+		t.Errorf("Others lacks %q, which no book shows", want)
 	}
 }
 
@@ -467,6 +544,52 @@ func TestPageOptions(t *testing.T) {
 			t.Errorf("document books needs python3: exit %d: %s", status, stderr)
 		}
 	})
+	t.Run("a role that is no stakeholder", func(t *testing.T) {
+		status, stdout, stderr := document("html", "--open", "--by", "nobody-known", "--name", "Alex Example", folder)
+		if status != 2 || stdout != "" || !strings.Contains(stderr, "--by nobody-known is no stakeholder of") || !strings.Contains(stderr, "the keys are owner") {
+			t.Errorf("exit %d: %s%s", status, stdout, stderr)
+		}
+	})
+	t.Run("a block that cannot be drawn", func(t *testing.T) {
+		render, err := os.ReadFile("../../page/render.py")
+		if err != nil {
+			t.Fatal(err)
+		}
+		// The second block of the first document becomes a drawing with no
+		// size, which render.py cannot draw.
+		const reads = "    content = json.loads(sys.stdin.buffer.read().decode(\"utf-8\"))\n"
+		breaks := reads + "    content[\"tabs\"][0][\"parts\"][1][\"blocks\"][1] = {\"kind\": \"diagram\", \"id\": \"broken-block\", \"code\": \"\", \"alt\": \"\"}\n"
+		if strings.Count(string(render), reads) != 1 {
+			t.Fatalf("render.py does not read its content with %q", reads)
+		}
+		template, out := t.TempDir(), t.TempDir()
+		writeFiles(t, template, map[string]string{"render.py": strings.Replace(string(render), reads, breaks, 1)})
+		status, _, stderr := document("html", "--template", template, "--out", out, folder)
+		if status != 0 {
+			t.Fatalf("exit %d: %s", status, stderr)
+		}
+		if want := "the block broken-block is not drawn: KeyError: 'width' (render.py:"; !strings.Contains(stderr, want) {
+			t.Errorf("standard error does not say %q: %s", want, stderr)
+		}
+		broken, whole := snapshot(t, out)["index.html"], writePage(t, folder)
+		if want := `<p class="fault">broken-block: KeyError: &#x27;width&#x27;</p>`; strings.Count(broken, want) != 1 {
+			t.Fatalf("the page does not have the error at the block one time: %s", want)
+		}
+		first := regexp.MustCompile(`<section class="book [a-z]+" id="([^"]*)"`).FindStringSubmatch(whole)[1]
+		got, want := tabLines(section(t, broken, first)), tabLines(section(t, whole, first))
+		at := slices.IndexFunc(got, func(l string) bool { return strings.HasPrefix(l, "broken-block: KeyError") })
+		if at < 1 || at >= len(want) || !slices.Equal(got[:at], want[:at]) {
+			t.Fatalf("the blocks before the one that is not drawn are not all there: the error is line %d of %d", at, len(got))
+		}
+		if rest := got[at+1:]; len(rest) == 0 || len(rest) > len(want)-at || !slices.Equal(rest, want[len(want)-len(rest):]) {
+			t.Errorf("the blocks after the one that is not drawn are not all there: %d lines after the error, and the whole tab has %d lines", len(rest), len(want))
+		}
+		for _, name := range append(generate.BookNames(), "others") {
+			if name != first && section(t, broken, name) != section(t, whole, name) {
+				t.Errorf("the tab %s differs from the one of the whole page", name)
+			}
+		}
+	})
 	t.Run("no Chrome", func(t *testing.T) {
 		t.Setenv("CHROME", filepath.Join(t.TempDir(), "chrome"))
 		out := t.TempDir()
@@ -506,13 +629,19 @@ func (b *sharedBuffer) text() string {
 
 func open(t *testing.T, folder string, options ...string) *served {
 	t.Helper()
+	return openWith(t, nil, folder, options...)
+}
+
+// openWith starts the server with more values in its environment.
+func openWith(t *testing.T, env []string, folder string, options ...string) *served {
+	t.Helper()
 	program, err := os.Executable()
 	if err != nil {
 		t.Fatal(err)
 	}
 	cmd := exec.Command(program, append([]string{"document", "html", "--open", folder}, options...)...)
 	// BROWSER is the program that Python opens an address with.
-	cmd.Env = append(os.Environ(), asProgram+"=1", "BROWSER=true")
+	cmd.Env = append(append(os.Environ(), asProgram+"=1", "BROWSER=true"), env...)
 	s := &served{t: t, said: &sharedBuffer{}}
 	cmd.Stderr = s.said
 	out, err := cmd.StdoutPipe()
@@ -739,12 +868,21 @@ func TestServedPageTicks(t *testing.T) {
 	if !strings.Contains(string(data), was) {
 		t.Fatalf("%s has no %q", root, was)
 	}
-	writeFiles(t, folder, map[string]string{"specarch.yaml": strings.Replace(string(data), was, with, 1)})
+	// The marks of an older form in verified.txt: the name of the line and
+	// the digest were made another way, so no line of the page has them.
+	olderMarks := "2026-12-01T10:05:00+07:00 | member | Alex Example | 0123456789ab | TBL-7\n2026-12-02T08:00:00+07:00 | night-guard | Sam Example | ba9876543210 | picture of the shelf\n"
+	writeFiles(t, folder, map[string]string{"specarch.yaml": strings.Replace(string(data), was, with, 1), "verified.txt": "# The marks of the page.\n" + olderMarks})
 	before := snapshot(t, folder)
 
 	s := open(t, folder, "--by", "member", "--name", "Alex Example")
 	page := pageData(t, s.page())
 	state := s.state()
+	for name, want := range map[string][4]string{"TBL-7": {"member", "Alex Example", "2026-12-01T10:05:00+07:00", "0123456789ab"}, "picture of the shelf": {"night-guard", "Sam Example", "2026-12-02T08:00:00+07:00", "ba9876543210"}} {
+		ticks := state.Ticks[name]
+		if len(ticks) != 1 || [4]string{ticks[0].By, ticks[0].Name, ticks[0].At, ticks[0].Text} != want {
+			t.Errorf("the mark of the older form on %s reads as %+v, want %v", name, ticks, want)
+		}
+	}
 	const stakeholder = "/stakeholders/member"
 	if ticks := state.Ticks[stakeholder]; len(ticks) != 1 || ticks[0].Text != page.Elements[stakeholder][1] || ticks[0].Name != "Alex Example" {
 		t.Errorf("the tick of the older form reads as %+v; the text is %v", ticks, page.Elements[stakeholder])
@@ -788,6 +926,9 @@ func TestServedPageTicks(t *testing.T) {
 	if len(words) != 5 || words[1] != "member" || words[2] != "Alex Example" || words[3] != page.Lines[line] || words[4] != line {
 		t.Errorf("verified.txt says %q for the line %s", words, line)
 	}
+	if !strings.HasPrefix(notes, before["verified.txt"]) {
+		t.Errorf("a tick on a line changes the marks that were in verified.txt:\n%s", notes)
+	}
 	if ticks := s.state().Ticks[line]; len(ticks) != 1 {
 		t.Errorf("after a tick on the line %s the state has %+v", line, ticks)
 	}
@@ -796,8 +937,8 @@ func TestServedPageTicks(t *testing.T) {
 		t.Errorf("validate says of verified.txt: exit %d: %s%s", status, stdout.String(), stderr.String())
 	}
 	send(line, false, page.Lines[line])
-	if text := snapshot(t, folder)["verified.txt"]; strings.Contains(text, line) || !strings.HasPrefix(text, "#") {
-		t.Errorf("a tick taken back leaves verified.txt as\n%s", text)
+	if text := snapshot(t, folder)["verified.txt"]; text != before["verified.txt"] {
+		t.Errorf("a tick taken back leaves verified.txt as\n%s\nand it was\n%s", text, before["verified.txt"])
 	}
 
 	// A tick whose text changed stays, and no longer is of the text of now.
@@ -809,6 +950,71 @@ func TestServedPageTicks(t *testing.T) {
 	now := pageData(t, s.page())
 	if ticks := state.Ticks[element]; len(ticks) != 1 || ticks[0].Text == now.Elements[element][1] {
 		t.Errorf("after a change of its text the tick of %s is %+v and its text %v", element, ticks, now.Elements[element])
+	}
+}
+
+// TestServedPageTickDuringChange changes the specification while a tick is
+// written. A tick is never stored for a text that the person did not read,
+// and the page follows each change that is not the tick.
+func TestServedPageTickDuringChange(t *testing.T) {
+	const book, need, read = "/entities/Book", "/needs/NEED-1", "A copy a member can borrow."
+	for _, c := range []struct {
+		what, element, file, when, old, new string
+		status                              int
+	}{
+		{"the text of the element changes before the tick is written", book, "design/all.yaml", "before", read, "A copy that a member borrows for a week.", 409},
+		{"another element of the file changes before the tick is written", need, "specarch.yaml", "before", "asked twice a week", "asked three times a week", 200},
+		{"the text of the element changes after the tick is written", book, "design/all.yaml", "after", read, "A copy that a member borrows for a week.", 200},
+	} {
+		t.Run(c.what, func(t *testing.T) {
+			folder := pageProject(t, "document-html-others")
+			change, err := json.Marshal(changeAtVerify{When: c.when, File: filepath.Join(folder, c.file), Old: c.old, New: c.new})
+			if err != nil {
+				t.Fatal(err)
+			}
+			s := openWith(t, []string{atVerify + "=" + string(change)}, folder, "--by", "member", "--name", "Alex Example")
+			page, version := pageData(t, s.page()), s.state().Version
+			digest := page.Elements[c.element][1]
+			if digest == "" {
+				t.Fatalf("the page has no element %s", c.element)
+			}
+			status, answer, _ := s.ask("POST", "tick", fmt.Sprintf(`{"name": %q, "on": true, "text": %q}`, c.element, digest), nil)
+			if status != c.status {
+				t.Fatalf("the tick: HTTP %d, want %d: %s", status, c.status, answer)
+			}
+			text := snapshot(t, folder)[c.file]
+			if !strings.Contains(text, c.new) {
+				t.Fatalf("the test did not change the file:\n%s", text)
+			}
+			if stored := strings.Contains(text, " verified:"); stored != (c.status == 200) {
+				t.Errorf("after HTTP %d the file holds a tick: %v:\n%s", status, stored, text)
+			}
+			if c.status == 409 && !strings.Contains(answer, "changed while the mark was written") {
+				t.Errorf("the refusal does not give the reason: %s", answer)
+			}
+			// The page follows the change, although a tick was written at
+			// the same time.
+			state := s.until("the page after the change during the tick", func(now stateOfPage) bool { return now.Version != version })
+			now := pageData(t, s.page()).Elements[c.element][1]
+			ticks := state.Ticks[c.element]
+			switch {
+			case c.status == 409:
+				if len(ticks) > 0 {
+					t.Errorf("the tick that was refused is in the state: %+v", ticks)
+				}
+			case len(ticks) != 1 || ticks[0].Text != digest:
+				t.Errorf("the tick is not of the text that the person read (%s): %+v", digest, ticks)
+			}
+			// Only where the element kept its text, the page shows it as
+			// checked.
+			same := c.old != read
+			if same != (now == digest) {
+				t.Errorf("the element kept its text: %v, and the page has the digest %s after %s", same, now, digest)
+			}
+			if good := len(ticks) == 1 && ticks[0].Text == now; good != same {
+				t.Errorf("the page shows the element as checked: %v", good)
+			}
+		})
 	}
 }
 
@@ -1019,15 +1225,22 @@ const gaps = document.querySelectorAll('#tools details')[names.indexOf('gaps')];
 gaps.open = true; gaps.querySelector('form').requestSubmit();
 await until('the answer', () => el('answer').querySelector('pre'));
 const answer = el('answer').querySelector('pre').textContent, main = document.querySelector('main').getBoundingClientRect(), panel = el('panel').getBoundingClientRect();
-el('panelbutton').click();
-const hidden = [el('panelbutton').textContent, seen(el('panel'))];
 const box = [...document.querySelectorAll('.tick')].find((one) => one.dataset.name === '/entities/Book');
 box.click();
 await until('the tick', () => el('progress').textContent.startsWith('1 '));
-return { before, shown, hidden, finding: finding.textContent, to, reaches: Boolean(document.getElementById(to.slice(1))), names, answer, beside: main.right <= panel.left, notice: el('notice').textContent, checked: box.checked, title: box.title };`)})
+const lost = [...document.querySelectorAll('#lostlist tr')].map((row) => [...row.cells].map((cell) => cell.textContent).join(' | ')), lostSeen = seen(el('lost'));
+el('panelbutton').click();
+const hidden = [el('panelbutton').textContent, seen(el('panel'))];
+return { before, shown, hidden, finding: finding.textContent, to, reaches: Boolean(document.getElementById(to.slice(1))), names, answer, beside: main.right <= panel.left, notice: el('notice').textContent, checked: box.checked, title: box.title, lost, lostSeen };`)})
+	// The marks of an older form match no line of the page.
+	const older = "2026-12-01T10:05:00+07:00 | member | Alex Example | 0123456789ab | TBL-7"
+	writeFiles(t, folder, map[string]string{"verified.txt": "# The marks of the page.\n" + older + "\n"})
 	s := open(t, folder, "--template", template, "--by", "member", "--name", "Alex Example")
 	got := probed(t, s.address, 1280)
-	for key, want := range map[string]string{"before": "[Show panel false]", "shown": "[Hide panel true]", "hidden": "[Show panel false]", "reaches": "true", "beside": "true", "notice": "", "checked": "true"} {
+	if lost := got["lost"].([]any); len(lost) != 1 || lost[0] != older || got["lostSeen"] != true {
+		t.Errorf("the panel lists the marks that match no line as %v, shown: %v; want %q", lost, got["lostSeen"], older)
+	}
+	for key, want := range map[string]string{"before": "[Show panel false]", "shown": "[Hide panel true]", "hidden": "[Show panel false]", "reaches": "true", "beside": "true", "notice": "Marks that match no line now: 1. They stay in the file verified.txt, and the panel lists them.", "checked": "true"} {
 		if fmt.Sprint(got[key]) != want {
 			t.Errorf("%s is %v, want %s", key, got[key], want)
 		}

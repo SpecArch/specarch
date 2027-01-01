@@ -40,14 +40,18 @@ decisions:
          file and line. It has the list of all problems, and the screens
          that `generate ui` writes. It has the parts that the project adds.
          The tab gives the number of values left. An empty Others is not on
-         the page. The values of the implementation files are not compared,
-         because a pointer of the page is a pointer of the specification.
+         the page. A value of an implementation file that no book prints
+         is in the list too, under the name of its file, with its line. It
+         has no id, because a pointer of the page is a pointer of the design.
       4. To find what a book shows, the program writes the documents a
          second time. In this copy, each value that is a sentence carries a
          mark that no reader sees. The mark is in the text where the value
          is printed. A value that is one word is looked for in the part of
          the book that is about its element. When the program is not sure,
-         the value is in Others.
+         the value is in Others. A book prints the path of each file that it
+         is made from, as the output folder sees it. Such a path is no text
+         of the specification, so the program looks for no value in it.
+         Others is thus the same for every output folder.
       5. Every mapping and every list item has its pointer as an id on the
          page, as ADR-088 gives it. The id stands at the line that shows
          the element, or at the line of its parent. An address is `#` and
@@ -82,6 +86,15 @@ decisions:
          The sign ` | ` stands between them. An old `x-verified` is read and shown. `specarch upgrade` renames it.
          A tick whose text changed shows as changed. Only a person sets a
          tick. The page as a file shows no tick.
+         `specarch verify` stores the digest of the file as it is at that
+         moment. The server compares it with the digest that the person
+         read. When they differ, the text changed while the tick was
+         written. The server then takes the tick back and refuses the call.
+         After a tick, the server makes the page again when anything but
+         the tick changed. A tick whose line the page does not have stays in
+         its file. The panel lists it with its time, role, name, digest and
+         line. `--by` names a stakeholder of the specification, and the
+         server does not start with another role.
       11. The project adds parts in the folder `page/` beside the root file:
          Markdown files and SVG files, in the order of their names. They
          come in Others. The validator accepts this folder and reads

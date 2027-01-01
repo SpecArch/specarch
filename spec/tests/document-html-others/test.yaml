@@ -2,7 +2,7 @@
 command: document
 level: system
 scenario: golden
-given: "keys x- at two elements, at a field and at the root, in two files. A page folder with a Markdown file, an SVG file, a folder for a book that SpecArch does not write and a folder with the name of one it writes"
+given: "keys x- at two elements, at a field and at the root, in two files. An implementation file with a key x- at its root and at a mapping. A page folder with a Markdown file, an SVG file, a folder for a book that SpecArch does not write and a folder with the name of one it writes"
 when: "document html is run"
-then: "each book has its tab. The tab Others holds each key x- with its pointer, value, file and line, and the number of parts left. It holds the two files of the project and the file in the folder with the name of a book. The folder of the other book is a tab, which says that SpecArch does not write it. It exits 0"
+then: "each book has its tab. The tab Others holds each key x- with its pointer, value, file and line, and the number of parts left. The parts of the implementation file stand under the name of that file. It holds the two files of the project and the file in the folder with the name of a book. The folder of the other book is a tab, which says that SpecArch does not write it. It exits 0"
 verifies: [SA-60]

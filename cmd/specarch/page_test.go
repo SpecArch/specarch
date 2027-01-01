@@ -1153,8 +1153,14 @@ func TestServedPageTickNotReadAgain(t *testing.T) {
 				if err := json.Unmarshal([]byte(answer), &state); err != nil || status != 200 || len(state.Ticks[name]) > 0 {
 					t.Errorf("HTTP %d, want 200 and no tick on %s: %v: %s", status, name, err, answer)
 				}
-				if said := s.said.text(); !strings.Contains(said, "is out of its file, and the marks are not read again: specarch model ended with exit status 1") {
-					t.Errorf("the server does not say on standard error that the ticks were not read again: %s", said)
+				// The server writes the line before it answers. It comes to
+				// the test through a pipe, so it can come after the answer.
+				const want = "is out of its file, and the marks are not read again: specarch model ended with exit status 1"
+				for end := time.Now().Add(10 * time.Second); !strings.Contains(s.said.text(), want); time.Sleep(50 * time.Millisecond) {
+					if time.Now().After(end) {
+						t.Errorf("the server does not say on standard error that the ticks were not read again: %s", s.said.text())
+						break
+					}
 				}
 			}
 			if ticks := s.state().Ticks[name]; len(ticks) > 0 {

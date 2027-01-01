@@ -335,7 +335,7 @@ func Testplan(root *yaml.Node, relRoot string, impls []Implementation, state *St
 				}
 				d.para(strings.Join(attrs, "; ") + ".")
 				if reason := str(t.node, "notApplicable"); reason != "" {
-					d.para(tr("Not applicable: ") + oneParagraph(reason))
+					d.para(labelled(tr("Not applicable: "), reason))
 				} else {
 					d.line(tr("- Given: %s"), oneParagraph(str(t.node, "given")))
 					d.line(tr("- When: %s"), oneParagraph(str(t.node, "when")))

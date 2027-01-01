@@ -50,7 +50,7 @@ func (d *doc) annotate(label string, n *yaml.Node) {
 	d.openChanges(label, n)
 	d.marksAt(label, n)
 	if why := strings.TrimSpace(str(n, "why")); why != "" {
-		d.para(fmt.Sprintf(tr("**Insight%s:** %s"), on, oneParagraph(why)))
+		d.para(labelled(fmt.Sprintf(tr("**Insight%s:** %s"), on, ""), why))
 	}
 	for _, c := range items(n, "cites") {
 		d.para(fmt.Sprintf(tr("**Note%s:** %s"), on, d.citation(c)))
@@ -131,6 +131,81 @@ func (d *doc) sourcesIndex(title string) {
 // oneParagraph joins the lines of a block scalar into one paragraph.
 func oneParagraph(s string) string {
 	return strings.Join(strings.Fields(s), " ")
+}
+
+// labelled is a label and the text that a document prints after it as a
+// paragraph; the label is "" for a text that stands alone. The words of the
+// text are one paragraph, as oneParagraph makes it. A Markdown table in the
+// text stays a table (ADR-276): it stands after an empty line, below the
+// words before it, and the words after it are a paragraph of their own.
+// Joined to the words, its rows are text with the signs of a table.
+func labelled(label, text string) string {
+	out := label
+	for i, b := range proseBlocks(text) {
+		if i == 0 && !b.table {
+			out += b.text
+			continue
+		}
+		out = strings.TrimSpace(out) + "\n\n" + b.text
+	}
+	return strings.TrimSpace(out)
+}
+
+// proseBlock is a run of words of a text, joined to one paragraph, or a
+// Markdown table in it, as written.
+type proseBlock struct {
+	text  string
+	table bool
+}
+
+// proseBlocks cuts a text of several lines at its Markdown tables. A table
+// is a run of lines that start and end with the sign |, the second of them
+// the line of dashes under the head, as the books read a table.
+func proseBlocks(s string) []proseBlock {
+	lines := strings.Split(s, "\n")
+	var out []proseBlock
+	var words []string
+	flush := func() {
+		if p := oneParagraph(strings.Join(words, " ")); p != "" {
+			out = append(out, proseBlock{text: p})
+		}
+		words = nil
+	}
+	for i := 0; i < len(lines); i++ {
+		if !tableRow(lines[i]) || i+1 >= len(lines) || !tableRule(lines[i+1]) {
+			words = append(words, lines[i])
+			continue
+		}
+		flush()
+		var rows []string
+		for ; i < len(lines) && tableRow(lines[i]); i++ {
+			rows = append(rows, strings.TrimSpace(lines[i]))
+		}
+		i--
+		out = append(out, proseBlock{text: strings.Join(rows, "\n"), table: true})
+	}
+	flush()
+	return out
+}
+
+// tableRow says whether a line is a row of a Markdown table.
+func tableRow(line string) bool {
+	line = strings.TrimSpace(line)
+	return len(line) > 1 && strings.HasPrefix(line, "|") && strings.HasSuffix(line, "|")
+}
+
+// tableRule says whether a line is the line of dashes under the head of a
+// Markdown table: in each cell dashes, with a colon at an end or at both.
+func tableRule(line string) bool {
+	if !tableRow(line) {
+		return false
+	}
+	for _, c := range strings.Split(strings.Trim(strings.TrimSpace(line), "|"), "|") {
+		if c = strings.TrimSpace(c); !strings.Contains(c, "-") || strings.Trim(c, "-:") != "" {
+			return false
+		}
+	}
+	return true
 }
 
 // pairRows makes the rows of a section's named objects.

@@ -73,7 +73,7 @@ func intentParts(d *doc, root *yaml.Node, level int, missing bool) {
 			d.para(tr("Who it hurts: ") + strings.Join(sh, ", ") + ".")
 		}
 		if today := str(p, "today"); today != "" {
-			d.para(tr("Today: ") + oneParagraph(today))
+			d.para(labelled(tr("Today: "), today))
 		}
 		d.explain(p)
 	} else if missing {

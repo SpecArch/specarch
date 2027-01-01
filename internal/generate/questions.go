@@ -395,7 +395,7 @@ func Questions(root *yaml.Node, relRoot string, impls []Implementation, state *S
 	opened := openedBy(root)
 	write := func(q question) {
 		d.heading(3, q.label())
-		d.para(oneParagraph(str(q.node, "question")))
+		d.para(labelled("", str(q.node, "question")))
 		if q.material() {
 			d.line(tr("- Needed from: %s"), roleOrNone(str(q.node, "decidedBy")))
 		} else {

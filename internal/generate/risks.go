@@ -129,7 +129,7 @@ func (d *doc) risks(root *yaml.Node, level int) {
 		id := r.Key.Value
 		d.headed("risks", id, d.heading(level, id+": "+strings.TrimSuffix(oneParagraph(str(r.Value, "statement")), ".")))
 		d.para(d.riskTickLine(id, r.Value))
-		d.para(tr("What can happen: ") + oneParagraph(str(r.Value, "effect")))
+		d.para(labelled(tr("What can happen: "), str(r.Value, "effect")))
 		d.para(d.riskStanding(r.Value))
 		d.riskPlan(tr("What is done against it:"), tr("Nothing is done against it yet."), r.Value, "mitigations", validate.MitigationLinks())
 		d.riskPlan(tr("How it is watched:"), tr("Nothing says how it is watched."), r.Value, "watch", validate.WatchLinks())

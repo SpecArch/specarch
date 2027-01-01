@@ -338,7 +338,7 @@ func implementation(d *doc, root, impl *yaml.Node, idioms []IdiomUse) {
 		d.blank()
 		for _, u := range idioms {
 			if u.Why != "" {
-				d.para(fmt.Sprintf(tr("**Insight on %s:** %s"), u.Name, oneParagraph(u.Why)))
+				d.para(labelled(fmt.Sprintf(tr("**Insight on %s:** %s"), u.Name, ""), u.Why))
 			}
 		}
 	}

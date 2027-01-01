@@ -111,6 +111,13 @@ decisions:
          nothing in it. A text links to an element with `#` and its pointer. A folder inside it is a tab of its own, for a book
          that SpecArch does not write yet, and the tab says so. When
          SpecArch writes a book with that name, the folder comes in Others.
+      12. A text of the specification can hold a Markdown table. A document
+         prints such a text as a paragraph, alone or after a label such as
+         Insight. The words are one paragraph. The table stands as a table
+         below the words before it, and the words after it are a paragraph
+         of their own. This holds for the page and for every book, since a
+         tab holds the text of its book. A text in a table cell or in a
+         list item stays one line.
     why: |
       One list of books and one text for each document keep the page and
       the books equal. A second drawing of each chapter would drift from
@@ -128,6 +135,10 @@ decisions:
       The page as a file goes to readers outside the team. A tick holds the
       name of a person, so ADR-262 keeps it out of every document. A tick in
       the page would also make an approved page out of date.
+      A table whose rows are joined to the words shows as text with its
+      signs, which nobody can read as a table. Markdown has no table inside
+      a table cell and none that all readers accept inside a list item. So a
+      text there stays as it is.
     alternatives:
       - option: Draw each chapter in JavaScript from the model, as the page of the one project does
         why: |

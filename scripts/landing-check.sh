@@ -91,12 +91,16 @@ generated_current() {
 	PATH="$bin:$PATH" "$bin/specarch" generate tests --check --unapproved --estate examples/estate/specarch-estate.yaml examples/estate/reading-room || return 1
 }
 
-# go_steps is the work itself, on whichever host runs it.
+# go_steps is the work itself, on whichever host runs it. go test stops a
+# package after 10 minutes unless -timeout says otherwise. The tests of
+# cmd/specarch take 4 minutes on a quiet runner and 9 minutes on a runner
+# that has other jobs, so the limit is 30 minutes. A test that fails still
+# stops the script.
 go_steps() {
 	echo "landing-check: the checks run on $(uname -n) ($(uname -s) $(uname -m))"
 	step "go build" go build ./...
 	step "go vet" go vet ./...
-	step "go test, including the conformance suite" go test ./...
+	step "go test, including the conformance suite" go test -timeout 30m ./...
 	step "the fragment schemas and hint lines are current (go run ./tools/fragment-schemas -check)" go run ./tools/fragment-schemas -check
 	step "build specarch and the specarch-gen-* plug-ins into .bin" build_tools
 	step "validate SpecArch's own specification and every example" "$bin/specarch" validate spec examples

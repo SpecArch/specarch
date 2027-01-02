@@ -197,8 +197,8 @@ A specification is structured data, so what shows it is made from it and
 does not drift from it:
 
 - `specarch document html` writes the whole specification as one page to
-  open from the disk. It has a tab for each book of `document books`. The
-  tab Others has what no book shows, the generated screens and every
+  open from the disk. It has a tab for each book that `document books`
+  writes. The tab Others has what no book shows, the generated screens and every
   problem. Each element has its own address, and a search finds text in
   every tab.
 - `specarch document html --open` serves the same page on your machine. You
@@ -715,8 +715,8 @@ known. It shows the question wherever an open question blocks an element.
 ### The page with every book
 
 `specarch document html` gives the whole specification as one page, with a
-tab for each book of `specarch document books`. The tab Others holds what no
-book shows: each value that no book prints, with its pointer, file and line,
+tab for each book that `specarch document books` writes. The tab Others
+holds what no book shows: each value that no book prints, with its pointer, file and line,
 and how many are left. The values of the implementation files are compared
 too, and each one stands under the name of its file. It also holds every
 problem, the generated screens and the parts that the project adds. An element has its pointer as its id, so

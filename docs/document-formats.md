@@ -157,7 +157,7 @@ command then prints one note line on standard output for that book:
 spec/specarch.yaml: note: document books does not write user-manual: <the reason, and the first part to write>
 ```
 
-The note is not an error, and the exit code stays 0. The html page names
+The note is not an error, and it does not change the exit code. The html page names
 the same books, with the same reasons, in the tab Others. The command does
 not delete the file of a book that an earlier run wrote.
 

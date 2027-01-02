@@ -1576,7 +1576,9 @@ commands:
         `reading: parsed`. Its clauses are the Swift files and the files
         read as data. Every element cites `path:line`. SwiftSyntax has no
         type checker, so a type that the source does not write is a
-        question.
+        question. A call whose callee is no name and no member, such as a
+        call of a closure, is in the dump as its text alone. The reader
+        reads it as that text and makes no element from it.
 
         A SwiftUI view is a type that conforms to `View` in a file that
         imports SwiftUI. It is a page when a navigation call opens it, and
@@ -2329,6 +2331,11 @@ commands:
       what was written leaves out since it comes before the walk,
       with --implementation-out one counting the handler records written
       and one counting the mappings of tables written,
+      with --implementation and a layout in that file, one counting the
+      layout entries read and their dependencies within the module, and
+      one per package of the module that files of an entry import and
+      that no entry holds, naming the package, the entries that import it
+      and the entry to add,
       and with --implementation one counting the handlers unchanged,
       changed, not recorded and recorded for an operation the source does
       not register, then per changed handler its functions' lines and

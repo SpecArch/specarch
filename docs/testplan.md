@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.11.0 of the specification: 1356 design tests, 736 golden and 620 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.11.0 of the specification: 1361 design tests, 739 golden and 622 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.11.0 of the specification: 1356 design tests, 736 golden and 620 red, 
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1352 |
+| system | 1357 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1718,6 +1718,14 @@ Scenario: golden; level: system; verifies SA-147.
 - When: document problems is run
 - Then: it writes problems.sarif listing both rules under tool.driver.rules, object_unscoped with properties.tags [security] and stakeholders_unconfirmed with no properties, and problems.txt with the three warnings, and exits 0
 
+#### document-progress-decided-by-wrong-form
+
+Scenario: red; level: system; covers exit 1; verifies SA-132.
+
+- Given: a specification with four open questions about one requirement. The decidedBy of Q-1 is a list of two roles, which is not one role name. Q-3 has no decidedBy. The other two name the clerk
+- When: document progress is run
+- Then: the table of the open questions has a row for the clerk, a row for no role named because decidedBy is a list, not one role name, with Q-1, and a row for no role named because decidedBy is missing, with Q-3. The rows add up to the total. The wrong form and the missing key are errors, and it exits 1
+
 #### document-progress-effort-not-counted
 
 Scenario: red; level: system; covers exit 1; verifies SA-132.
@@ -1813,6 +1821,14 @@ Scenario: golden; level: system; verifies SA-67.
 - Given: a specification with an internal stakeholder. Four approvals are by it. Their sessions name no record, name two records, or name a session or a communication that does not list it. Three approvals are by the clerk, and their sessions list the internal stakeholder as present, as from or as to. One approval is by the clerk, and its session lists only the manager
 - When: document questions is run with --audience external
 - Then: the document leaves out approval_session and record_ref at the seven sessions that give the internal role, as the approver or as a role of the record. It gives the last one, since both of its roles are for everyone. The lines of the run give all eight, and it exits 1
+
+#### document-questions-decided-by-wrong-form
+
+Scenario: red; level: system; covers exit 1; verifies SA-19.
+
+- Given: a specification with four open questions about one requirement. The decidedBy of Q-1 is a list of two roles, which is not one role name. Q-3 has no decidedBy. The other two name the clerk
+- When: document questions is run
+- Then: Q-1 says that no role is named because decidedBy is a list, not one role name, and does not call the key missing. Q-3 says that decidedBy is missing. The counts give each of the two after the roles. The wrong form and the missing key are errors, and it exits 1
 
 #### document-questions-decider-against-record
 
@@ -3192,6 +3208,22 @@ Scenario: golden; level: system; verifies SA-44.
 - When: extract go is run on the module with --implementation naming the file and --implementation-out naming a new file
 - Then: the implementation fragment holds the three packages with their descriptions and, under dependsOn, the packages of the module each one's files import by their layout keys, the command's both, the loan rules' the store and the store's none, the test's import left out and the documents folder not written; it says how many entries and dependencies it read, and exits 0
 
+#### extract-go-layout-file-outside-module
+
+Scenario: golden; level: system; verifies SA-44.
+
+- Given: a repository whose Go module is in the folder service; a file main.go at the root of the repository and a file in the folder servicecmd/shelf, both outside the module, import the labels of the module; the layout of the implementation file names the root package with the key ., the command cmd/shelf, the labels and the store
+- When: extract go is run on the root of the repository with --implementation naming the file and --implementation-out naming a new file
+- Then: the two files outside the folder of the module give no dependency: the entry . depends on the store alone and the command on . and the store, and neither depends on the labels; it exits 0
+
+#### extract-go-layout-package-no-entry
+
+Scenario: golden; level: system; verifies SA-44.
+
+- Given: a Go module in a folder of a repository, whose root package and whose command import the audit package of the module; the layout of the implementation file names the root package with the key ., the command, the labels and the store, and not the audit package
+- When: extract go is run on the module with --implementation naming the file and --implementation-out naming a new file
+- Then: the implementation fragment holds no dependency on the audit package; one line names the package, says that the entries . and cmd/shelf import it and that no entry of the layout holds it, and names the entry to add; it exits 0
+
 #### extract-go-layout-root-package
 
 Scenario: golden; level: system; verifies SA-44.
@@ -3631,6 +3663,14 @@ Scenario: golden; level: system; verifies SA-44.
 - Given: a repository whose first commit holds a router's folder and whose second holds the route table printed from it, naming the first; the table has two methods on one path, a path with a parameter, a route with no permission, a HEAD route, a path with a wildcard, a handler serving two routes and a permission that is not a permission name
 - When: extract router is run on the route table
 - Then: it writes one operation per held method and path pair with its path parameters and permission, one permission per name a route checks, a question for each operation's summary and responses, each path's parameter values, the permissions' descriptions and the roles that grant them, every route without a usable permission, names the commit, counts the routes, prints a line for the HEAD route, the wildcard, the permission name and the shared handler, a could question citing the route for each but the permission name, which a must question asks for, and exits 0
+
+#### extract-swift-call-without-name
+
+Scenario: golden; level: system; verifies SA-44.
+
+- Given: a code-facts dump that specarch facts swift wrote of a SwiftUI view whose title is the result of a call of the result of another call. That call has no plain name and no member, so the dump holds it as its text alone
+- When: extract swift is run on the dump
+- Then: it reads the dump and does not refuse the key text of the call. It writes the specification from the other facts, gives the call by its text where it names it, and exits 0
 
 #### extract-swift-caller-checks
 

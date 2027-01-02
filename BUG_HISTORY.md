@@ -3762,3 +3762,106 @@ the outermost loop, one after the other along the ranks. The node keeps room
 for each loop and for the row of labels. A node with one loop is drawn as
 before. `TestLoopsOfOneNodeStandApart`, `TestLoopsOnRandomGraphs` and five
 diagrams of `TestConnectorRulesUnderPressure` pin it.
+
+## BUG-141 — extract swift: a dump with a call that has no plain name is refused whole
+
+- Reported: 2026-12-31, found while removing the Swift build of the command
+- Closed: 2027-01-02, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-141`
+
+`specarch facts swift` writes a call whose callee is not a name or a member as
+its text only, `{"text": ...}` (`callObject` in
+`readers/swift/Sources/code-facts-swift/main.swift`). A call of a closure or of
+the result of another call is one. `swCall` in `internal/extract/swift.go` has
+no field `text`, and the dump is read with unknown fields refused. So `specarch
+extract swift` reads nothing of the dump. It exits with 1 and prints
+`is not a code-facts dump: json: unknown field "text"`.
+
+Expected: the dump is read. A call that the reader cannot name is left out or
+is a question, and the rest of the dump gives its result.
+
+To repeat, on a Mac with Swift:
+
+    specarch facts swift examples/library-lending/ios facts.json
+    specarch extract swift --dry-run --out out facts.json
+
+Fix: `swCall` has the field `text`. The dump is read, and the reader makes no
+element from such a call. Where a question or a line names the call, it gives
+the text of the call. The case `extract-swift-call-without-name` pins it. Its
+dump is one that `specarch facts swift` wrote.
+
+## BUG-149 — extract go: an import of a module package with no layout entry gives no message
+
+- Reported: 2026-12-30, found while fixing BUG-136
+- Closed: 2027-01-02, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-149`
+
+`specarch extract go --implementation <file> --implementation-out <new file>`
+writes under `dependsOn` the layout entries that the files of an entry import.
+For an import of a package of the module that no layout entry holds, it wrote
+no dependency and printed nothing. So the person did not see that the layout
+has a gap, and the component diagram had one arrow too few.
+
+Expected: one line names the package.
+
+To repeat: give a module a package `internal/audit` that the command
+`cmd/shelf` imports. Leave `internal/audit` out of the layout of the
+implementation file, and run the command above.
+
+Fix: the reader prints one line for each such package, after the line that
+counts the entries. The line names the import path of the package, the entries
+whose files import it, and the entry to add. No dependency is written for it,
+as before. ADR-133 and `docs/conventions.md` say this. The case
+`extract-go-layout-package-no-entry` pins it.
+
+## BUG-150 — extract go: a file outside the folder of the module gives its imports to a layout entry
+
+- Reported: 2026-12-30, found while fixing BUG-136
+- Closed: 2027-01-02, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-150`
+
+When `go.mod` is in a folder of the repository, such as `service/`, and
+`specarch extract go --implementation` reads a path above that folder, a Go
+file outside the folder was matched with the layout keys as if it were in the
+module. A file `main.go` at the root of the repository gave its imports to the
+entry `.`. A file in `servicecmd/shelf/` gave its imports to the entry
+`cmd/shelf`, because only the first letters of its folder are those of
+`service`. So an entry got a dependency that its package does not have.
+
+Expected: a file outside the folder of the module gives no dependency.
+
+To repeat: put a module in `service/` and a file `main.go` at the root of the
+repository that imports a package of the module. Give the layout the entry `.`
+and run `specarch extract go --implementation <file> --implementation-out
+<new file> .` at the root.
+
+Fix: the reader leaves out each file whose folder is not the folder of the
+module or a folder below it. ADR-133 and `docs/conventions.md` say this. The
+case `extract-go-layout-file-outside-module` pins it.
+
+## BUG-151 — document: a decidedBy of the wrong form is reported as missing
+
+- Reported: 2026-12-31, found while fixing BUG-126
+- Closed: 2027-01-02, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-151`
+
+A question whose `decidedBy` is a list or a mapping, and not one role name,
+printed `no role named (decidedBy missing)` in the questions and the progress
+documents. The paragraph of an open question in the other documents said
+`No role is named to answer it (decidedBy missing).` The key is there, so
+`missing` is not exact. The schema error at the same entry gives the correct
+reason.
+
+Expected: the text names the wrong form.
+
+To repeat: write `decidedBy: [clerk, owner]` at an open question, and run
+`specarch document questions` and `specarch document progress`.
+
+Fix: for a `decidedBy` that is a list or a mapping, the text is `no role named
+(decidedBy is a list, not one role name)`, with `a mapping` for a mapping. The
+paragraph says `No role is named to answer it (decidedBy is a list, not one
+role name).` Such questions have their own row in the progress document and
+their own count in the questions document, after the roles. A question with no
+`decidedBy` keeps its text. The cases `document-questions-decided-by-wrong-form`
+and `document-progress-decided-by-wrong-form` pin it. `specarch gaps --next`
+still says `decidedBy missing` for such a question (BUG-152).

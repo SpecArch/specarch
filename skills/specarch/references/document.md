@@ -200,8 +200,10 @@ draft, and code generation waits on every error.
 Every other document shows an element's origin as an Origin line. It
 shows the open questions about the element as Open question
 paragraphs, each with who decides it. For a question with no
-decidedBy, the paragraph says that no role is named. The document
-starts with a Draft notice when a must or should question blocks what
+decidedBy, the paragraph says that no role is named. A decidedBy
+can hold a value that is not one role name, such as a list. The
+paragraph then names that form and does not call the key missing. The
+document starts with a Draft notice when a must or should question blocks what
 it reads. It marks each error and warning with a
 Problem paragraph: `**Problem on <name>:** <severity>: <rule>:
 <message> [<id>]`. The paragraph is at the deepest element it shows
@@ -311,7 +313,9 @@ the records (ADR-237). It holds these parts:
 - the open questions by priority and by the role that decides them.
   A priority that is not must, should or could has a column of its
   own, named with the value as written. A question with no decidedBy
-  is on a row that says so. So the rows add up to the total;
+  is on a row that says so. A question whose decidedBy is not one
+  role name, such as a list, is on a row that names that form. So
+  the rows add up to the total;
 - each role that the validator warns unheard, with the warning;
 - whether a role has confirmed the stakeholder list complete, as
   stakeholdersComplete records it, with each problem marked on it.

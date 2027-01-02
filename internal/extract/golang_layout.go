@@ -34,7 +34,10 @@ func layoutKey(keys []string, folder string) string {
 // import is what the code says, so an entry whose files import none of the
 // module's other packages gets an empty list, and an entry with no Go file
 // read gets none. A test file's imports are left out, since a test is no
-// part of the package's structure.
+// part of the package's structure. A file outside the folder of the module
+// is no part of the module, so it is left out too. An import of a package
+// of the module that no entry holds gives no dependency, and one line names
+// the package and the entries that import it.
 func (g *goReader) layoutDependsOn() *yaml.Node {
 	if g.layout == nil || g.modPath == "" {
 		return nil
@@ -45,13 +48,17 @@ func (g *goReader) layoutDependsOn() *yaml.Node {
 	}
 	read := map[string]bool{}
 	deps := map[string]map[string]bool{}
+	gaps := map[string]map[string]bool{}
 	for _, f := range g.files {
 		if strings.HasSuffix(f.path, "_test.go") {
 			continue
 		}
-		rel := strings.TrimPrefix(strings.TrimPrefix(path.Dir(f.path), g.modRoot), "/")
-		if g.modRoot == "." {
-			rel = path.Dir(f.path)
+		rel := path.Dir(f.path)
+		if g.modRoot != "." {
+			if rel != g.modRoot && !strings.HasPrefix(rel, g.modRoot+"/") {
+				continue
+			}
+			rel = strings.TrimPrefix(strings.TrimPrefix(rel, g.modRoot), "/")
 		}
 		from := layoutKey(keys, rel)
 		if from == "" {
@@ -63,7 +70,14 @@ func (g *goReader) layoutDependsOn() *yaml.Node {
 				continue
 			}
 			to := layoutKey(keys, strings.TrimPrefix(strings.TrimPrefix(ip, g.modPath), "/"))
-			if to == "" || to == from {
+			if to == "" {
+				if gaps[ip] == nil {
+					gaps[ip] = map[string]bool{}
+				}
+				gaps[ip][from] = true
+				continue
+			}
+			if to == from {
 				continue
 			}
 			if deps[from] == nil {
@@ -95,6 +109,27 @@ func (g *goReader) layoutDependsOn() *yaml.Node {
 		return nil
 	}
 	g.res.say("layout: read the imports of %s of the implementation file's layout, %s within the module", plural(len(out.Content)/2, "entry"), plural(edges, "dependency"))
+	var packages []string
+	for ip := range gaps {
+		packages = append(packages, ip)
+	}
+	sort.Strings(packages)
+	for _, ip := range packages {
+		var from []string
+		for k := range gaps[ip] {
+			from = append(from, k)
+		}
+		sort.Strings(from)
+		folder := strings.TrimPrefix(strings.TrimPrefix(ip, g.modPath), "/")
+		if folder == "" {
+			folder = "."
+		}
+		importers := "the entry " + from[0] + " imports"
+		if len(from) > 1 {
+			importers = "the entries " + strings.Join(from, ", ") + " import"
+		}
+		g.res.say("layout: no entry of the implementation file's layout holds the package %s, which %s, so no dependency on it is written; add the entry %s to the layout", ip, importers, folder)
+	}
 	return out
 }
 

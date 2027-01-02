@@ -264,7 +264,10 @@ stacks allow it. An entry without `dependsOn` says nothing of what it
 depends on, and the diagram draws no arrow from it.
 `extract go --implementation <file> --implementation-out <new file>` writes,
 for each layout entry whose Go files it reads, the packages of the same
-module they import, test files left out (ADR-133). The key of a module's
+module they import, test files left out (ADR-133). A file outside the folder
+of the module is left out too. An import of a package of the module that no
+entry holds gives no dependency, and one line of the output names the
+package, the entries that import it and the entry to add. The key of a module's
 root package is `"."`. That entry stands for the root package alone, and not
 for a folder that has no entry.
 

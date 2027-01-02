@@ -51,6 +51,7 @@ translations:
   "workflow ": "workflow "
   "**Problems:** ": "**Masalah:** "
   "no role named (decidedBy missing)": "tidak ada role yang disebut (decidedBy belum ada)"
+  "no role named (decidedBy is %s, not one role name)": "tidak ada role yang disebut (decidedBy berisi %s, bukan satu nama role)"
   " at ": " di "
   "in ": "di "
   " of ": " dari "

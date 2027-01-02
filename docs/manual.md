@@ -1147,8 +1147,10 @@ draft, and code generation waits on every error.
 Every other document shows an element's origin as an Origin line. It
 shows the open questions about the element as Open question
 paragraphs, each with who decides it. For a question with no
-decidedBy, the paragraph says that no role is named. The document
-starts with a Draft notice when a must or should question blocks what
+decidedBy, the paragraph says that no role is named. A decidedBy
+can hold a value that is not one role name, such as a list. The
+paragraph then names that form and does not call the key missing. The
+document starts with a Draft notice when a must or should question blocks what
 it reads. It marks each error and warning with a
 Problem paragraph: `**Problem on <name>:** <severity>: <rule>:
 <message> [<id>]`. The paragraph is at the deepest element it shows
@@ -1258,7 +1260,9 @@ the records (ADR-237). It holds these parts:
 - the open questions by priority and by the role that decides them.
   A priority that is not must, should or could has a column of its
   own, named with the value as written. A question with no decidedBy
-  is on a row that says so. So the rows add up to the total;
+  is on a row that says so. A question whose decidedBy is not one
+  role name, such as a list, is on a row that names that form. So
+  the rows add up to the total;
 - each role that the validator warns unheard, with the warning;
 - whether a role has confirmed the stakeholder list complete, as
   stakeholdersComplete records it, with each problem marked on it.
@@ -3245,7 +3249,9 @@ The sources this build reads:
   `reading: parsed`. Its clauses are the Swift files and the files
   read as data. Every element cites `path:line`. SwiftSyntax has no
   type checker, so a type that the source does not write is a
-  question.
+  question. A call whose callee is no name and no member, such as a
+  call of a closure, is in the dump as its text alone. The reader
+  reads it as that text and makes no element from it.
 
   A SwiftUI view is a type that conforms to `View` in a file that
   imports SwiftUI. It is a page when a navigation call opens it, and
@@ -3977,6 +3983,11 @@ and the questions the handler walk asked, which the line counting
 what was written leaves out since it comes before the walk,
 with --implementation-out one counting the handler records written
 and one counting the mappings of tables written,
+with --implementation and a layout in that file, one counting the
+layout entries read and their dependencies within the module, and
+one per package of the module that files of an entry import and
+that no entry holds, naming the package, the entries that import it
+and the entry to add,
 and with --implementation one counting the handlers unchanged,
 changed, not recorded and recorded for an operation the source does
 not register, then per changed handler its functions' lines and

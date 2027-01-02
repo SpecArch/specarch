@@ -328,13 +328,57 @@ func (d *doc) open(label string, n *yaml.Node) {
 }
 
 // decider is the sentence that says who decides the question. A question
-// can leave out its decidedBy. The sentence then says that no role is named,
-// for a decision and for material alike.
+// can leave out its decidedBy, or give it a value that is not one role
+// name. The sentence then says that no role is named and why, for a
+// decision and for material alike.
 func (q question) decider() string {
-	if by := str(q.node, "decidedBy"); by != "" {
+	by, none := roleNamed(q.node)
+	if by != "" {
 		return fmt.Sprintf(tr("Decided by %s."), by)
 	}
+	if none.form != "" {
+		return fmt.Sprintf(tr("No role is named to answer it (decidedBy is %s, not one role name)."), none.form)
+	}
 	return tr("No role is named to answer it (decidedBy missing).")
+}
+
+// noRole says why a question names no role: its decidedBy is missing, or
+// it is there in a form that is not one role name, such as a list.
+type noRole struct {
+	form string // what decidedBy holds when it is not one role name, "" when the key is missing
+}
+
+// text is the words that stand in the place of the role.
+func (n noRole) text() string {
+	if n.form != "" {
+		return fmt.Sprintf(tr("no role named (decidedBy is %s, not one role name)"), n.form)
+	}
+	return tr("no role named (decidedBy missing)")
+}
+
+// roleNamed is the role a question's decidedBy names, or "" with the reason
+// that no role is named. A key with a value that is not one text, such as
+// a list or a mapping, is there, so the reason names its form and does not
+// call it missing.
+func roleNamed(q *yaml.Node) (string, noRole) {
+	if by := str(q, "decidedBy"); by != "" {
+		return by, noRole{}
+	}
+	if n := source.Deref(get(q, "decidedBy")); n != nil && n.Kind != yaml.ScalarNode {
+		return "", noRole{form: valueText(n)}
+	}
+	return "", noRole{}
+}
+
+// roleLabel is the role a question's decidedBy names, or the text that says
+// that no role is named and why. The second result is true when a role is
+// named.
+func roleLabel(q *yaml.Node) (string, bool) {
+	by, none := roleNamed(q)
+	if by != "" {
+		return by, true
+	}
+	return none.text(), false
 }
 
 // roleOrNone is the role a question's decidedBy names, or the text that says
@@ -396,10 +440,11 @@ func Questions(root *yaml.Node, relRoot string, impls []Implementation, state *S
 	write := func(q question) {
 		d.heading(3, q.label())
 		d.para(labelled("", str(q.node, "question")))
+		by, _ := roleLabel(q.node)
 		if q.material() {
-			d.line(tr("- Needed from: %s"), roleOrNone(str(q.node, "decidedBy")))
+			d.line(tr("- Needed from: %s"), by)
 		} else {
-			d.line(tr("- Decided by: %s"), roleOrNone(str(q.node, "decidedBy")))
+			d.line(tr("- Decided by: %s"), by)
 		}
 		var blocks []string
 		for _, item := range items(q.node, "blocks") {
@@ -575,11 +620,14 @@ func sortQuestions(qs []question) {
 // second. The questions that name no role come last in each count.
 func takers(qs []question) string {
 	decide, provide := map[string]int{}, map[string]int{}
+	named := map[string]bool{}
 	for _, q := range qs {
+		label, is := roleLabel(q.node)
+		named[label] = is
 		if q.material() {
-			provide[str(q.node, "decidedBy")]++
+			provide[label]++
 		} else {
-			decide[str(q.node, "decidedBy")]++
+			decide[label]++
 		}
 	}
 	list := func(counts map[string]int) string {
@@ -588,14 +636,14 @@ func takers(qs []question) string {
 			names = append(names, n)
 		}
 		sort.Slice(names, func(i, j int) bool {
-			if (names[i] == "") != (names[j] == "") {
-				return names[j] == ""
+			if named[names[i]] != named[names[j]] {
+				return named[names[i]]
 			}
 			return names[i] < names[j]
 		})
 		var parts []string
 		for _, n := range names {
-			parts = append(parts, fmt.Sprintf("%s %d", roleOrNone(n), counts[n]))
+			parts = append(parts, fmt.Sprintf("%s %d", n, counts[n]))
 		}
 		return strings.Join(parts, ", ")
 	}

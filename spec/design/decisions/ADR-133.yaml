@@ -25,7 +25,13 @@ decisions:
 
       extract go --implementation fills it for each package. It uses the
       imports of its files that name another package of the same module, by
-      that package's layout key, and nothing outside the module. The other
+      that package's layout key, and nothing outside the module. A file
+      outside the folder of the module is no part of it. So the reader
+      leaves such a file out, also when the folder of go.mod is below the
+      path read. A package of the module that no entry holds gets no
+      arrow. The reader prints one line for it. The line names the
+      package, the entries that import it and the entry to add. So the
+      person sees the gap in the layout. The other
       readers fill it when their code-facts dumps carry imports.
 
       The key of the root package of a module is the path ".". The go

@@ -112,8 +112,12 @@ type swPart struct {
 	Expression *string `json:"expression"`
 }
 
+// swCall is a call. A call whose callee is no plain name and no member,
+// such as a call of a closure or of the result of another call, has no
+// name: the reader writes its source text alone.
 type swCall struct {
 	Name      string   `json:"name"`
+	Text      string   `json:"text"`
 	Base      *swValue `json:"base"`
 	Arguments []swArg  `json:"arguments"`
 	Closures  []swArg  `json:"closures"`
@@ -162,6 +166,9 @@ func (v *swValue) describe() string {
 	case v.Text != nil:
 		return *v.Text
 	case v.Call != nil:
+		if v.Call.Name == "" && v.Call.Text != "" {
+			return v.Call.Text
+		}
 		name := v.Call.Name
 		if v.Call.Base != nil {
 			name = v.Call.Base.describe() + "." + name

@@ -208,25 +208,24 @@ func sectionSize(root *yaml.Node, section string) int {
 // roles against the priorities. A question whose priority is not must,
 // should or could, which the schema refuses, is counted under Other
 // priority and named below the table with the value as written, and a
-// question with no decidedBy is counted under a row that says so, so every
-// question is in one cell of its row and the rows add up to the total.
+// question with no decidedBy, or with one that is not one role name, is
+// counted under a row that says so, so every question is in one cell of its
+// row and the rows add up to the total.
 func (d *doc) progressQuestions() {
 	qs := d.questions
 	if len(qs) == 0 {
 		d.para(tr("No question is open."))
 		return
 	}
-	const noRole = "no role named (decidedBy missing)"
 	const other = "other"
 	byRole := map[string]map[string]int{}
+	named := map[string]bool{}
 	var roles []string
 	totals := map[string]int{}
 	var odd []string
 	for _, q := range qs {
-		role := str(q.node, "decidedBy")
-		if role == "" {
-			role = noRole
-		}
+		role, is := roleLabel(q.node)
+		named[role] = is
 		if byRole[role] == nil {
 			byRole[role] = map[string]int{}
 			roles = append(roles, role)
@@ -243,10 +242,10 @@ func (d *doc) progressQuestions() {
 		byRole[role][priority]++
 		totals[priority]++
 	}
-	// The row of questions with no role named comes last.
+	// The rows of questions with no role named come last.
 	sort.Slice(roles, func(i, j int) bool {
-		if (roles[i] == noRole) != (roles[j] == noRole) {
-			return roles[j] == noRole
+		if named[roles[i]] != named[roles[j]] {
+			return named[roles[i]]
 		}
 		return roles[i] < roles[j]
 	})
@@ -271,11 +270,7 @@ func (d *doc) progressQuestions() {
 	}
 	for _, r := range roles {
 		c := byRole[r]
-		label := r
-		if r == noRole {
-			label = tr("no role named (decidedBy missing)")
-		}
-		row(cell(label), c, c["must"]+c["should"]+c["could"]+c[other])
+		row(cell(r), c, c["must"]+c["should"]+c["could"]+c[other])
 	}
 	row(tr("Total"), totals, len(qs))
 	d.blank()

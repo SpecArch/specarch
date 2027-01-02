@@ -62,10 +62,9 @@ decisions:
          `spec/design/enums/` names it key by key, and the program holds
          the same table. The document `functional` is written from this
          table, so the chapters and the table are one list. The table
-         holds the keys through which a page of kind `list` or `view`
-         reads a view. It also holds the keys that give the fields of a
-         page of kind `task`. So a page that reads another view changes
-         the functional part. The digest of the functional part is the SHA-256 of these
+         holds the keys through which a page reads a view. It also holds
+         the keys that give the fields of a page of kind `task`. So a
+         page that reads another view changes the functional part. The digest of the functional part is the SHA-256 of these
          values in the order of their pointers.
       5. The technical specification has three baselines of one version of
          the specification: `functional` (version 0), `designed` (version 1)
@@ -128,8 +127,10 @@ decisions:
          writes the record only when the comparison finds no difference
          that fails. It takes no allowlist and one specification. A
          report of `check` never fails, and it does not stop the record.
-         With no dump, `approve` warns that nothing was compared and
-         still writes the record. Version 2 shows the result in a chapter
+         The end check needs a dump of each kind that `check` compares
+         for the specification. `approve` names each kind that is
+         missing, and it writes no record. A specification with no such
+         part needs no dump. Version 2 shows the result in a chapter
          "Agreement with the code", with each report and each part that
          was not compared. The next release starts from the `built`
          baseline.
@@ -218,6 +219,9 @@ decisions:
       rule that the `built` record is written only with no difference
       that fails. The end check takes no allowlist. An allowlist names
       differences that a team has not settled, and version 2 has none.
+      The end check needs each kind of dump that `check` compares for
+      the specification. A `built` record with nothing compared would
+      say that the two agree, and nothing would show it.
 
       The owner said that version 1 is approved before the code starts.
       So `generate` needs the `designed` record, and a `functional`

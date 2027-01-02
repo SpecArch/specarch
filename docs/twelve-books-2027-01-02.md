@@ -280,11 +280,11 @@ technical specification (section 5).
 | 2. Functions | The accepted requirements of kind `functional`: ID, `statement`, `priority`, `acceptance`; the roles, pages, flows and scenarios of each, through `satisfies` and the steps of the scenarios | `topic` of a requirement |
 | 3. Roles and rights | `roles` with each row policy in words, `permissions`, `separationOfDuties`; `session`: when a session ends | None |
 | 4. User stories and flows | `needs`, each with the keys of its stakeholders; `flows`; `scenarios`; `workflows` with the as-is beside the to-be | None |
-| 5. Pages, fields and commands | `pages` with fields, columns, actions and states; the operation that a page of kind `list` or `view` reads (`source`); each field of a page of kind `task`, from the request body of the operation that it submits to (`submit`); `menus`; `commands` with `summary`, `description`, `permission`, `arguments` and `options` | None |
+| 5. Pages, fields and commands | `pages` with fields, columns, actions and states; the operation that a page reads (`source`), and for a page of kind `form` whether it creates or edits; each field of a page of kind `task`, from the request body of the operation that it submits to (`submit`); `menus`; `commands` with `summary`, `description`, `permission`, `arguments` and `options` | None |
 | 6. Business rules | `algorithms`: `description`, `inputs`, `output`, the decision table (`table`) and the worked examples (`examples`); the `constraints` and `validity` of an entity; the `guard` of each operation and of each command; the `fieldConditions` and `checks` of a page | None |
 | 7. Messages and refusals | `errors`: `title`, `condition`, `remedy`; the states of a page; the `standardOutput`, `standardError`, `exitCodes` and `remedies` of a command | None |
 | 8. Inputs and outputs | The fields that a page sends; the `reads` and `writes` of a command; the `description` of each entry of `dependencies` and `channels` | None |
-| 9. Reports | Each page of kind `list` or `view` that reads a view: the operation under `source` of the page, and the view that this operation answers; the `description` and `properties` of that view of `views` | None |
+| 9. Reports | Each page of kind `list` or `view` that reads a view: the operation under `source` of the page, and the view that this operation answers; the `description`, the entity under `from` and the `properties` of that view of `views` | None |
 | 10. States | `stateField` and `transitions` of an entity, as a state diagram; the steps of a workflow | None |
 | 11. Logical data model | `entities` and their `relations` as an entity diagram; the `description` of each entity; each attribute of `properties` with its `description`, the type name of section 7, `required` and `sensitivity`; each entry of `enums` with its values | None |
 | 12. Glossary | `glossary` | None |
@@ -344,15 +344,15 @@ section.
 | `requirements` | Of each requirement of kind `functional`: `statement`, `kind`, `topic`, `priority`, `status`, `acceptance` | 2 |
 | `roles`, `permissions`, `separationOfDuties`, `session` | Whole | 3 |
 | `needs`, `flows`, `scenarios`, `workflows` | Whole | 4; the steps of a workflow also in 10 |
-| `pages` | Each key except `route` and `enabledBy`. `source` counts only on a page of kind `list` or `view`. `submit` counts only on a page of kind `task` | 5; `fieldConditions` and `checks` in 6; the states in 7; the fields that it sends in 8; the reports in 9 |
+| `pages` | Each key except `route` and `enabledBy`. `submit` counts only on a page of kind `task` | 5; `fieldConditions` and `checks` in 6; the states in 7; the fields that it sends in 8; the reports in 9 |
 | `menus` | Whole | 5 |
 | `commands` | Each key except `algorithm`, `callers` and `enabledBy` | 5; `guard` in 6; `standardOutput`, `standardError`, `exitCodes` and `remedies` in 7; `reads` and `writes` in 8 |
 | `algorithms` | `description`, `inputs`, `output`, `table`, `examples` | 6 |
-| `paths` | The `guard` of each operation. Of the operation that a page of kind `list` or `view` names under `source`: `view` of `listOf`, and each `$ref` of a response that names a view. Of the operation that a page of kind `task` names under `submit`: `requestBody` | 6; the view in 9; the request body in 5 and 8 |
+| `paths` | The `guard` of each operation. Of the operation that a page names under `source`: `view` of `listOf`, and each `$ref` of a response that names a view. Of the operation that a page of kind `task` names under `submit`: `requestBody` | 6; the view in 5 and 9; the request body in 5 and 8 |
 | `schemas` | Each schema that such a request body reaches by `$ref` | 5 and 8 |
 | `errors` | `title`, `condition`, `remedy` | 7 |
 | `dependencies`, `channels` | `description` | 8 |
-| `views` | `description`, `properties` | 9 |
+| `views` | `description`, `from`, `properties` | 9 |
 | `entities` | `description`, `properties` with their type, format, width, bounds, `description`, `required` and `sensitivity`, `relations`, `stateField`, `transitions`, `validity`, `constraints` | 11; `constraints` and `validity` in 6; `stateField` and `transitions` in 10 |
 | `enums` | Whole | 11 |
 | `glossary` | Whole | 12 |
@@ -370,26 +370,30 @@ specification. `signIn`, `accessibility` and `theme` say how the system
 is built, and they are in the technical specification.
 
 Two keys of a page name an operation: `source` and `submit`. They are a
-functional part only where a user sees what the operation gives.
+functional part where a user sees what the operation gives.
 
-- A page of kind `list` or `view` reads its rows or its record through the
-  operation under `source`. That operation can answer a view. It names
-  the view under `view` of its `listOf`, or as a `$ref` of a response.
-  Chapter 5 names the operation of the page. Chapter 9 prints the page,
-  the operation and the view. So a page that reads another view changes
-  the digest, and so does an operation that answers another view.
+- A page of kind `list`, `view` or `form` reads its rows or its record
+  through the operation under `source`. A form with `source` edits a
+  record, and a form without it creates one. The operation can answer a
+  view. It names the view under `view` of its `listOf`, or as a `$ref` of
+  a response. A form that edits child rows loads such a view. So `source`
+  counts on each page that has it. Chapter 5 names the operation of the
+  page and the view that it answers, and it says whether a form creates
+  or edits. Chapter 9 prints each page of kind `list` or `view` that
+  reads a view, with the operation and the view. So a page that reads
+  another view changes the digest, and so does an operation that answers
+  another view.
 - A page of kind `task` has no entity. Its fields are properties of the
   request body of the operation under `submit`, and that body holds the
   rules that a person sees. Chapters 5 and 8 print each field with its
   type name, `required` and its bounds from that body.
 
-On a page of each other kind, both keys are technical. A page of kind
-`form` shows and sends the fields of its entity, and the table has those
-under `entities`.
-The two keys have a cost. An operation of a `list`, a `view` or a `task`
-page can get another `operationId` or another path. The digest then
-changes with no change for a user, and a role approves `functional`
-again.
+On a page of kind `form`, `submit` is technical. The form sends the
+fields of its entity, and the table has those under `entities`. The two
+keys have a cost. An operation that a page names under `source`, or a
+task page under `submit`, can get another `operationId` or another path.
+The digest then changes with no change for a user, and a role approves
+`functional` again.
 
 The digest of the functional part is the SHA-256 of these values in the
 order of their pointers. Each value counts as its pointer, a zero byte, its
@@ -531,7 +535,7 @@ is not met, with its entry, and writes no record.
 |---|---|
 | `functional` | Each accepted functional requirement has acceptance criteria. Each entity and each of its attributes has a description. |
 | `designed` | Each function has a technical part, and each technical part is needed (5.3). Each implementation file has a row for each field type, and its named standard is known (section 7). When an approval of this version exists, the functional part is the one of its newest approval record. |
-| `built` | A `designed` approval of this version exists. The functional part is the one of the newest approval record of this version. `specarch check` finds no difference that fails between the specification and the dumps that `--dump` names (5.6). Each element that differs from the `designed` baseline has a reason (5.4). |
+| `built` | A `designed` approval of this version exists. The functional part is the one of the newest approval record of this version. A dump of each needed kind is given, and `specarch check` finds no difference that fails between the specification and these dumps (5.6). Each element that differs from the `designed` baseline has a reason (5.4). |
 
 A `designed` approval with no `functional` approval of the same version
 counts for both, because the role reads both books then. The record gets
@@ -611,12 +615,12 @@ generator of today. It is in the design because a later option of a
 generator or of a mapping could leave an entity out of the physical
 design, and the rule then says so.
 
-Version 2 is compared with the database itself, through a catalogue dump
-among the dumps of the `built` approval. `specarch check` has both
-directions already. `table_not_in_database` is an entity whose table the
-database does not have. `table_not_specified` is a table of the database
-that no entity gives. With that dump, the `built` baseline is approved
-only when `check` finds neither (5.6).
+Version 2 is compared with the database itself. The `built` approval
+needs a catalogue dump when an implementation file writes tables (5.6).
+`specarch check` has both directions already. `table_not_in_database`
+is an entity whose table the database does not have. `table_not_specified` is a table of the database
+that no entity gives. The `built` baseline is approved only when `check`
+finds neither.
 
 What the checks derive today, and what is an addition:
 
@@ -722,20 +726,35 @@ specification. It exits 2 and names each one when its paths hold more
 than one. `--dump` with another baseline, or with no `--baseline`, is a
 usage error too.
 
-The record lists each dump under `code` (5.1). With no `--dump`,
-`approve` warns on standard error that nothing was compared with the
-code, and it still writes the record, as it does with no `--session`.
-The record then has no `code`. A command-line program is such a case:
-`check` has no dump for its commands.
+The end check needs a dump of each kind that `check` compares for the
+specification. `approve` prints each kind that is missing, and it writes
+no record.
+
+| Kind of dump | It is needed when |
+|---|---|
+| A route table | The specification has an operation that no other stakeholder owns |
+| A permission table | A role of the specification grants a permission |
+| A catalogue dump | An implementation file writes a table for an entity |
+| A gateway table | The specification has a gateway; each gateway needs its table |
+
+A register file is never needed. A specification with none of these
+parts needs no dump, as a command-line program has none. Its record has
+no `code`, and the chapter of the book says that `check` compares
+nothing of this specification. A kind that the code of a project cannot
+dump stops the `built` approval, and the refusal names the kind. Version
+1 is then the newest baseline of that project. The design gives no way
+around this: version 2 says that the specification and the code agree,
+and only a comparison shows it.
+
+The record lists each dump under `code` (5.1).
 
 Version 2 of the technical specification shows the result in a chapter
 "Agreement with the code", after chapter 13. The chapter has one row for
 each dump: its kind, what was compared, the number of elements, and the
 commit of the code. It lists each report of `check`. It also lists what
-was not compared, with the tests that cover each: what `check` does not
-compare, such as the pages and the algorithms, and each kind of dump
-that the record does not have. With no dump, the chapter says that
-nothing was compared with the code.
+`check` does not compare, such as the pages and the algorithms, with the
+tests that cover each. For a specification that needs no dump, the
+chapter says that `check` compares nothing of it.
 
 ### 5.7 The cover, and the next release
 
@@ -1119,7 +1138,7 @@ code, and passes `specarch validate spec examples`.
 | The approval record | The keys `baseline`, `functionalDigest` and `code`; the folder of the approved books beside the record | 5.1, 5.6 |
 | An implementation file | The key `standard` | 7.1 |
 | An idiom file | The concern `standard` and the key `standard`; a type system as a stack of the idiom `type-rendering`; the matchers `minimumAtLeast` and `sensitivity` of a type row | 7.1, 7.2 |
-| `specarch approve` | The options `--baseline` and `--dump`. With `--baseline`, two refusals: a folder with a file that is not committed, and a date before the newest approval record of the version | 5.1, 5.6 |
+| `specarch approve` | The options `--baseline` and `--dump`. With `--baseline`, two refusals: a folder with a file that is not committed, and a date before the newest approval record of the version. The `built` baseline needs a dump of each kind that `check` compares for the specification | 5.1, 5.6 |
 | `specarch generate` | No option. It reads the `built` record, the `designed` record or the record without `baseline` of the version, and a `functional` record alone is not enough | 5.4 |
 | `specarch diff` | The options `--from` and `--to`; it reads a commit from git | 5.1 |
 | `specarch document` | The six targets `plan`, `functional`, `implementation`, `security`, `differences` and `closing`; eight more books of `books` | 1 |

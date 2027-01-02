@@ -418,9 +418,13 @@ approval of the same version and baseline replaces it. A record without
 keeps the rule of today: each later change of a file cancels it.
 
 The newest approval record of a version is the record with the latest
-`date` among its records that have a `functionalDigest`. On one date,
-`built` is newer than `designed`, and `designed` is newer than
-`functional`. The rules of 5.3 and 5.4 read this record.
+`date` among its records that have a `functionalDigest`. On one date, the
+`functional` record is the newest, then `built`, then `designed`. After
+the first record of a version, only a `functional` approval brings a new
+digest, because `designed` and `built` need the functional part of the
+newest record (5.2). So on one date the `functional` record holds the
+digest that a role approved last. The rules of 5.3 and 5.4 read this
+record.
 
 A baseline needs a commit. `approve` writes no `commit` today for a
 folder with changes that are not committed. With `--baseline`, it refuses
@@ -582,7 +586,7 @@ What the checks derive today, and what is an addition:
 | The link | Derived today from | Addition |
 |---|---|---|
 | A function to its pages | `satisfies` of a page | None |
-| A function to its technical elements | `satisfies` of each operation, command, entity, view, algorithm, job, channel and process | None |
+| A function to its technical elements | `satisfies` of each operation, command, entity, view, algorithm, job, channel, process, gateway, dependency and middleware | None |
 | A function to its scenarios | The steps of a scenario that name the page, the operation or the requirement | None |
 | A function to its tests | `verifies` of a test | None |
 | A page to its operation and its entity | `source`, `submit` and `entity` of the page | None |
@@ -678,8 +682,9 @@ The technical specification gets a chapter "Functions" before its building
 blocks. It has the functions of the functional specification, in the same
 order, under the same topics, with the same IDs and statements. Each
 function lists the technical elements that satisfy it (5.3): operations,
-commands, entities with their tables, views, algorithms, jobs, channels
-and processes. Each part is a link to its entry in the body.
+commands, entities with their tables, views, algorithms, jobs, channels,
+processes, gateways, dependencies and middlewares. Each part is a link to
+its entry in the body.
 In a book and on the page, each function links to the same function in the
 other book.
 

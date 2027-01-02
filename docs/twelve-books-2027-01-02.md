@@ -10,9 +10,11 @@ schema or generator. ADR-277 records the design as proposed.
 
 In short:
 
-- The set has twelve books, in the order of the life cycle. Eight are made
-  from documents that exist. Four need a new document: the project plan,
-  the functional specification, the technical implementation specification,
+- The set has twelve books, in the order of the life cycle. Six books need
+  no new document. Two books get one new document beside the documents
+  that they have: the technical specification and the project records.
+  Four books are written from a new document: the project plan, the
+  functional specification, the technical implementation specification,
   and security and privacy.
 - There is one technical specification with three versions. Version 0 is
   the functional specification: what the system does. Version 1 is the
@@ -26,11 +28,16 @@ In short:
 - The design keeps the neutral types. A named implementation standard
   gives each type a name and a translation. The functional specification
   prints the name, and the technical specification prints the translation.
-- The new data is small: one key on a requirement, two record kinds, two
-  keys on a risk, two keys on a secret, one key on an entity and one key in
-  an implementation file.
-- Every new rule is a warning in the problems file. A specification
-  without any of this reads as it does today.
+- The additions are small, and section 14 lists each of them. A
+  specification gets six keys. The records get two kinds, and the approval
+  record gets three keys. An implementation file gets one key. An idiom
+  file gets one concern, one key and two matchers of a type row. The
+  commands get one option of `approve`, two options of `diff` and six
+  document targets.
+- Every new rule is a warning in the problems file. A specification that
+  uses none of the new parts gets no new problem: section 14 names the
+  part that starts each rule. The books of such a specification change,
+  and section 9 says how.
 
 The owner took the nine choices of section 12 on 2027-01-02.
 
@@ -60,17 +67,19 @@ The six new document targets are `plan`, `functional`, `implementation`,
 `security`, `differences` and `closing`. Each can be written alone as
 Markdown, Word or PDF, like each other document.
 
-A chapter with no data says so, and it names the key or the record that
-fills it. A book whose every chapter has no data is not written. The run
-then names the book, the reason and the first key to fill. Thus a small
-tool does not get twelve books of empty chapters, and no book is left out
-silently.
+A chapter of a new document with no data says so, and it names the key or
+the record that fills it. The documents that exist keep their rule of
+today (section 3), and the four books of today are always written. One
+of the eight other books is not written when each of its chapters has no
+data. The run then names the book, the reason and the first key to fill.
+Thus a small tool does not get twelve books of empty chapters, and no
+book is left out silently.
 
 ## 2. The project plan
 
 The document is `plan`. Most of its data are records beside the
 specification, because a plan has dates and names of people that change
-often (ADR-245 gives this reason for the work packages).
+often (ADR-242 gives this reason for the work packages).
 
 | Chapter | Its source today | Addition |
 |---|---|---|
@@ -139,9 +148,108 @@ out. One rule warns, `team_role`: a role or a reader that is no stakeholder.
 
 ## 3. The books that exist
 
-The business requirements, the requirements specification and the test
-document keep their chapters (ADR-248). The test document also holds the
-test runs, which are the report of the tests.
+Four books exist (ADR-248). Each keeps its chapters. The tables give each
+chapter of today with its source. A chapter with no number is numbered in
+the order in which it is written. Most chapters with nothing in the
+specification are left out, and that rule of today stays for these books.
+
+### 3.1 The business requirements
+
+The book is the document `brd`. It follows the order of the business
+requirements specification of ISO/IEC/IEEE 29148.
+
+| Chapter | Its source |
+|---|---|
+| Purpose and scope | `info.description`, `info.owners` |
+| Problem | `problem` |
+| Goals | `goals` |
+| Out of scope | `outOfScope` |
+| Quality goals | `qualityGoals` |
+| Stakeholders | `stakeholders`: `description`, `concerns` |
+| Business needs | `needs`: `statement`, `stakeholders`, `goals`, `status`; the requirements that refine each need, from `needs` of a requirement |
+| Business requirements | `requirements`: `statement`, `priority`, `status`, `needs`; the goals of each, through its needs |
+| Constraints | `constraints`: `kind`, `statement` |
+| Assumptions | `assumptions` |
+| Glossary | `glossary` |
+
+### 3.2 The requirements specification
+
+The book is the document `requirements`, then the document `traceability`.
+
+| Chapter of `requirements` | Its source |
+|---|---|
+| Purpose and scope | `info.description`, `info.owners` |
+| Stakeholders | `stakeholders`: `description`, `concerns` |
+| Needs | `needs`; the requirements that refine each need |
+| Requirements | `requirements`: each requirement with its `kind`, `priority`, `status`, `statement`, `verification`, `needs`, `harm` and `acceptance` |
+| Scenarios | `scenarios`, by `topic` |
+| Constraints | `constraints` |
+| Assumptions | `assumptions` |
+| Risks | `risks` |
+| Glossary | `glossary` |
+| Requirements kept elsewhere | Each entry of `sources` of kind `requirement-set` |
+| Sources | Each entry of `sources` that the document cites |
+
+| Chapter of `traceability` | Its source |
+|---|---|
+| Needs to requirements | `needs`; `needs` of a requirement |
+| Requirements to design and verification | `requirements`; `satisfies` of each design element; `verifies` of each test, commissioning check and monitor |
+| Requirements to scenarios | The steps of `scenarios` that name a requirement |
+| Scenarios to requirements | `scenarios`: `topic`, and the requirements, operations and tests of the steps |
+| Requirements held elsewhere | The requirements that another stakeholder fulfils: `ownedBy`, `fulfilledBy` |
+| Gaps | Derived: a need that no requirement refines; a requirement with no acceptance criteria, with no design element, with no test, or of priority `must` with no scenario |
+
+### 3.3 The test document
+
+The book is the document `testplan`, then `testruns`, then `traceability`
+(3.2). The document `testruns` exists, and it comes into this book. It is
+the report of the tests.
+
+| Chapter of `testplan` | Its source |
+|---|---|
+| Levels and how the tests run | `level` of each entry of `tests`; `testing` of each implementation file: the framework, the run command and the suites |
+| Test cases | `tests`, by subject: `scenario`, `level`, `covers`, `verifies`, `given`, `when`, `then`, `notApplicable` |
+| Requirements by release | `release` of a requirement; `verifies` of a test |
+| Derived cases left out | Derived: each case that the design implies and that no test covers, with the reason |
+| Sources | Each entry of `sources` that the document cites |
+
+| Chapter of `testruns` | Its source |
+|---|---|
+| Test runs | The test-run records in `records/test-runs/` |
+| Failures per element | The results of each run, through the subject of each test |
+| Failures per requirement | The results of each run, through `verifies` of each test |
+| Results that map to no test | The results that name no test of the specification |
+| Results by run | Each result of each run; the defect records in `records/defects/` |
+
+### 3.4 The technical specification
+
+The book is the document `techspec`, then the document `differences`
+(5.5). The chapters of `techspec` follow arc42 and keep its numbers. It
+writes no chapter 4.
+
+| Chapter of `techspec` | Its source |
+|---|---|
+| 1. Introduction and goals | `info.description`, `info.owners`, `problem`, `goals`, `outOfScope`, `qualityGoals`, `principles`, `stakeholders` |
+| 2. Constraints | `constraints`, `assumptions` |
+| 3. Context | The context diagram; the operations of `paths`; `commands`; `channels`; `dependencies` |
+| 5. Building blocks | `entities` with the entity diagram; `views`; `schemas`; `enums`; the components, from `layout` of each implementation file |
+| 6. Runtime view | `stateField` and `transitions` of each entity; `errors`; each operation of `paths`; `routes`; `gateways`; `handshakes`; `signIn`; `jobs`; `processes`; `workflows`; `commands`; `scenarios` |
+| 7. Deployment and implementation | `environments`, `configuration`, `release`, `rollback`, `backup`, `restore`, `handover`, `migrations`, `checks`, `signoff`, `monitors`; each implementation file: `libraries`, `layout`, `mappings`, `bindings`, `targets`, `tasks`, `testing`, `idioms`, `deployments` |
+| 8. Cross-cutting concepts | The fields with `sensitivity`; `permissions` and `roles`; `trustDomain`, `caller`, `tenant`, `clients`, `tokens`; `securityEvents`; `separationOfDuties`; `middlewares`; `session`; `pages` with `menus`, `accessibility` and `theme`; `flows`; `algorithms` |
+| 9. Architecture decisions | `decisions` |
+| 10. Quality requirements | `tests` |
+| 11. Risks | `risks` |
+| 12. Glossary | `glossary` |
+| 13. Requirements | `needs`; `requirements`; the links of the traceability matrix |
+| Sources | Each entry of `sources` that the document cites |
+
+This design changes three chapters. The chapter "Functions" is new, and
+it stands before chapter 5 (5.8). Chapter 5 gets the physical design of
+each entity (5.8). Chapter 7 keeps its deployment view, and the parts of
+each implementation file leave it (section 9). Version 2 gets the chapter
+"Agreement with the code" after chapter 13 (5.6).
+
+### 3.5 Four books from documents that exist
 
 Four books are made from documents that exist, with no new data:
 
@@ -167,17 +275,22 @@ technical specification (section 5).
 
 | Chapter | Its source today | Addition |
 |---|---|---|
-| 1. Purpose and scope | `info.description`, `problem`, `outOfScope` | None |
-| 2. Functions | The accepted requirements of kind `functional`: ID, statement, priority, acceptance criteria; the roles, pages, flows and scenarios of each, through `satisfies` and the steps of the scenarios | `topic` of a requirement |
-| 3. Roles and rights | `roles`, `permissions`, `separationOfDuties`, and each row policy in words | None |
-| 4. User stories and flows | `needs` with their stakeholders, `flows`, `scenarios`, `workflows` with the as-is beside the to-be | None |
-| 5. Pages, fields and commands | `pages` with fields, columns, actions and states; `menus`; `commands` with arguments and options | None |
-| 6. Business rules | `algorithms` (description, decision table, worked examples), the `constraints` and `validity` of an entity, each `guard`, the `fieldConditions` and `checks` of a page | None |
-| 7. Messages and refusals | `errors`, the states of a page, the `remedies` of a command | None |
-| 8. Inputs and outputs | The fields that a page sends; the files that a command reads and writes; `dependencies` and `channels` by their description | None |
-| 9. Reports | Each page of kind `list` or `view` that reads a view of `views` | None |
+| 1. Purpose and scope | `info.title`, `info.description`, `problem`, `goals`, `outOfScope` | None |
+| 2. Functions | The accepted requirements of kind `functional`: ID, `statement`, `priority`, `acceptance`; the roles, pages, flows and scenarios of each, through `satisfies` and the steps of the scenarios | `topic` of a requirement |
+| 3. Roles and rights | `roles` with each row policy in words, `permissions`, `separationOfDuties`; `session`: when a session ends | None |
+| 4. User stories and flows | `needs`, each with the keys of its stakeholders; `flows`; `scenarios`; `workflows` with the as-is beside the to-be | None |
+| 5. Pages, fields and commands | `pages` with fields, columns, actions and states; `menus`; `commands` with `summary`, `description`, `permission`, `arguments` and `options` | None |
+| 6. Business rules | `algorithms`: `description`, `inputs`, `output`, the decision table (`table`) and the worked examples (`examples`); the `constraints` and `validity` of an entity; the `guard` of each operation and of each command; the `fieldConditions` and `checks` of a page | None |
+| 7. Messages and refusals | `errors`: `title`, `condition`, `remedy`; the states of a page; the `standardOutput`, `standardError`, `exitCodes` and `remedies` of a command | None |
+| 8. Inputs and outputs | The fields that a page sends; the `reads` and `writes` of a command; the `description` of each entry of `dependencies` and `channels` | None |
+| 9. Reports | Each page of kind `list` or `view` that reads a view; the `description` and `properties` of that view of `views` | None |
 | 10. States | `stateField` and `transitions` of an entity, as a state diagram; the steps of a workflow | None |
-| 11. Logical data model | `entities` and their `relations` as an entity diagram; the meaning of each entity; each attribute with its meaning and the type name of section 7 | None |
+| 11. Logical data model | `entities` and their `relations` as an entity diagram; the `description` of each entity; each attribute of `properties` with its `description`, the type name of section 7, `required` and `sensitivity`; each entry of `enums` with its values | None |
+| 12. Glossary | `glossary` | None |
+
+The chapters and the table of 4.2 are one list. Each value that a chapter
+names here is in that table, and the table names the chapter that prints
+each of its values.
 
 The logical data model has no column types, no keys of the database and no
 indexes. Those are in the technical specification (owner, 2026-12-31).
@@ -213,19 +326,46 @@ names the key.
 ### 4.2 The functional part
 
 The functional part of a specification is each value that the functional
-specification prints. One table of plain data names it. The table is in
-`spec/design/enums/`, as the table of the delivery modes is, and the
-program holds the same table. A test checks that the two agree, and that
-the document prints each key of the table.
+specification prints. One table of plain data names it, key by key. The
+table is in `spec/design/enums/`, as the table of the delivery modes is,
+and the program holds the same table. The document `functional` is
+written from this table: it prints a value only when the table names its
+key. A test checks that the two tables agree, and that a chapter prints
+each key of the table.
 
-| Sections | Their functional part |
-|---|---|
-| `problem`, `goals`, `outOfScope`, `qualityGoals`, `stakeholders`, `stakeholdersComplete`, `needs`, `requirements`, `glossary`, `assumptions`, `constraints` | The whole section |
-| `roles`, `permissions`, `separationOfDuties`, `enums`, `pages`, `menus`, `flows`, `scenarios`, `workflows`, `errors`, `commands`, `accessibility`, `signIn`, `session` | The whole section |
-| `entities` | `description`, `properties` with their type, format, width, bounds, `required` and `sensitivity`, `relations`, `stateField`, `transitions`, `validity`, `constraints` |
-| `algorithms` | `description`, `inputs`, `output`, `table`, `examples` |
-| `views` | `description`, `properties` |
-| Each other section | Nothing: it is technical |
+This is the table by section. "Whole" is each key of each element of the
+section.
+
+| Section | Its functional part | Chapter |
+|---|---|---|
+| `info` | `title`, `description` | 1 |
+| `problem`, `goals`, `outOfScope` | Whole | 1 |
+| `requirements` | Of each requirement of kind `functional`: `statement`, `kind`, `topic`, `priority`, `status`, `acceptance` | 2 |
+| `roles`, `permissions`, `separationOfDuties`, `session` | Whole | 3 |
+| `needs`, `flows`, `scenarios`, `workflows` | Whole | 4; the steps of a workflow also in 10 |
+| `pages` | Each key except `route`, `source`, `submit` and `enabledBy` | 5; `fieldConditions` and `checks` in 6; the states in 7; the fields that it sends in 8; the reports in 9 |
+| `menus` | Whole | 5 |
+| `commands` | Each key except `algorithm`, `callers` and `enabledBy` | 5; `guard` in 6; `standardOutput`, `standardError`, `exitCodes` and `remedies` in 7; `reads` and `writes` in 8 |
+| `algorithms` | `description`, `inputs`, `output`, `table`, `examples` | 6 |
+| `paths` | The `guard` of each operation | 6 |
+| `errors` | `title`, `condition`, `remedy` | 7 |
+| `dependencies`, `channels` | `description` | 8 |
+| `views` | `description`, `properties` | 9 |
+| `entities` | `description`, `properties` with their type, format, width, bounds, `description`, `required` and `sensitivity`, `relations`, `stateField`, `transitions`, `validity`, `constraints` | 11; `constraints` and `validity` in 6; `stateField` and `transitions` in 10 |
+| `enums` | Whole | 11 |
+| `glossary` | Whole | 12 |
+| Each other section, and each other key of the sections above | Nothing: it is technical | None |
+
+Four keys of each element are never a functional part: `verified`,
+`origin`, `cites` and `decidedIn`. They say who read the element and
+where it comes from. The functional specification does not print them,
+and they are not in the digest.
+
+Some sections that a user also reads are not a functional part, because
+another book holds them. `qualityGoals`, `stakeholders`, `assumptions` and
+`constraints` are in the business requirements and the requirements
+specification. `signIn`, `accessibility` and `theme` say how the system
+is built, and they are in the technical specification.
 
 The digest of the functional part is the SHA-256 of these values in the
 order of their pointers. Each value counts as its pointer, a zero byte, its
@@ -274,27 +414,85 @@ The approval record gets three keys.
 
 The record is `records/approvals/<version>-<baseline>.yaml`. A later
 approval of the same version and baseline replaces it. A record without
-`baseline` is read as `designed`, and it keeps the rule of today: each
-later change of a file cancels it.
+`baseline` is read as `designed`. It has no `functionalDigest`, so it
+keeps the rule of today: each later change of a file cancels it.
 
-A baseline is read again from the `commit` of its record. `specarch diff`
-and the document `differences` read the files of that commit from git. The
-books of a baseline are written at its approval, so a reader has the text
-as it was approved. When git cannot read the commit, the document says so
-as a gap, and the run goes on.
+The newest approval record of a version is the record with the latest
+`date` among its records that have a `functionalDigest`. On one date,
+`built` is newer than `designed`, and `designed` is newer than
+`functional`. The rules of 5.3 and 5.4 read this record.
+
+A baseline needs a commit. `approve` writes no `commit` today for a
+folder with changes that are not committed. With `--baseline`, it refuses
+in that case, and also when the folder is in no git repository. It names
+each file that is not committed. So each record with `baseline` has a
+`commit`, and each baseline can be read again. Without `--baseline`,
+`approve` does what it does today.
+
+`specarch diff` names a baseline by the base name of its record. It gets
+two options.
+
+    specarch diff --from 1.4.0-functional --to 1.4.0-designed spec
+    specarch diff --from 1.4.0-designed spec
+
+`--from` names the baseline of the earlier side. `--to` names the baseline
+of the later side. Without `--to`, the later side is the folder as it is
+now. With `--from`, the command takes one folder and not two. It reads
+the files of that folder at the `commit` of the record from git. This is
+new: `diff` reads two folders today, and a person checks a commit out
+first. The command checks nothing out and writes no file. It computes the
+digest of the files that it read, and it exits 2 with both digests when
+this is not the `digest` of the record. It exits 2 with the reason when
+the record has no `commit`, as a record of today can, or when git cannot
+read the commit. The form with two folders stays as it is.
+
+The document `differences` reads a baseline in the same way. When it
+cannot read one, it says so as a gap with the reason, and the run goes on.
+
+`approve --baseline` also writes the books that it approves. They are in
+the folder `records/approvals/<version>-<baseline>/`, beside the record.
+For `functional` the folder holds `functional-specification`. For
+`designed` and `built` it holds `functional-specification` and
+`technical-specification`. `approve` writes them as `specarch document
+books` writes them with no option. A later approval of the same version
+and baseline replaces the folder with the record. So a reader has the
+text as it was approved, also after a later SpecArch words a book in
+another way.
 
 ### 5.2 What each baseline needs
 
-`approve` writes no record while the specification has an error, while the
-approving role was never heard, or while a document on disk is not the one
-that the specification gives now. These rules exist. Each baseline adds its
-own.
+`approve` refuses today in nine cases
+(`spec/design/commands/approve.yaml`). It writes no record:
 
-| Baseline | What it needs |
+1. while the specification has an error;
+2. while a `must` or `should` question is open, on any section;
+3. while an open risk has a high impact, when
+   `info.refusesOpenHighRisks` is true;
+4. when `--by` is no stakeholder of the specification;
+5. when the role of `--by` was never heard;
+6. when `--session` names no session, test session or communication
+   record, or one that is held under two of those kinds;
+7. when the record of `--session` does not list the role;
+8. when no document target is configured;
+9. when a configured document on disk is not the one that the
+   specification gives now.
+
+Each of the nine holds for each baseline, with one change. For the
+`functional` baseline, refusal 2 reads only the questions that block a
+value of the functional part. A question names what it blocks under
+`blocks`. The technical design has not started at version 0, so its
+questions are open then. The `designed` and the `built` baseline keep
+refusal 2 on each section, as an approval without `--baseline` does.
+
+`approve --baseline` adds the refusal of 5.1 for a folder with no commit.
+Each baseline also has needs of its own. `approve` prints each need that
+is not met, with its entry, and writes no record.
+
+| Baseline | What it needs more |
 |---|---|
-| `functional` | No `must` or `should` question on a section of the functional part. Each accepted functional requirement has acceptance criteria. Each entity and each of its attributes has a description. |
-| `designed` | No `must` or `should` question. Each function has a technical part, and each technical part is needed (5.3). Each implementation file has a row for each field type, and its named standard is known (section 7). The functional part is the one of the `functional` approval of this version. |
-| `built` | A `designed` approval of this version exists. The functional part is the approved one. `specarch check` finds no difference between the specification and the dumps of the code. Each element that differs from the `designed` baseline has a reason (5.4). |
+| `functional` | Each accepted functional requirement has acceptance criteria. Each entity and each of its attributes has a description. |
+| `designed` | Each function has a technical part, and each technical part is needed (5.3). Each implementation file has a row for each field type, and its named standard is known (section 7). When an approval of this version exists, the functional part is the one of its newest approval record. |
+| `built` | A `designed` approval of this version exists. The functional part is the one of the newest approval record of this version. `specarch check` finds no difference between the specification and the dumps of the code. Each element that differs from the `designed` baseline has a reason (5.4). |
 
 A `designed` approval with no `functional` approval of the same version
 counts for both, because the role reads both books then. The record gets
@@ -303,28 +501,88 @@ were approved together. Thus a small project approves one time, as today.
 
 ### 5.3 The checks between the functional and the technical part
 
-A technical section is a section with no functional part in the table of
-4.2, such as `paths`, `jobs`, `channels`, `processes` and `gateways`. The
-technical keys of an entity and of an algorithm count too.
+A technical element is a design element that says how the system is
+built. The elements of these sections are the technical elements: the
+operations of `paths`, `commands`, `entities`, `views`, `algorithms`,
+`jobs`, `channels`, `processes`, `gateways`, `dependencies` and
+`middlewares`. The table of 4.2 gives the keys of each that are its
+functional part. Its other keys are its technical part. A page, a menu, a
+flow, a workflow, a scenario, a role, a permission and an error are no
+technical elements.
+
+A command is a functional part and a technical element. A user of a
+command-line program sees the command, so most of its keys are a
+functional part (4.2). Its keys `algorithm`, `callers` and `enabledBy`
+are its technical part. A command that satisfies a function is a
+technical part of that function. So a program that has only commands
+gets no warning at each function.
 
 | Rule | It warns at | When |
 |---|---|---|
-| `function_not_designed` | An accepted functional requirement | No element of a technical section satisfies it, the design has a technical section, and no other stakeholder owns it |
-| `element_unneeded` | An element of a technical section | It names no requirement under `satisfies`, no element that names one reaches it through the references, and it is not `audience: internal` |
-| `baseline_functional_changed` | `info.version` | A `designed` or `built` approval of this version exists, and the digest of the functional part is not its `functionalDigest` |
-| `entity_not_in_model` | An entity | It has a table in an implementation file and no description or attribute with a meaning, so one data model shows it and the other does not |
+| `function_not_designed` | An accepted functional requirement | No technical element satisfies it, the design has a technical element, and no other stakeholder owns the requirement |
+| `element_unneeded` | A technical element | It names no requirement under `satisfies`, no element that names one reaches it through the references, and it is not `audience: internal` |
+| `baseline_functional_changed` | `info.version` | The digest of the functional part is not the `functionalDigest` of the newest approval record of this version (5.1) |
+| `entity_without_meaning` | An entity | An implementation file writes a table for it, and it has no `description` or one of its attributes has none |
+| `entity_without_table` | An entity | An implementation file has the target `sql`, no implementation file writes a table for the entity, and no mapping names another stakeholder as its owner |
 
-`requirement_unsatisfied` stays as it is. A technical part that no
+`baseline_functional_changed` ends when a role approves `functional`
+again. That record is then the newest one of the version, whatever the
+other records hold, and it has the digest of the functional part as it
+is. The rule reads no record without a `functionalDigest`.
+
+The four other rules are silent until the specification uses baselines:
+an approval record with the key `baseline` stands beside it, for any
+version. So a specification of today gets none of them. Before the first
+baseline, `approve --baseline` still checks the needs of 5.2 and prints
+each one that is not met.
+
+`requirement_unsatisfied` stays as it is. A technical element that no
 function needs is marked `audience: internal` when it is for the people
-who build and run the system, such as a health endpoint. It can also name a
-requirement of kind `quality`, `interface` or `constraint`.
+who build and run the system, such as a health endpoint. It can also name
+a requirement of kind `quality`, `interface` or `constraint`.
+
+The two data models are made from the same `entities`. So each entity has
+an entry in both books, and neither model leaves an entity out. A
+document for everyone leaves the internal entities out of both books
+(ADR-119). What can be empty is one of the two entries of an entity:
+
+| The entry | It is empty when | The rule |
+|---|---|---|
+| The logical data model, in the functional specification | The entity has no `description`, or one of its attributes has none. The entry then has the name, the relations and the type names only. | `entity_without_meaning`, when the entity gets a table |
+| The physical design, in the technical specification | No implementation file writes a table for the entity. | `entity_without_table` |
+
+Two cases of an entity with no table are left alone on purpose. The entry
+of the physical design then names the reason in place of the table.
+
+- Another stakeholder owns the entity: `ownedBy` of its mapping in the
+  implementation file names the owner. `specarch generate sql` writes no
+  table for it, and `specarch check` does not compare it. The entry names
+  the owner.
+- No implementation file has the target `sql`. The system keeps no
+  database of its own, as a command-line program. The chapter says so one
+  time, and no entity gets a warning.
+
+An entity with no table and no meaning gets no rule of this section. The
+`functional` baseline needs its description (5.2).
+
+`specarch generate sql` writes a table for each entity that no other
+stakeholder owns. So `entity_without_table` finds nothing with the
+generator of today. It is in the design because a later option of a
+generator or of a mapping could leave an entity out of the physical
+design, and the rule then says so.
+
+Version 2 is compared with the database itself. `specarch check` has both
+directions already. `table_not_in_database` is an entity whose table the
+database does not have. `table_not_specified` is a table of the database
+that no entity gives. The `built` baseline is approved only when `check`
+finds neither (5.6).
 
 What the checks derive today, and what is an addition:
 
 | The link | Derived today from | Addition |
 |---|---|---|
 | A function to its pages | `satisfies` of a page | None |
-| A function to its operations, commands, entities, algorithms and jobs | `satisfies` of each element | None |
+| A function to its technical elements | `satisfies` of each operation, command, entity, view, algorithm, job, channel and process | None |
 | A function to its scenarios | The steps of a scenario that name the page, the operation or the requirement | None |
 | A function to its tests | `verifies` of a test | None |
 | A page to its operation and its entity | `source`, `submit` and `entity` of the page | None |
@@ -345,18 +603,24 @@ then the code.
 3. Run `specarch validate`. It says which part changed.
 
 A change of a technical part needs no new approval before the `built`
-baseline. `specarch generate` goes on, because an approval with
-`baseline: designed` is cancelled only by a change of the functional part.
-An element with no reason gets the warning `baseline_change_unexplained`.
+baseline, and `specarch generate` goes on. With an approval record that
+has a `functionalDigest`, `generate` refuses in one case only: the digest
+of the functional part is not the `functionalDigest` of the newest
+approval record of this version (5.1). After a `designed` approval, an
+element that differs from the `designed` baseline with no reason gets the
+warning `baseline_change_unexplained`.
 
 A change of the functional part changes what a user sees. It gets
-`baseline_functional_changed`, and `generate` refuses until a role approves
-`functional` again. `--unapproved` still writes a marked draft.
+`baseline_functional_changed`, and `generate` refuses. Both end when a
+role approves `functional` again, because that record is then the newest
+one and holds the new digest. The `designed` record stays, and nobody
+approves `designed` again for this change. `--unapproved` still writes a
+marked draft.
 
 ### 5.5 The difference report
 
 The document `differences` compares the baselines of one version. It uses
-the comparison of `specarch diff`.
+the comparison of `specarch diff`, and it reads each baseline as 5.1 says.
 
 | Part | It compares | It shows |
 |---|---|---|
@@ -378,7 +642,8 @@ comparison finds no difference. Otherwise it prints each difference and
 writes nothing.
 
 Version 2 of the technical specification shows the result in a chapter
-"Agreement with the code". The chapter has one row for each dump: its
+"Agreement with the code", after chapter 13. The chapter has one row for
+each dump: its
 kind, what was compared, the number of elements, and the commit of the
 code. It also lists what `check` does not compare, such as the pages and
 the algorithms, with the tests that cover each.
@@ -412,8 +677,9 @@ A waterfall project keeps its four gates. The gate
 The technical specification gets a chapter "Functions" before its building
 blocks. It has the functions of the functional specification, in the same
 order, under the same topics, with the same IDs and statements. Each
-function lists its technical parts: operations, commands, entities,
-algorithms, jobs and tables. Each part is a link to its entry in the body.
+function lists the technical elements that satisfy it (5.3): operations,
+commands, entities with their tables, views, algorithms, jobs, channels
+and processes. Each part is a link to its entry in the body.
 In a book and on the page, each function links to the same function in the
 other book.
 
@@ -434,7 +700,7 @@ file of the specification, one part for each file.
 | 3. The type system | The rows of the idiom `type-rendering` for each stack of the file | The names of the type system (section 7) |
 | 4. Idioms | Each idiom that applies: its contract, its rendering and its tests; each override and exclusion with its `why` | None |
 | 5. Libraries | `libraries` with version, licence and purpose; the approved technologies | None |
-| 6. Layout | `layout`: each package and the design elements that it implements | None |
+| 6. Layout and targets | `layout`: each package and the design elements that it implements; `targets`: each target with the folder that it owns | None |
 | 7. Mappings and bindings | `mappings`, `bindings` | None |
 | 8. Build, test and scan | `tasks`, `testing` | None |
 | 9. Decisions | `decisions` of the implementation file | None |
@@ -592,7 +858,11 @@ names no secret, and at a chain that comes back to itself.
 
 `keep` is a duration, `from` is a date field of the entity, and `then` is
 `delete` or `anonymise`. The rule `retention_missing` warns at an entity
-with a personal field and no `retention`.
+with a personal field and no `retention`. It is silent until one entity
+of the specification has `retention`, as `need_without_goal` is silent
+until a goal is written (ADR-242). Before that, chapter 7 lists each
+entity with a personal field, and it says that nothing states how long
+the data is kept. That line is a gap of the book and no problem.
 
 ### 8.4 The requests of a project
 
@@ -609,21 +879,40 @@ those requests decides on the zone.
 |---|---|---|
 | The deployment guide | `technical-specification` | `installation-and-release` |
 | The operations guide | `technical-specification` | `operations-guide` |
-| Libraries, layout, mappings, bindings, tasks and the idioms table of the technical specification | `technical-specification`, in "Deployment and implementation" | `technical-implementation-specification` |
+| The parts of each implementation file in chapter 7: libraries, layout, mappings, bindings, targets, tasks, testing and idioms | `technical-specification` | `technical-implementation-specification` |
 | The test runs | No book | `test-document` |
-| The risks | No book | `project-plan`; the threats also in `security-and-privacy` |
+| The risks | `requirements-specification` and `technical-specification`, each in a chapter Risks | They stay there. `project-plan` also has the document `risks`, and `security-and-privacy` shows the threats |
 
 No reader loses a part silently:
 
 - The front matter of a book that a part left gets a table "Parts in other
   books". Each row names the part and its book.
-- The chapter of the technical specification that held the implementation
-  keeps its heading and its deployment view. It names the book that holds
-  the rest.
+- Chapter 7 of the technical specification keeps its heading and its
+  deployment view. That view is the environments, the configuration, the
+  release, rollback, backup and restore steps, the handover, the
+  migrations, the commissioning checks, the sign-off, the monitors and
+  the deployments of each implementation file. The chapter names the book
+  that holds the rest.
 - A test of the build item lists the documents of the four books of today.
   It fails when one of them is in no book.
 - The tab Others of the page shows each value that no book prints
   (ADR-276).
+
+### 9.1 What changes in the books of today
+
+The books of each project change, also of a project that uses no new
+part of this design.
+
+| Book | What changes |
+|---|---|
+| `business-requirements` | Nothing |
+| `requirements-specification` | Nothing |
+| `technical-specification` | The deployment guide and the operations guide leave it. The parts of each implementation file leave chapter 7. It gets the chapter "Functions", the physical design in chapter 5, the row "Technical specification version" and the table "Parts in other books". It gets the document `differences` |
+| `test-document` | It gets the test runs |
+
+`specarch document books` also writes the eight other books. The rule of
+section 1 holds for each of the eight: a book with no data is not
+written, and the run names it.
 
 The security parts of the design stay in the technical specification,
 because they say how the system is built. The security book shows them
@@ -720,10 +1009,50 @@ Taken by the owner on 2027-01-02, all as recommended:
 | Phase | What it builds |
 |---|---|
 | 1. Four books from documents that exist | `installation-and-release`, `operations-guide`, `user-manual`, `project-records`; the test runs in `test-document`; the table "Parts in other books"; a book with no data named with its reason |
-| 2. The versions | `topic`; the table of the functional part; `approve --baseline`; the documents `functional` and `differences`; the chapters Functions and "Agreement with the code"; the rules of 5.3 and 5.4 |
+| 2. The versions | `topic`; the table of the functional part; `approve --baseline`; `diff --from` and `--to`; the documents `functional` and `differences`; the chapters Functions and "Agreement with the code"; the rules of 5.3 and 5.4 |
 | 3. The project plan | The records `milestone` and `team`; the documents `plan` and `closing` |
 | 4. Security and privacy | `threatens`, `residual`, `protectedBy`, `whenLeaked`, `retention`; the document `security` |
 | 5. The technical implementation specification | The standard file, `standard` of an implementation file, the names of a type system; the document `implementation` |
 
 Each phase records its decision and its requirements in `spec/` before the
 code, and passes `specarch validate spec examples`.
+
+## 14. Each addition, and the part that starts each rule
+
+| Where | The addition | Section |
+|---|---|---|
+| A requirement | The key `topic` | 4.1 |
+| A risk | The keys `threatens` and `residual` | 8.1 |
+| A setting that is a secret | The keys `protectedBy` and `whenLeaked` | 8.2 |
+| An entity | The key `retention` | 8.3 |
+| The records | The record kinds `milestone` and `team` | 2.1, 2.2 |
+| The approval record | The keys `baseline`, `functionalDigest` and `code`; the folder of the approved books beside the record | 5.1 |
+| An implementation file | The key `standard` | 7.1 |
+| An idiom file | The concern `standard` and the key `standard`; a type system as a stack of the idiom `type-rendering`; the matchers `minimumAtLeast` and `sensitivity` of a type row | 7.1, 7.2 |
+| `specarch approve` | The option `--baseline` | 5.1 |
+| `specarch diff` | The options `--from` and `--to`; it reads a commit from git | 5.1 |
+| `specarch document` | The six targets `plan`, `functional`, `implementation`, `security`, `differences` and `closing`; eight more books of `books` | 1 |
+| The enums of the design of SpecArch | The table of the functional part | 4.2 |
+
+The six keys of the first four rows are the only new keys that a person
+writes in a specification.
+
+The design adds 19 rules. Each is a warning. A rule reads a specification
+only when the specification uses the part that starts it.
+
+| Rules | The part that starts them |
+|---|---|
+| `milestone_reference`, `milestone_late`, `milestone_order` | A milestone record |
+| `team_role` | A team record |
+| `baseline_functional_together` | An approval record with `baseline: designed` and no `functional` record of the same version |
+| `function_not_designed`, `element_unneeded`, `entity_without_meaning`, `entity_without_table` | An approval record with the key `baseline`, for any version |
+| `baseline_functional_changed` | An approval record of this version with a `functionalDigest` |
+| `baseline_change_unexplained` | An approval record of this version with `baseline: designed` |
+| `standard_unknown`, `standard_version`, `standard_idiom` | The key `standard` of an implementation file |
+| `type_not_in_standard` | A named standard with a type system |
+| `threat_reference`, `threat_residual` | The key `threatens` of a risk |
+| `secret_chain` | The key `protectedBy` of a setting |
+| `retention_missing` | The key `retention` of an entity |
+
+So a specification that uses none of these parts gets no new problem. Its
+books change as 9.1 says.

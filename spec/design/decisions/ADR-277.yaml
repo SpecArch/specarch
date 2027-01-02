@@ -49,43 +49,62 @@ decisions:
          `plan`, `functional`, `implementation`, `security`, `differences`
          and `closing`. The design document gives the chapters of each book
          and the source of each chapter in the meta-model.
-      2. A chapter with no data says so, and it names the key or the record
-         that fills it. A book whose every chapter has no data is not
-         written. The run names the book, the reason and the first key to
-         fill.
+      2. A chapter of a new document with no data says so, and it names
+         the key or the record that fills it. The four books of today are
+         always written. One of the eight other books is not written when
+         each of its chapters has no data. The run names the book, the
+         reason and the first key to fill.
       3. A function is an accepted requirement of kind `functional`. One new
          key, `topic` on a requirement, groups the functions. A scenario has
          the same key with the same meaning.
       4. The functional part of a specification is each value that the
          functional specification prints. One table of plain data in
-         `spec/design/enums/` names it, and the program holds the same
-         table. The digest of the functional part is the SHA-256 of these
-         values in the order of their pointers.
+         `spec/design/enums/` names it key by key, and the program holds
+         the same table. The document `functional` is written from this
+         table, so the chapters and the table are one list. The digest of
+         the functional part is the SHA-256 of these values in the order
+         of their pointers.
       5. The technical specification has three baselines of one version of
          the specification: `functional` (version 0), `designed` (version 1)
          and `built` (version 2). `specarch approve --baseline` records
          each. The approval record gets `baseline`, `functionalDigest` and,
          for `built`, `code` with the commit of the code and the dumps that
          were compared. A record without `baseline` is read as `designed`.
-         A baseline is read again from the git commit of its record. Its
-         books are written at its approval.
-      6. Each baseline adds its own needs to the rules of `approve`. The
-         design document lists them. A `designed` approval with no
-         `functional` approval of the same version counts for both. The
-         record gets the warning `baseline_functional_together`, and the
-         cover says so.
-      7. Four rules warn between the functional and the technical part.
+         A baseline is read again from the git commit of its record. So
+         `approve --baseline` refuses a folder with a file that is not
+         committed. `specarch diff` gets the options `--from` and `--to`.
+         Each names a baseline by the base name of its record, and `diff`
+         reads the files of that commit from git. `approve --baseline`
+         writes the approved books into a folder beside the record.
+      6. Each refusal that `approve` has today holds for each baseline.
+         There is one change. For the `functional` baseline, the refusal
+         for an open `must` or `should` question reads only the questions
+         that block a value of the functional part. Each baseline adds its
+         own needs, and the design document lists them. A `designed`
+         approval with no `functional` approval of the same version counts
+         for both. The record gets the warning
+         `baseline_functional_together`, and the cover says so.
+      7. Five rules warn between the functional and the technical part.
          They are `function_not_designed`, `element_unneeded`,
-         `baseline_functional_changed` and `entity_not_in_model`. A
-         technical part that no function needs is marked
-         `audience: internal`, or it names a requirement of another kind.
+         `baseline_functional_changed`, `entity_without_meaning` and
+         `entity_without_table`. The design document names the sections
+         whose elements are technical elements. A command is a functional
+         part and a technical element. A technical element that no
+         function needs is marked `audience: internal`, or it names a
+         requirement of another kind. `baseline_functional_changed`
+         compares the functional part with the `functionalDigest` of the
+         newest approval record of the version, whatever its baseline. So
+         it ends when a role approves `functional` again. The four other
+         rules are silent until an approval record with the key `baseline`
+         stands beside the specification.
       8. A detail that comes out while the code is written changes the
          specification first. A change record or a decision gives its
          reason. A change of a technical part needs no new approval before
          the `built` baseline. An element with no reason gets the warning
          `baseline_change_unexplained`. A change of the functional part
-         needs a new approval of `functional`, and `generate` refuses until
-         then.
+         needs a new approval of `functional`. `generate` refuses while the
+         functional part is not the one of the newest approval record of
+         the version.
       9. The document `differences` compares the baselines: the last release
          with `functional`, `functional` with `designed`, and `designed`
          with `built`. Each line is an element that was added, changed or
@@ -107,22 +126,32 @@ decisions:
          model": the entity diagram, the meaning of each entity, and each
          attribute with its meaning. The technical specification has the
          physical design of each entity: the table, the columns, the keys,
-         the indexes and the constraints. Both come from the same entities.
+         the indexes and the constraints. Both come from the same entities,
+         so each entity has an entry in both books. `entity_without_meaning`
+         warns at an entity with a table and no meaning.
+         `entity_without_table` warns at an entity with no table. It
+         leaves two cases alone: an entity that another stakeholder owns,
+         and a specification with no implementation file that writes
+         tables. The entry names the reason in each case.
       14. The design keeps the neutral types. An implementation standard is
          an idiom file of concern `standard`. It names one type system and
          the idioms of the standard with their versions. An implementation
          file names its standard under `standard`. A type system is one more
-         stack of the idiom `type-rendering`, and its rows give a name. The
-         functional specification prints the name of each field. The
+         stack of the idiom `type-rendering`, and its rows give a name. A
+         row of a type system can also match `minimumAtLeast` and
+         `sensitivity` of a field. The functional specification prints the
+         name of each field. The
          technical specification prints the name and its translation. Four
          rules warn: `standard_unknown`, `standard_version`,
          `standard_idiom` and `type_not_in_standard`. SpecArch ships no
          named standard.
       15. The deployment guide moves to `installation-and-release`, and the
          operations guide moves to `operations-guide`. The libraries, the
-         layout, the mappings, the bindings, the tasks and the table of
-         idioms move to `technical-implementation-specification`. The test
-         runs come into `test-document`. The front matter of a
+         layout, the mappings, the bindings, the targets, the tasks, the
+         testing and the idioms of each implementation file move to
+         `technical-implementation-specification`. The test runs come into
+         `test-document`. The risks stay in the two books that hold them
+         today, and `project-plan` also has them. The front matter of a
          book that a part left gets a table "Parts in other books".
       16. The plan gets two record kinds beside the specification:
          `milestone` in `records/milestones/` and `team` in `records/team/`.
@@ -132,6 +161,7 @@ decisions:
          A secret gets `protectedBy` and `whenLeaked`. An entity gets
          `retention`. Four rules warn: `threat_reference`,
          `threat_residual`, `secret_chain` and `retention_missing`.
+         `retention_missing` is silent until one entity has `retention`.
       18. Four usual documents get no book of their own. The database design
          and the API document are chapters of the technical specification.
          The closing report is the document `closing` of `project-records`.
@@ -181,16 +211,35 @@ decisions:
 
       Dates and names of people change often, and they are no part of the
       system. So milestones and the team are records, as the work packages
-      are (ADR-245). A moved date then cancels no approval.
+      are. ADR-242 gives this reason for the work packages, and ADR-245
+      builds their record. A moved date then cancels no approval.
+
+      A baseline that cannot be read again is no baseline. So
+      `approve --baseline` needs a commit, and the owner chose git as the
+      place of each baseline. The approved books are kept beside the
+      record, because a later SpecArch can word a book in another way.
+
+      The newest approval record of a version holds the functional part
+      that a role approved last. A rule that read the `designed` record
+      only would warn for the rest of the version after a new approval of
+      `functional`.
+
+      The rules between the two parts start with the first baseline. A
+      project that approves as today then gets no new warning, as
+      `need_without_goal` is silent until a goal is written (ADR-242).
 
       One register holds risks and threats. The checks, the document
       `risks` and the acceptance of a risk work for a threat with no second
       set of rules (ADR-263).
 
       Compiler test: each new rule is a warning at the entry and in the
-      problems file. A specification without any of this reads as it does
-      today. `approve` writes no record while a need of the baseline is not
-      met, as it does today for an error, and it prints each reason.
+      problems file. Each rule reads a specification only when the
+      specification uses the part that starts it, and the design document
+      names that part for each rule. So a specification that uses none of
+      the new parts gets no new problem. Its books change, as the
+      consequences say. `approve` writes no record while a need of the
+      baseline is not met, as it does today for an error, and it prints
+      each reason.
       Acceptance test: a functional specification is ready before the
       technical design. A change that a user asks for at the acceptance
       test is a change of the functional part. The difference report shows
@@ -247,13 +296,18 @@ decisions:
       Each optional key keeps every existing specification valid. An
       approval record of today is read as the `designed` baseline.
 
-      The technical specification book gets smaller, because two guides and
-      the implementation part leave it. A reader finds them through the
-      table "Parts in other books". The page of ADR-276 gets a tab for each
-      new book with no change of the page.
+      The books of each project change, also of a project that uses no
+      new part. The technical specification book gets smaller, because two
+      guides and the parts of each implementation file leave it. It gets
+      the chapter "Functions" and the physical design of each entity. The
+      test document gets the test runs. A reader finds a moved part
+      through the table "Parts in other books". The page of ADR-276 gets a
+      tab for each new book with no change of the page.
 
       An old baseline needs the git history of the specification. Without
-      it, the difference report says so as a gap.
+      it, the difference report says so as a gap. A project whose
+      specification is in no git repository cannot approve a baseline. It
+      can still approve as today, without `--baseline`.
 
       A named zone of a system is not in this design. The chapter "Trust
       boundaries" is derived with no zone.
@@ -275,4 +329,4 @@ decisions:
         clause: "Appendix C-19, 3.1"
         says: "The systems design document gives the final design of the database files: the refined logical model with table layouts, and a physical description of the schemas and tables."
     weighs: [QG-2, QG-3]
-    restsOn: [ADR-019, ADR-119, ADR-124, ADR-224, ADR-245, ADR-247, ADR-248, ADR-249, ADR-259, ADR-260, ADR-263, ADR-276]
+    restsOn: [ADR-019, ADR-119, ADR-124, ADR-224, ADR-242, ADR-245, ADR-247, ADR-248, ADR-249, ADR-259, ADR-260, ADR-263, ADR-276]

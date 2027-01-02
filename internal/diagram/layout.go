@@ -192,6 +192,29 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		linked[of[e.From]], linked[of[e.To]] = true, true
 	}
 
+	// A node with several loops is long enough along the ranks for the two
+	// ports of each: loopPorts apart, portEdge from a corner, and on a
+	// round or pointed side within its middle half. Such a node grows in
+	// both directions, so it keeps its shape.
+	for _, e := range loops {
+		vs[of[e.From]].loops++
+	}
+	for _, v := range vs {
+		if v.loops < 2 {
+			continue
+		}
+		side, need := &v.h, 2*portEdge+2*loopPorts*float64(v.loops)
+		if across {
+			side = &v.w
+		}
+		if boxLike(v.n, !across) {
+			*side = math.Max(*side, need)
+		} else if need = 4 * loopPorts * float64(v.loops); *side < need {
+			f := need / *side
+			v.w, v.h = grid(v.w*f), grid(v.h*f)
+		}
+	}
+
 	// Break the cycles: an arrow to a node on the path of the depth-first
 	// walk leads back, and is ranked the other way.
 	out := make([][]int, len(vs))
@@ -445,7 +468,6 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 	}
 	for _, e := range loops {
 		v := vs[of[e.From]]
-		v.loops++
 		if _, along, beyond := loopLabel(e); e.Label != "" {
 			if v.loopAlong > 0 {
 				v.loopAlong += loopGap
@@ -1116,19 +1138,17 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		ls, along, beyond := loopLabel(e)
 		k := nth[v]
 		nth[v]++
-		// The side of the node the ports stand on, and how far from its
-		// middle a port may stand: portEdge from a corner, and for the
-		// loops of a round or pointed side, within its middle half.
+		// The ports of a node's one loop stand loopHalf from the middle of
+		// its side, or nearer on a short side. Those of several loops
+		// stand loopPorts apart: the node is long enough for them.
 		side, box := v.h, boxLike(v.n, true)
 		if across {
 			side, box = v.w, boxLike(v.n, false)
 		}
-		limit := side/2 - portEdge
-		if v.loops > 1 && !box {
-			limit = side / 4
+		half := math.Min(loopHalf, math.Max(side/2-portEdge, 2))
+		if v.loops > 1 {
+			half = loopPorts * float64(k+1)
 		}
-		widest := math.Min(loopHalf+float64(v.loops-1)*loopWiden, math.Max(limit, 2))
-		half := widest * float64(k+1) / float64(v.loops)
 		reach := loopReach + float64(k)*loopStep
 		outer := loopReach + float64(v.loops-1)*loopStep
 		at := labelled[v] - v.loopAlong/2

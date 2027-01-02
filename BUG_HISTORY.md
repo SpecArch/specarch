@@ -3756,7 +3756,8 @@ To repeat: draw this state diagram down or across.
       open --> closed : close
 
 Fix: the loops of one node stand one round the other, each with its own two
-ports, and the next loop stands 8 units further out. The labels stand beyond
+ports, and the next loop stands 8 units further out. The node grows along the
+ranks where its side is too short for the ports. The labels stand beyond
 the outermost loop, one after the other along the ranks. The node keeps room
 for each loop and for the row of labels. A node with one loop is drawn as
 before. `TestLoopsOfOneNodeStandApart`, `TestLoopsOnRandomGraphs` and five

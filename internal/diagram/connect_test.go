@@ -492,12 +492,21 @@ func TestLoopsOfOneNodeStandApart(t *testing.T) {
 		}
 		for _, dir := range []string{"TD", "LR"} {
 			g := d.graph(approx, dir, Fit{})
-			for _, problem := range loopProblems(d, g) {
+			for _, problem := range append(loopProblems(d, g), jogs(g)...) {
 				t.Errorf("%s (%s): %s", name, dir, problem)
+			}
+			for _, r := range g.routes {
+				if r.from == r.to {
+					t.Logf("%s (%s): %v mask %v", name, dir, r.pts, r.mask)
+				}
 			}
 		}
 	}
 }
+
+// loopApart is the least distance between the lines of two loops of one
+// node where they run side by side: more than three strokes of an edge.
+const loopApart = 4.0
 
 // loopProblems names each loop of the diagram that has no route, each
 // pair of loops of one node whose lines have a point of a turn in common
@@ -545,6 +554,21 @@ func loopProblems(d *Diagram, g *Drawing) []string {
 						}
 					}
 				}
+				for i := 0; i+1 < len(a.pts); i++ {
+					for j := 0; j+1 < len(b.pts); j++ {
+						p, q, u, w := a.pts[i], a.pts[i+1], b.pts[j], b.pts[j+1]
+						gap := -1.0
+						switch {
+						case p.X == q.X && u.X == w.X && math.Max(math.Min(p.Y, q.Y), math.Min(u.Y, w.Y)) < math.Min(math.Max(p.Y, q.Y), math.Max(u.Y, w.Y)):
+							gap = math.Abs(p.X - u.X)
+						case p.Y == q.Y && u.Y == w.Y && math.Max(math.Min(p.X, q.X), math.Min(u.X, w.X)) < math.Min(math.Max(p.X, q.X), math.Max(u.X, w.X)):
+							gap = math.Abs(p.Y - u.Y)
+						}
+						if gap >= 0 && gap < loopApart-0.01 {
+							out = append(out, fmt.Sprintf("the lines of two loops of %s are %.1f apart, less than %v: %v-%v and %v-%v", id, gap, loopApart, p, q, u, w))
+						}
+					}
+				}
 				if a.mask[2] > 0 && b.mask[2] > 0 &&
 					a.mask[0] < b.mask[0]+b.mask[2] && b.mask[0] < a.mask[0]+a.mask[2] &&
 					a.mask[1] < b.mask[1]+b.mask[3] && b.mask[1] < a.mask[1]+a.mask[3] {
@@ -567,7 +591,7 @@ func looped(seed int64) string {
 		for i := 1 + r.Intn(3); i > 0; i-- {
 			label := ""
 			if r.Intn(3) > 0 {
-				label = fmt.Sprintf("|\"loop %d of %s\"|", i, id)
+				label = fmt.Sprintf("|\"%s%d loop\"|", id, i)
 			}
 			fmt.Fprintf(&b, "  %s -->%s %s\n", id, label, id)
 		}

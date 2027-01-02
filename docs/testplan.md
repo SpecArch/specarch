@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.11.0 of the specification: 1353 design tests, 735 golden and 618 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.11.0 of the specification: 1356 design tests, 736 golden and 620 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.11.0 of the specification: 1353 design tests, 735 golden and 618 red, 
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1349 |
+| system | 1352 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1012,7 +1012,31 @@ Scenario: golden; level: system; verifies SA-148.
 
 - Given: a valid specification with a requirement, an entity satisfying it, two tests verifying it and a release record of its version dated 2026-11-20
 - When: document books is run
-- Then: it writes business-requirements.pdf, requirements-specification.pdf, technical-specification.pdf and test-document.pdf, each dated 2026-11-20 from the release record, with front matter, contents, the documents and the problems and gaps list, and exits 0
+- Then: it writes business-requirements.pdf, requirements-specification.pdf, technical-specification.pdf, test-document.pdf, installation-and-release.pdf and project-records.pdf, each dated 2026-11-20 from the release record, with front matter, contents, the documents and the problems and gaps list. It prints one note for operations-guide and one for user-manual, each with the reason why the book is not written, and exits 0
+
+#### document-books-book
+
+Scenario: golden; level: system; verifies SA-148.
+
+- Given: a valid specification with a requirement, an entity, two tests and a release record, and with no role, menu, flow, page or command
+- When: document books is run with --book test-document,user-manual
+- Then: it writes test-document.pdf and no other book, prints one note that names user-manual as not written with the reason and the first key to fill, and exits 0
+
+#### document-books-book-no-data
+
+Scenario: red; level: system; covers exit 2; verifies SA-148.
+
+- Given: a valid specification with no role, menu, flow, page or command, and --book user-manual
+- When: document books is run
+- Then: it prints the note that names user-manual as not written with the reason, writes no book, and exits 2
+
+#### document-books-book-unknown
+
+Scenario: red; level: system; covers usage error; verifies SA-148.
+
+- Given: --book manual, which is a document target and no book
+- When: document books is run
+- Then: it prints the usage error that lists the eight books, writes nothing, and exits 2
 
 #### document-books-docx
 
@@ -1020,7 +1044,7 @@ Scenario: golden; level: system; verifies SA-149.
 
 - Given: a valid specification with a requirement, an entity satisfying it, two tests verifying it and a release record of its version dated 2026-11-20
 - When: document books is run with --format docx
-- Then: it writes business-requirements.docx, requirements-specification.docx, technical-specification.docx and test-document.docx, each dated 2026-11-20 from the release record, with front matter, a table of contents, the documents in Word's heading styles and the problems and gaps list, and exits 0
+- Then: it writes business-requirements.docx, requirements-specification.docx, technical-specification.docx, test-document.docx, installation-and-release.docx and project-records.docx, each dated 2026-11-20 from the release record, with front matter, a table of contents, the documents in Word's heading styles and the problems and gaps list. It prints one note for operations-guide and one for user-manual, each with the reason why the book is not written, and exits 0
 
 #### document-books-gaps
 
@@ -1028,7 +1052,7 @@ Scenario: red; level: system; covers exit 1; verifies SA-148.
 
 - Given: a specification with a relation to an entity that does not exist, a requirement no test verifies and with no acceptance criteria, an open must question, no problem, no release record and no approval
 - When: document books is run
-- Then: it prints the error, still writes all four books, each with the version marked not dated, every Problem, Open question and Draft paragraph marked at its entry and listed in its Problems and gaps list, and exits 1
+- Then: it prints the error, still writes the first four books and project-records, each with the version marked not dated, every Problem, Open question and Draft paragraph marked at its entry and listed in its Problems and gaps list. It prints one note for each of the three books that it does not write, and exits 1
 
 #### document-brd
 
@@ -10934,7 +10958,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-784 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+787 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -11424,6 +11448,9 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-148 | acceptance 4 | golden | SA-148 names no harm |
 | requirement SA-148 | acceptance 5 | golden | SA-148 names no harm |
 | requirement SA-148 | acceptance 6 | golden | SA-148 names no harm |
+| requirement SA-148 | acceptance 7 | golden | SA-148 names no harm |
+| requirement SA-148 | acceptance 8 | golden | SA-148 names no harm |
+| requirement SA-148 | acceptance 9 | golden | SA-148 names no harm |
 | requirement SA-149 | acceptance 1 | golden | SA-149 names no harm |
 | requirement SA-149 | acceptance 2 | golden | SA-149 names no harm |
 | requirement SA-149 | acceptance 3 | golden | SA-149 names no harm |

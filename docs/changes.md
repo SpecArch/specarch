@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: change and defect register
 
-Version 1.11.0 of the specification: 79 change requests and 0 defects are recorded beside it, 0 items open. Open items come first, then the ones carried out, then the ones closed without a change. The register is made from the records in `records/changes/` and `records/defects/`: they say what was asked and decided, and the specification says what is true now. Under each open change request stands what it reaches in the specification as it is now, before anything changes.
+Version 1.11.0 of the specification: 80 change requests and 0 defects are recorded beside it, 0 items open. Open items come first, then the ones carried out, then the ones closed without a change. The register is made from the records in `records/changes/` and `records/defects/`: they say what was asked and decided, and the specification says what is true now. Under each open change request stands what it reaches in the specification as it is now, before anything changes.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -89,6 +89,7 @@ Version 1.11.0 of the specification: 79 change requests and 0 defects are record
 | CR-77 | Keep one build of the specarch command, in Go | released | development | perfective | normal | minor | changed | 1.10.0 |
 | CR-78 | Write the html page with a tab for each book, and serve it on this machine | released | development | perfective | normal | minor | changed | 1.11.0 |
 | CR-79 | Say that no role is named for a question with no decidedBy | released | development | perfective | normal | patch | wrong | 1.11.0 |
+| CR-80 | Record the design of the twelve books of a project as a proposed decision | released | development | perfective | normal | patch | omitted | 1.11.0 |
 
 ### CR-1: Make meta-model 1.0.0 the first stable version of every SpecArch format
 
@@ -1193,6 +1194,20 @@ Cause: wrong (the specification said it wrongly).
 Affects: adds `#/tests/document-brd-question-no-decider`, `#/tests/document-html-question-no-decider`, `#/tests/document-questions-question-no-decider`, `#/tests/document-requirements-question-no-decider`, `#/tests/document-techspec-question-no-decider`, `#/tests/document-techspec-question-no-decider-language-id`, `#/tests/gaps-next-json-no-decider`, `#/tests/gaps-next-question-no-decider`; changes `#/commands/document`, `#/commands/gaps`.
 
 Decision: approved by specification-author on 2027-01-02. BUG-126. Each line that names the role says that no role is named, and the decide command has <stakeholder> in the place of the role. With --json, decidedBy stays empty, because it is the value of the specification. No rule changes, so there is no decision record.
+
+Released in 1.11.0.
+
+### CR-80: Record the design of the twelve books of a project as a proposed decision
+
+Raised by specification-author on 2026-12-31, in development. Perfective, normal urgency; impact patch. Status: released.
+
+document books writes four books. A project of the usual life cycle hands over more books, and no decision record held the design of the complete set.
+
+Cause: omitted (the specification left it out).
+
+Affects: adds `#/decisions/ADR-277`, `#/sources/doj-sdlc-guidance`, `#/sources/iso-15289`.
+
+Decision: approved by specification-author on 2027-01-02. ADR-277 records the design of the twelve books with the status proposed. The two sources hold its citations. This release carries the record and the sources only. No command, rule, key or output changes, and nothing of the design is built.
 
 Released in 1.11.0.
 

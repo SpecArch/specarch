@@ -12,13 +12,14 @@ Version 1.11.0 of the specification: 31 releases are recorded beside it, newest 
 
 - CR-78, Write the html page with a tab for each book, and serve it on this machine: `#/decisions/ADR-276`, `#/requirements/SA-162`, `#/tests/document-html-open-json`, `#/tests/document-html-open-out`, `#/tests/document-html-open-unknown-role`, `#/tests/document-html-options-of-another-target`, `#/tests/document-html-others`, `#/tests/document-html-port-without-open`, `#/tests/validate-layout-page-folder`; raised in development by specification-author; cause changed (the need changed after it was written).
 - CR-79, Say that no role is named for a question with no decidedBy: `#/tests/document-brd-question-no-decider`, `#/tests/document-html-question-no-decider`, `#/tests/document-questions-question-no-decider`, `#/tests/document-requirements-question-no-decider`, `#/tests/document-techspec-question-no-decider`, `#/tests/document-techspec-question-no-decider-language-id`, `#/tests/gaps-next-json-no-decider`, `#/tests/gaps-next-question-no-decider`; raised in development by specification-author; cause wrong (the specification said it wrongly).
+- CR-80, Record the design of the twelve books of a project as a proposed decision: `#/decisions/ADR-277`, `#/sources/doj-sdlc-guidance`, `#/sources/iso-15289`; raised in development by specification-author; cause omitted (the specification left it out).
 
 ### Changed
 
 - CR-78, Write the html page with a tab for each book, and serve it on this machine: `#/commands/document`, `#/enums/DocumentTarget`, `#/enums/Rule`, `#/requirements/SA-60`, `#/tests/document-html-draws-diagrams`, `#/tests/document-html-marks-problems`, `#/tests/document-html-principles`, `#/tests/document-writes-html`; raised in development by specification-author; cause changed (the need changed after it was written).
 - CR-79, Say that no role is named for a question with no decidedBy: `#/commands/document`, `#/commands/gaps`; raised in development by specification-author; cause wrong (the specification said it wrongly).
 
-Changes by cause: 1 wrong, 1 changed.
+Changes by cause: 1 omitted, 1 wrong, 1 changed.
 
 Specification 1.11.0. Implementations: go 0.1.0.
 

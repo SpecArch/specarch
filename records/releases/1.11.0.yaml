@@ -5,4 +5,4 @@ status: released
 date: "2027-01-02"
 specificationVersion: 1.11.0
 implementations: { go: 0.1.0 }
-includes: [CR-78, CR-79]
+includes: [CR-78, CR-79, CR-80]

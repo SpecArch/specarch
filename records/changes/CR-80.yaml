@@ -1,0 +1,24 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-80
+title: Record the design of the twelve books of a project as a proposed decision
+raisedBy: specification-author
+raised: "2026-12-31"
+phase: development
+type: perfective
+urgency: normal
+reason: document books writes four books. A project of the usual life cycle hands over more books, and no decision record held the design of the complete set.
+cause: omitted
+affects:
+  adds:
+    - "#/decisions/ADR-277"
+    - "#/sources/doj-sdlc-guidance"
+    - "#/sources/iso-15289"
+impact: patch
+decision:
+  by: specification-author
+  date: "2027-01-02"
+  outcome: approved
+  why: ADR-277 records the design of the twelve books with the status proposed. The two sources hold its citations. This release carries the record and the sources only. No command, rule, key or output changes, and nothing of the design is built.
+release: 1.11.0
+status: released

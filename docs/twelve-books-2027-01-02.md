@@ -1,7 +1,9 @@
 # The twelve books of a project
 
 A project hands its readers a set of books. `specarch document books`
-writes four of them. This document designs the complete set of twelve. It
+writes eight of them (ADR-278). Four are the books of ADR-248, which this
+document names the four books of today. Four are the books of phase 1
+(section 13). This document designs the complete set of twelve. It
 says what each book holds and where each chapter comes from in the
 meta-model. It gives each addition with an example. It also designs the
 three versions of the technical specification, the types of a named
@@ -1029,8 +1031,9 @@ again as one view. The fact is written one time, in the specification.
 
 ## 10. The page
 
-`document html` has a tab for each book of `document books` (ADR-276). So
-the page gets its twelve tabs with no change of the page. ADR-276 decided
+`document html` has a tab for each book that `document books` writes for
+the specification (ADR-276, ADR-278). So the page gets a tab for each of
+the twelve books that is written, with no change of the page. ADR-276 decided
 the parts of the page that every project needs: the ticks, the reload in
 the server mode and the parts that a project adds. They stay as they are.
 The new books change three things:

@@ -17,8 +17,8 @@ import (
 )
 
 // The content of the html target (ADR-276), as the renderer in page/ takes
-// it: a tab for each book of the books target, the tabs the project adds,
-// and the tab Others. This file says what stands where; the renderer says
+// it: a tab for each book that the books target writes for the
+// specification (ADR-278), the tabs the project adds, and the tab Others. This file says what stands where; the renderer says
 // how it looks.
 
 // Page is the whole content of the page.

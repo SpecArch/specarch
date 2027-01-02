@@ -70,6 +70,9 @@ decisions:
       7. The page of `document html` has a tab for each book that is
          written for the specification. The tab Others gets the part
          "Books that are not written", with each such book and its reason.
+         A folder in `page/` with the name of one of the eight books comes
+         in Others. This holds also when the book is not written for the
+         specification, so no tab says that SpecArch does not write it.
       8. A test holds the documents of the four books of ADR-248, written
          by hand, against the books. It fails when one of them is in no
          book. It also fails when a document left its book and the table
@@ -144,5 +147,5 @@ decisions:
       ADR-277 come with their phases. `project-records` gets the closing
       report in phase 3.
     weighs: [QG-2, QG-3]
-    satisfies: [SA-148, SA-149]
+    satisfies: [SA-60, SA-148, SA-149]
     restsOn: [ADR-129, ADR-248, ADR-249, ADR-276, ADR-277]

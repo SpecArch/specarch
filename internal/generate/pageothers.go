@@ -736,15 +736,18 @@ func (p *pager) pictures(name, title, kind string, files map[string]string) (Pag
 }
 
 // folders are the folders of the project's own parts, each a tab. The parts
-// of a folder with the name of a book that exists go to the tab Others,
-// since a project's part never stands for a book.
+// of a folder with the name of a book go to the tab Others, since a
+// project's part never stands for a book. That holds for each book of
+// BookNames, also for one that has no tab because the specification holds
+// no data for it (ADR-278).
 func (p *pager) folders() []string {
 	var tabs []string
+	books := BookNames()
 	for i, part := range p.in.Parts {
 		if part.Tab == "" {
 			continue
 		}
-		if slices.ContainsFunc(p.page.Tabs, func(t *PageTab) bool { return t.Kind == "book" && t.ID == slug(part.Tab) }) {
+		if slices.Contains(books, slug(part.Tab)) {
 			p.in.Parts[i].Tab, p.in.Parts[i].Name = "", part.Tab+"/"+part.Name
 			continue
 		}

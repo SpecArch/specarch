@@ -145,7 +145,7 @@ What the stakeholders said they need, before it was shaped into requirements, an
 | SA-46 | functional | must | accepted | An implementation file shall mark an element another stakeholder owns, one mapping at a time, and name that stakeholder. No generator shall write a marked element. Validate, diff, gaps and the gates shall still read it. |
 | SA-58 | functional | must | accepted | specarch generate bpmn shall write, through a plug-in, each workflow of a specification as a BPMN 2.0 XML file with its diagram. It shall also write the diagram as SVG. specarch extract workflows reads the file back to the same workflow. Each problem is marked at the element it concerns, and a draft is labelled as one. |
 | SA-59 | functional | must | accepted | specarch generate shall mark every warning and open question at the entry that each generated file shows for it. When --unapproved lets it past open questions or a missing approval, it shall write a draft labelled as one in every file. When a target cannot express an entry, it shall write the rest of the target's output, mark that entry and exit 1. |
-| SA-60 | functional | should | accepted | specarch document html shall write a specification as one HTML page that opens from the disk with no server and makes no request. The page has a tab for each book of document books, and a tab Others for what no book shows. Every element has its pointer as an anchor. Every problem is marked at the entry it concerns. |
+| SA-60 | functional | should | accepted | specarch document html shall write a specification as one HTML page that opens from the disk with no server and makes no request. The page has a tab for each book that document books writes for the specification, and a tab Others for what no book shows. Others names each book that is not written, with its reason. Every element has its pointer as an anchor. Every problem is marked at the entry it concerns. |
 | SA-61 | functional | should | accepted | specarch generate --check shall compare a folder of pages built by hand with what the target writes. It says for each file whether it matches, and for a page's data, which values differ. |
 | SA-71 | functional | should | accepted | specarch generate sqlc shall write the sqlc queries that the design derives, against the tables that generate sql writes. It shall leave every other query for people to write by hand beside them. |
 | SA-87 | functional | should | accepted | specarch generate scripts shall write a script for each guarded operation or command whose change the design says. The design says it with a keyword or with the guard's writes. The script refuses unless the guard's precondition holds on exactly the records it names. It makes the change only when told to apply it. It checks the exact count of records changed. It changes nothing when it is run again. People write every other guarded change by hand. |
@@ -1576,14 +1576,16 @@ Acceptance criteria:
 
 ### SA-60
 
-specarch document html shall write a specification as one HTML page that opens from the disk with no server and makes no request. The page has a tab for each book of document books, and a tab Others for what no book shows. Every element has its pointer as an anchor. Every problem is marked at the entry it concerns.
+specarch document html shall write a specification as one HTML page that opens from the disk with no server and makes no request. The page has a tab for each book that document books writes for the specification, and a tab Others for what no book shows. Others names each book that is not written, with its reason. Every element has its pointer as an anchor. Every problem is marked at the entry it concerns.
 
 Kind: functional; priority: should; status: accepted; verified by test; refines NEED-3, NEED-10.
 
 Acceptance criteria:
 
 - The page is one index.html with its styles, its script and its diagrams inside it. It has a Content-Security-Policy that allows no request, and the generated-from header after its doctype. Two runs write the same bytes.
-- The tabs are the books of document books, in that order. Each tab holds the text of the book of the same name, in both languages.
+- The tabs are the books that document books writes for the specification, in that order. Each tab holds the text of the book of the same name, in both languages.
+- A book with no data in the specification has no tab. Others names it in the part "Books that are not written", with the reason and the first part to write.
+- A folder in page/ with the name of a book gets no tab. Its files are in Others. This holds for a book that is written and for a book that is not written.
 - A value that no book shows is in Others with its pointer and its file and line. The tab gives how many are left. With nothing left, there is no tab Others.
 - A value of an implementation file that no book shows is in Others too, under the name of its file. Others holds the same parts for every output folder, also for a folder whose path to a file is a short word or one dot.
 - Every mapping and list item has an id equal to its pointer, with what an id or a fragment cannot hold percent-encoded. No id appears twice. An address with such an id opens the tab and the line.

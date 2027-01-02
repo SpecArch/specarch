@@ -131,6 +131,62 @@ func TestBookOption(t *testing.T) {
 	}
 }
 
+// TestBooksPassedOver gives two specifications and no --out. One names no
+// output folder for the books. The other names one, and holds no data for
+// the book that --book names. The run writes nothing and exits 2. Standard
+// output holds the warning of the first and the note of the second, and
+// standard error says that each specification was passed over.
+func TestBooksPassedOver(t *testing.T) {
+	const from = "../../spec/tests/document-books-book-no-data/project"
+	without, with := copyFolder(t, from), copyFolder(t, from)
+	impl := filepath.Join(with, "implementation", "go", "till.go.specarch-implementation.yaml")
+	if err := os.MkdirAll(filepath.Dir(impl), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	text := "specarchImplementation: \"0.1\"\ninfo: { title: Till in Go, version: 1.0.0 }\nimplements: { file: ../../specarch.yaml, version: 1.0.0 }\nstack: { language: { name: Go, version: \"1.26\" } }\ntargets:\n  books: { output: ../../books }\n"
+	if err := os.WriteFile(impl, []byte(text), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	// The root file lists the stage, so that the folder is read.
+	root := filepath.Join(with, "specarch.yaml")
+	spec, err := os.ReadFile(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(root, append(spec, "stages: [requirements, design, implementation, tests]\n"...), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	var o, e bytes.Buffer
+	status := run([]string{"document", "books", "--book", "user-manual", without, with}, &o, &e)
+	if status != 2 {
+		t.Errorf("exit %d; want 2: %s%s", status, o.String(), e.String())
+	}
+	if want := "every specification given was passed over for books, with no output folder or no data for a book that --book names"; !strings.Contains(e.String(), want) {
+		t.Errorf("standard error does not say %q: %s", want, e.String())
+	}
+	if !strings.Contains(o.String(), "no implementation file names an output folder for books") || strings.Count(o.String(), "note: document books does not write user-manual") != 1 {
+		t.Errorf("standard output does not hold the warning of the one specification and one note of the other: %s", o.String())
+	}
+	if _, err := os.Stat(filepath.Join(with, "books")); !os.IsNotExist(err) {
+		t.Errorf("the run made the output folder %s: %v", filepath.Join(with, "books"), err)
+	}
+}
+
+// TestBookArgAfterTwoDashes gives --book after "--": it is an argument
+// there, and no option, so bookArg leaves it in the arguments and names
+// no book.
+func TestBookArgAfterTwoDashes(t *testing.T) {
+	args := []string{"books", "--out", "docs", "--", "--book", "user-manual"}
+	books, rest, msg := bookArg(args)
+	if books != nil || msg != "" || !slices.Equal(rest, args) {
+		t.Errorf("bookArg(%v) gives the books %v, the arguments %v and the message %q; want no book, the same arguments and no message", args, books, rest, msg)
+	}
+	books, rest, msg = bookArg([]string{"books", "--book", "user-manual", "--", "--book"})
+	if !slices.Equal(books, []string{"user-manual"}) || msg != "" || !slices.Equal(rest, []string{"books", "--", "--book"}) {
+		t.Errorf("--book before and after \"--\": the books are %v, the arguments %v and the message %q; want user-manual and the arguments after it", books, rest, msg)
+	}
+}
+
 // TestMovedPartsAreNamed reads the technical specification book of a
 // specification with data for each book: its front matter names the two
 // guides that stand in other books, and the two books hold them.

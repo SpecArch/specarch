@@ -408,7 +408,10 @@ page has these tabs:
   same text. A book with no data in the specification has no tab.
   The tab Others names it with the reason (ADR-278);
 - a tab for each folder in `page/` beside the root file. It is a book
-  that SpecArch does not write yet, and the tab says so;
+  that SpecArch does not write yet, and the tab says so. A folder
+  with the name of a book of the books target gets no tab. Its files
+  come in Others, also when that book is not written for the
+  specification;
 - the tab Others, for what no book shows. It has the values that no
   book prints, each with its pointer and its file and line. It has
   the problems in the order of the problems file. It has the screens

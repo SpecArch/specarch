@@ -276,8 +276,10 @@ person does with an item a job keeps apart (ADR-160, ADR-166).
 `html` writes `index.html`, the whole specification as one page (ADR-088,
 ADR-276). It opens from the disk and makes no request. Its styles, script
 and diagrams are inside it, and a Content-Security-Policy allows nothing
-else. It has a tab for each book of the `books` target, with the text and
-the drawings of that book. The tab Others comes last. It holds each value of
+else. It has a tab for each book that the `books` target writes for the
+specification, with the text and the drawings of that book. A book with no
+data has no tab. The tab Others comes last. It names each book that is not
+written, with its reason. It holds each value of
 the specification that no book shows, with its pointer, its file and its
 line. A value of an implementation file stands there under the name of its
 file. It holds the problems in the order of the problems file, each with a

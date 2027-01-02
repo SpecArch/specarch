@@ -10958,7 +10958,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-787 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+789 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -11410,6 +11410,8 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-60 | acceptance 13 | golden | SA-60 names no harm |
 | requirement SA-60 | acceptance 14 | golden | SA-60 names no harm |
 | requirement SA-60 | acceptance 15 | golden | SA-60 names no harm |
+| requirement SA-60 | acceptance 16 | golden | SA-60 names no harm |
+| requirement SA-60 | acceptance 17 | golden | SA-60 names no harm |
 | requirement SA-61 | acceptance 1 | golden | SA-61 names no harm |
 | requirement SA-61 | acceptance 2 | golden | SA-61 names no harm |
 | requirement SA-61 | acceptance 3 | golden | SA-61 names no harm |

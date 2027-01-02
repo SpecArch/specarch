@@ -242,6 +242,59 @@ func TestOthersHoldsWhatNoBookShows(t *testing.T) {
 	}
 }
 
+// TestFolderOfABookComesInOthers gives the project a folder in page/ with
+// the name of a book that is written for the specification, and one with
+// the name of a book that is not written, because the specification holds
+// no data for it. The text of each folder is in the tab Others. No folder
+// gets a tab of its own that says SpecArch does not write the book
+// (ADR-278).
+func TestFolderOfABookComesInOthers(t *testing.T) {
+	project := pageProject(t, "document-html-others")
+	root := filepath.Join(project, "specarch.yaml")
+	text, err := os.ReadFile(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The monitor gives the operations guide its data. Nothing gives the
+	// user manual data.
+	if err := os.WriteFile(root, append(text, "monitors:\n  shelf-answers: { description: The night shelf answers. }\n"...), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for folder, line := range map[string]string{"operations-guide": "Count the shelf at six.", "user-manual": "Put the book on the shelf."} {
+		if err := os.MkdirAll(filepath.Join(project, "page", folder), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(project, "page", folder, "more.md"), []byte("# More\n\n"+line+"\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	page := writePage(t, project)
+	tabs := bookTabs(page)
+	if !slices.Contains(tabs, "operations-guide") || slices.Contains(tabs, "user-manual") {
+		t.Fatalf("the tabs of the books are %v; want a tab operations-guide and no tab user-manual", tabs)
+	}
+	others := section(t, page, "others")
+	if !strings.Contains(others, "Count the shelf at six.") || strings.Contains(section(t, page, "operations-guide"), "Count the shelf at six.") {
+		t.Error("the folder page/operations-guide, of a book that is written, is not in Others alone")
+	}
+	if !strings.Contains(others, "Put the book on the shelf.") {
+		t.Error("the folder page/user-manual, of a book that is not written, is not in Others")
+	}
+	if !strings.Contains(others, "Books that are not written") || !strings.Contains(others, "<code>user-manual</code>") {
+		t.Error("Others does not name user-manual as a book that is not written")
+	}
+	for _, id := range []string{"page-operations-guide", "page-user-manual"} {
+		if strings.Contains(page, `id="`+id+`"`) {
+			t.Errorf("the page has a tab %s for a folder with the name of a book", id)
+		}
+	}
+	// The folder of a book that SpecArch does not write keeps its tab and
+	// its notice, and no other tab has that notice.
+	if n := strings.Count(page, "SpecArch does not write this book yet"); n != 1 || !strings.Contains(section(t, page, "page-operations-handbook"), "SpecArch does not write this book yet") {
+		t.Errorf("the notice of a book that SpecArch does not write stands %d times on the page; want 1, in the tab of operations-handbook", n)
+	}
+}
+
 // othersRows are the parts in the tab Others: pointer, value and place.
 func othersRows(t *testing.T, page string) []string {
 	t.Helper()

@@ -128,6 +128,97 @@ func TestBookPlan(t *testing.T) {
 	}
 }
 
+// TestBookDataAlone gives bookPlan one kind of data alone, for each kind
+// that decision 2 of ADR-278 names, and each form of a section that is
+// not data. The plan writes the first four books and the books that the
+// kind gives, and no other book.
+func TestBookDataAlone(t *testing.T) {
+	const head = "specarch: \"1.0\"\ninfo:\n  title: Small\n  version: 1.0.0\n"
+	deployment := "specarchImplementation: \"1.0\"\ndeployments:\n  live:\n    description: The live hosts.\n"
+	const (
+		installation = "installation-and-release"
+		operations   = "operations-guide"
+		manual       = "user-manual"
+		records      = "project-records"
+	)
+	for _, c := range []struct {
+		name    string
+		spec    string   // the sections after the head
+		impl    string   // an implementation file, "" for none
+		records []string // the record files beside the specification
+		want    []string // the books written after the first four
+	}{
+		// A section that is not data, in each form and for each book.
+		{name: "no section", spec: ""},
+		{name: "empty mappings", spec: "environments: {}\nchecks: {}\nmonitors: {}\njobs: {}\nroles: {}\npages: {}\nquestions: {}\nsources: {}\n"},
+		{name: "empty lists", spec: "environments: []\nchecks: []\nmonitors: []\njobs: []\nmenus: []\npages: []\nquestions: []\n"},
+		{name: "null sections", spec: "environments:\nchecks: null\nmonitors: ~\njobs:\nmenus:\npages: null\nquestions:\n"},
+		{name: "an implementation file with no deployment", impl: "specarchImplementation: \"1.0\"\ndeployments: {}\n"},
+		{name: "a source with no clause and an element with no origin", spec: "sources:\n  old-manual: { title: The old manual, clauses: [] }\nentities:\n  Item: { type: object }\n"},
+		{name: "a role that only a client program holds", spec: "roles:\n  sweeper: { description: The night program. }\nclients:\n  batch: { roles: [sweeper] }\n"},
+
+		// Each kind of data alone.
+		{name: "a section of the stage deployment", spec: "environments:\n  live: { description: The live system. }\n", want: []string{installation}},
+		{name: "another section of the stage deployment", spec: "rollback:\n  steps: [Start the old release.]\n", want: []string{installation}},
+		{name: "a section of the stage commissioning", spec: "checks:\n  answers: { description: The system answers. }\n", want: []string{installation}},
+		{name: "a deployment in an implementation file", impl: deployment, want: []string{installation, operations}},
+		{name: "a release record", records: []string{"kind: release\nid: 1.0.0\n"}, want: []string{installation, records}},
+		{name: "a section of the stage operation", spec: "backup:\n  schedule: Each night.\n", want: []string{operations}},
+		{name: "a monitor", spec: "monitors:\n  up: { description: The system answers. }\n", want: []string{operations}},
+		{name: "a job", spec: "jobs:\n  sweep: { description: Sweeps at night. }\n", want: []string{operations}},
+		{name: "a process", spec: "processes:\n  worker: { description: Works the queue. }\n", want: []string{operations}},
+		{name: "a channel", spec: "channels:\n  events: { description: The events. }\n", want: []string{operations}},
+		{name: "a dependency", spec: "dependencies:\n  mail: { description: Sends the mail. }\n", want: []string{operations}},
+		{name: "a role that a person holds", spec: "roles:\n  desk: { description: The desk. }\n", want: []string{manual}},
+		{name: "a menu", spec: "menus:\n  main: { items: [] }\n", want: []string{manual}},
+		{name: "a flow", spec: "flows:\n  lend: { description: Lends a book. }\n", want: []string{manual}},
+		{name: "a page", spec: "pages:\n  home: { title: Home }\n", want: []string{manual}},
+		{name: "a command", spec: "commands:\n  run: { description: Runs it. }\n", want: []string{manual}},
+		{name: "a record that is no release", records: []string{"kind: change\nid: CR-1\n"}, want: []string{records}},
+		{name: "a question", spec: "questions:\n  Q-1: { question: Which hours? }\n", want: []string{records}},
+		{name: "an element with an origin", spec: "entities:\n  Item: { type: object, origin: stated }\n", want: []string{records}},
+		{name: "a source that lists its clauses", spec: "sources:\n  old-manual:\n    title: The old manual\n    clauses:\n      - { clause: \"1\", title: Purpose }\n", want: []string{records}},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			parse := func(text string) *yaml.Node {
+				t.Helper()
+				doc := source.Parse([]byte(text))
+				if doc.Root == nil {
+					t.Fatalf("the file does not parse:\n%s", text)
+				}
+				return doc.Root
+			}
+			var impls []Implementation
+			if c.impl != "" {
+				impls = []Implementation{{Node: parse(c.impl)}}
+			}
+			state := &State{}
+			for _, r := range c.records {
+				state.Records = append(state.Records, parse(r))
+			}
+			written, left := bookPlan(nil, parse(head+c.spec), impls, state)
+			var names, leftNames []string
+			for _, def := range written {
+				names = append(names, def.name)
+			}
+			for _, b := range left {
+				leftNames = append(leftNames, b.Name)
+			}
+			var want, wantLeft []string
+			for i, name := range BookNames() {
+				if i < 4 || slices.Contains(c.want, name) {
+					want = append(want, name)
+				} else {
+					wantLeft = append(wantLeft, name)
+				}
+			}
+			if !slices.Equal(names, want) || !slices.Equal(leftNames, wantLeft) {
+				t.Errorf("the plan writes %v and leaves %v; want %v written and %v left", names, leftNames, want, wantLeft)
+			}
+		})
+	}
+}
+
 // TestBookReasonsInEveryLanguage requires of every language's catalog
 // the reason of each book that is not written, and of the handover
 // document that is not in its book: the code gives them to tr as values,

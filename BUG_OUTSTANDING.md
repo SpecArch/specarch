@@ -2,7 +2,7 @@
 
 Open bugs, one entry per bug, each as `BUG-NNN — <title>` with what was
 seen, what was expected and how to repeat it. The next free number is
-BUG-149. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
+BUG-158. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
 message, the entry moves to `BUG_HISTORY.md` with the fixing commit.
 
 ## BUG-130 — generate sql: two texts that differ only in their emoji are equal on SQL Server
@@ -155,3 +155,41 @@ for such a field that becomes required (BUG-135).
 To repeat: give a SQL Server project a required text field with
 `atRest: encrypted`, `lookup: hash` and a unique constraint. Run
 `specarch generate sql`, make the field optional, and run it again.
+
+## BUG-157 — diagram: the label of a loop lies over the border of its subgraph
+
+- Reported: 2027-01-03, found in the review of the fix of BUG-148
+
+A node at an end of a subgraph has an arrow to itself with a label. When the
+label is much longer than the node along the ranks, its mask lies over the
+border of the frame of the subgraph. A part of the label is then outside the
+frame. The cause is read from the code.
+
+The layout makes the frame from the boxes of the linked nodes, with 8 units on
+each side. It adds the room of the loops across the ranks (`loop` in
+`internal/diagram/layout.go`), but not the room of the label along them
+(`loopMain`). The mask is centred on the node. So it passes the border when it
+is more than 16 units longer than the node and the node is the first or the last
+one of the frame. This is easy to reach across, where the width of the label
+counts. Down, the height of the label counts, so it needs many lines, and the
+title gives 16 more units above. A subgraph whose nodes no arrow touches is
+right, because its grid uses the room of the label.
+
+With the fix of BUG-148, the labels of several loops of one node stand in a row,
+so two short labels are enough. The review drew the diagram below with two
+loops on `a`, `retry` and `timeout`, and the code of that fix. The frame was
+from x 20 to x 184, and the mask of the first label from x 4 to x 40.
+
+Expected: the frame of a subgraph holds the loops of its nodes and their labels,
+down and across, and no mask lies over its border.
+
+To repeat: draw this diagram across.
+
+    flowchart LR
+      subgraph one [One]
+        a
+        b
+      end
+      a --> b
+      a -->|retry the request after a pause| a
+      b --> c

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/SpecArch/specarch/v1.10.0/schema/specarch-design-1.0.schema.json
+# specarch-problem: warning: stakeholders_unconfirmed: the specification lists no stakeholders, so no role has confirmed that the list is complete; list under stakeholders every role with an interest in the system, then add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@specarch.yaml#/stakeholders]
+specarch: "1.0.0"
+# specarch-problem: warning: delivery_mode_missing: the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests [delivery_mode_missing@specarch.yaml#/info]
+info:
+  title: Go source of service
+  version: 0.1.0
+  description: |
+    The Go source under service at commit 99a28fb091d8dc4c670673fe88432e7997e460c3. The standard library's parser read it, by its syntax alone. Every operation cites the line that registers it. What the source does not say as a literal, or through a call that the reader knows, is a question. So is what the meta-model cannot hold.
+  tracksOrigin: true
+sources:
+  code:
+    kind: code
+    title: The code repository
+    edition: 99a28fb091d8dc4c670673fe88432e7997e460c3
+    url: ../testdata/repository
+    clauses:
+      - {clause: service/cmd/shelf/main.go, title: 'Go source, read by its syntax'}
+      - {clause: service/internal/audit/audit.go, title: 'Go source, read by its syntax'}
+      - {clause: service/internal/labels/labels.go, title: 'Go source, read by its syntax'}
+      - {clause: service/internal/store/store.go, title: 'Go source, read by its syntax'}
+      - {clause: service/shelf.go, title: 'Go source, read by its syntax'}
+      - {clause: service/tools/report/main.go, title: 'Go source, read by its syntax'}
+    reading: parsed

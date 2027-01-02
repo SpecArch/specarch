@@ -1,0 +1,14 @@
+arguments: [extract, swift, --out, spec, repo/facts.json]
+repository:
+  folder: repo
+  commits:
+    - [app]
+    - [facts.json]
+exitStatus: 0
+standardOutput: |
+  commit 53c016457d108ec22626d6b7cd025e0e4751c856: the last change to app, as the code-facts dump facts.json names it
+  counted 1 Swift file, 0 of them with syntax SwiftSyntax could not read, and 5 facts: every tracked Swift file under app, and every fact the dump holds
+  screens: counted 1 view, 0 of them screens, and 0 NavigationLink with a values whose destination navigationDestination gives: every type of the files read that conforms to View, a screen when WindowGroup, a TabView, NavigationLink, navigationDestination, sheet, fullScreenCover or popover opens it
+  nothing read: app/NoteView.swift imports SwiftUI, and the reader found nothing in it on a surface it reads
+  wrote 0 pages, 0 entities, 0 schemas, 0 enums, 0 operations, 0 dependencies, 0 settings and 0 questions: one per element the source declares through an idiom the reader knows, one question per thing the source does not say, and one per thing the meta-model cannot hold
+  derived 0 draft tests under tests, as specarch derive writes them: the success of each subject the design gives one, and each chosen case no test covers

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: extract
+level: system
+scenario: golden
+given: "a Go module in a folder of a repository, whose root package and whose command import the audit package of the module; the layout of the implementation file names the root package with the key ., the command, the labels and the store, and not the audit package"
+when: "extract go is run on the module with --implementation naming the file and --implementation-out naming a new file"
+then: "the implementation fragment holds no dependency on the audit package; one line names the package, says that the entries . and cmd/shelf import it and that no entry of the layout holds it, and names the entry to add; it exits 0"
+verifies: [SA-44]

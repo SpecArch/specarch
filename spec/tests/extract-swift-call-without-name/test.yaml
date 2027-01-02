@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: extract
+level: system
+scenario: golden
+given: "a code-facts dump that specarch facts swift wrote of a SwiftUI view whose title is the result of a call of the result of another call. That call has no plain name and no member, so the dump holds it as its text alone"
+when: "extract swift is run on the dump"
+then: "it reads the dump and does not refuse the key text of the call. It writes the specification from the other facts, gives the call by its text where it names it, and exits 0"
+verifies: [SA-44]

@@ -1,0 +1,5 @@
+arguments: [document, questions, --out, docs, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:27:16: error: /questions/Q-1/decidedBy: schema: this is an array, but a string is expected here [schema@specarch.yaml#/questions/Q-1/decidedBy]
+  project/specarch.yaml:35:5: error: /questions/Q-3: schema: decidedBy is missing; add it here [schema@specarch.yaml#/questions/Q-3]

@@ -573,6 +573,9 @@ Without it `approve` warns and goes on. `document problems` writes
 one line each, for the approver to read first. `document brd` writes the
 business requirements document. `document books` writes the four books that
 a customer signs (business requirements, requirements, technical, test).
+It also writes the installation and release book, the operations guide,
+the user manual and the project records, each when the specification holds
+data for it.
 They come as PDF, or with `--format docx` as Word, each with front matter,
 contents and every gap marked and listed. You can write any document as Word
 or PDF beside its Markdown with `--format` (`docs/document-formats.md`).

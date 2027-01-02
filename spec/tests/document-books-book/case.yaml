@@ -1,0 +1,4 @@
+arguments: [document, books, --book, "test-document,user-manual", --out, docs, project]
+exitStatus: 0
+standardOutput: |
+  project/specarch.yaml: note: document books does not write user-manual: the specification has no role that a person holds, and no menus, flows, pages or commands; write the first page under pages, or the first command under commands

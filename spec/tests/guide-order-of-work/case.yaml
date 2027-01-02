@@ -125,7 +125,7 @@ standardOutput: |
         Compare two versions of a specification and check the release between
         them.
     specarch document <target> [--out <out>] [--check] [--audience <audience>]
-      [--language <language>] [--format <format>] [--open]
+      [--language <language>] [--format <format>] [--book <book>] [--open]
       [--template <template>] [--port <port>] [--by <by>] [--name <name>]
       [--dry-run] <paths>...
         Write a document from a specification.

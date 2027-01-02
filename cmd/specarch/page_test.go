@@ -128,6 +128,16 @@ var (
 )
 
 // section is the HTML of one tab.
+// bookTabs are the tabs of the books of a page, in order: the books that
+// document books writes for the specification (ADR-278).
+func bookTabs(page string) []string {
+	var tabs []string
+	for _, m := range regexp.MustCompile(`<section class="book book" id="([^"]*)"`).FindAllStringSubmatch(page, -1) {
+		tabs = append(tabs, m[1])
+	}
+	return tabs
+}
+
 func section(t *testing.T, page, name string) string {
 	t.Helper()
 	m := regexp.MustCompile(`(?s)<section class="book [a-z]+" id="` + regexp.QuoteMeta(name) + `".*?</section>`).FindString(page)
@@ -170,7 +180,7 @@ func TestPageShowsATableOfAText(t *testing.T) {
 			}
 		}
 	}
-	for _, name := range append(generate.BookNames(), "others") {
+	for _, name := range append(bookTabs(page), "others") {
 		words := plainWords(section(t, page, name))
 		for _, sign := range []string{"| Shelf", "Shelf |", "| Day", "Day |", "---"} {
 			if strings.Contains(words, sign) {
@@ -421,8 +431,19 @@ func TestPageHoldsEachBook(t *testing.T) {
 				for _, m := range regexp.MustCompile(`<section class="book book" id="([^"]*)"`).FindAllStringSubmatch(page, -1) {
 					tabs = append(tabs, m[1])
 				}
-				if !slices.Equal(tabs, generate.BookNames()) {
-					t.Fatalf("the tabs are %v, and document books writes %v", tabs, generate.BookNames())
+				// A book with no data in the specification is not written and
+				// has no tab (ADR-278).
+				var written []string
+				for _, name := range generate.BookNames() {
+					if _, err := os.Stat(filepath.Join(out, name+".docx")); err == nil {
+						written = append(written, name)
+					}
+				}
+				if !slices.Equal(tabs, written) {
+					t.Fatalf("the tabs are %v, and document books writes %v", tabs, written)
+				}
+				if len(written) < 4 {
+					t.Fatalf("document books writes %v, and the first four books are always written", written)
 				}
 				for _, name := range tabs {
 					tab := section(t, page, name)
@@ -694,7 +715,7 @@ func TestPageOptions(t *testing.T) {
 		if rest := got[at+1:]; len(rest) == 0 || len(rest) > len(want)-at || !slices.Equal(rest, want[len(want)-len(rest):]) {
 			t.Errorf("the blocks after the one that is not drawn are not all there: %d lines after the error, and the whole tab has %d lines", len(rest), len(want))
 		}
-		for _, name := range append(generate.BookNames(), "others") {
+		for _, name := range append(bookTabs(whole), "others") {
 			if name != first && section(t, broken, name) != section(t, whole, name) {
 				t.Errorf("the tab %s differs from the one of the whole page", name)
 			}
@@ -1334,7 +1355,7 @@ func chromeRun(t *testing.T, args ...string) []byte {
 // in every tab.
 func TestPageInChrome(t *testing.T) {
 	page := writePage(t, "../../examples/library-lending")
-	tabs := append(generate.BookNames(), "others")
+	tabs := append(bookTabs(page), "others")
 	for _, width := range []int{700, 1280, 1800} {
 		got := inChrome(t, page, "", width, `
 const tabs = [...document.querySelectorAll('#books a')], clicked = [], rows = new Set();
@@ -1495,7 +1516,7 @@ for (const book of document.querySelectorAll('.book')) {
 }
 return { shown, tools: [...document.querySelectorAll('.script, .served, .tick')].filter(seen).map((one) => one.id || one.className) };`)
 		var want []any
-		for _, name := range append(generate.BookNames(), "others") {
+		for _, name := range append(bookTabs(page), "others") {
 			want = append(want, name)
 		}
 		if !slices.Equal(got["shown"].([]any), want) {

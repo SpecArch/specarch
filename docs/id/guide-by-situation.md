@@ -601,7 +601,9 @@ peringatan lalu tetap jalan. `document problems` menulis `problems.txt` dan
 baris masing-masing, untuk dibaca penyetuju lebih dulu. `document brd`
 menulis business requirements document. `document books` menulis empat buku
 yang ditandatangani customer (business requirements, requirements,
-technical, test). Ia menulisnya sebagai PDF atau, dengan `--format docx`,
+technical, test). Ia juga menulis buku installation and release,
+operations guide, user manual dan project records, masing-masing bila
+spesifikasi punya datanya. Ia menulisnya sebagai PDF atau, dengan `--format docx`,
 sebagai Word. Setiap buku punya front matter dan daftar isi, dengan setiap
 gap ditandai serta didaftar. Dokumen apa pun bisa ditulis sebagai Word atau
 PDF di samping Markdown-nya dengan `--format` (`docs/document-formats.md`).

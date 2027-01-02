@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a valid specification with a requirement, an entity, two tests and a release record, and with no role, menu, flow, page or command"
+when: "document books is run with --book test-document,user-manual"
+then: "it writes test-document.pdf and no other book, prints one note that names user-manual as not written with the reason and the first key to fill, and exits 0"
+verifies: [SA-148]

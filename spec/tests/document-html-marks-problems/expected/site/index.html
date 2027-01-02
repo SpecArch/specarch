@@ -166,7 +166,8 @@ body.dragged { cursor: col-resize; user-select: none; }
 <a href="#requirements-specification" data-book="requirements-specification">Requirements specification</a>
 <a href="#technical-specification" data-book="technical-specification">Technical specification</a>
 <a href="#test-document" data-book="test-document">Test document</a>
-<a href="#others" data-book="others">Others <small title="10 parts that no book shows">10</small></a>
+<a href="#project-records" data-book="project-records">Project records</a>
+<a href="#others" data-book="others">Others <small title="5 parts that no book shows">5</small></a>
 </nav>
 </header>
 <nav id="side" aria-label="Contents">
@@ -188,7 +189,8 @@ body.dragged { cursor: col-resize; user-select: none; }
 <li class="l1"><a href="#requirements-specification/traceability/case-traceability-matrix">Case: traceability matrix</a><ul class="open"><li class="l2"><a href="#requirements-specification/traceability/1-requirements-to-design-and-verification">1. Requirements to design and verification</a></li>
 <li class="l2"><a href="#requirements-specification/traceability/2-gaps">2. Gaps</a></li></ul></li>
 <li class="l1"><a href="#requirements-specification/problems">Problems and gaps</a></li></ul>
-<ul data-book="technical-specification"><li class="l1"><a href="#technical-specification/front/case-technical-specification">Case: technical specification</a><ul class="open"><li class="l2"><a href="#technical-specification/front/change-history">Change history</a></li></ul></li>
+<ul data-book="technical-specification"><li class="l1"><a href="#technical-specification/front/case-technical-specification">Case: technical specification</a><ul class="open"><li class="l2"><a href="#technical-specification/front/parts-in-other-books">Parts in other books</a></li>
+<li class="l2"><a href="#technical-specification/front/change-history">Change history</a></li></ul></li>
 <li class="l1"><a href="#technical-specification/techspec/case-technical-specification">Case: technical specification</a><ul class="open"><li class="l2"><a href="#technical-specification/techspec/1-introduction-and-goals">1. Introduction and goals</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/stakeholders">Stakeholders</a></li></ul></li>
 <li class="l2"><a href="#technical-specification/techspec/5-building-blocks">5. Building blocks</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/loan">Loan</a></li>
 <li class="l3"><a href="#technical-specification/techspec/member">Member</a></li>
@@ -198,30 +200,47 @@ body.dragged { cursor: col-resize; user-select: none; }
 <li class="l2"><a href="#technical-specification/techspec/13-requirements">13. Requirements</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/requirements">Requirements</a></li>
 <li class="l3"><a href="#technical-specification/techspec/traceability">Traceability</a></li></ul></li>
 <li class="l2"><a href="#technical-specification/techspec/sources">Sources</a></li></ul></li>
-<li class="l1"><a href="#technical-specification/deployment/case-deployment-guide">Case: deployment guide</a></li>
-<li class="l1"><a href="#technical-specification/operations/case-operations-guide">Case: operations guide</a><ul class="open"><li class="l2"><a href="#technical-specification/operations/1-where-it-runs">1. Where it runs</a></li>
-<li class="l2"><a href="#technical-specification/operations/2-daily-checklist">2. Daily checklist</a></li>
-<li class="l2"><a href="#technical-specification/operations/3-monitors">3. Monitors</a></li>
-<li class="l2"><a href="#technical-specification/operations/4-jobs">4. Jobs</a></li>
-<li class="l2"><a href="#technical-specification/operations/5-processes">5. Processes</a></li>
-<li class="l2"><a href="#technical-specification/operations/6-channels">6. Channels</a></li>
-<li class="l2"><a href="#technical-specification/operations/7-dependencies">7. Dependencies</a></li>
-<li class="l2"><a href="#technical-specification/operations/8-endpoints">8. Endpoints</a></li>
-<li class="l2"><a href="#technical-specification/operations/9-settings">9. Settings</a></li>
-<li class="l2"><a href="#technical-specification/operations/10-backing-up">10. Backing up</a></li>
-<li class="l2"><a href="#technical-specification/operations/11-restoring">11. Restoring</a></li>
-<li class="l2"><a href="#technical-specification/operations/12-rolling-back">12. Rolling back</a></li></ul></li>
 <li class="l1"><a href="#technical-specification/problems">Problems and gaps</a></li></ul>
 <ul data-book="test-document"><li class="l1"><a href="#test-document/front/case-test-document">Case: test document</a><ul class="open"><li class="l2"><a href="#test-document/front/change-history">Change history</a></li></ul></li>
 <li class="l1"><a href="#test-document/testplan/case-test-plan">Case: test plan</a><ul class="open"><li class="l2"><a href="#test-document/testplan/1-levels-and-how-the-tests-run">1. Levels and how the tests run</a></li></ul></li>
+<li class="l1"><a href="#test-document/testruns/case-test-runs-and-failure-trend">Case: test runs and failure trend</a><ul class="open"><li class="l2"><a href="#test-document/testruns/1-test-runs">1. Test runs</a></li></ul></li>
 <li class="l1"><a href="#test-document/traceability/case-traceability-matrix">Case: traceability matrix</a><ul class="open"><li class="l2"><a href="#test-document/traceability/1-requirements-to-design-and-verification">1. Requirements to design and verification</a></li>
 <li class="l2"><a href="#test-document/traceability/2-gaps">2. Gaps</a></li></ul></li>
 <li class="l1"><a href="#test-document/problems">Problems and gaps</a></li></ul>
-<ul data-book="others"><li class="l1"><a href="#others/left">Parts that no book shows</a><ul class="open"><li class="l2"><a href="#others/left/specarch">specarch</a></li>
+<ul data-book="project-records"><li class="l1"><a href="#project-records/front/case-project-records">Case: project records</a><ul class="open"><li class="l2"><a href="#project-records/front/change-history">Change history</a></li></ul></li>
+<li class="l1"><a href="#project-records/progress/case-progress">Case: progress</a><ul class="open"><li class="l2"><a href="#project-records/progress/1-size">1. Size</a></li>
+<li class="l2"><a href="#project-records/progress/2-open-work">2. Open work</a></li>
+<li class="l2"><a href="#project-records/progress/3-unheard-roles">3. Unheard roles</a></li>
+<li class="l2"><a href="#project-records/progress/4-stakeholder-list">4. Stakeholder list</a></li>
+<li class="l2"><a href="#project-records/progress/5-effort">5. Effort</a></li>
+<li class="l2"><a href="#project-records/progress/6-burn-up">6. Burn-up</a></li></ul></li>
+<li class="l1"><a href="#project-records/changes/case-change-and-defect-register">Case: change and defect register</a><ul class="open"><li class="l2"><a href="#project-records/changes/1-change-requests">1. Change requests</a></li>
+<li class="l2"><a href="#project-records/changes/2-defects">2. Defects</a></li></ul></li>
+<li class="l1"><a href="#project-records/communications/case-communication-history">Case: communication history</a><ul class="open"><li class="l2"><a href="#project-records/communications/1-in-time-order">1. In time order</a></li>
+<li class="l2"><a href="#project-records/communications/2-by-stakeholder">2. By stakeholder</a><ul class="open"><li class="l3"><a href="#project-records/communications/owner">owner</a></li></ul></li>
+<li class="l2"><a href="#project-records/communications/3-by-question-decision-and-element">3. By question, decision and element</a></li></ul></li>
+<li class="l1"><a href="#project-records/timeline/case-timeline">Case: timeline</a><ul class="open"><li class="l2"><a href="#project-records/timeline/1-every-event">1. Every event</a></li>
+<li class="l2"><a href="#project-records/timeline/2-by-stakeholder">2. By stakeholder</a><ul class="open"><li class="l3"><a href="#project-records/timeline/owner">owner</a></li></ul></li>
+<li class="l2"><a href="#project-records/timeline/3-by-requirement-decision-and-element">3. By requirement, decision and element</a><ul class="open"><li class="l3"><a href="#project-records/timeline/adr-001">ADR-001</a></li>
+<li class="l3"><a href="#project-records/timeline/q-9">Q-9</a></li></ul></li>
+<li class="l2"><a href="#project-records/timeline/4-by-release">4. By release</a></li></ul></li>
+<li class="l1"><a href="#project-records/questions/case-open-questions">Case: open questions</a><ul class="open"><li class="l2"><a href="#project-records/questions/1-errors">1. Errors</a></li>
+<li class="l2"><a href="#project-records/questions/2-requirements">2. Requirements</a><ul class="open"><li class="l3"><a href="#project-records/questions/q-1-must-decision">Q-1 (must, decision)</a></li></ul></li>
+<li class="l2"><a href="#project-records/questions/3-design">3. Design</a><ul class="open"><li class="l3"><a href="#project-records/questions/q-3-could-decision">Q-3 (could, decision)</a></li></ul></li>
+<li class="l2"><a href="#project-records/questions/4-material-to-provide">4. Material to provide</a><ul class="open"><li class="l3"><a href="#project-records/questions/q-2-must-material">Q-2 (must, material)</a></li></ul></li>
+<li class="l2"><a href="#project-records/questions/5-outputs">5. Outputs</a></li></ul></li>
+<li class="l1"><a href="#project-records/comparison/case-the-old-documents-against-the-refined-specification">Case: the old documents against the refined specification</a><ul class="open"><li class="l2"><a href="#project-records/comparison/1-kept">1. Kept</a><ul class="open"><li class="l3"><a href="#project-records/comparison/the-old-design-document-old-doc">The old design document (old-doc)</a></li></ul></li>
+<li class="l2"><a href="#project-records/comparison/2-clarified">2. Clarified</a></li>
+<li class="l2"><a href="#project-records/comparison/3-added-or-corrected">3. Added or corrected</a></li>
+<li class="l2"><a href="#project-records/comparison/4-dropped">4. Dropped</a></li>
+<li class="l2"><a href="#project-records/comparison/5-without-an-origin">5. Without an origin</a></li>
+<li class="l2"><a href="#project-records/comparison/sources">Sources</a></li></ul></li>
+<li class="l1"><a href="#project-records/problems">Problems and gaps</a></li></ul>
+<ul data-book="others"><li class="l1"><a href="#others/no-books">Books that are not written</a></li>
+<li class="l1"><a href="#others/left">Parts that no book shows</a><ul class="open"><li class="l2"><a href="#others/left/specarch">specarch</a></li>
 <li class="l2"><a href="#others/left/sources">sources</a></li>
 <li class="l2"><a href="#others/left/permissions">permissions</a></li>
-<li class="l2"><a href="#others/left/decisions">decisions</a></li>
-<li class="l2"><a href="#others/left/questions">questions</a></li></ul></li>
+<li class="l2"><a href="#others/left/decisions">decisions</a></li></ul></li>
 <li class="l1"><a href="#others/problems">All problems and open questions</a></li></ul>
 </nav>
 <main>
@@ -268,12 +287,12 @@ body.dragged { cursor: col-resize; user-select: none; }
 </tbody></table></div>
 <p>1 requirement refine no need, so nothing says which stakeholder asks for them: <a href="#business-requirements/row/CASE-1">CASE-1</a>.</p>
 <p><strong>Origin on </strong><a href="#business-requirements/row/CASE-1"><strong>CASE-1</strong></a><strong>:</strong> stated in The old design document, clause 4.2.</p>
-<p class="mark" id="business-requirements/mark/3"><span class="at" id="/questions/Q-1/options"></span><span class="at" id="/questions/Q-1"></span><span class="at" id="/questions"></span><strong>Open question Q-1 (must, decision) on </strong><a href="#business-requirements/row/CASE-1"><strong>CASE-1</strong></a><strong>:</strong> How important is the five-book limit, and how is it shown to be met? Decided by owner. <a class="back" href="#business-requirements/problem/3" title="to the list of this book">↑</a></p>
+<p class="mark" id="business-requirements/mark/3"><strong>Open question Q-1 (must, decision) on </strong><a href="#business-requirements/row/CASE-1"><strong>CASE-1</strong></a><strong>:</strong> How important is the five-book limit, and how is it shown to be met? Decided by owner. <a class="back" href="#business-requirements/problem/3" title="to the list of this book">↑</a></p>
 <p><span class="at" id="/requirements/CASE-1/cites/0"></span><span class="at" id="/requirements/CASE-1/cites"></span><strong>Note on </strong><a href="#business-requirements/row/CASE-1"><strong>CASE-1</strong></a><strong>:</strong> From The old design document, 2024, clause 4.2: Five books at a time.</p>
 <h3 id="business-requirements/brd/sources" data-line="brd/sources">Sources</h3>
 <p>Every source a Note in this document cites.</p>
 <div class="scroll"><table><thead><tr><th>Source</th><th>Title</th><th>Edition</th><th>Author</th><th>Where to read it</th></tr></thead><tbody>
-<tr><td><span class="at" id="/sources/old-doc"></span>old-doc</td><td>The old design document</td><td>2024</td><td>The team</td><td></td></tr>
+<tr><td>old-doc</td><td>The old design document</td><td>2024</td><td>The team</td><td></td></tr>
 </tbody></table></div></article>
 <article><h2 id="business-requirements/problems" data-line="business-requirements/problems">Problems and gaps</h2>
 <p>3 problems and gaps are marked in this book, each at its entry; each number links to the mark, and the mark&#x27;s label links back here.</p>
@@ -351,11 +370,17 @@ body.dragged { cursor: col-resize; user-select: none; }
 <tr><td>Specification</td><td>Case</td></tr>
 <tr><td>Version</td><td>1.0.0</td></tr>
 <tr><td>Date</td><td>not dated</td></tr>
-<tr><td>Status</td><td>not approved: there is no records/approvals/1.0.0.yaml beside the specification</td></tr>
+<tr><td>Status</td><td>not approved: there is no records/approvals/1.0.0.yaml beside the specification; a draft: 2 open questions concern it (Q-1, Q-2)</td></tr>
 <tr><td>Made from</td><td>../project/specarch.yaml, meta-model 0.1</td></tr>
-<tr><td>Contains</td><td>technical specification; deployment guide; operations guide</td></tr>
+<tr><td>Contains</td><td>technical specification</td></tr>
 </tbody></table></div>
 <p class="mark" id="technical-specification/mark/1"><strong>Gap:</strong> version 1.0.0 is not dated: it is not approved, and no release record of it gives a date. Approve it with specarch approve, or record its release under records/releases/ with its date, and the book takes that date. <a class="back" href="#technical-specification/problem/1" title="to the list of this book">↑</a></p>
+<h3 id="technical-specification/front/parts-in-other-books" data-line="technical-specification/front/parts-in-other-books">Parts in other books</h3>
+<p>A reader who looks for one of these parts in this book finds it in the book that its row names.</p>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Book</th></tr></thead><tbody>
+<tr><td>deployment guide</td><td>installation-and-release, which is not written: the specification has no deployment stage and no commissioning stage, no implementation file has a deployment, and no release is recorded beside the specification; write the first environment under environments</td></tr>
+<tr><td>operations guide</td><td>operations-guide, which is not written: the specification has no monitors, jobs, processes, channels or dependencies, no backup and no restore, and no implementation file has a deployment; write the first monitor under monitors</td></tr>
+</tbody></table></div>
 <h3 id="technical-specification/front/change-history" data-line="technical-specification/front/change-history">Change history</h3>
 <p>No release is recorded beside the specification, so version 1.0.0 is the only version this book knows. A release record under records/releases/ adds a row here.</p></article>
 <article><h2 id="technical-specification/techspec/case-technical-specification" data-line="techspec/case-technical-specification">Case: technical specification</h2>
@@ -402,14 +427,14 @@ body.dragged { cursor: col-resize; user-select: none; }
 <text class="fill-ink type-node-name" x="160.16" y="217.9" font-size="12" textLength="27.68" lengthAdjust="spacingAndGlyphs">Loan</text>
 </svg></div></figure>
 <h4 id="technical-specification/techspec/loan"><span class="at" id="/entities/Loan/satisfies"></span><span class="at" id="/entities/Loan"></span>Loan</h4>
-<p class="mark" id="technical-specification/mark/4"><span class="at" id="/questions/Q-2"></span><strong>Open question Q-2 (must, material):</strong> What are the fields of a loan? Decided by owner. <a class="back" href="#technical-specification/problem/4" title="to the list of this book">↑</a></p>
+<p class="mark" id="technical-specification/mark/4"><strong>Open question Q-2 (must, material):</strong> What are the fields of a loan? Decided by owner. <a class="back" href="#technical-specification/problem/4" title="to the list of this book">↑</a></p>
 <div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Limits</th><th>Description</th></tr></thead><tbody>
 
 </tbody></table></div>
 <p>Primary key: .</p>
 <h4 id="technical-specification/techspec/member"><span class="at" id="/entities/Member/properties"></span><span class="at" id="/entities/Member/satisfies"></span><span class="at" id="/entities/Member"></span>Member</h4>
-<p><strong>Origin:</strong> decided in ADR-001, Members are keyed by an opaque id.</p>
-<p class="mark" id="technical-specification/mark/5"><span class="at" id="/questions/Q-3"></span><strong>Open question Q-3 (could, decision):</strong> Is the member id a UUID? Decided by owner. <a class="back" href="#technical-specification/problem/5" title="to the list of this book">↑</a></p>
+<p><strong>Origin:</strong> decided in <a href="#project-records/timeline/adr-001">ADR-001</a>, Members are keyed by an opaque id.</p>
+<p class="mark" id="technical-specification/mark/5"><strong>Open question Q-3 (could, decision):</strong> Is the member id a UUID? Decided by owner. <a class="back" href="#technical-specification/problem/5" title="to the list of this book">↑</a></p>
 <div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Limits</th><th>Description</th></tr></thead><tbody>
 <tr><td><span class="at" id="/entities/Member/properties/id"></span>id</td><td>string</td><td></td><td></td><td></td></tr>
 </tbody></table></div>
@@ -431,7 +456,7 @@ body.dragged { cursor: col-resize; user-select: none; }
 </tbody></table></div>
 <p class="mark" id="technical-specification/mark/6"><strong>Problem on members.read:</strong> error: permission_ungranted: no role grants members.read, so nobody can use what it guards; add it to a role, or use public if it is meant for everyone [permission_ungranted@design/all.yaml#/permissions/members.read] <a class="back" href="#technical-specification/problem/6" title="to the list of this book">↑</a></p>
 <h3 id="technical-specification/techspec/9-architecture-decisions" data-line="techspec/9-architecture-decisions"><span class="at" id="/decisions"></span>9. Architecture decisions</h3>
-<h4 id="technical-specification/techspec/adr-001-members-are-keyed-by-an-opaque-id"><span class="at" id="/decisions/ADR-001"></span>ADR-001: Members are keyed by an opaque id</h4>
+<h4 id="technical-specification/techspec/adr-001-members-are-keyed-by-an-opaque-id"><span class="at" id="/decisions/ADR-001"></span><a href="#project-records/timeline/adr-001">ADR-001</a>: Members are keyed by an opaque id</h4>
 <p>Status: accepted, 2026-10-08.</p>
 <p>Context: Q-9 asked how a member is identified.</p>
 <p>Decision: An opaque id.</p>
@@ -457,36 +482,6 @@ body.dragged { cursor: col-resize; user-select: none; }
 <tr><td>old-doc</td><td>The old design document</td><td>2024</td><td>The team</td><td></td></tr>
 <tr><td><span class="at" id="/sources/owner-answer"></span>owner-answer</td><td>The owner&#x27;s answer in the agents panel</td><td></td><td></td><td></td></tr>
 </tbody></table></div></article>
-<article><h2 id="technical-specification/deployment/case-deployment-guide" data-line="deployment/case-deployment-guide">Case: deployment guide</h2>
-<p>Version 1.0.0 of the specification: 0 environments, 0 settings and 0 migrations. Secrets are named here with where their value comes from, never with a value.</p>
-<p><strong>Problems:</strong> The specification has 1 error, so it is invalid, and this document shows what could be read of it. None of them is in what this document covers. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.</p></article>
-<article><h2 id="technical-specification/operations/case-operations-guide" data-line="operations/case-operations-guide">Case: operations guide</h2>
-<p>Version 1.0.0 of the specification: 0 monitors, 0 jobs, 0 dependencies and 0 endpoints. For the people who run the live system: where it runs, what to look at each day, what to do when a monitor&#x27;s objective is missed, what runs on its own, what it depends on, and how its data is saved and brought back.</p>
-<p><strong>Problems:</strong> The specification has 1 error, so it is invalid, and this document shows what could be read of it. None of them is in what this document covers. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.</p>
-<h3 id="technical-specification/operations/1-where-it-runs" data-line="operations/1-where-it-runs">1. Where it runs</h3>
-<p>The specification has no environments; each place the system runs, and the one a release is promoted to next, is written under environments.</p>
-<h3 id="technical-specification/operations/2-daily-checklist" data-line="operations/2-daily-checklist">2. Daily checklist</h3>
-<p>The specification has no monitors, jobs, processes or dependencies, so there is nothing to look at each day; they are written under monitors, jobs, processes and dependencies.</p>
-<h3 id="technical-specification/operations/3-monitors" data-line="operations/3-monitors">3. Monitors</h3>
-<p>The specification has no monitors; what is watched on the live system, and the objective it must meet, is written under monitors.</p>
-<h3 id="technical-specification/operations/4-jobs" data-line="operations/4-jobs">4. Jobs</h3>
-<p>The specification has no jobs; what the system runs on its own, on a schedule or for each message, is written under jobs.</p>
-<h3 id="technical-specification/operations/5-processes" data-line="operations/5-processes">5. Processes</h3>
-<p>The specification has no processes; a program a service manager starts and watches, kept running, started on a schedule or on demand, is written under processes.</p>
-<h3 id="technical-specification/operations/6-channels" data-line="operations/6-channels">6. Channels</h3>
-<p>The specification has no channels; the messages the system publishes and consumes are written under channels.</p>
-<h3 id="technical-specification/operations/7-dependencies" data-line="operations/7-dependencies">7. Dependencies</h3>
-<p>The specification has no dependencies; each system it calls or that carries its channels is written under dependencies.</p>
-<h3 id="technical-specification/operations/8-endpoints" data-line="operations/8-endpoints">8. Endpoints</h3>
-<p>The specification has no endpoints; each operation the system serves is written under paths.</p>
-<h3 id="technical-specification/operations/9-settings" data-line="operations/9-settings">9. Settings</h3>
-<p>The specification has no settings; each value the system reads at run time is written under configuration.</p>
-<h3 id="technical-specification/operations/10-backing-up" data-line="operations/10-backing-up">10. Backing up</h3>
-<p>The specification has no backup; how the data of the live system is saved is written under backup.</p>
-<h3 id="technical-specification/operations/11-restoring" data-line="operations/11-restoring">11. Restoring</h3>
-<p>The specification has no restore; how saved data is brought back is written under restore.</p>
-<h3 id="technical-specification/operations/12-rolling-back" data-line="operations/12-rolling-back">12. Rolling back</h3>
-<p>The specification has no rollback; how a release is taken back is written under rollback.</p></article>
 <article><h2 id="technical-specification/problems" data-line="technical-specification/problems">Problems and gaps</h2>
 <p>7 problems and gaps are marked in this book, each at its entry; each number links to the mark, and the mark&#x27;s label links back here.</p>
 <ol><li id="technical-specification/problem/1" value="1"><a href="#technical-specification/mark/1">Case: technical specification: Gap: version 1.0.0 is not dated: it is not approved, and no release record of it gives a date. Approve it with specarch approve, or record its release under records/releases/ with its date, and the book takes that date.</a></li>
@@ -507,7 +502,7 @@ body.dragged { cursor: col-resize; user-select: none; }
 <tr><td>Date</td><td>not dated</td></tr>
 <tr><td>Status</td><td>not approved: there is no records/approvals/1.0.0.yaml beside the specification; a draft: 2 open questions concern it (Q-1, Q-2)</td></tr>
 <tr><td>Made from</td><td>../project/specarch.yaml, meta-model 0.1</td></tr>
-<tr><td>Contains</td><td>test plan; traceability matrix</td></tr>
+<tr><td>Contains</td><td>test plan; test runs and failure trend; traceability matrix</td></tr>
 </tbody></table></div>
 <p class="mark" id="test-document/mark/1"><strong>Gap:</strong> version 1.0.0 is not dated: it is not approved, and no release record of it gives a date. Approve it with specarch approve, or record its release under records/releases/ with its date, and the book takes that date. <a class="back" href="#test-document/problem/1" title="to the list of this book">↑</a></p>
 <h3 id="test-document/front/change-history" data-line="test-document/front/change-history">Change history</h3>
@@ -521,6 +516,10 @@ body.dragged { cursor: col-resize; user-select: none; }
 
 </tbody></table></div>
 <p>System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.</p></article>
+<article><h2 id="test-document/testruns/case-test-runs-and-failure-trend" data-line="testruns/case-test-runs-and-failure-trend">Case: test runs and failure trend</h2>
+<p>Version 1.0.0 of the specification: 0 test runs are recorded beside it. The document is made from the records in <code>records/test-runs/</code> and <code>records/defects/</code>: each result names the test it ran, and through the test the element it is about and the requirements it verifies, or the algorithm or operation whose worked examples it ran.</p>
+<h3 id="test-document/testruns/1-test-runs" data-line="testruns/1-test-runs">1. Test runs</h3>
+<p>No test run is recorded. specarch log test-run records one from a JUnit XML file.</p></article>
 <article><h2 id="test-document/traceability/case-traceability-matrix" data-line="traceability/case-traceability-matrix">Case: traceability matrix</h2>
 <p>Version 1.0.0 of the specification: 0 needs, 1 requirement, and 1 gap. Each requirement is traced back to the needs it refines and forward to what satisfies it in the design and what verifies it in the tests and commissioning checks.</p>
 <p class="mark" id="test-document/mark/3"><strong>Draft:</strong> 2 open questions concern this document (Q-1, Q-2); see the open questions document, or run specarch gaps. <a class="back" href="#test-document/problem/3" title="to the list of this book">↑</a></p>
@@ -540,10 +539,171 @@ body.dragged { cursor: col-resize; user-select: none; }
 <li id="test-document/problem/3" value="3"><a href="#test-document/mark/3">Case: traceability matrix: Draft: 2 open questions concern this document (Q-1, Q-2); see the open questions document, or run specarch gaps.</a></li>
 <li id="test-document/problem/4" value="4"><a href="#test-document/mark/4">Case: traceability matrix: Problem: error: permission_ungranted: no role grants members.read, so nobody can use what it guards; add it to a role, or use public if it is meant for everyone [permission_ungranted@design/all.yaml#/permissions/members.read]</a></li></ol></article>
 </section>
+<section class="book book" id="project-records" aria-label="Project records">
+<p class="bookname">Project records</p>
+<article><h2 id="project-records/front/case-project-records" data-line="project-records/front/case-project-records">Case: project records</h2>
+<div class="scroll"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>Document</td><td>project records</td></tr>
+<tr><td>Specification</td><td>Case</td></tr>
+<tr><td>Version</td><td>1.0.0</td></tr>
+<tr><td>Date</td><td>not dated</td></tr>
+<tr><td>Status</td><td>not approved: there is no records/approvals/1.0.0.yaml beside the specification</td></tr>
+<tr><td>Made from</td><td>../project/specarch.yaml, meta-model 0.1</td></tr>
+<tr><td>Contains</td><td>progress report; change and defect register; communication history; timeline; open questions; comparison with the old documents</td></tr>
+</tbody></table></div>
+<p class="mark" id="project-records/mark/1"><strong>Gap:</strong> version 1.0.0 is not dated: it is not approved, and no release record of it gives a date. Approve it with specarch approve, or record its release under records/releases/ with its date, and the book takes that date. <a class="back" href="#project-records/problem/1" title="to the list of this book">↑</a></p>
+<h3 id="project-records/front/change-history" data-line="project-records/front/change-history">Change history</h3>
+<p>No release is recorded beside the specification, so version 1.0.0 is the only version this book knows. A release record under records/releases/ adds a row here.</p></article>
+<article><h2 id="project-records/progress/case-progress" data-line="progress/case-progress">Case: progress</h2>
+<p>Version 1.0.0 of the specification: 7 elements, 3 open questions, from the specification and the records beside it. Every figure is counted from what the specification and its records hold; no estimate is made, and an effort nobody recorded is shown as missing.</p>
+<h3 id="project-records/progress/1-size" data-line="progress/1-size">1. Size</h3>
+<p>The elements of each stage, a section of named elements counted by its entries and a section that holds one thing, such as the release, as one. The open questions are counted under Open work, not here.</p>
+<div class="scroll"><table><thead><tr><th>Stage</th><th>Elements</th><th>Sections</th></tr></thead><tbody>
+<tr><td>requirements</td><td>2</td><td>stakeholders 1, requirements 1</td></tr>
+<tr><td>design</td><td>5</td><td>entities 3, permissions 1, decisions 1</td></tr>
+<tr><td>tests</td><td>0</td><td>none</td></tr>
+<tr><td>deployment</td><td>0</td><td>none</td></tr>
+<tr><td>commissioning</td><td>0</td><td>none</td></tr>
+<tr><td>operation</td><td>0</td><td>none</td></tr>
+<tr><td>Total</td><td>7</td><td></td></tr>
+</tbody></table></div>
+<h3 id="project-records/progress/2-open-work" data-line="progress/2-open-work">2. Open work</h3>
+<p><span class="at" id="/questions"></span>3 open questions: 2 must, 0 should, 1 could, by the role that decides each or must provide what it asks for. A must question holds up everything that reads what it blocks; a should question holds up code generation and approval; a could question holds up nothing. The questions document lists each one.</p>
+<div class="scroll"><table><thead><tr><th>Decided by</th><th>Must</th><th>Should</th><th>Could</th><th>Total</th></tr></thead><tbody>
+<tr><td>owner</td><td>2</td><td>0</td><td>1</td><td>3</td></tr>
+<tr><td>Total</td><td>2</td><td>0</td><td>1</td><td>3</td></tr>
+</tbody></table></div>
+<h3 id="project-records/progress/3-unheard-roles" data-line="progress/3-unheard-roles">3. Unheard roles</h3>
+<p>The validator warns no role unheard.</p>
+<h3 id="project-records/progress/4-stakeholder-list" data-line="progress/4-stakeholder-list">4. Stakeholder list</h3>
+<p>Not confirmed: the specification records no role confirming the list of 1 stakeholder complete, so a role nobody has named yet may still be missing.</p>
+<h3 id="project-records/progress/5-effort" data-line="progress/5-effort">5. Effort</h3>
+<p>No change request is recorded.</p>
+<h3 id="project-records/progress/6-burn-up" data-line="progress/6-burn-up">6. Burn-up</h3>
+<p>One point per release, oldest first. Each counts, from the first release to it, the distinct elements that the change requests it includes name under affects adds and changes, a requirement named by its ID or its pointer once and a pointer inside an element as that element, and a reference to what Size does not count named below the table and left out: approved once the request&#x27;s decision approves it and it is not withdrawn or rejected, generated once the request is implemented or released, so the specification and the code carry it. The specification holds 7 elements now, the scope line. A release that includes no change request does not rise; the elements the first version was written with are counted under Size, not here.</p>
+<p>No release is recorded.</p></article>
+<article><h2 id="project-records/changes/case-change-and-defect-register" data-line="changes/case-change-and-defect-register">Case: change and defect register</h2>
+<p>Version 1.0.0 of the specification: 0 change requests and 0 defects are recorded beside it, 0 items open. Open items come first, then the ones carried out, then the ones closed without a change. The register is made from the records in <code>records/changes/</code> and <code>records/defects/</code>: they say what was asked and decided, and the specification says what is true now. Under each open change request stands what it reaches in the specification as it is now, before anything changes.</p>
+<h3 id="project-records/changes/1-change-requests" data-line="changes/1-change-requests">1. Change requests</h3>
+<p>No change request is recorded.</p>
+<h3 id="project-records/changes/2-defects" data-line="changes/2-defects">2. Defects</h3>
+<p>No defect is recorded.</p></article>
+<article><h2 id="project-records/communications/case-communication-history" data-line="communications/case-communication-history">Case: communication history</h2>
+<p>Version 1.0.0 of the specification: 0 communications, 0 sessions and 0 test sessions are recorded beside it, in <code>records/communications/</code>, <code>records/sessions/</code> and <code>records/test-sessions/</code>. They come first in time order, then the history of each stakeholder and of each question, decision and element they touch. Each record says who said what to whom, when, by which channel and whether the words are verbatim or a summary; none is recorded yet. People are named by role.</p>
+<h3 id="project-records/communications/1-in-time-order" data-line="communications/1-in-time-order">1. In time order</h3>
+<p>Nothing is recorded.</p>
+<h3 id="project-records/communications/2-by-stakeholder" data-line="communications/2-by-stakeholder">2. By stakeholder</h3>
+<h4 id="project-records/communications/owner" data-line="communications/owner">owner</h4>
+<p>Never heard: no communication names it, and no session lists it.</p>
+<h3 id="project-records/communications/3-by-question-decision-and-element" data-line="communications/3-by-question-decision-and-element">3. By question, decision and element</h3>
+<p>No record touches a question, a decision or an element.</p></article>
+<article><h2 id="project-records/timeline/case-timeline" data-line="timeline/case-timeline">Case: timeline</h2>
+<p>Version 1.0.0 of the specification: 1 event in one time order, from the records beside it and the specification&#x27;s decisions: communications, sessions, test sessions, test runs, deploys, releases, commissioning runs, incidents, defects, change requests, ideas, decisions and approvals. An event with an instant is placed at it; one with a date alone is placed at the start of that day in the specification&#x27;s time zone (UTC, since the specification declares no time zone) and shown by its date; one whose record gives no date yet, such as a planned release, comes last. Then the same events by stakeholder, by requirement, decision or element, and by release.</p>
+<h3 id="project-records/timeline/1-every-event" data-line="timeline/1-every-event">1. Every event</h3>
+<div class="scroll"><table><thead><tr><th>When</th><th>Event</th><th>What</th><th>Links</th></tr></thead><tbody>
+<tr><td>2026-10-08</td><td><a href="#project-records/timeline/adr-001">ADR-001</a>: decision, accepted</td><td>Members are keyed by an opaque id. Decided by owner.</td><td><a href="#project-records/timeline/adr-001">ADR-001</a>, Q-9</td></tr>
+</tbody></table></div>
+<h3 id="project-records/timeline/2-by-stakeholder" data-line="timeline/2-by-stakeholder">2. By stakeholder</h3>
+<h4 id="project-records/timeline/owner" data-line="timeline/owner">owner</h4>
+<ul><li>2026-10-08, <a href="#project-records/timeline/adr-001">ADR-001</a>: decision, accepted: Members are keyed by an opaque id. Decided by owner.</li></ul>
+<h3 id="project-records/timeline/3-by-requirement-decision-and-element" data-line="timeline/3-by-requirement-decision-and-element">3. By requirement, decision and element</h3>
+<h4 id="project-records/timeline/adr-001" data-line="timeline/adr-001">ADR-001</h4>
+<ul><li>2026-10-08, <a href="#project-records/timeline/adr-001">ADR-001</a>: decision, accepted: Members are keyed by an opaque id. Decided by owner.</li></ul>
+<h4 id="project-records/timeline/q-9" data-line="timeline/q-9">Q-9</h4>
+<ul><li>2026-10-08, <a href="#project-records/timeline/adr-001">ADR-001</a>: decision, accepted: Members are keyed by an opaque id. Decided by owner.</li></ul>
+<h3 id="project-records/timeline/4-by-release" data-line="timeline/4-by-release">4. By release</h3>
+<p>No event names a release.</p></article>
+<article><h2 id="project-records/questions/case-open-questions" data-line="questions/case-open-questions">Case: open questions</h2>
+<p>Version 1.0.0 of the specification: 3 open questions (2 must, 0 should, 1 could). A must question holds up everything that reads what it blocks; a should question holds up code generation and approval until the stakeholder confirms what was inferred; a could question holds up nothing. Each is answered by the stakeholder named, with a decision record that names the question under answers; the question is then removed.</p>
+<p>Decisions to take: owner 2. Material to provide: owner 1.</p>
+<h3 id="project-records/questions/1-errors" data-line="questions/1-errors">1. Errors</h3>
+<p>The specification has 1 error, so it is invalid: the questions below are those of what could be read, and nothing is ready until the errors are fixed. Each line gives the file, line and column, the pointer, the rule and how to fix it.</p>
+<pre><code>../project/design/all.yaml:45:17: error: /permissions/members.read: permission_ungranted: no role grants members.read, so nobody can use what it guards; add it to a role, or use public if it is meant for everyone [permission_ungranted@design/all.yaml#/permissions/members.read]</code></pre>
+<h3 id="project-records/questions/2-requirements" data-line="questions/2-requirements">2. Requirements</h3>
+<h4 id="project-records/questions/q-1-must-decision"><span class="at" id="/questions/Q-1"></span>Q-1 (must, decision)</h4>
+<p>How important is the five-book limit, and how is it shown to be met?</p>
+<ul><li>Decided by: owner</li>
+<li><span class="at" id="/questions/Q-1/blocks"></span>Blocks: #/requirements/<a href="#business-requirements/row/CASE-1">CASE-1</a>/priority, #/requirements/<a href="#business-requirements/row/CASE-1">CASE-1</a>/acceptance</li>
+<li><span class="at" id="/questions/Q-1/options"></span>Options:<ol><li value="1">must</li>
+<li value="2">should</li></ol></li></ul>
+<p><strong>Insight:</strong> The old document lists the limit under &quot;rules&quot; without saying whether a release without it is acceptable.</p>
+<h3 id="project-records/questions/3-design" data-line="questions/3-design">3. Design</h3>
+<h4 id="project-records/questions/q-3-could-decision"><span class="at" id="/questions/Q-3"></span>Q-3 (could, decision)</h4>
+<p>Is the member id a UUID?</p>
+<ul><li>Decided by: owner</li>
+<li><span class="at" id="/questions/Q-3/blocks"></span>Blocks: #/entities/Member/properties/id</li></ul>
+<h3 id="project-records/questions/4-material-to-provide" data-line="questions/4-material-to-provide">4. Material to provide</h3>
+<p>What a stakeholder must send rather than decide: a document, a file, a screenshot or a record. Each is answered by providing it, declared as a source the specification cites, and a decision record that names the question under answers.</p>
+<h4 id="project-records/questions/q-2-must-material"><span class="at" id="/questions/Q-2"></span>Q-2 (must, material)</h4>
+<p>What are the fields of a loan?</p>
+<ul><li>Needed from: owner</li>
+<li><span class="at" id="/questions/Q-2/blocks"></span>Blocks: #/entities/Loan (primaryKey, properties and type missing)</li></ul>
+<h3 id="project-records/questions/5-outputs" data-line="questions/5-outputs">5. Outputs</h3>
+<p>What can be made from the specification now. A document is a draft while a must or should question blocks what it reads, or an error is in it; code generation waits for those questions, for every error to be fixed, and for the approval.</p>
+<div class="scroll"><table><thead><tr><th>Output</th><th>State</th><th>Waits on</th></tr></thead><tbody>
+<tr><td>intent document</td><td>draft</td><td>1 in requirements (Q-1)</td></tr>
+<tr><td>techspec document</td><td>draft</td><td>1 in requirements (Q-1), 1 in design (Q-2), 1 error</td></tr>
+<tr><td>requirements document</td><td>draft</td><td>1 in requirements (Q-1)</td></tr>
+<tr><td>testplan document</td><td>draft</td><td>1 in requirements (Q-1)</td></tr>
+<tr><td>traceability document</td><td>draft</td><td>1 in requirements (Q-1), 1 in design (Q-2), 1 error</td></tr>
+<tr><td>deployment document</td><td>ready</td><td></td></tr>
+<tr><td>commissioning document</td><td>ready</td><td></td></tr>
+<tr><td>html document</td><td>draft</td><td>1 in requirements (Q-1), 1 in design (Q-2), 1 error</td></tr>
+<tr><td>manual document</td><td>draft</td><td>1 error</td></tr>
+<tr><td>operations document</td><td>ready</td><td></td></tr>
+<tr><td>brd document</td><td>draft</td><td>1 in requirements (Q-1)</td></tr>
+<tr><td>books document</td><td>draft</td><td>1 in requirements (Q-1), 1 in design (Q-2), 1 error</td></tr>
+<tr><td>code generation</td><td>waits</td><td>1 error; 1 in requirements (Q-1), 1 in design (Q-2); not approved: there is no records/approvals/1.0.0.yaml beside the specification</td></tr>
+</tbody></table></div></article>
+<article><h2 id="project-records/comparison/case-the-old-documents-against-the-refined-specification" data-line="comparison/case-the-old-documents-against-the-refined-specification">Case: the old documents against the refined specification</h2>
+<p>Version 1.0.0 of the specification against its 2 sources: 2 elements kept from them, 0 elements clarified, 1 element added, 0 elements corrected, and of the clauses the sources list, 0 clauses produced nothing. 3 elements without an origin are left out of the four groups.</p>
+<p>Kept: a source says it, and the element cites where. Clarified: the sources left it implicit, and the element says from what it was concluded. Added or corrected: a stakeholder decided it, answering a question; corrected when the element also cites a source, which said something else there, added when no source said anything. Dropped: a clause of a source&#x27;s outline that no element cites, either not read yet or holding nothing the specification needs; a citation from a decision or a question does not count, since neither is compared, and a clause only a question cites is named as asked about.</p>
+<p><strong>Problems:</strong> The specification has 1 error, so it is invalid, and this document shows what could be read of it. 1 error concerns this document; it is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.</p>
+<h3 id="project-records/comparison/1-kept" data-line="comparison/1-kept">1. Kept</h3>
+<h4 id="project-records/comparison/the-old-design-document-old-doc"><span class="at" id="/sources/old-doc"></span>The old design document (old-doc)</h4>
+<div class="scroll"><table><thead><tr><th>Element</th><th>Clause</th><th>Says</th></tr></thead><tbody>
+<tr><td>#/stakeholders/owner</td><td>1</td><td>The owner decides.</td></tr>
+<tr><td>#/requirements/<a href="#business-requirements/row/CASE-1">CASE-1</a></td><td>4.2</td><td>Five books at a time.</td></tr>
+</tbody></table></div>
+<p class="mark" id="project-records/mark/2"><strong>Open question Q-1 (must, decision) on #/requirements/</strong><a href="#business-requirements/row/CASE-1"><strong>CASE-1</strong></a><strong>:</strong> How important is the five-book limit, and how is it shown to be met? Decided by owner. <a class="back" href="#project-records/problem/2" title="to the list of this book">↑</a></p>
+<h3 id="project-records/comparison/2-clarified" data-line="comparison/2-clarified">2. Clarified</h3>
+<p>No element was inferred.</p>
+<h3 id="project-records/comparison/3-added-or-corrected" data-line="comparison/3-added-or-corrected">3. Added or corrected</h3>
+<div class="scroll"><table><thead><tr><th>Element</th><th>Decided in</th><th>Which</th><th>Why</th></tr></thead><tbody>
+<tr><td>#/entities/Member</td><td><a href="#project-records/timeline/adr-001">ADR-001</a>, Members are keyed by an opaque id</td><td>added</td><td>An opaque id.</td></tr>
+</tbody></table></div>
+<p class="mark" id="project-records/mark/3"><strong>Open question Q-3 (could, decision) on #/entities/Member:</strong> Is the member id a UUID? Decided by owner. <a class="back" href="#project-records/problem/3" title="to the list of this book">↑</a></p>
+<h3 id="project-records/comparison/4-dropped" data-line="comparison/4-dropped">4. Dropped</h3>
+<p>No source lists its clauses, so nothing can be said to be dropped: list each source&#x27;s outline under clauses, and this section names the clauses no element cites.</p>
+<h3 id="project-records/comparison/5-without-an-origin" data-line="comparison/5-without-an-origin">5. Without an origin</h3>
+<p>These elements carry no origin: they were written spec-first, or the specification does not track origin yet (info.tracksOrigin).</p>
+<ul><li>#/entities/Loan</li>
+<li>#/entities/Card</li>
+<li>#/permissions/members.read</li></ul>
+<p class="mark" id="project-records/mark/4"><strong>Open question Q-2 (must, material) on #/entities/Loan:</strong> What are the fields of a loan? Decided by owner. <a class="back" href="#project-records/problem/4" title="to the list of this book">↑</a></p>
+<p class="mark" id="project-records/mark/5"><strong>Problem on #/permissions/members.read:</strong> error: permission_ungranted: no role grants members.read, so nobody can use what it guards; add it to a role, or use public if it is meant for everyone [permission_ungranted@design/all.yaml#/permissions/members.read] <a class="back" href="#project-records/problem/5" title="to the list of this book">↑</a></p>
+<h3 id="project-records/comparison/sources" data-line="comparison/sources">Sources</h3>
+<p>Every source a Note in this document cites.</p>
+<div class="scroll"><table><thead><tr><th>Source</th><th>Title</th><th>Edition</th><th>Author</th><th>Where to read it</th></tr></thead><tbody>
+<tr><td>old-doc</td><td>The old design document</td><td>2024</td><td>The team</td><td></td></tr>
+</tbody></table></div></article>
+<article><h2 id="project-records/problems" data-line="project-records/problems">Problems and gaps</h2>
+<p>5 problems and gaps are marked in this book, each at its entry; each number links to the mark, and the mark&#x27;s label links back here.</p>
+<ol><li id="project-records/problem/1" value="1"><a href="#project-records/mark/1">Case: project records: Gap: version 1.0.0 is not dated: it is not approved, and no release record of it gives a date. Approve it with specarch approve, or record its release under records/releases/ with its date, and the book takes that date.</a></li>
+<li id="project-records/problem/2" value="2"><a href="#project-records/mark/2">Case: the old documents against the refined specification: Open question Q-1 (must, decision) on #/requirements/CASE-1: How important is the five-book limit, and how is it shown to be met? Decided by owner.</a></li>
+<li id="project-records/problem/3" value="3"><a href="#project-records/mark/3">Case: the old documents against the refined specification: Open question Q-3 (could, decision) on #/entities/Member: Is the member id a UUID? Decided by owner.</a></li>
+<li id="project-records/problem/4" value="4"><a href="#project-records/mark/4">Case: the old documents against the refined specification: Open question Q-2 (must, material) on #/entities/Loan: What are the fields of a loan? Decided by owner.</a></li>
+<li id="project-records/problem/5" value="5"><a href="#project-records/mark/5">Case: the old documents against the refined specification: Problem on #/permissions/members.read: error: permission_ungranted: no role grants members.read, so nobody can use what it guards; add it to a role, or use public if it is meant for everyone [permission_ungranted@design/all.yaml#/permissions/members.read]</a></li></ol></article>
+</section>
 <section class="book others" id="others" aria-label="Others">
 <p class="bookname">Others</p>
+<article><h2 id="others/no-books" data-line="others/no-books">Books that are not written</h2>
+<p>The specification holds no data for these books, so this page has no tab for them and specarch document books does not write them. Each line gives the reason and the first part to write.</p>
+<p><code>installation-and-release</code>: the specification has no deployment stage and no commissioning stage, no implementation file has a deployment, and no release is recorded beside the specification; write the first environment under environments</p>
+<p><code>operations-guide</code>: the specification has no monitors, jobs, processes, channels or dependencies, no backup and no restore, and no implementation file has a deployment; write the first monitor under monitors</p>
+<p><code>user-manual</code>: the specification has no role that a person holds, and no menus, flows, pages or commands; write the first page under pages, or the first command under commands</p></article>
 <article><h2 id="others/left" data-line="others/left">Parts that no book shows</h2>
-<p>10 parts of the specification stand in no book of this page. Each one is here with its value and its place, so that nothing of the specification is missing. A part that a book shows in other words, or in a drawing only, is here too. A part of an implementation file stands under the name of its file.</p>
+<p>5 parts of the specification stand in no book of this page. Each one is here with its value and its place, so that nothing of the specification is missing. A part that a book shows in other words, or in a drawing only, is here too. A part of an implementation file stands under the name of its file.</p>
 <h3 id="others/left/specarch" data-line="others/left/specarch">specarch</h3>
 <div class="scroll"><table><thead><tr><th>Part</th><th>Value</th><th>Place</th></tr></thead><tbody>
 <tr id="others/specarch"><td><code>/specarch</code></td><td><code>0.1</code></td><td>specarch.yaml:1</td></tr>
@@ -560,14 +720,6 @@ body.dragged { cursor: col-resize; user-select: none; }
 <h3 id="others/left/decisions" data-line="others/left/decisions">decisions</h3>
 <div class="scroll"><table><thead><tr><th>Part</th><th>Value</th><th>Place</th></tr></thead><tbody>
 <tr id="others/decisions/ADR-001/answers"><td><span class="at" id="/decisions/ADR-001/answers"></span><code>/decisions/ADR-001/answers</code></td><td><code>[Q-9]</code></td><td>design/all.yaml:27</td></tr>
-</tbody></table></div>
-<h3 id="others/left/questions" data-line="others/left/questions">questions</h3>
-<div class="scroll"><table><thead><tr><th>Part</th><th>Value</th><th>Place</th></tr></thead><tbody>
-<tr id="others/questions/Q-1/blocks"><td><span class="at" id="/questions/Q-1/blocks"></span><code>/questions/Q-1/blocks</code></td><td><code>[&quot;#/requirements/CASE-1/priority&quot;, &quot;#/requirements/CASE-1/acceptance&quot;]</code></td><td>requirements/all.yaml:15</td></tr>
-<tr id="others/questions/Q-1/options/1"><td><code>/questions/Q-1/options/1</code></td><td><code>should</code></td><td>requirements/all.yaml:17</td></tr>
-<tr id="others/questions/Q-1/why"><td><code>/questions/Q-1/why</code></td><td><code>The old document lists the limit under &quot;rules&quot; without saying whether a release without it is acceptable.</code></td><td>requirements/all.yaml:18</td></tr>
-<tr id="others/questions/Q-2/blocks"><td><span class="at" id="/questions/Q-2/blocks"></span><code>/questions/Q-2/blocks</code></td><td><code>[&quot;#/entities/Loan&quot;]</code></td><td>design/all.yaml:36</td></tr>
-<tr id="others/questions/Q-3/blocks"><td><span class="at" id="/questions/Q-3/blocks"></span><code>/questions/Q-3/blocks</code></td><td><code>[&quot;#/entities/Member/properties/id&quot;]</code></td><td>design/all.yaml:42</td></tr>
 </tbody></table></div></article>
 <article><h2 id="others/problems" data-line="others/problems">All problems and open questions</h2>
 <p>Every problem of the specification, as the problems file lists them, with the entry that it concerns.</p>
@@ -582,7 +734,7 @@ body.dragged { cursor: col-resize; user-select: none; }
 </main>
 <aside id="panel" class="served" aria-label="Checks of the specification" hidden><h2>Checks of the specification</h2><div id="result" role="status"></div><h3>Other commands that only read</h3><div id="tools"></div><div id="answer" role="status"></div><section id="lost" hidden><h3>Marks that match no line now</h3><p>Each mark is in its file as it was written. The page has no line with its name now, so it shows no tick for it.</p><div class="scroll"><table><thead><tr><th>Time</th><th>Role</th><th>Person</th><th>Digest of the text</th><th>Line</th></tr></thead><tbody id="lostlist"></tbody></table></div></section></aside>
 <div id="panelgrip" role="separator" aria-orientation="vertical" aria-valuemin="240" aria-valuemax="900" aria-label="Width of the panel" title="Drag to change the width. Double-click for the normal width." tabindex="0" hidden></div>
-<script type="application/json" id="data">{"elements": {"/decisions/ADR-001": ["/decisions/ADR-001", "6eccd6dba828"], "/entities/Card": ["/entities/Card", "2b8766f884f9"], "/entities/Loan": ["/entities/Loan", "a44d944424d3"], "/entities/Member": ["/entities/Member", "595f1f7716b1"], "/info": ["/info", "f390eba85892"], "/permissions/members.read": ["/permissions/members.read", "49d082abbd3f"], "/questions/Q-1": ["/questions/Q-1", "0640af6540b5"], "/questions/Q-2": ["/questions/Q-2", "e56414f924f5"], "/questions/Q-3": ["/questions/Q-3", "ee6caf7b3dd4"], "/requirements/CASE-1": ["/requirements/CASE-1", "fee685527db3"], "/sources/old-doc": ["/sources/old-doc", "73e851219f0e"], "/sources/owner-answer": ["/sources/owner-answer", "5c12d3d9dfc0"], "/stakeholders/owner": ["/stakeholders/owner", "3e78e0ec74f1"]}, "lines": {"brd/1-purpose-and-scope": "d3deca46aa0a", "brd/2-problem": "a34f5664b97e", "brd/3-goals": "96d095bc610e", "brd/4-out-of-scope": "3e4566b5a6ee", "brd/5-quality-goals": "17dbbc0699e3", "brd/6-stakeholders": "27d865a765eb", "brd/7-business-requirements": "fe58c5334ef7", "brd/case-business-requirements-document": "4704fd75d910", "brd/sources": "f846f608d4ca", "business-requirements/front/change-history": "13f28993f317", "business-requirements/problems": "d1b62b3382f4", "deployment/case-deployment-guide": "0251fc922cb5", "drawing-6f8e3a5f28b7": "6f8e3a5f28b7", "operations/1-where-it-runs": "a7adc49b68fd", "operations/10-backing-up": "43cce55fc1b1", "operations/11-restoring": "c595700710d6", "operations/12-rolling-back": "b6fc6541030b", "operations/2-daily-checklist": "9e16a334359f", "operations/3-monitors": "ae7b0949f0c4", "operations/4-jobs": "aeb9457d0096", "operations/5-processes": "c716ccf016bd", "operations/6-channels": "98972c7a1c6e", "operations/7-dependencies": "996e62704076", "operations/8-endpoints": "9c38b1dcdd9c", "operations/9-settings": "00ddd17ec7bd", "operations/case-operations-guide": "641047e549b9", "others/left": "d40892358ef2", "others/left/decisions": "3959007d5ad8", "others/left/permissions": "b20d0a3e92e8", "others/left/questions": "e2a5a577c3e3", "others/left/sources": "b89b7ef5702e", "others/left/specarch": "3bc923d63882", "others/problems": "450c8ab748a2", "requirements-specification/front/case-requirements-specification": "0d3dc87d3893", "requirements-specification/front/change-history": "13f28993f317", "requirements-specification/problems": "e749b65fa83f", "requirements/1-purpose-and-scope": "593c29d155e1", "requirements/2-stakeholders": "050f73dc182b", "requirements/3-requirements": "0ee1c899920c", "requirements/case-requirements-specification": "aca884ee8b3c", "requirements/sources": "f846f608d4ca", "technical-specification/front/case-technical-specification": "10f56da77a2f", "technical-specification/front/change-history": "13f28993f317", "technical-specification/problems": "56228f4cf8da", "techspec/1-introduction-and-goals": "ea967ea0a0bf", "techspec/13-requirements": "da7eb4bde6d7", "techspec/5-building-blocks": "eb31c108bbed", "techspec/8-cross-cutting-concepts": "38929621ca8c", "techspec/9-architecture-decisions": "982791ccbb36", "techspec/case-technical-specification": "d828f376979b", "techspec/permissions": "3acbec158bad", "techspec/requirements": "178c32a57dde", "techspec/sources": "2904ff28111c", "techspec/stakeholders": "ce177a6641dd", "techspec/traceability": "eb3e72460822", "test-document/front/case-test-document": "696f796a9526", "test-document/front/change-history": "13f28993f317", "test-document/problems": "f34b779dc511", "testplan/1-levels-and-how-the-tests-run": "d077ef31b005", "testplan/case-test-plan": "5d698548ac6c", "traceability/1-requirements-to-design-and-verification": "59bcf3d276dc", "traceability/2-gaps": "fc05a7ce1594", "traceability/case-traceability-matrix": "a787721fbda4"}, "words": {"books": "Books", "changed": "The text changed after the check by %s on %s", "checked": "Checked by %s on %s", "clean": "No error and no warning.", "commands": "Other commands that only read", "contents": "Contents", "counts": "Errors: %d. Warnings: %d.", "dark": "Dark", "dragPanel": "Drag to change the width. Double-click for the normal width.", "found": "%d of %d", "hidePanel": "Hide panel", "larger": "Larger text", "left": "%d parts that no book shows", "light": "Light", "lostAt": "Time", "lostBy": "Role", "lostLine": "Line", "lostMarks": "Marks that match no line now", "lostName": "Person", "lostText": "Digest of the text", "lostWhy": "Each mark is in its file as it was written. The page has no line with its name now, so it shows no tick for it.", "mark": "to the list of this book", "next": "Next", "nextOpen": "Next not checked", "noAnswer": "The local service does not answer: %s. Start it again with specarch document html --open.", "none": "nothing found", "notSaved": "The mark is not saved: %s", "oldMarks": "Marks that match no line now: %d. They stay in the file %s, and the panel lists them.", "panel": "Checks of the specification", "panelWidth": "Width of the panel", "previous": "Previous", "progress": "%d of %d checked", "run": "Run it", "running": "Running %s…", "search": "Search every book", "showPanel": "Show panel", "side": "Contents list", "smaller": "Smaller text", "stale": "The page could not be made again. The last good page stands below. The reason: %s", "system": "As the system", "theme": "Colours", "tick": "Mark as checked", "validate": "Validate", "version": "version %s", "wide": "Full width"}}</script>
+<script type="application/json" id="data">{"elements": {"/decisions/ADR-001": ["/decisions/ADR-001", "6eccd6dba828"], "/entities/Card": ["/entities/Card", "2b8766f884f9"], "/entities/Loan": ["/entities/Loan", "a44d944424d3"], "/entities/Member": ["/entities/Member", "595f1f7716b1"], "/info": ["/info", "f390eba85892"], "/permissions/members.read": ["/permissions/members.read", "49d082abbd3f"], "/questions/Q-1": ["/questions/Q-1", "0640af6540b5"], "/questions/Q-2": ["/questions/Q-2", "e56414f924f5"], "/questions/Q-3": ["/questions/Q-3", "ee6caf7b3dd4"], "/requirements/CASE-1": ["/requirements/CASE-1", "fee685527db3"], "/sources/old-doc": ["/sources/old-doc", "73e851219f0e"], "/sources/owner-answer": ["/sources/owner-answer", "5c12d3d9dfc0"], "/stakeholders/owner": ["/stakeholders/owner", "3e78e0ec74f1"]}, "lines": {"brd/1-purpose-and-scope": "d3deca46aa0a", "brd/2-problem": "a34f5664b97e", "brd/3-goals": "96d095bc610e", "brd/4-out-of-scope": "3e4566b5a6ee", "brd/5-quality-goals": "17dbbc0699e3", "brd/6-stakeholders": "27d865a765eb", "brd/7-business-requirements": "fe58c5334ef7", "brd/case-business-requirements-document": "4704fd75d910", "brd/sources": "f846f608d4ca", "business-requirements/front/change-history": "13f28993f317", "business-requirements/problems": "d1b62b3382f4", "changes/1-change-requests": "40b92b4c0422", "changes/2-defects": "8deff2d07299", "changes/case-change-and-defect-register": "76fc6a53650c", "communications/1-in-time-order": "82f7c1bef6f3", "communications/2-by-stakeholder": "426995cb11a4", "communications/3-by-question-decision-and-element": "eea9ba4f0ed3", "communications/case-communication-history": "aafb742e7f7c", "communications/owner": "eae3a8a5e8b7", "comparison/1-kept": "03472905238a", "comparison/2-clarified": "91702d0a98a6", "comparison/3-added-or-corrected": "22314eed01c1", "comparison/4-dropped": "13af5bf00f36", "comparison/5-without-an-origin": "4546514447a3", "comparison/case-the-old-documents-against-the-refined-specification": "18754b07cb0a", "comparison/sources": "f846f608d4ca", "drawing-6f8e3a5f28b7": "6f8e3a5f28b7", "others/left": "c88e337787fb", "others/left/decisions": "3959007d5ad8", "others/left/permissions": "b20d0a3e92e8", "others/left/sources": "b89b7ef5702e", "others/left/specarch": "3bc923d63882", "others/no-books": "08f596caecb4", "others/problems": "450c8ab748a2", "progress/1-size": "a32558d7eef1", "progress/2-open-work": "7ab297922d93", "progress/3-unheard-roles": "b0bc273013a8", "progress/4-stakeholder-list": "80a76f28b97e", "progress/5-effort": "af6f686ce271", "progress/6-burn-up": "1cbc6445e6e8", "progress/case-progress": "53fa549742a5", "project-records/front/case-project-records": "67052ebd6924", "project-records/front/change-history": "13f28993f317", "project-records/problems": "58d710639034", "questions/1-errors": "9d048caf53b8", "questions/2-requirements": "d41d90024427", "questions/3-design": "79ce89ad8704", "questions/4-material-to-provide": "582ab23f67b9", "questions/5-outputs": "b78090e6ef39", "questions/case-open-questions": "9fc0d129d6e1", "requirements-specification/front/case-requirements-specification": "0d3dc87d3893", "requirements-specification/front/change-history": "13f28993f317", "requirements-specification/problems": "e749b65fa83f", "requirements/1-purpose-and-scope": "593c29d155e1", "requirements/2-stakeholders": "050f73dc182b", "requirements/3-requirements": "0ee1c899920c", "requirements/case-requirements-specification": "aca884ee8b3c", "requirements/sources": "f846f608d4ca", "technical-specification/front/case-technical-specification": "7f20bba5ee7b", "technical-specification/front/change-history": "13f28993f317", "technical-specification/front/parts-in-other-books": "8e895cbb8983", "technical-specification/problems": "56228f4cf8da", "techspec/1-introduction-and-goals": "ea967ea0a0bf", "techspec/13-requirements": "da7eb4bde6d7", "techspec/5-building-blocks": "eb31c108bbed", "techspec/8-cross-cutting-concepts": "38929621ca8c", "techspec/9-architecture-decisions": "982791ccbb36", "techspec/case-technical-specification": "d828f376979b", "techspec/permissions": "3acbec158bad", "techspec/requirements": "178c32a57dde", "techspec/sources": "2904ff28111c", "techspec/stakeholders": "ce177a6641dd", "techspec/traceability": "eb3e72460822", "test-document/front/case-test-document": "cbca71fc776e", "test-document/front/change-history": "13f28993f317", "test-document/problems": "f34b779dc511", "testplan/1-levels-and-how-the-tests-run": "d077ef31b005", "testplan/case-test-plan": "5d698548ac6c", "testruns/1-test-runs": "a83f61936903", "testruns/case-test-runs-and-failure-trend": "cf8ba67de4d9", "timeline/1-every-event": "cfa0c6ac789a", "timeline/2-by-stakeholder": "426995cb11a4", "timeline/3-by-requirement-decision-and-element": "76ebd6cc2151", "timeline/4-by-release": "2c05652856b4", "timeline/adr-001": "f3a3ea295fe7", "timeline/case-timeline": "70993b23a51e", "timeline/owner": "e96337728626", "timeline/q-9": "c485d8966ef0", "traceability/1-requirements-to-design-and-verification": "59bcf3d276dc", "traceability/2-gaps": "fc05a7ce1594", "traceability/case-traceability-matrix": "a787721fbda4"}, "words": {"books": "Books", "changed": "The text changed after the check by %s on %s", "checked": "Checked by %s on %s", "clean": "No error and no warning.", "commands": "Other commands that only read", "contents": "Contents", "counts": "Errors: %d. Warnings: %d.", "dark": "Dark", "dragPanel": "Drag to change the width. Double-click for the normal width.", "found": "%d of %d", "hidePanel": "Hide panel", "larger": "Larger text", "left": "%d parts that no book shows", "light": "Light", "lostAt": "Time", "lostBy": "Role", "lostLine": "Line", "lostMarks": "Marks that match no line now", "lostName": "Person", "lostText": "Digest of the text", "lostWhy": "Each mark is in its file as it was written. The page has no line with its name now, so it shows no tick for it.", "mark": "to the list of this book", "next": "Next", "nextOpen": "Next not checked", "noAnswer": "The local service does not answer: %s. Start it again with specarch document html --open.", "none": "nothing found", "notSaved": "The mark is not saved: %s", "oldMarks": "Marks that match no line now: %d. They stay in the file %s, and the panel lists them.", "panel": "Checks of the specification", "panelWidth": "Width of the panel", "previous": "Previous", "progress": "%d of %d checked", "run": "Run it", "running": "Running %s…", "search": "Search every book", "showPanel": "Show panel", "side": "Contents list", "smaller": "Smaller text", "stale": "The page could not be made again. The last good page stands below. The reason: %s", "system": "As the system", "theme": "Colours", "tick": "Mark as checked", "validate": "Validate", "version": "version %s", "wide": "Full width"}}</script>
 <script>// The page of specarch document html: the tabs, the search and the view. The
 // text of the page is complete without this file. When the page comes from
 // specarch document html --open, it also has the ticks and the panel.

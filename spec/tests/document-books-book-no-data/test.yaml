@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: red
+covers: [exit 2]
+given: "a valid specification with no role, menu, flow, page or command, and --book user-manual"
+when: "document books is run"
+then: "it prints the note that names user-manual as not written with the reason, writes no book, and exits 2"
+verifies: [SA-148]

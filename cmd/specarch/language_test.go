@@ -252,7 +252,7 @@ func TestBookMarksInEveryLanguage(t *testing.T) {
 		before, after, _ := strings.Cut(sentence, "%d")
 		found := regexp.MustCompile(regexp.QuoteMeta(before) + `(\d+)` + regexp.QuoteMeta(after))
 		got := map[string]int{}
-		for _, name := range bookFiles() {
+		for _, name := range bookFiles(t, out) {
 			data, err := os.ReadFile(filepath.Join(out, name))
 			if err != nil {
 				t.Fatal(err)
@@ -280,7 +280,7 @@ func TestBookMarksInEveryLanguage(t *testing.T) {
 		return got
 	}
 	english := counts("en", intro)
-	for _, name := range bookFiles() {
+	for name := range english {
 		if english[name] == 0 {
 			t.Errorf("%s in en lists no problem or gap; the specification has both", name)
 		}
@@ -296,7 +296,10 @@ func TestBookMarksInEveryLanguage(t *testing.T) {
 			t.Fatalf("the catalog of %s gives the problems list's sentence as %q, with no %%d for the count", tag, sentence)
 		}
 		got := counts(tag, sentence)
-		for _, name := range bookFiles() {
+		if len(got) != len(english) {
+			t.Errorf("document books writes %d books in %s and %d in en", len(got), tag, len(english))
+		}
+		for name := range english {
 			if got[name] != english[name] {
 				t.Errorf("%s in %s lists %d problems and gaps; in en it lists %d", name, tag, got[name], english[name])
 			}
@@ -304,11 +307,19 @@ func TestBookMarksInEveryLanguage(t *testing.T) {
 	}
 }
 
-// bookFiles are the files the books target writes as PDF.
-func bookFiles() []string {
-	var out []string
+// bookFiles are the files that the books target wrote into out as PDF,
+// in the order of the books: the first four always, and each other book
+// that the specification holds data for (ADR-278).
+func bookFiles(t *testing.T, out string) []string {
+	t.Helper()
+	var files []string
 	for _, n := range generate.BookNames() {
-		out = append(out, n+".pdf")
+		if _, err := os.Stat(filepath.Join(out, n+".pdf")); err == nil {
+			files = append(files, n+".pdf")
+		}
 	}
-	return out
+	if len(files) < 4 {
+		t.Fatalf("document books wrote %v into %s, and the first four books are always written", files, out)
+	}
+	return files
 }

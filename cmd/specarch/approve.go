@@ -139,7 +139,7 @@ func approve(l loaded, by, session, date string, w *disk.Writer, stdout, stderr 
 			fmt.Fprintln(stderr, msg)
 			return 2
 		}
-		files, err := l.documentFiles(target, formats, root, folder, impls, st, "", io.Discard)
+		files, err := l.documentFiles(target, formats, nil, root, folder, impls, st, "", io.Discard, io.Discard)
 		if err != nil {
 			fmt.Fprintf(stderr, "specarch approve: cannot make the %s documents of %s to compare: %v\n", target, l.spec.Dir, err)
 			return 2

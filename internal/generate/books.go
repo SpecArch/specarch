@@ -2,6 +2,7 @@ package generate
 
 import (
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 	"unicode"
@@ -12,6 +13,7 @@ import (
 	"github.com/SpecArch/specarch/internal/mdbook"
 	"github.com/SpecArch/specarch/internal/pdf"
 	"github.com/SpecArch/specarch/internal/semver"
+	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
 )
 
@@ -29,26 +31,114 @@ type bookDef struct {
 	title    string
 	targets  []string
 	contains []string
+	// elsewhere are the documents that a reader can look for in this book
+	// and that stand in another book (ADR-278).
+	elsewhere []string
+	// data says whether the specification holds data for one chapter of
+	// the book at least; nil for a book that is always written. reason is
+	// why the book is not written without such data, with the first key
+	// to fill, in English: tr gives it in the active language.
+	data   func(root *yaml.Node, impls []Implementation, state *State) bool
+	reason string
+	// absent are the reasons why a document of the book is not in it, and
+	// parts the rows of the table of the parts in other books; bookPlan
+	// fills both for one specification.
+	absent []string
+	parts  []bookPart
 }
 
+// bookPart is a document that stands in another book: what it is called,
+// the book, and why that book is not written, "" when it is written.
+type bookPart struct {
+	title, book, reason string
+}
+
+// The reasons a book is not written, each with the first key to fill.
+const (
+	noInstallationData = "the specification has no deployment stage and no commissioning stage, no implementation file has a deployment, and no release is recorded beside the specification; write the first environment under environments"
+	noOperationsData   = "the specification has no monitors, jobs, processes, channels or dependencies, no backup and no restore, and no implementation file has a deployment; write the first monitor under monitors"
+	noManualData       = "the specification has no role that a person holds, and no menus, flows, pages or commands; write the first page under pages, or the first command under commands"
+	noRecordsData      = "no record stands beside the specification, the specification has no question, no element has an origin and no source lists its clauses; specarch log writes the first record"
+	// noHandoverPart is why a book does not hold the handover document.
+	noHandoverPart = "The handover document is not in this book: the specification has no handover. Add runBy: customer to the environment that the customer runs, and a handover that says what the customer receives."
+)
+
+// bookDefs are the books of the books target, in the order of the life
+// cycle (ADR-248, ADR-278). The first four are always written. Each of the
+// others is written when the specification holds data for it.
 func bookDefs() []bookDef {
 	defs := []bookDef{
 		{name: "business-requirements", title: tr("business requirements document"), targets: []string{"brd"}},
 		{name: "requirements-specification", title: tr("requirements specification"), targets: []string{"requirements", "traceability"}},
-		{name: "technical-specification", title: tr("technical specification"), targets: []string{"techspec", "deployment", "operations"}},
-		{name: "test-document", title: tr("test document"), targets: []string{"testplan", "traceability"}},
-	}
-	for i := range defs {
-		for _, t := range defs[i].targets {
-			defs[i].contains = append(defs[i].contains, documentTitle(t))
-		}
+		{name: "technical-specification", title: tr("technical specification"), targets: []string{"techspec"}, elsewhere: []string{"deployment", "operations"}},
+		{name: "test-document", title: tr("test document"), targets: []string{"testplan", "testruns", "traceability"}},
+		{name: "installation-and-release", title: tr("installation and release"), targets: []string{"deployment", "commissioning", "handover", "releases"}, reason: noInstallationData,
+			data: func(root *yaml.Node, impls []Implementation, state *State) bool {
+				return stated(root, spec.SectionsOf("deployment")...) || stated(root, spec.SectionsOf("commissioning")...) || hasDeployment(impls) || len(recordsOf(state, "release")) > 0
+			}},
+		{name: "operations-guide", title: tr("operations guide"), targets: []string{"operations"}, reason: noOperationsData,
+			data: func(root *yaml.Node, impls []Implementation, state *State) bool {
+				return stated(root, spec.SectionsOf("operation")...) || stated(root, "jobs", "processes", "channels", "dependencies") || hasDeployment(impls)
+			}},
+		{name: "user-manual", title: tr("user manual"), targets: []string{"manual"}, reason: noManualData,
+			data: func(root *yaml.Node, impls []Implementation, state *State) bool {
+				return len(peopleRoles(root)) > 0 || stated(root, "menus", "flows", "pages", "commands")
+			}},
+		{name: "project-records", title: tr("project records"), targets: []string{"progress", "changes", "communications", "timeline", "questions", "comparison"}, reason: noRecordsData,
+			data: func(root *yaml.Node, impls []Implementation, state *State) bool {
+				return len(state.Records) > 0 || stated(root, spec.QuestionsSection) || readFromDocuments(root)
+			}},
 	}
 	return defs
 }
 
-// BookNames are the base names of the files the books target writes, in
-// order; each is written as <name>.pdf or <name>.docx, and is a tab of the
-// html target.
+// readFromDocuments says whether the specification was read from old
+// documents, which the comparison document shows: an element has an
+// origin, or a source lists its clauses.
+func readFromDocuments(root *yaml.Node) bool {
+	for _, p := range pairs(root, "sources") {
+		if len(items(p.Value, "clauses")) > 0 {
+			return true
+		}
+	}
+	for _, e := range namedElements(root) {
+		if str(e.node, "origin") != "" {
+			return true
+		}
+	}
+	return false
+}
+
+// stated says whether the specification states one of the sections: the
+// key is there, and it is not an empty mapping, an empty list or null.
+func stated(root *yaml.Node, keys ...string) bool {
+	for _, k := range keys {
+		n := source.Deref(get(root, k))
+		if n == nil || n.Kind == yaml.ScalarNode && n.Tag == "!!null" {
+			continue
+		}
+		if (n.Kind == yaml.MappingNode || n.Kind == yaml.SequenceNode) && len(n.Content) == 0 {
+			continue
+		}
+		return true
+	}
+	return false
+}
+
+// hasDeployment says whether an implementation file has a deployment.
+func hasDeployment(impls []Implementation) bool {
+	for _, i := range impls {
+		if len(pairs(i.Node, "deployments")) > 0 {
+			return true
+		}
+	}
+	return false
+}
+
+// BookNames are the base names of the files the books target can write,
+// in order; each is written as <name>.pdf or <name>.docx, and is a tab of
+// the html target. A book that is not among the first four is written
+// only for a specification that holds data for it.
 func BookNames() []string {
 	var out []string
 	for _, def := range bookDefs() {
@@ -57,20 +147,75 @@ func BookNames() []string {
 	return out
 }
 
+// BookLeft is a book that is not written for a specification, with the
+// reason and the first key to fill, in English.
+type BookLeft struct {
+	Name   string
+	Reason string
+}
+
+// bookPlan gives the books that are written for a specification, each
+// with the documents that it holds, and the books that are not written.
+// only names the books to take, nil for each book; a name that is no book
+// is passed over.
+func bookPlan(only []string, root *yaml.Node, impls []Implementation, state *State) (written []bookDef, left []BookLeft) {
+	defs := bookDefs()
+	noData := map[string]string{}
+	for _, def := range defs {
+		if def.data != nil && !def.data(root, impls, state) {
+			noData[def.name] = def.reason
+		}
+	}
+	for _, def := range defs {
+		if only != nil && !slices.Contains(only, def.name) {
+			continue
+		}
+		if reason, ok := noData[def.name]; ok {
+			left = append(left, BookLeft{Name: def.name, Reason: reason})
+			continue
+		}
+		var targets []string
+		for _, t := range def.targets {
+			// A specification with no handover has no handover document
+			// (ADR-129), in a book as alone.
+			if t == "handover" && get(root, "handover") == nil {
+				def.absent = append(def.absent, noHandoverPart)
+				continue
+			}
+			targets = append(targets, t)
+			def.contains = append(def.contains, documentTitle(t))
+		}
+		def.targets = targets
+		for _, t := range def.elsewhere {
+			for _, other := range defs {
+				if other.name != def.name && slices.Contains(other.targets, t) {
+					def.parts = append(def.parts, bookPart{title: documentTitle(t), book: other.name, reason: noData[other.name]})
+					break
+				}
+			}
+		}
+		written = append(written, def)
+	}
+	return written, left
+}
+
 // File is one file a target writes.
 type File struct {
 	Name string
 	Data []byte
 }
 
-// Books writes the books of the books target in format, pdf or docx.
-func Books(format string, root *yaml.Node, relRoot string, impls []Implementation, state *State) ([]File, error) {
+// Books writes the books of the books target in format, pdf or docx: each
+// book, or the books that only names. It also gives the books that it did
+// not write, because the specification holds no data for them.
+func Books(format string, only []string, root *yaml.Node, relRoot string, impls []Implementation, state *State) ([]File, []BookLeft, error) {
 	if state == nil {
 		state = &State{}
 	}
 	info := get(root, "info")
+	written, left := bookPlan(only, root, impls, state)
 	var out []File
-	for _, def := range bookDefs() {
+	for _, def := range written {
 		var parts []mdbook.Part
 		for _, t := range def.targets {
 			text, _ := Document(t, root, relRoot, impls, state)
@@ -79,11 +224,11 @@ func Books(format string, root *yaml.Node, relRoot string, impls []Implementatio
 		title := fmt.Sprintf("%s: %s", str(info, "title"), def.title)
 		data, err := writeBook(format, root, relRoot, state, title, def, parts)
 		if err != nil {
-			return nil, fmt.Errorf("%s.%s: %v", def.name, format, err)
+			return nil, nil, fmt.Errorf("%s.%s: %v", def.name, format, err)
 		}
 		out = append(out, File{Name: def.name + "." + format, Data: data})
 	}
-	return out, nil
+	return out, left, nil
 }
 
 // DocumentBook writes the Markdown document of target as a book of its own
@@ -262,6 +407,23 @@ func frontMatter(root *yaml.Node, relRoot string, state *State, title string, de
 	if format == "pdf" {
 		d.para(tr("*Set in the Go fonts, copyright 2016 Bigelow & Holmes Inc., under the BSD 3-Clause licence of the Go project, embedded as subsets.*"))
 	}
+	for _, why := range def.absent {
+		d.para(tr(why))
+	}
+	if len(def.parts) > 0 {
+		d.heading(2, tr("Parts in other books"))
+		d.para(tr("A reader who looks for one of these parts in this book finds it in the book that its row names."))
+		d.line(tr("| Part | Book |"))
+		d.line("|---|---|")
+		for _, p := range def.parts {
+			book := p.book
+			if p.reason != "" {
+				book = fmt.Sprintf(tr("%s, which is not written: %s"), p.book, tr(p.reason))
+			}
+			d.line("| %s | %s |", cell(p.title), cell(book))
+		}
+		d.blank()
+	}
 	d.heading(2, tr("Change history"))
 	releases := recordsOf(state, "release")
 	sort.SliceStable(releases, func(i, j int) bool {
@@ -334,6 +496,28 @@ func documentTitle(target string) string {
 		return tr("operations guide")
 	case "testplan":
 		return tr("test plan")
+	case "testruns":
+		return tr("test runs and failure trend")
+	case "commissioning":
+		return tr("commissioning procedure")
+	case "handover":
+		return tr("handover document")
+	case "releases":
+		return tr("release notes")
+	case "manual":
+		return tr("user manual")
+	case "progress":
+		return tr("progress report")
+	case "changes":
+		return tr("change and defect register")
+	case "communications":
+		return tr("communication history")
+	case "timeline":
+		return tr("timeline")
+	case "questions":
+		return tr("open questions")
+	case "comparison":
+		return tr("comparison with the old documents")
 	}
 	return target
 }

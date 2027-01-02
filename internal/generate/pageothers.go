@@ -52,6 +52,9 @@ func (p *pager) others(root *yaml.Node, state *State) {
 	}
 
 	tab := &PageTab{ID: p.unique("others"), Name: tr("Others"), Kind: "others", Left: len(p.parts)}
+	if len(p.noBooks) > 0 {
+		tab.Parts = append(tab.Parts, p.booksNotWritten())
+	}
 	if len(p.parts) > 0 {
 		tab.Parts = append(tab.Parts, p.leftTable())
 	}
@@ -590,6 +593,20 @@ func hasWord(text, word string) bool {
 
 func (p *pager) othersHeading(name, text string) *PageBlock {
 	return &PageBlock{Kind: "heading", Level: 1, ID: p.unique("others/" + name), Text: plainSpans(text)}
+}
+
+// booksNotWritten names each book that has no tab, because the
+// specification holds no data for it, with the reason and the first key
+// to fill (ADR-278).
+func (p *pager) booksNotWritten() PagePart {
+	out := PagePart{Name: "no-books", Blocks: []*PageBlock{
+		p.othersHeading("no-books", tr("Books that are not written")),
+		{Kind: "paragraph", Text: plainSpans(tr("The specification holds no data for these books, so this page has no tab for them and specarch document books does not write them. Each line gives the reason and the first part to write."))},
+	}}
+	for _, b := range p.noBooks {
+		out.Blocks = append(out.Blocks, &PageBlock{Kind: "paragraph", Text: append([]PageSpan{{Text: b.Name, Code: true}}, plainSpans(": "+tr(b.Reason))...)})
+	}
+	return out
 }
 
 // leftTable lists the parts no book shows by section, each with its place.

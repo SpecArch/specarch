@@ -190,7 +190,10 @@ func gather(root *yaml.Node, relRoot string, impls []Implementation, state *Stat
 		p.sources[s.Key.Value] = str(s.Value, "title")
 	}
 
-	defs := bookDefs()
+	// A book with no data in the specification has no tab, and the tab
+	// Others names it with the reason (ADR-278).
+	defs, left := bookPlan(nil, bare, impls, state)
+	p.noBooks = left
 	texts, shadows := map[string]string{}, map[string]string{}
 	for _, def := range defs {
 		for _, t := range def.targets {
@@ -293,6 +296,8 @@ type pager struct {
 	// left are the pointers of the values no book shows; known are those
 	// that are found already, nil for none.
 	left, known map[string]bool
+	// noBooks are the books that are not written for the specification.
+	noBooks []BookLeft
 }
 
 // pageLine is a heading, a table row, a list item, a paragraph or a code

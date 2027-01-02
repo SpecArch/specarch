@@ -1,3 +1,5 @@
 arguments: [document, books, --out, docs, project]
 exitStatus: 0
-standardOutput: ""
+standardOutput: |
+  project/specarch.yaml: note: document books does not write operations-guide: the specification has no monitors, jobs, processes, channels or dependencies, no backup and no restore, and no implementation file has a deployment; write the first monitor under monitors
+  project/specarch.yaml: note: document books does not write user-manual: the specification has no role that a person holds, and no menus, flows, pages or commands; write the first page under pages, or the first command under commands

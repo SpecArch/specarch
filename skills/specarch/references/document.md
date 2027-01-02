@@ -1,7 +1,7 @@
 # specarch document
 
 ```
-specarch document <target> [--out <out>] [--check] [--audience <audience>] [--language <language>] [--format <format>] [--open] [--template <template>] [--port <port>] [--by <by>] [--name <name>] [--dry-run] <paths>...
+specarch document <target> [--out <out>] [--check] [--audience <audience>] [--language <language>] [--format <format>] [--book <book>] [--open] [--template <template>] [--port <port>] [--by <by>] [--name <name>] [--dry-run] <paths>...
 ```
 
 Write a document from a specification.
@@ -402,9 +402,11 @@ it. Its Content-Security-Policy allows no request, so it opens from
 the disk and works offline (ADR-088). Its title is info.title. The
 page has these tabs:
 
-- a tab for each book of the books target, in the same order. It
-  holds the documents of the book, its front matter and its list of
-  problems and gaps, with the same text;
+- a tab for each book that the books target writes for the
+  specification, in the same order. It holds the documents of the
+  book, its front matter and its list of problems and gaps, with the
+  same text. A book with no data in the specification has no tab.
+  The tab Others names it with the reason (ADR-278);
 - a tab for each folder in `page/` beside the root file. It is a book
   that SpecArch does not write yet, and the tab says so;
 - the tab Others, for what no book shows. It has the values that no
@@ -485,15 +487,42 @@ a book of its own, rendered from that Markdown. So the three carry the
 same text, ids, links, tables and marks. html and problems write their
 own files and take no --format.
 
-The books target writes four books into its folder (ADR-248, ADR-249),
-as PDF unless --format names docx:
+The books target writes eight books into its folder (ADR-248, ADR-249,
+ADR-278), as PDF unless --format names docx:
 
 - `business-requirements`, from the brd document;
 - `requirements-specification`, from the requirements and
   traceability documents;
-- `technical-specification`, from the techspec, deployment and
-  operations documents;
-- `test-document`, from the testplan and traceability documents.
+- `technical-specification`, from the techspec document;
+- `test-document`, from the testplan, testruns and traceability
+  documents;
+- `installation-and-release`, from the deployment, commissioning,
+  handover and releases documents;
+- `operations-guide`, from the operations document;
+- `user-manual`, from the manual document;
+- `project-records`, from the progress, changes, communications,
+  timeline, questions and comparison documents.
+
+The first four books are always written. Each of the four others is
+written only when the specification holds data for it.
+`installation-and-release` needs a section of the deployment or the
+commissioning stage, a deployment in an implementation file, or a
+release record. `operations-guide` needs a section of the operation
+stage, jobs, processes, channels or dependencies, or a deployment in
+an implementation file. `user-manual` needs a role that a person
+holds, or menus, flows, pages or commands. `project-records` needs a
+record beside the specification, a question, an element with an
+origin, or a source that lists its clauses. For each book that is not
+written, the command prints one note on standard output. The note
+names the book, the reason and the first key to fill. --book names
+the books to write. When no named book has data, the command writes
+nothing and exits 2.
+
+The front matter of the technical specification has the table "Parts
+in other books". It names the deployment guide and the operations
+guide, each with its book. A specification with no handover has no
+handover document. The front matter of `installation-and-release`
+then says so.
 
 It writes each book from the Markdown that those targets write for the
 same specification, audience and language. A book, of the books target
@@ -630,6 +659,7 @@ verifies it.
 - `--audience <audience>` (one of `external`): external writes a document for everyone, without the internal elements (ADR-119). Needs --out, a folder other than the one the implementation files name for the target; not for the problems target.
 - `--language <language>` (one of `en`, `id`): The language the documents are written in, en (the default) or id (Indonesian), with the technical terms practitioners say in English kept (ADR-241). A language other than en needs --out, a folder other than the one the implementation files name for the target.
 - `--format <format>`: The formats to write: md, docx or pdf, several of them separated by commas, or all for every format that the target writes (ADR-249). It writes <target>.md, <target>.docx and <target>.pdf in the target's folder, in that order. Without it, it writes the formats that the target's entry under targets lists in formats, where the implementation files that name them agree. Without that, it writes md. The books target writes pdf (by default) and docx. html and problems take no --format.
+- `--book <book>`: The books to write, for the books target: one name, or several separated by commas (ADR-278). The names are business-requirements, requirements-specification, technical-specification, test-document, installation-and-release, operations-guide, user-manual and project-records. Without it, the target writes each book that the specification holds data for.
 - `--open`: For the html target, serve the page of one specification on this machine, and write no page. Not with --out, --check, --dry-run or --audience.
 - `--template <template>`: For the html target, a folder with files to use in place of render.py, template.html, page.css, page.js and serve.py inside the program.
 - `--port <port>`: The port of --open. A free port when not given.
@@ -654,7 +684,7 @@ verifies it.
 - `{out}/<target>.pdf`: The document as a PDF book of its own, in the pdf format. Nothing is written with `--check`.
 - `{out}/index.html`: The page, for the html target. Nothing is written with `--check` or `--open`.
 - `the elements of the specification, and verified.txt beside the root file`: The ticks of a person on the page of --open, and nothing else.
-- `{out}/business-requirements.pdf`: The business requirements book, for the books target, with requirements-specification, technical-specification and test-document beside it, each .pdf, or .docx in the docx format. Nothing is written with `--check`.
+- `{out}/business-requirements.pdf`: The business requirements book, for the books target, with requirements-specification, technical-specification and test-document beside it, each .pdf, or .docx in the docx format. Also installation-and-release, operations-guide, user-manual and project-records, each when the specification holds data for it. With --book, only the books that it names. Nothing is written with `--check`.
 - `specarch.md`: Only the regions between markers. Nothing is written with `--check`.
 - `{out}/problems.txt`: The problems, for the problems target, written whether or not the specification is valid. Nothing is written with `--check`.
 - `{out}/problems.sarif`: The same problems as a SARIF 2.1.0 log, for the problems target.
@@ -665,7 +695,9 @@ verifies it.
 The errors of an invalid specification and the errors of a
 marker, one line each; a warning for each specification with no
 output folder for the target, or, for the handover target, with no
-handover; for techspec over an estate with a `--format` that names
+handover; for the books target, a note for each book that is not
+written, with the reason and the first key to fill; for techspec
+over an estate with a `--format` that names
 docx or pdf, a warning that the module map is written as Markdown
 only. With `--check`, one line per file that differs or is
 missing.
@@ -678,4 +710,4 @@ A usage message on a usage error, the reason a file cannot be read or written, f
 
 - 0: written, or with `--check` the output is current.
 - 1: a specification has an error (after document writes its files, or with `--check` compares them). Or a marker is wrong, or with `--check` the output differs. Then: Settle the errors and the markers it prints; with --check, run it once without --check to write the current output, then run it again.
-- 2: usage error. Or this build does not offer the target. Or --format has a value other than md, docx, pdf or all. Or the target does not write the format. Or for html or problems, the implementation files of one name different formats for the target. Or --audience has a value other than external. Or --audience comes without --out or for the problems target. Or --language has a value other than en or id. Or a language other than en comes without --out. Or --audience external or such a language has an --out that the implementation files name for the target. Or no specification given names an output folder (or, for the handover target, holds a handover). Or for html, python3 is missing or the page could not be made. Or --open, --template, --port, --by or --name comes with another target. Or --open comes with an option that it does not take, or with more than one specification. Or --by is no stakeholder of the specification. Or the implementation files of one name different output folders. Or a file could not be read or written. Then: Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again.
+- 2: usage error. Or this build does not offer the target. Or --format has a value other than md, docx, pdf or all. Or the target does not write the format. Or --book names a value that is no book, comes two times, or comes for a target other than books. Or no book that --book names has data in a specification given. Or for html or problems, the implementation files of one name different formats for the target. Or --audience has a value other than external. Or --audience comes without --out or for the problems target. Or --language has a value other than en or id. Or a language other than en comes without --out. Or --audience external or such a language has an --out that the implementation files name for the target. Or no specification given names an output folder (or, for the handover target, holds a handover). Or for html, python3 is missing or the page could not be made. Or --open, --template, --port, --by or --name comes with another target. Or --open comes with an option that it does not take, or with more than one specification. Or --by is no stakeholder of the specification. Or the implementation files of one name different output folders. Or a file could not be read or written. Then: Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again.

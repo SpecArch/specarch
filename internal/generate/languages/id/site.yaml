@@ -28,6 +28,8 @@ translations:
   "Others": "Lainnya"
   "Part": "Bagian"
   "Parts that no book shows": "Bagian yang tidak tampil di buku mana pun"
+  "Books that are not written": "Buku yang tidak ditulis"
+  "The specification holds no data for these books, so this page has no tab for them and specarch document books does not write them. Each line gives the reason and the first part to write.": "Spesifikasi belum punya data untuk buku-buku ini, jadi halaman ini tidak punya tab untuk buku itu dan specarch document books tidak menulisnya. Tiap baris menyebut alasannya dan bagian pertama yang perlu ditulis."
   "Place": "Tempat"
   "Previous": "Sebelumnya"
   "Each mark is in its file as it was written. The page has no line with its name now, so it shows no tick for it.": "Setiap tanda masih ada di file-nya, persis seperti saat ditulis. Halaman ini sekarang tidak punya baris dengan nama itu, jadi tidak ada centang yang tampil untuk tanda tersebut."

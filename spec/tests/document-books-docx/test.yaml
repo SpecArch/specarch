@@ -4,5 +4,5 @@ level: system
 scenario: golden
 given: "a valid specification with a requirement, an entity satisfying it, two tests verifying it and a release record of its version dated 2026-11-20"
 when: "document books is run with --format docx"
-then: "it writes business-requirements.docx, requirements-specification.docx, technical-specification.docx and test-document.docx, each dated 2026-11-20 from the release record, with front matter, a table of contents, the documents in Word's heading styles and the problems and gaps list, and exits 0"
+then: "it writes business-requirements.docx, requirements-specification.docx, technical-specification.docx, test-document.docx, installation-and-release.docx and project-records.docx, each dated 2026-11-20 from the release record, with front matter, a table of contents, the documents in Word's heading styles and the problems and gaps list. It prints one note for operations-guide and one for user-manual, each with the reason why the book is not written, and exits 0"
 verifies: [SA-149]

@@ -210,6 +210,10 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 	if msg == "" {
 		given, args, msg = formatArg(args)
 	}
+	var only []string
+	if msg == "" {
+		only, args, msg = bookArg(args)
+	}
 	if msg != "" {
 		fmt.Fprintf(stderr, "%s\n\n%s", msg, usage)
 		return 2
@@ -220,12 +224,15 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 	if firstPositional(args) == "pdf" {
-		fmt.Fprintf(stderr, "specarch document has no target pdf: the four books are specarch document books (pdf by default, --format docx for Word), and any document as PDF is specarch document <target> --format pdf\n\n%s", usage)
+		fmt.Fprintf(stderr, "specarch document has no target pdf: the books are specarch document books (pdf by default, --format docx for Word), and any document as PDF is specarch document <target> --format pdf\n\n%s", usage)
 		return 2
 	}
 	target, out, check, paths, set, msg := parseTargetArgs("document", documentTargets, []string{"dry-run"}, args)
 	if msg == "" && given != nil {
 		given, msg = formatsFor(target, given)
+	}
+	if msg == "" && only != nil && target != "books" {
+		msg = fmt.Sprintf("specarch document %s takes no --book: --book names the books that specarch document books writes, which are %s", target, strings.Join(generate.BookNames(), ", "))
 	}
 	if msg == "" {
 		msg = page.misfit(target, out, check || set["dry-run"], everyone)
@@ -284,7 +291,7 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 		}
 	}
 	failed := false
-	skipped, noHandovers := 0, 0
+	skipped, noHandovers, noBooks := 0, 0, 0
 	for _, l := range specs {
 		if out == "" && !namesOutput(l, target) {
 			fmt.Fprintln(stdout, noOutputFolder(l, target, "document").String())
@@ -315,10 +322,16 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 		if everyone {
 			root = l.forEveryone(root, impls, st)
 		}
-		files, err := l.documentFiles(target, formats, root, folder, impls, st, page.template, stderr)
+		files, err := l.documentFiles(target, formats, only, root, folder, impls, st, page.template, stdout, stderr)
 		if err != nil {
 			fmt.Fprintf(stderr, "specarch document %s: %v\n", target, err)
 			return 2
+		}
+		if target == "books" && len(files) == 0 {
+			// The lines on standard output name each book and its reason.
+			skipped++
+			noBooks++
+			continue
 		}
 		plan = append(plan, files...)
 		// A document for everyone or in another language writes no region
@@ -347,6 +360,10 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 	}
 	if skipped == len(specs) && len(plan) == 0 {
 		switch {
+		case noBooks == len(specs):
+			fmt.Fprintf(stderr, "specarch: no book is written: no specification given holds data for a book that --book names (%s), as the notes say; write the part that a note names, or name another book\n", strings.Join(only, ", "))
+		case noBooks > 0:
+			fmt.Fprintln(stderr, "specarch: every specification given was passed over for books, with no output folder or no data for a book that --book names, as the warnings and the notes say; nothing was written")
 		case noHandovers == len(specs):
 			fmt.Fprintln(stderr, "specarch: no specification given has a handover, so there is no handover document to write; add runBy: customer to the environment the customer runs, and a handover saying what they receive")
 		case noHandovers > 0:
@@ -378,7 +395,10 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 // docx or pdf, the books of the books target (ADR-248, ADR-249), or the
 // page of the html target (ADR-276).
 // An error names the target's file, the format and what the writer said.
-func (l loaded) documentFiles(target string, formats []string, root *yaml.Node, folder string, impls []generate.Implementation, st *generate.State, template string, stderr io.Writer) ([]planned, error) {
+// For the books target, only names the books to write, nil for each book,
+// and notes gets one line for each book that is not written, because the
+// specification holds no data for it (ADR-278).
+func (l loaded) documentFiles(target string, formats []string, only []string, root *yaml.Node, folder string, impls []generate.Implementation, st *generate.State, template string, notes, stderr io.Writer) ([]planned, error) {
 	relRoot := relSlash(folder, l.spec.RootFile)
 	if target == "html" {
 		text, err := l.page(root, relRoot, impls, st, template, stderr)
@@ -388,12 +408,17 @@ func (l loaded) documentFiles(target string, formats []string, root *yaml.Node, 
 		return []planned{{path: filepath.Join(folder, generate.DocumentName(target)), content: text}}, nil
 	}
 	var out []planned
-	for _, format := range formats {
+	for i, format := range formats {
 		switch {
 		case target == "books":
-			books, err := generate.Books(format, root, relRoot, impls, st)
+			books, left, err := generate.Books(format, only, root, relRoot, impls, st)
 			if err != nil {
 				return nil, fmt.Errorf("cannot write the %s books into %s: %v", format, folder, err)
+			}
+			if i == 0 {
+				for _, b := range left {
+					fmt.Fprintf(notes, "%s: note: document books does not write %s: %s\n", l.spec.RootFile, b.Name, b.Reason)
+				}
 			}
 			for _, b := range books {
 				out = append(out, planned{path: filepath.Join(folder, b.Name), content: string(b.Data), binary: true})
@@ -452,6 +477,47 @@ func formatArg(args []string) (formats []string, rest []string, msg string) {
 		}
 	}
 	return formats, rest, ""
+}
+
+// bookArg takes --book out of the arguments: the books that the books
+// target writes, one or several separated by commas (ADR-278). nil means
+// it was not given, and the target then writes each book.
+func bookArg(args []string) (books []string, rest []string, msg string) {
+	names := generate.BookNames()
+	for i := 0; i < len(args); i++ {
+		a := args[i]
+		value, ok := "", false
+		switch {
+		case a == "--":
+			return books, append(rest, args[i:]...), ""
+		case a == "--book":
+			if i+1 >= len(args) {
+				return nil, nil, "--book needs a value: one book of specarch document books, or several separated by commas; the books are " + strings.Join(names, ", ")
+			}
+			value, ok = args[i+1], true
+			i++
+		case strings.HasPrefix(a, "--book="):
+			value, ok = strings.TrimPrefix(a, "--book="), true
+		}
+		if !ok {
+			rest = append(rest, a)
+			continue
+		}
+		if books != nil {
+			return nil, nil, "--book is given twice; name every book in one, separated by commas, such as --book user-manual,operations-guide"
+		}
+		books = []string{}
+		for _, v := range strings.Split(value, ",") {
+			if !slices.Contains(names, v) {
+				return nil, nil, fmt.Sprintf("--book has no value %q: the books are %s, one or several of them separated by commas", v, strings.Join(names, ", "))
+			}
+			if slices.Contains(books, v) {
+				return nil, nil, fmt.Sprintf("--book %s names %s twice", value, v)
+			}
+			books = append(books, v)
+		}
+	}
+	return books, rest, ""
 }
 
 // formatsFor checks the formats given with --format against those the

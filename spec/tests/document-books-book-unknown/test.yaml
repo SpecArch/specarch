@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: red
+covers: [usage error]
+given: "--book manual, which is a document target and no book"
+when: "document books is run"
+then: "it prints the usage error that lists the eight books, writes nothing, and exits 2"
+verifies: [SA-148]

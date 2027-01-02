@@ -1,8 +1,8 @@
 # Document formats: Markdown, Word and PDF
 
 Every document that `specarch document` writes as Markdown can also come out
-as Word (`.docx`) or PDF (`.pdf`). The four books that a project files and a
-customer signs come out as PDF or Word (ADR-248, ADR-249). SpecArch makes
+as Word (`.docx`) or PDF (`.pdf`). The books of a project's life cycle come
+out as PDF or Word (ADR-248, ADR-249, ADR-278). SpecArch makes
 the Word and PDF forms from the Markdown. So they never say anything that
 the Markdown does not. A specification with gaps still gets every format,
 with every gap shown where it is.
@@ -12,8 +12,9 @@ specarch document requirements --out docs spec                 # requirements.md
 specarch document requirements --format docx --out docs spec   # requirements.docx
 specarch document requirements --format md,pdf --out docs spec # .md and .pdf
 specarch document requirements --format all --out docs spec    # .md, .docx and .pdf
-specarch document books --out docs/books spec                  # the four books as PDF
-specarch document books --format docx --out docs/books spec    # the four books as Word
+specarch document books --out docs/books spec                  # the books as PDF
+specarch document books --format docx --out docs/books spec    # the books as Word
+specarch document books --book user-manual --out docs/books spec  # one book
 specarch document requirements --format all --check --out docs spec
 ```
 
@@ -130,17 +131,47 @@ nodes, arrows and labels, placed differently.
 The documents never write a Mermaid block that the pdf cannot read. If there
 is one, the pdf prints its source under a label that names the line and why.
 
-## The four books
+## The books
 
-`specarch document books` writes four books, each made from the Markdown
-the other document targets write for the same specification:
+`specarch document books` writes eight books, in the order of the life
+cycle. Each is made from the Markdown that the other document targets
+write for the same specification:
 
-| File | Book | Made from |
-|---|---|---|
-| `business-requirements` | business requirements document | `brd` |
-| `requirements-specification` | requirements specification | `requirements`, then `traceability` |
-| `technical-specification` | technical specification | `techspec`, then `deployment` and `operations` |
-| `test-document` | test document | `testplan`, then `traceability` |
+| File | Book | Made from | Written |
+|---|---|---|---|
+| `business-requirements` | business requirements document | `brd` | always |
+| `requirements-specification` | requirements specification | `requirements`, then `traceability` | always |
+| `technical-specification` | technical specification | `techspec` | always |
+| `test-document` | test document | `testplan`, then `testruns` and `traceability` | always |
+| `installation-and-release` | installation and release | `deployment`, then `commissioning`, `handover` and `releases` | with a deployment stage, a commissioning stage, a deployment in an implementation file, or a release record |
+| `operations-guide` | operations guide | `operations` | with monitors, jobs, processes, channels, dependencies, a backup, a restore, or a deployment in an implementation file |
+| `user-manual` | user manual | `manual` | with a role that a person holds, or menus, flows, pages or commands |
+| `project-records` | project records | `progress`, then `changes`, `communications`, `timeline`, `questions` and `comparison` | with a record beside the specification, a question, an element with an origin, or a source that lists its clauses |
+
+The first four books are always written. Each of the others is written
+when the specification holds data for one of its chapters at least. A book
+with no data is not written, because an empty book says nothing. The
+command then prints one note line on standard output for that book:
+
+```
+spec/specarch.yaml: note: document books does not write user-manual: <the reason, and the first part to write>
+```
+
+The note is not an error, and the exit code stays 0. The html page names
+the same books, with the same reasons, in the tab Others. The command does
+not delete the file of a book that an earlier run wrote.
+
+The technical specification holds the `techspec` document only. Its front
+matter has the table "Parts in other books". The table names the book that
+holds the deployment guide and the book that holds the operations guide.
+If that book is not written, the row says why. The installation and
+release book leaves the handover document out when the specification has
+no handover, and its front matter says so.
+
+`--book <name>[,<name>...]` writes only the books that it names, such as
+`--book user-manual,operations-guide`. A name that is not a book is a usage
+error (exit 2), and the message lists the books. If no named book has
+data, nothing is written and the exit code is 2.
 
 Each is `.pdf`, or `.docx` with `--format docx`. The business requirements
 document (`specarch document brd` writes it as `brd.md` too) follows the

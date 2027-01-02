@@ -2,3 +2,6 @@ arguments: [document, books, --out, docs, project]
 exitStatus: 1
 standardOutput: |
   project/specarch.yaml:24:43: error: /entities/Item/relations/sales/target: relation_target: Sael is not an entity of the specification; use one of Item [relation_target@specarch.yaml#/entities/Item/relations/sales/target]
+  project/specarch.yaml: note: document books does not write installation-and-release: the specification has no deployment stage and no commissioning stage, no implementation file has a deployment, and no release is recorded beside the specification; write the first environment under environments
+  project/specarch.yaml: note: document books does not write operations-guide: the specification has no monitors, jobs, processes, channels or dependencies, no backup and no restore, and no implementation file has a deployment; write the first monitor under monitors
+  project/specarch.yaml: note: document books does not write user-manual: the specification has no role that a person holds, and no menus, flows, pages or commands; write the first page under pages, or the first command under commands

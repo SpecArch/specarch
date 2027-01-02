@@ -189,7 +189,8 @@ body.dragged { cursor: col-resize; user-select: none; }
 <li class="l2"><a href="#requirements-specification/traceability/2-requirements-to-design-and-verification">2. Requirements to design and verification</a></li>
 <li class="l2"><a href="#requirements-specification/traceability/3-gaps">3. Gaps</a></li></ul></li>
 <li class="l1"><a href="#requirements-specification/problems">Problems and gaps</a></li></ul>
-<ul data-book="technical-specification"><li class="l1"><a href="#technical-specification/front/lending-technical-specification">Lending: technical specification</a><ul class="open"><li class="l2"><a href="#technical-specification/front/change-history">Change history</a></li></ul></li>
+<ul data-book="technical-specification"><li class="l1"><a href="#technical-specification/front/lending-technical-specification">Lending: technical specification</a><ul class="open"><li class="l2"><a href="#technical-specification/front/parts-in-other-books">Parts in other books</a></li>
+<li class="l2"><a href="#technical-specification/front/change-history">Change history</a></li></ul></li>
 <li class="l1"><a href="#technical-specification/techspec/lending-technical-specification">Lending: technical specification</a><ul class="open"><li class="l2"><a href="#technical-specification/techspec/1-introduction-and-goals">1. Introduction and goals</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/problem">Problem</a></li>
 <li class="l3"><a href="#technical-specification/techspec/working-principles">Working principles</a></li>
 <li class="l3"><a href="#technical-specification/techspec/stakeholders">Stakeholders</a></li></ul></li>
@@ -203,29 +204,18 @@ body.dragged { cursor: col-resize; user-select: none; }
 <li class="l2"><a href="#technical-specification/techspec/13-requirements">13. Requirements</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/needs">Needs</a></li>
 <li class="l3"><a href="#technical-specification/techspec/requirements">Requirements</a></li>
 <li class="l3"><a href="#technical-specification/techspec/traceability">Traceability</a></li></ul></li></ul></li>
-<li class="l1"><a href="#technical-specification/deployment/lending-deployment-guide">Lending: deployment guide</a></li>
-<li class="l1"><a href="#technical-specification/operations/lending-operations-guide">Lending: operations guide</a><ul class="open"><li class="l2"><a href="#technical-specification/operations/1-where-it-runs">1. Where it runs</a></li>
-<li class="l2"><a href="#technical-specification/operations/2-daily-checklist">2. Daily checklist</a></li>
-<li class="l2"><a href="#technical-specification/operations/3-monitors">3. Monitors</a></li>
-<li class="l2"><a href="#technical-specification/operations/4-jobs">4. Jobs</a></li>
-<li class="l2"><a href="#technical-specification/operations/5-processes">5. Processes</a></li>
-<li class="l2"><a href="#technical-specification/operations/6-channels">6. Channels</a></li>
-<li class="l2"><a href="#technical-specification/operations/7-dependencies">7. Dependencies</a></li>
-<li class="l2"><a href="#technical-specification/operations/8-endpoints">8. Endpoints</a></li>
-<li class="l2"><a href="#technical-specification/operations/9-settings">9. Settings</a></li>
-<li class="l2"><a href="#technical-specification/operations/10-backing-up">10. Backing up</a></li>
-<li class="l2"><a href="#technical-specification/operations/11-restoring">11. Restoring</a></li>
-<li class="l2"><a href="#technical-specification/operations/12-rolling-back">12. Rolling back</a></li></ul></li>
 <li class="l1"><a href="#technical-specification/problems">Problems and gaps</a></li></ul>
 <ul data-book="test-document"><li class="l1"><a href="#test-document/front/lending-test-document">Lending: test document</a><ul class="open"><li class="l2"><a href="#test-document/front/change-history">Change history</a></li></ul></li>
 <li class="l1"><a href="#test-document/testplan/lending-test-plan">Lending: test plan</a><ul class="open"><li class="l2"><a href="#test-document/testplan/1-levels-and-how-the-tests-run">1. Levels and how the tests run</a></li>
 <li class="l2"><a href="#test-document/testplan/2-test-cases">2. Test cases</a><ul class="open"><li class="l3"><a href="#test-document/testplan/requirement-case-1">Requirement CASE-1</a><ul class="open"><li class="l4"><a href="#test-document/testplan/list-the-loans">list-the-loans</a></li></ul></li></ul></li>
 <li class="l2"><a href="#test-document/testplan/3-derived-cases-left-out">3. Derived cases left out</a></li></ul></li>
+<li class="l1"><a href="#test-document/testruns/lending-test-runs-and-failure-trend">Lending: test runs and failure trend</a><ul class="open"><li class="l2"><a href="#test-document/testruns/1-test-runs">1. Test runs</a></li></ul></li>
 <li class="l1"><a href="#test-document/traceability/lending-traceability-matrix">Lending: traceability matrix</a><ul class="open"><li class="l2"><a href="#test-document/traceability/1-needs-to-requirements">1. Needs to requirements</a></li>
 <li class="l2"><a href="#test-document/traceability/2-requirements-to-design-and-verification">2. Requirements to design and verification</a></li>
 <li class="l2"><a href="#test-document/traceability/3-gaps">3. Gaps</a></li></ul></li>
 <li class="l1"><a href="#test-document/problems">Problems and gaps</a></li></ul>
-<ul data-book="others"><li class="l1"><a href="#others/left">Parts that no book shows</a><ul class="open"><li class="l2"><a href="#others/left/info">info</a></li>
+<ul data-book="others"><li class="l1"><a href="#others/no-books">Books that are not written</a></li>
+<li class="l1"><a href="#others/left">Parts that no book shows</a><ul class="open"><li class="l2"><a href="#others/left/info">info</a></li>
 <li class="l2"><a href="#others/left/principles">principles</a></li>
 <li class="l2"><a href="#others/left/desk.go.specarch-implementation.yaml">desk.go.specarch-implementation.yaml</a></li></ul></li>
 <li class="l1"><a href="#others/problems">All problems and open questions</a></li></ul>
@@ -349,9 +339,15 @@ body.dragged { cursor: col-resize; user-select: none; }
 <tr><td>Date</td><td>not dated</td></tr>
 <tr><td>Status</td><td>not approved: there is no records/approvals/1.0.0.yaml beside the specification</td></tr>
 <tr><td>Made from</td><td>../project/specarch.yaml, meta-model 1.0.0</td></tr>
-<tr><td>Contains</td><td>technical specification; deployment guide; operations guide</td></tr>
+<tr><td>Contains</td><td>technical specification</td></tr>
 </tbody></table></div>
 <p class="mark" id="technical-specification/mark/1"><strong>Gap:</strong> version 1.0.0 is not dated: it is not approved, and no release record of it gives a date. Approve it with specarch approve, or record its release under records/releases/ with its date, and the book takes that date. <a class="back" href="#technical-specification/problem/1" title="to the list of this book">↑</a></p>
+<h3 id="technical-specification/front/parts-in-other-books">Parts in other books</h3>
+<p>A reader who looks for one of these parts in this book finds it in the book that its row names.</p>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Book</th></tr></thead><tbody>
+<tr><td>deployment guide</td><td>installation-and-release, which is not written: the specification has no deployment stage and no commissioning stage, no implementation file has a deployment, and no release is recorded beside the specification; write the first environment under environments</td></tr>
+<tr><td>operations guide</td><td>operations-guide, which is not written: the specification has no monitors, jobs, processes, channels or dependencies, no backup and no restore, and no implementation file has a deployment; write the first monitor under monitors</td></tr>
+</tbody></table></div>
 <h3 id="technical-specification/front/change-history">Change history</h3>
 <p>No release is recorded beside the specification, so version 1.0.0 is the only version this book knows. A release record under records/releases/ adds a row here.</p></article>
 <article><h2 id="technical-specification/techspec/lending-technical-specification">Lending: technical specification</h2>
@@ -473,36 +469,6 @@ body.dragged { cursor: col-resize; user-select: none; }
 <div class="scroll"><table><thead><tr><th>Requirement</th><th>Satisfied by</th><th>Verified by</th></tr></thead><tbody>
 <tr><td><a href="#technical-specification/row/CASE-1">CASE-1</a></td><td>entities Member; entities Loan; entities Setting; decisions ADR-001</td><td>tests <a href="#technical-specification/row/list-the-loans">list-the-loans</a></td></tr>
 </tbody></table></div></article>
-<article><h2 id="technical-specification/deployment/lending-deployment-guide">Lending: deployment guide</h2>
-<p>Version 1.0.0 of the specification: 0 environments, 0 settings and 0 migrations. Secrets are named here with where their value comes from, never with a value.</p>
-<p><strong>Audience:</strong> everyone; 3 internal elements are left out (1 in principles, 1 in tests, 1 in decisions), with the problems and open questions that concern only them.</p></article>
-<article><h2 id="technical-specification/operations/lending-operations-guide">Lending: operations guide</h2>
-<p>Version 1.0.0 of the specification: 0 monitors, 0 jobs, 0 dependencies and 0 endpoints. For the people who run the live system: where it runs, what to look at each day, what to do when a monitor&#x27;s objective is missed, what runs on its own, what it depends on, and how its data is saved and brought back.</p>
-<p><strong>Audience:</strong> everyone; 3 internal elements are left out (1 in principles, 1 in tests, 1 in decisions), with the problems and open questions that concern only them.</p>
-<h3 id="technical-specification/operations/1-where-it-runs">1. Where it runs</h3>
-<p>The specification has no environments; each place the system runs, and the one a release is promoted to next, is written under environments.</p>
-<h3 id="technical-specification/operations/2-daily-checklist">2. Daily checklist</h3>
-<p>The specification has no monitors, jobs, processes or dependencies, so there is nothing to look at each day; they are written under monitors, jobs, processes and dependencies.</p>
-<h3 id="technical-specification/operations/3-monitors">3. Monitors</h3>
-<p>The specification has no monitors; what is watched on the live system, and the objective it must meet, is written under monitors.</p>
-<h3 id="technical-specification/operations/4-jobs">4. Jobs</h3>
-<p>The specification has no jobs; what the system runs on its own, on a schedule or for each message, is written under jobs.</p>
-<h3 id="technical-specification/operations/5-processes">5. Processes</h3>
-<p>The specification has no processes; a program a service manager starts and watches, kept running, started on a schedule or on demand, is written under processes.</p>
-<h3 id="technical-specification/operations/6-channels">6. Channels</h3>
-<p>The specification has no channels; the messages the system publishes and consumes are written under channels.</p>
-<h3 id="technical-specification/operations/7-dependencies">7. Dependencies</h3>
-<p>The specification has no dependencies; each system it calls or that carries its channels is written under dependencies.</p>
-<h3 id="technical-specification/operations/8-endpoints">8. Endpoints</h3>
-<p>The specification has no endpoints; each operation the system serves is written under paths.</p>
-<h3 id="technical-specification/operations/9-settings">9. Settings</h3>
-<p>The specification has no settings; each value the system reads at run time is written under configuration.</p>
-<h3 id="technical-specification/operations/10-backing-up">10. Backing up</h3>
-<p>The specification has no backup; how the data of the live system is saved is written under backup.</p>
-<h3 id="technical-specification/operations/11-restoring">11. Restoring</h3>
-<p>The specification has no restore; how saved data is brought back is written under restore.</p>
-<h3 id="technical-specification/operations/12-rolling-back">12. Rolling back</h3>
-<p>The specification has no rollback; how a release is taken back is written under rollback.</p></article>
 <article><h2 id="technical-specification/problems">Problems and gaps</h2>
 <p>2 problems and gaps are marked in this book, each at its entry; each number links to the mark, and the mark&#x27;s label links back here.</p>
 <ol><li id="technical-specification/problem/1" value="1"><a href="#technical-specification/mark/1">Lending: technical specification: Gap: version 1.0.0 is not dated: it is not approved, and no release record of it gives a date. Approve it with specarch approve, or record its release under records/releases/ with its date, and the book takes that date.</a></li>
@@ -518,7 +484,7 @@ body.dragged { cursor: col-resize; user-select: none; }
 <tr><td>Date</td><td>not dated</td></tr>
 <tr><td>Status</td><td>not approved: there is no records/approvals/1.0.0.yaml beside the specification</td></tr>
 <tr><td>Made from</td><td>../project/specarch.yaml, meta-model 1.0.0</td></tr>
-<tr><td>Contains</td><td>test plan; traceability matrix</td></tr>
+<tr><td>Contains</td><td>test plan; test runs and failure trend; traceability matrix</td></tr>
 </tbody></table></div>
 <p class="mark" id="test-document/mark/1"><strong>Gap:</strong> version 1.0.0 is not dated: it is not approved, and no release record of it gives a date. Approve it with specarch approve, or record its release under records/releases/ with its date, and the book takes that date. <a class="back" href="#test-document/problem/1" title="to the list of this book">↑</a></p>
 <h3 id="test-document/front/change-history">Change history</h3>
@@ -543,6 +509,10 @@ body.dragged { cursor: col-resize; user-select: none; }
 <div class="scroll"><table><thead><tr><th>Subject</th><th>Case</th><th>Scenario</th><th>Why it is left out</th></tr></thead><tbody>
 <tr><td>requirement <a href="#test-document/row/CASE-1">CASE-1</a></td><td>acceptance 1</td><td>golden</td><td><a href="#test-document/row/CASE-1">CASE-1</a> names no harm</td></tr>
 </tbody></table></div></article>
+<article><h2 id="test-document/testruns/lending-test-runs-and-failure-trend">Lending: test runs and failure trend</h2>
+<p>Version 1.0.0 of the specification: 0 test runs are recorded beside it. The document is made from the records in <code>records/test-runs/</code> and <code>records/defects/</code>: each result names the test it ran, and through the test the element it is about and the requirements it verifies, or the algorithm or operation whose worked examples it ran.</p>
+<h3 id="test-document/testruns/1-test-runs">1. Test runs</h3>
+<p>No test run is recorded. specarch log test-run records one from a JUnit XML file.</p></article>
 <article><h2 id="test-document/traceability/lending-traceability-matrix">Lending: traceability matrix</h2>
 <p>Version 1.0.0 of the specification: 1 need, 1 requirement, and 0 gaps. Each requirement is traced back to the needs it refines and forward to what satisfies it in the design and what verifies it in the tests and commissioning checks.</p>
 <p><strong>Audience:</strong> everyone; 3 internal elements are left out (1 in principles, 1 in tests, 1 in decisions), with the problems and open questions that concern only them.</p>
@@ -562,6 +532,12 @@ body.dragged { cursor: col-resize; user-select: none; }
 </section>
 <section class="book others" id="others" aria-label="Others">
 <p class="bookname">Others</p>
+<article><h2 id="others/no-books">Books that are not written</h2>
+<p>The specification holds no data for these books, so this page has no tab for them and specarch document books does not write them. Each line gives the reason and the first part to write.</p>
+<p><code>installation-and-release</code>: the specification has no deployment stage and no commissioning stage, no implementation file has a deployment, and no release is recorded beside the specification; write the first environment under environments</p>
+<p><code>operations-guide</code>: the specification has no monitors, jobs, processes, channels or dependencies, no backup and no restore, and no implementation file has a deployment; write the first monitor under monitors</p>
+<p><code>user-manual</code>: the specification has no role that a person holds, and no menus, flows, pages or commands; write the first page under pages, or the first command under commands</p>
+<p><code>project-records</code>: no record stands beside the specification, the specification has no question, no element has an origin and no source lists its clauses; specarch log writes the first record</p></article>
 <article><h2 id="others/left">Parts that no book shows</h2>
 <p>4 parts of the specification stand in no book of this page. Each one is here with its value and its place, so that nothing of the specification is missing. A part that a book shows in other words, or in a drawing only, is here too. A part of an implementation file stands under the name of its file.</p>
 <h3 id="others/left/info">info</h3>

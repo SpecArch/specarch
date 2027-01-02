@@ -25,8 +25,8 @@ func TestBooksGiveNoInternalApprover(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(books) != 4 {
-		t.Fatalf("wrote %d books, want 4: %v", len(books), books)
+	if len(books) < 4 {
+		t.Fatalf("wrote %d books, want the first four at least: %v", len(books), books)
 	}
 	for _, path := range books {
 		text := docxParts(t, path)

@@ -37,9 +37,9 @@ func TestDocumentTargetBeforeOptions(t *testing.T) {
 		args []string
 		want string
 	}{
-		{[]string{"document", "pdf", "spec"}, "has no target pdf: the four books are specarch document books"},
-		{[]string{"document", "--out", "docs", "pdf", "spec"}, "has no target pdf: the four books are specarch document books"},
-		{[]string{"document", "--check", "--out=docs", "pdf", "spec"}, "has no target pdf: the four books are specarch document books"},
+		{[]string{"document", "pdf", "spec"}, "has no target pdf: the books are specarch document books"},
+		{[]string{"document", "--out", "docs", "pdf", "spec"}, "has no target pdf: the books are specarch document books"},
+		{[]string{"document", "--check", "--out=docs", "pdf", "spec"}, "has no target pdf: the books are specarch document books"},
 		{[]string{"document", "--out", "docs", "techspec", "spec"}, "specarch document takes its target first, before the option --out: specarch document <target> [options] <folder>..."},
 	} {
 		var stdout, stderr bytes.Buffer

@@ -540,7 +540,7 @@ The document targets, each written into the folder the implementation file names
 | `manual` | `manual.md`: the user manual |
 | `operations` | `operations.md`: the operations guide |
 | `brd` | `brd.md`: the business requirements document, in the order of ISO/IEC/IEEE 29148 |
-| `books` | `business-requirements`, `requirements-specification`, `technical-specification` and `test-document`, as `.pdf` (tagged) or `.docx`: four A4 books made from the documents above, with front matter, contents, linked ids and every problem and gap marked and listed |
+| `books` | `business-requirements`, `requirements-specification`, `technical-specification`, `test-document`, `installation-and-release`, `operations-guide`, `user-manual` and `project-records`, as `.pdf` (tagged) or `.docx`: eight A4 books made from the documents above, with front matter, contents, linked ids and every problem and gap marked and listed. A book with no data in the specification is not written, and a note line says why. `--book` names the books to write |
 
 **Start from existing code or documents**
 
@@ -770,17 +770,25 @@ can also list them once under `formats` in the target's entry under
 same and mark the same gaps. Each is a book of its own with front matter, a
 table of contents and the list of its problems and gaps.
 
-`specarch document books` writes the four books a project files and a
-customer signs, as PDF, or as Word with `--format docx`. They are the
-business requirements document and the requirements specification with its
-traceability matrix. They are also the technical specification with the
-deployment and operations guides, and the test document. The test document
-has the matrix of what verifies each requirement. Each book comes from the
-same Markdown as the documents above. It opens with front matter dated from
-the approval or release record of the version. Then it has a table of
-contents, and it ends with every marked problem and gap, each linked to its
-mark. A specification with gaps still gets all four books, with the gaps
-shown where they are. The same specification writes the same bytes, so
+`specarch document books` writes the books of a project's life cycle, as
+PDF, or as Word with `--format docx`. It always writes four books. They are
+the business requirements document and the requirements specification with
+its traceability matrix. They are also the technical specification and the
+test document. The test document has the test plan, the test runs and the
+matrix of what verifies each requirement. It writes four more books when
+the specification holds data for them. They are the installation and
+release book, the operations guide, the user manual and the project
+records. A book with no data is not written. One note line on standard
+output names the book, the reason and the first part to write. The
+technical specification names, in its front matter, the book that holds
+the deployment guide and the book that holds the operations guide.
+`--book user-manual,operations-guide` writes only the books that it names.
+Each book comes from the same Markdown as the documents above. It opens
+with front matter dated from the approval or release record of the
+version. Then it has a table of contents, and it ends with every marked
+problem and gap, each linked to its mark. A specification with gaps still
+gets its books, with the gaps shown where they are. The same specification
+writes the same bytes, so
 `--check` and `approve` compare the books like any document, in every
 format. `docs/document-formats.md` says what each format and each book
 holds.

@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-278:
+    title: document books writes eight books, the four new ones only for a specification that holds data for them, the two guides leave the technical specification with a table that names their books, and --book names the books to write
+    status: accepted
+    date: "2027-01-02"
+    context: |
+      `specarch document books` writes four books (ADR-248, ADR-249). The
+      deployment guide and the operations guide are inside the technical
+      specification. No book holds the user manual, the commissioning
+      procedure, the handover document or the release notes. No book holds
+      the test runs or the records of the project.
+
+      ADR-277 gives the set of twelve books and its build in five phases.
+      Phase 1 makes four books from documents that exist. The owner took
+      the choices of ADR-277 on 2027-01-02. Three of them decide this
+      phase. The two guides leave the technical specification. A book with
+      no data is not written, and the run names it. The risks stay in the
+      books that hold them today.
+    decision: |
+      1. `document books` writes eight books, in the order of the life
+         cycle:
+
+         - `business-requirements`, from `brd`;
+         - `requirements-specification`, from `requirements` and
+           `traceability`;
+         - `technical-specification`, from `techspec`;
+         - `test-document`, from `testplan`, `testruns` and `traceability`;
+         - `installation-and-release`, from `deployment`, `commissioning`,
+           `handover` and `releases`;
+         - `operations-guide`, from `operations`;
+         - `user-manual`, from `manual`;
+         - `project-records`, from `progress`, `changes`, `communications`,
+           `timeline`, `questions` and `comparison`.
+      2. The first four books are always written. Each of the four others
+         is written only when the specification holds data for it:
+
+         - `installation-and-release` needs a section of the stage
+           `deployment` or `commissioning`, a deployment in an
+           implementation file, or a release record;
+         - `operations-guide` needs a section of the stage `operation`,
+           one of `jobs`, `processes`, `channels` and `dependencies`, or a
+           deployment in an implementation file;
+         - `user-manual` needs a role that a person holds, or one of
+           `menus`, `flows`, `pages` and `commands`;
+         - `project-records` needs a record beside the specification, a
+           question, an element with an origin, or a source that lists its
+           clauses.
+
+         A section that is an empty mapping, an empty list or null is not
+         data.
+      3. For each book that is not written, `document books` prints one
+         line on standard output. The line has the root file, the word
+         `note`, the book, the reason and the first key to fill. It is
+         printed one time for each specification, also with two formats.
+         The line is in English, as each message of the command is.
+      4. The front matter of the technical specification gets the table
+         "Parts in other books". It has a row for the deployment guide and
+         a row for the operations guide, each with its book. When that
+         book is not written, the row says so and gives the reason.
+      5. A specification with no handover has no handover document
+         (ADR-129). The book `installation-and-release` then leaves the
+         document out. Its front matter says so, and it names the keys to
+         add.
+      6. The option `--book` names the books to write: one name, or
+         several with a comma between them. It is given one time, for the
+         books target only. A name that is no book is a usage error that
+         lists the books. A named book with no data is not written, and
+         its line is printed. When the run writes no book, it exits 2.
+      7. The page of `document html` has a tab for each book that is
+         written for the specification. The tab Others gets the part
+         "Books that are not written", with each such book and its reason.
+      8. A test holds the documents of the four books of ADR-248, written
+         by hand, against the books. It fails when one of them is in no
+         book. It also fails when a document left its book and the table
+         does not name it.
+    why: |
+      A reader looks for a part in the book of the reader's own work
+      (ADR-277). The people who install a release and the people who run
+      the live system are not the people who build the system.
+
+      A book of empty chapters costs a reader time and shows nothing. A
+      book that is left out with no word looks like a fault of the tool.
+      So the run names each book that it does not write, with the first
+      key that gives the book its data.
+
+      The line is a note and not a warning. A warning marks a part of the
+      specification that a person must correct, and it has a rule and a
+      place in the problems file. A small tool that has no pages and no
+      live system has nothing to correct.
+
+      `user-manual` does not count `errors` as data. The manual prints an
+      error only at the field of a page or at a command, so errors alone
+      fill no chapter. `project-records` does not count each source. Most
+      specifications cite a standard, and the comparison document reads
+      only the origins of the elements and the clauses of the sources.
+
+      A run that writes no book exits 2, as the handover target does for
+      specifications with no handover. A script that asks for one book
+      then does not continue with no file.
+
+      Compiler test: an incomplete or invalid specification still gets
+      its books, with each problem at its entry. No new rule refuses a
+      definition, and the specification gets no new problem.
+      Acceptance test: each reader gets a small book of the reader's own
+      work early. The user manual is a book of its own, so the users read
+      it before the acceptance test.
+    alternatives:
+      - option: The two guides stay in the technical specification and stand in the new books too
+        why: |
+          No reader of today looks in a new place. But the same pages are in
+          two books, and the technical specification stays the largest book
+          (ADR-277, decision 15).
+      - option: Each of the eight books is always written, with a sentence in each chapter that has no data
+        why: |
+          The set of files is the same for each project. But a small tool
+          gets four books that hold only such sentences, and a reader opens
+          each of them to learn that.
+      - option: A warning with a rule of its own for each book that is not written
+        why: |
+          The problems file then lists the books that are not written. But
+          a warning says that a part is wrong. Each run over a small tool
+          would print four warnings that nobody must settle.
+      - option: One more target for each book, and no option --book
+        why: |
+          It needs no option. But eight more targets stand beside the
+          documents, with names such as `manual` and `user-manual`. A
+          reader cannot tell a document from a book.
+      - option: The risks document in the operations guide, and the test runs in the project records
+        why: |
+          The request for this phase named them so. But ADR-277 keeps the
+          risks in the two books that hold them today. It puts the test
+          runs into the test document, as the report of the tests.
+    consequences: |
+      The technical specification book of each project gets smaller. A
+      project with environments or monitors gets more files from the same
+      command. A folder that `approve` compares then holds the new books
+      too, so a project writes its books again before the next approval.
+
+      A book file of an earlier run stays on disk when its book is not
+      written any more. `document books` does not delete a file.
+
+      The closing report, the project plan and the other new documents of
+      ADR-277 come with their phases. `project-records` gets the closing
+      report in phase 3.
+    weighs: [QG-2, QG-3]
+    satisfies: [SA-148, SA-149]
+    restsOn: [ADR-129, ADR-248, ADR-249, ADR-276, ADR-277]

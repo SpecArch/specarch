@@ -166,6 +166,7 @@ body.dragged { cursor: col-resize; user-select: none; }
 <a href="#requirements-specification" data-book="requirements-specification">Requirements specification</a>
 <a href="#technical-specification" data-book="technical-specification">Technical specification</a>
 <a href="#test-document" data-book="test-document">Test document</a>
+<a href="#installation-and-release" data-book="installation-and-release">Installation and release</a>
 <a href="#others" data-book="others">Others <small title="7 parts that no book shows">7</small></a>
 </nav>
 </header>
@@ -196,7 +197,8 @@ body.dragged { cursor: col-resize; user-select: none; }
 <li class="l2"><a href="#requirements-specification/traceability/5-requirements-held-elsewhere">5. Requirements held elsewhere</a></li>
 <li class="l2"><a href="#requirements-specification/traceability/6-gaps">6. Gaps</a></li></ul></li>
 <li class="l1"><a href="#requirements-specification/problems">Problems and gaps</a></li></ul>
-<ul data-book="technical-specification"><li class="l1"><a href="#technical-specification/front/lending-technical-specification">Lending: technical specification</a><ul class="open"><li class="l2"><a href="#technical-specification/front/change-history">Change history</a></li></ul></li>
+<ul data-book="technical-specification"><li class="l1"><a href="#technical-specification/front/lending-technical-specification">Lending: technical specification</a><ul class="open"><li class="l2"><a href="#technical-specification/front/parts-in-other-books">Parts in other books</a></li>
+<li class="l2"><a href="#technical-specification/front/change-history">Change history</a></li></ul></li>
 <li class="l1"><a href="#technical-specification/techspec/lending-technical-specification">Lending: technical specification</a><ul class="open"><li class="l2"><a href="#technical-specification/techspec/1-introduction-and-goals">1. Introduction and goals</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/problem">Problem</a></li>
 <li class="l3"><a href="#technical-specification/techspec/stakeholders">Stakeholders</a></li></ul></li>
 <li class="l2"><a href="#technical-specification/techspec/5-building-blocks">5. Building blocks</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/loan">Loan</a></li></ul></li>
@@ -213,26 +215,11 @@ body.dragged { cursor: col-resize; user-select: none; }
 <li class="l2"><a href="#technical-specification/techspec/13-requirements">13. Requirements</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/needs">Needs</a></li>
 <li class="l3"><a href="#technical-specification/techspec/requirements">Requirements</a></li>
 <li class="l3"><a href="#technical-specification/techspec/traceability">Traceability</a></li></ul></li></ul></li>
-<li class="l1"><a href="#technical-specification/deployment/lending-deployment-guide">Lending: deployment guide</a><ul class="open"><li class="l2"><a href="#technical-specification/deployment/1-environments">1. Environments</a></li>
-<li class="l2"><a href="#technical-specification/deployment/2-release">2. Release</a></li>
-<li class="l2"><a href="#technical-specification/deployment/3-rollback">3. Rollback</a></li>
-<li class="l2"><a href="#technical-specification/deployment/4-handover">4. Handover</a></li></ul></li>
-<li class="l1"><a href="#technical-specification/operations/lending-operations-guide">Lending: operations guide</a><ul class="open"><li class="l2"><a href="#technical-specification/operations/1-where-it-runs">1. Where it runs</a></li>
-<li class="l2"><a href="#technical-specification/operations/2-daily-checklist">2. Daily checklist</a></li>
-<li class="l2"><a href="#technical-specification/operations/3-monitors">3. Monitors</a></li>
-<li class="l2"><a href="#technical-specification/operations/4-jobs">4. Jobs</a></li>
-<li class="l2"><a href="#technical-specification/operations/5-processes">5. Processes</a></li>
-<li class="l2"><a href="#technical-specification/operations/6-channels">6. Channels</a></li>
-<li class="l2"><a href="#technical-specification/operations/7-dependencies">7. Dependencies</a></li>
-<li class="l2"><a href="#technical-specification/operations/8-endpoints">8. Endpoints</a></li>
-<li class="l2"><a href="#technical-specification/operations/9-settings">9. Settings</a></li>
-<li class="l2"><a href="#technical-specification/operations/10-backing-up">10. Backing up</a></li>
-<li class="l2"><a href="#technical-specification/operations/11-restoring">11. Restoring</a></li>
-<li class="l2"><a href="#technical-specification/operations/12-rolling-back">12. Rolling back</a></li></ul></li>
 <li class="l1"><a href="#technical-specification/problems">Problems and gaps</a></li></ul>
 <ul data-book="test-document"><li class="l1"><a href="#test-document/front/lending-test-document">Lending: test document</a><ul class="open"><li class="l2"><a href="#test-document/front/change-history">Change history</a></li></ul></li>
 <li class="l1"><a href="#test-document/testplan/lending-test-plan">Lending: test plan</a><ul class="open"><li class="l2"><a href="#test-document/testplan/1-levels-and-how-the-tests-run">1. Levels and how the tests run</a></li>
 <li class="l2"><a href="#test-document/testplan/2-derived-cases-left-out">2. Derived cases left out</a></li></ul></li>
+<li class="l1"><a href="#test-document/testruns/lending-test-runs-and-failure-trend">Lending: test runs and failure trend</a><ul class="open"><li class="l2"><a href="#test-document/testruns/1-test-runs">1. Test runs</a></li></ul></li>
 <li class="l1"><a href="#test-document/traceability/lending-traceability-matrix">Lending: traceability matrix</a><ul class="open"><li class="l2"><a href="#test-document/traceability/1-needs-to-requirements">1. Needs to requirements</a></li>
 <li class="l2"><a href="#test-document/traceability/2-requirements-to-design-and-verification">2. Requirements to design and verification</a></li>
 <li class="l2"><a href="#test-document/traceability/3-requirements-to-scenarios">3. Requirements to scenarios</a></li>
@@ -240,7 +227,20 @@ body.dragged { cursor: col-resize; user-select: none; }
 <li class="l2"><a href="#test-document/traceability/5-requirements-held-elsewhere">5. Requirements held elsewhere</a></li>
 <li class="l2"><a href="#test-document/traceability/6-gaps">6. Gaps</a></li></ul></li>
 <li class="l1"><a href="#test-document/problems">Problems and gaps</a></li></ul>
-<ul data-book="others"><li class="l1"><a href="#others/left">Parts that no book shows</a><ul class="open"><li class="l2"><a href="#others/left/info">info</a></li>
+<ul data-book="installation-and-release"><li class="l1"><a href="#installation-and-release/front/lending-installation-and-release">Lending: installation and release</a><ul class="open"><li class="l2"><a href="#installation-and-release/front/change-history">Change history</a></li></ul></li>
+<li class="l1"><a href="#installation-and-release/deployment/lending-deployment-guide">Lending: deployment guide</a><ul class="open"><li class="l2"><a href="#installation-and-release/deployment/1-environments">1. Environments</a></li>
+<li class="l2"><a href="#installation-and-release/deployment/2-release">2. Release</a></li>
+<li class="l2"><a href="#installation-and-release/deployment/3-rollback">3. Rollback</a></li>
+<li class="l2"><a href="#installation-and-release/deployment/4-handover">4. Handover</a></li></ul></li>
+<li class="l1"><a href="#installation-and-release/commissioning/lending-commissioning-procedure">Lending: commissioning procedure</a></li>
+<li class="l1"><a href="#installation-and-release/handover/lending-handover">Lending: handover</a><ul class="open"><li class="l2"><a href="#installation-and-release/handover/1-what-the-customer-receives">1. What the customer receives</a></li>
+<li class="l2"><a href="#installation-and-release/handover/2-responsibilities">2. Responsibilities</a></li>
+<li class="l2"><a href="#installation-and-release/handover/3-installing-a-release">3. Installing a release</a></li>
+<li class="l2"><a href="#installation-and-release/handover/4-rolling-back">4. Rolling back</a></li></ul></li>
+<li class="l1"><a href="#installation-and-release/releases/lending-release-notes">Lending: release notes</a></li>
+<li class="l1"><a href="#installation-and-release/problems">Problems and gaps</a></li></ul>
+<ul data-book="others"><li class="l1"><a href="#others/no-books">Books that are not written</a></li>
+<li class="l1"><a href="#others/left">Parts that no book shows</a><ul class="open"><li class="l2"><a href="#others/left/info">info</a></li>
 <li class="l2"><a href="#others/left/sources">sources</a></li>
 <li class="l2"><a href="#others/left/stakeholdersComplete">stakeholdersComplete</a></li>
 <li class="l2"><a href="#others/left/decisions">decisions</a></li>
@@ -485,9 +485,15 @@ body.dragged { cursor: col-resize; user-select: none; }
 <tr><td>Date</td><td>not dated</td></tr>
 <tr><td>Status</td><td>not approved: there is no records/approvals/1.0.0.yaml beside the specification</td></tr>
 <tr><td>Made from</td><td>../project/specarch.yaml, meta-model 1.0.0</td></tr>
-<tr><td>Contains</td><td>technical specification; deployment guide; operations guide</td></tr>
+<tr><td>Contains</td><td>technical specification</td></tr>
 </tbody></table></div>
 <p class="mark" id="technical-specification/mark/1"><strong>Gap:</strong> version 1.0.0 is not dated: it is not approved, and no release record of it gives a date. Approve it with specarch approve, or record its release under records/releases/ with its date, and the book takes that date. <a class="back" href="#technical-specification/problem/1" title="to the list of this book">↑</a></p>
+<h3 id="technical-specification/front/parts-in-other-books">Parts in other books</h3>
+<p>A reader who looks for one of these parts in this book finds it in the book that its row names.</p>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Book</th></tr></thead><tbody>
+<tr><td>deployment guide</td><td>installation-and-release</td></tr>
+<tr><td>operations guide</td><td>operations-guide, which is not written: the specification has no monitors, jobs, processes, channels or dependencies, no backup and no restore, and no implementation file has a deployment; write the first monitor under monitors</td></tr>
+</tbody></table></div>
 <h3 id="technical-specification/front/change-history">Change history</h3>
 <p>No release is recorded beside the specification, so version 1.0.0 is the only version this book knows. A release record under records/releases/ adds a row here.</p></article>
 <article><h2 id="technical-specification/techspec/lending-technical-specification">Lending: technical specification</h2>
@@ -672,85 +678,13 @@ body.dragged { cursor: col-resize; user-select: none; }
 <tr><td><a href="#technical-specification/row/CASE-1">CASE-1</a></td><td></td><td></td></tr>
 </tbody></table></div>
 <p>Held elsewhere, fulfilled by another stakeholder&#x27;s component and so no gap here: <a href="#technical-specification/row/CASE-2">CASE-2</a>, owned by auditor.</p></article>
-<article><h2 id="technical-specification/deployment/lending-deployment-guide">Lending: deployment guide</h2>
-<p>Version 1.0.0 of the specification: 1 environment, 0 settings and 0 migrations. Secrets are named here with where their value comes from, never with a value.</p>
-<p><strong>Audience:</strong> everyone; the specification has no internal element.</p>
-<p><strong>Problems:</strong> 3 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.</p>
-<h3 id="technical-specification/deployment/1-environments">1. Environments</h3>
-<div class="scroll"><table><thead><tr><th>Environment</th><th>Purpose</th><th>Run by</th><th>Promotes to</th></tr></thead><tbody>
-<tr><td>production</td><td>The hosts of the library.</td><td>customer</td><td></td></tr>
-</tbody></table></div>
-<p class="mark" id="technical-specification/mark/6"><strong>Problem on production:</strong> warning: handover: no commissioning check runs in production, so the customer has nothing to run after installing it; add a check with environment: production [handover.b9abfad2@specarch.yaml#/environments/production/runBy] <a class="back" href="#technical-specification/problem/6" title="to the list of this book">↑</a></p>
-<p class="mark" id="technical-specification/mark/7"><strong>Problem on production:</strong> warning: handover: no monitor watches production, so the customer is not told what to watch; add a monitor with environment: production [handover.8989ec2a@specarch.yaml#/environments/production/runBy] <a class="back" href="#technical-specification/problem/7" title="to the list of this book">↑</a></p>
-<p class="mark" id="technical-specification/mark/8"><strong>Problem on production:</strong> warning: handover: production is run by the customer, and the specification has no backup and restore procedure to hand them; add backup and restore under operation [handover.f6db60c3@specarch.yaml#/environments/production/runBy] <a class="back" href="#technical-specification/problem/8" title="to the list of this book">↑</a></p>
-<p>The customer builds, installs and runs production from the source; what the customer receives is in the handover document.</p>
-<h3 id="technical-specification/deployment/2-release">2. Release</h3>
-<p>Install one version.</p>
-<div class="scroll"><table class="even"><thead><tr><th>Step</th><th>Action</th><th>Check</th></tr></thead><tbody>
-<tr><td>1. Install</td><td>Install the version.</td><td>The list opens.</td></tr>
-</tbody></table></div>
-<h3 id="technical-specification/deployment/3-rollback">3. Rollback</h3>
-<p>Return to the version before.</p>
-<div class="scroll"><table class="even"><thead><tr><th>Step</th><th>Action</th><th>Check</th></tr></thead><tbody>
-<tr><td>1. Return</td><td>Install the version before.</td><td>The list opens.</td></tr>
-</tbody></table></div>
-<h3 id="technical-specification/deployment/4-handover">4. Handover</h3>
-<p>The library runs the system.</p>
-<p>Received by auditor: Checks the desk for the board.</p>
-<p>The source: A signed archive.</p>
-<p>The customer is responsible for:</p>
-<ul><li>Run the hosts.</li></ul>
-<p>The vendor stays responsible for:</p>
-<ul><li>Fix the faults.</li></ul></article>
-<article><h2 id="technical-specification/operations/lending-operations-guide">Lending: operations guide</h2>
-<p>Version 1.0.0 of the specification: 0 monitors, 0 jobs, 0 dependencies and 0 endpoints. For the people who run the live system: where it runs, what to look at each day, what to do when a monitor&#x27;s objective is missed, what runs on its own, what it depends on, and how its data is saved and brought back.</p>
-<p><strong>Audience:</strong> everyone; the specification has no internal element.</p>
-<p><strong>Problems:</strong> 3 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.</p>
-<h3 id="technical-specification/operations/1-where-it-runs">1. Where it runs</h3>
-<div class="scroll"><table><thead><tr><th>Environment</th><th>Purpose</th><th>Run by</th><th>Promotes to</th></tr></thead><tbody>
-<tr><td>production</td><td>The hosts of the library.</td><td>customer</td><td></td></tr>
-</tbody></table></div>
-<p class="mark" id="technical-specification/mark/9"><strong>Problem on production:</strong> warning: handover: no commissioning check runs in production, so the customer has nothing to run after installing it; add a check with environment: production [handover.b9abfad2@specarch.yaml#/environments/production/runBy] <a class="back" href="#technical-specification/problem/9" title="to the list of this book">↑</a></p>
-<p class="mark" id="technical-specification/mark/10"><strong>Problem on production:</strong> warning: handover: no monitor watches production, so the customer is not told what to watch; add a monitor with environment: production [handover.8989ec2a@specarch.yaml#/environments/production/runBy] <a class="back" href="#technical-specification/problem/10" title="to the list of this book">↑</a></p>
-<p class="mark" id="technical-specification/mark/11"><strong>Problem on production:</strong> warning: handover: production is run by the customer, and the specification has no backup and restore procedure to hand them; add backup and restore under operation [handover.f6db60c3@specarch.yaml#/environments/production/runBy] <a class="back" href="#technical-specification/problem/11" title="to the list of this book">↑</a></p>
-<h3 id="technical-specification/operations/2-daily-checklist">2. Daily checklist</h3>
-<p>The specification has no monitors, jobs, processes or dependencies, so there is nothing to look at each day; they are written under monitors, jobs, processes and dependencies.</p>
-<h3 id="technical-specification/operations/3-monitors">3. Monitors</h3>
-<p>The specification has no monitors; what is watched on the live system, and the objective it must meet, is written under monitors.</p>
-<h3 id="technical-specification/operations/4-jobs">4. Jobs</h3>
-<p>The specification has no jobs; what the system runs on its own, on a schedule or for each message, is written under jobs.</p>
-<h3 id="technical-specification/operations/5-processes">5. Processes</h3>
-<p>The specification has no processes; a program a service manager starts and watches, kept running, started on a schedule or on demand, is written under processes.</p>
-<h3 id="technical-specification/operations/6-channels">6. Channels</h3>
-<p>The specification has no channels; the messages the system publishes and consumes are written under channels.</p>
-<h3 id="technical-specification/operations/7-dependencies">7. Dependencies</h3>
-<p>The specification has no dependencies; each system it calls or that carries its channels is written under dependencies.</p>
-<h3 id="technical-specification/operations/8-endpoints">8. Endpoints</h3>
-<p>The specification has no endpoints; each operation the system serves is written under paths.</p>
-<h3 id="technical-specification/operations/9-settings">9. Settings</h3>
-<p>The specification has no settings; each value the system reads at run time is written under configuration.</p>
-<h3 id="technical-specification/operations/10-backing-up">10. Backing up</h3>
-<p>The specification has no backup; how the data of the live system is saved is written under backup.</p>
-<h3 id="technical-specification/operations/11-restoring">11. Restoring</h3>
-<p>The specification has no restore; how saved data is brought back is written under restore.</p>
-<h3 id="technical-specification/operations/12-rolling-back">12. Rolling back</h3>
-<p>Return to the version before.</p>
-<div class="scroll"><table class="even"><thead><tr><th>Step</th><th>Action</th><th>Check</th></tr></thead><tbody>
-<tr><td>1. Return</td><td>Install the version before.</td><td>The list opens.</td></tr>
-</tbody></table></div></article>
 <article><h2 id="technical-specification/problems">Problems and gaps</h2>
-<p>11 problems and gaps are marked in this book, each at its entry; each number links to the mark, and the mark&#x27;s label links back here.</p>
+<p>5 problems and gaps are marked in this book, each at its entry; each number links to the mark, and the mark&#x27;s label links back here.</p>
 <ol><li id="technical-specification/problem/1" value="1"><a href="#technical-specification/mark/1">Lending: technical specification: Gap: version 1.0.0 is not dated: it is not approved, and no release record of it gives a date. Approve it with specarch approve, or record its release under records/releases/ with its date, and the book takes that date.</a></li>
 <li id="technical-specification/problem/2" value="2"><a href="#technical-specification/mark/2">Lending: technical specification: Problem on production: warning: handover: no commissioning check runs in production, so the customer has nothing to run after installing it; add a check with environment: production [handover.b9abfad2@specarch.yaml#/environments/production/runBy]</a></li>
 <li id="technical-specification/problem/3" value="3"><a href="#technical-specification/mark/3">Lending: technical specification: Problem on production: warning: handover: no monitor watches production, so the customer is not told what to watch; add a monitor with environment: production [handover.8989ec2a@specarch.yaml#/environments/production/runBy]</a></li>
 <li id="technical-specification/problem/4" value="4"><a href="#technical-specification/mark/4">Lending: technical specification: Problem on production: warning: handover: production is run by the customer, and the specification has no backup and restore procedure to hand them; add backup and restore under operation [handover.f6db60c3@specarch.yaml#/environments/production/runBy]</a></li>
-<li id="technical-specification/problem/5" value="5"><a href="#technical-specification/mark/5">Lending: technical specification: Problem on CASE-1: warning: requirement_unsatisfied: no design element satisfies requirement CASE-1; add satisfies: [CASE-1] to the entity, operation, command, page, algorithm or decision that meets it [requirement_unsatisfied@specarch.yaml#/requirements/CASE-1]</a></li>
-<li id="technical-specification/problem/6" value="6"><a href="#technical-specification/mark/6">Lending: deployment guide: Problem on production: warning: handover: no commissioning check runs in production, so the customer has nothing to run after installing it; add a check with environment: production [handover.b9abfad2@specarch.yaml#/environments/production/runBy]</a></li>
-<li id="technical-specification/problem/7" value="7"><a href="#technical-specification/mark/7">Lending: deployment guide: Problem on production: warning: handover: no monitor watches production, so the customer is not told what to watch; add a monitor with environment: production [handover.8989ec2a@specarch.yaml#/environments/production/runBy]</a></li>
-<li id="technical-specification/problem/8" value="8"><a href="#technical-specification/mark/8">Lending: deployment guide: Problem on production: warning: handover: production is run by the customer, and the specification has no backup and restore procedure to hand them; add backup and restore under operation [handover.f6db60c3@specarch.yaml#/environments/production/runBy]</a></li>
-<li id="technical-specification/problem/9" value="9"><a href="#technical-specification/mark/9">Lending: operations guide: Problem on production: warning: handover: no commissioning check runs in production, so the customer has nothing to run after installing it; add a check with environment: production [handover.b9abfad2@specarch.yaml#/environments/production/runBy]</a></li>
-<li id="technical-specification/problem/10" value="10"><a href="#technical-specification/mark/10">Lending: operations guide: Problem on production: warning: handover: no monitor watches production, so the customer is not told what to watch; add a monitor with environment: production [handover.8989ec2a@specarch.yaml#/environments/production/runBy]</a></li>
-<li id="technical-specification/problem/11" value="11"><a href="#technical-specification/mark/11">Lending: operations guide: Problem on production: warning: handover: production is run by the customer, and the specification has no backup and restore procedure to hand them; add backup and restore under operation [handover.f6db60c3@specarch.yaml#/environments/production/runBy]</a></li></ol></article>
+<li id="technical-specification/problem/5" value="5"><a href="#technical-specification/mark/5">Lending: technical specification: Problem on CASE-1: warning: requirement_unsatisfied: no design element satisfies requirement CASE-1; add satisfies: [CASE-1] to the entity, operation, command, page, algorithm or decision that meets it [requirement_unsatisfied@specarch.yaml#/requirements/CASE-1]</a></li></ol></article>
 </section>
 <section class="book book" id="test-document" aria-label="Test document">
 <p class="bookname">Test document</p>
@@ -762,7 +696,7 @@ body.dragged { cursor: col-resize; user-select: none; }
 <tr><td>Date</td><td>not dated</td></tr>
 <tr><td>Status</td><td>not approved: there is no records/approvals/1.0.0.yaml beside the specification</td></tr>
 <tr><td>Made from</td><td>../project/specarch.yaml, meta-model 1.0.0</td></tr>
-<tr><td>Contains</td><td>test plan; traceability matrix</td></tr>
+<tr><td>Contains</td><td>test plan; test runs and failure trend; traceability matrix</td></tr>
 </tbody></table></div>
 <p class="mark" id="test-document/mark/1"><strong>Gap:</strong> version 1.0.0 is not dated: it is not approved, and no release record of it gives a date. Approve it with specarch approve, or record its release under records/releases/ with its date, and the book takes that date. <a class="back" href="#test-document/problem/1" title="to the list of this book">↑</a></p>
 <h3 id="test-document/front/change-history">Change history</h3>
@@ -783,6 +717,10 @@ body.dragged { cursor: col-resize; user-select: none; }
 <tr><td>requirement <a href="#test-document/row/CASE-1">CASE-1</a></td><td>acceptance 1</td><td>golden</td><td><a href="#test-document/row/CASE-1">CASE-1</a> names no harm</td></tr>
 <tr><td>requirement <a href="#test-document/row/CASE-2">CASE-2</a></td><td>acceptance 1</td><td>golden</td><td><a href="#test-document/row/CASE-2">CASE-2</a> names no harm</td></tr>
 </tbody></table></div></article>
+<article><h2 id="test-document/testruns/lending-test-runs-and-failure-trend">Lending: test runs and failure trend</h2>
+<p>Version 1.0.0 of the specification: 0 test runs are recorded beside it. The document is made from the records in <code>records/test-runs/</code> and <code>records/defects/</code>: each result names the test it ran, and through the test the element it is about and the requirements it verifies, or the algorithm or operation whose worked examples it ran.</p>
+<h3 id="test-document/testruns/1-test-runs">1. Test runs</h3>
+<p>No test run is recorded. specarch log test-run records one from a JUnit XML file.</p></article>
 <article><h2 id="test-document/traceability/lending-traceability-matrix">Lending: traceability matrix</h2>
 <p>Version 1.0.0 of the specification: 1 need, 2 requirements, and 1 gap. Each requirement is traced back to the needs it refines and forward to what satisfies it in the design and what verifies it in the tests and commissioning checks; 1 requirement is held elsewhere, fulfilled by another stakeholder&#x27;s component.</p>
 <p><strong>Audience:</strong> everyone; the specification has no internal element.</p>
@@ -822,8 +760,101 @@ body.dragged { cursor: col-resize; user-select: none; }
 <li id="test-document/problem/2" value="2"><a href="#test-document/mark/2">Lending: test plan: Problem: warning: requirement_unsatisfied: no design element satisfies requirement CASE-1; add satisfies: [CASE-1] to the entity, operation, command, page, algorithm or decision that meets it [requirement_unsatisfied@specarch.yaml#/requirements/CASE-1]</a></li>
 <li id="test-document/problem/3" value="3"><a href="#test-document/mark/3">Lending: traceability matrix: Problem: warning: requirement_unsatisfied: no design element satisfies requirement CASE-1; add satisfies: [CASE-1] to the entity, operation, command, page, algorithm or decision that meets it [requirement_unsatisfied@specarch.yaml#/requirements/CASE-1]</a></li></ol></article>
 </section>
+<section class="book book" id="installation-and-release" aria-label="Installation and release">
+<p class="bookname">Installation and release</p>
+<article><h2 id="installation-and-release/front/lending-installation-and-release">Lending: installation and release</h2>
+<div class="scroll"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>Document</td><td>installation and release</td></tr>
+<tr><td>Specification</td><td>Lending</td></tr>
+<tr><td>Version</td><td>1.0.0</td></tr>
+<tr><td>Date</td><td>not dated</td></tr>
+<tr><td>Status</td><td>not approved: there is no records/approvals/1.0.0.yaml beside the specification</td></tr>
+<tr><td>Made from</td><td>../project/specarch.yaml, meta-model 1.0.0</td></tr>
+<tr><td>Contains</td><td>deployment guide; commissioning procedure; handover document; release notes</td></tr>
+</tbody></table></div>
+<p class="mark" id="installation-and-release/mark/1"><strong>Gap:</strong> version 1.0.0 is not dated: it is not approved, and no release record of it gives a date. Approve it with specarch approve, or record its release under records/releases/ with its date, and the book takes that date. <a class="back" href="#installation-and-release/problem/1" title="to the list of this book">↑</a></p>
+<h3 id="installation-and-release/front/change-history">Change history</h3>
+<p>No release is recorded beside the specification, so version 1.0.0 is the only version this book knows. A release record under records/releases/ adds a row here.</p></article>
+<article><h2 id="installation-and-release/deployment/lending-deployment-guide">Lending: deployment guide</h2>
+<p>Version 1.0.0 of the specification: 1 environment, 0 settings and 0 migrations. Secrets are named here with where their value comes from, never with a value.</p>
+<p><strong>Audience:</strong> everyone; the specification has no internal element.</p>
+<p><strong>Problems:</strong> 3 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.</p>
+<h3 id="installation-and-release/deployment/1-environments">1. Environments</h3>
+<div class="scroll"><table><thead><tr><th>Environment</th><th>Purpose</th><th>Run by</th><th>Promotes to</th></tr></thead><tbody>
+<tr><td>production</td><td>The hosts of the library.</td><td>customer</td><td></td></tr>
+</tbody></table></div>
+<p class="mark" id="installation-and-release/mark/2"><strong>Problem on production:</strong> warning: handover: no commissioning check runs in production, so the customer has nothing to run after installing it; add a check with environment: production [handover.b9abfad2@specarch.yaml#/environments/production/runBy] <a class="back" href="#installation-and-release/problem/2" title="to the list of this book">↑</a></p>
+<p class="mark" id="installation-and-release/mark/3"><strong>Problem on production:</strong> warning: handover: no monitor watches production, so the customer is not told what to watch; add a monitor with environment: production [handover.8989ec2a@specarch.yaml#/environments/production/runBy] <a class="back" href="#installation-and-release/problem/3" title="to the list of this book">↑</a></p>
+<p class="mark" id="installation-and-release/mark/4"><strong>Problem on production:</strong> warning: handover: production is run by the customer, and the specification has no backup and restore procedure to hand them; add backup and restore under operation [handover.f6db60c3@specarch.yaml#/environments/production/runBy] <a class="back" href="#installation-and-release/problem/4" title="to the list of this book">↑</a></p>
+<p>The customer builds, installs and runs production from the source; what the customer receives is in the handover document.</p>
+<h3 id="installation-and-release/deployment/2-release">2. Release</h3>
+<p>Install one version.</p>
+<div class="scroll"><table class="even"><thead><tr><th>Step</th><th>Action</th><th>Check</th></tr></thead><tbody>
+<tr><td>1. Install</td><td>Install the version.</td><td>The list opens.</td></tr>
+</tbody></table></div>
+<h3 id="installation-and-release/deployment/3-rollback">3. Rollback</h3>
+<p>Return to the version before.</p>
+<div class="scroll"><table class="even"><thead><tr><th>Step</th><th>Action</th><th>Check</th></tr></thead><tbody>
+<tr><td>1. Return</td><td>Install the version before.</td><td>The list opens.</td></tr>
+</tbody></table></div>
+<h3 id="installation-and-release/deployment/4-handover">4. Handover</h3>
+<p>The library runs the system.</p>
+<p>Received by auditor: Checks the desk for the board.</p>
+<p>The source: A signed archive.</p>
+<p>The customer is responsible for:</p>
+<ul><li>Run the hosts.</li></ul>
+<p>The vendor stays responsible for:</p>
+<ul><li>Fix the faults.</li></ul></article>
+<article><h2 id="installation-and-release/commissioning/lending-commissioning-procedure">Lending: commissioning procedure</h2>
+<p>Version 1.0.0 of the specification: 0 checks run on the installed system before it is handed over, and the sign-off sheet. Fill in the Result column as each step is run; the filled-in run is kept as a record under <code>records/commissioning/</code>, beside the specification, not in it.</p>
+<p><strong>Audience:</strong> everyone; the specification has no internal element.</p></article>
+<article><h2 id="installation-and-release/handover/lending-handover">Lending: handover</h2>
+<p>Version 1.0.0 of Lending. The customer builds, installs and runs production from the source. This document says what the customer receives, what stays whose responsibility, how a release is built and installed, what the hosts must provide, and how the installed system is checked and accepted. It is written for the customer&#x27;s engineers and needs nothing else to be read.</p>
+<p><strong>Audience:</strong> everyone; the specification has no internal element.</p>
+<p><strong>Problems:</strong> 3 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.</p>
+<p class="mark" id="installation-and-release/mark/5"><strong>Problem:</strong> warning: handover: no commissioning check runs in production, so the customer has nothing to run after installing it; add a check with environment: production [handover.b9abfad2@specarch.yaml#/environments/production/runBy] <a class="back" href="#installation-and-release/problem/5" title="to the list of this book">↑</a></p>
+<p class="mark" id="installation-and-release/mark/6"><strong>Problem:</strong> warning: handover: no monitor watches production, so the customer is not told what to watch; add a monitor with environment: production [handover.8989ec2a@specarch.yaml#/environments/production/runBy] <a class="back" href="#installation-and-release/problem/6" title="to the list of this book">↑</a></p>
+<p class="mark" id="installation-and-release/mark/7"><strong>Problem:</strong> warning: handover: production is run by the customer, and the specification has no backup and restore procedure to hand them; add backup and restore under operation [handover.f6db60c3@specarch.yaml#/environments/production/runBy] <a class="back" href="#installation-and-release/problem/7" title="to the list of this book">↑</a></p>
+<p>The library runs the system.</p>
+<h3 id="installation-and-release/handover/1-what-the-customer-receives">1. What the customer receives</h3>
+<p>The handover goes to auditor: Checks the desk for the board. It holds:</p>
+<ul><li>The source of each release: A signed archive.</li>
+<li>How a release is installed and rolled back (Installing a release, Rolling back).</li></ul>
+<h3 id="installation-and-release/handover/2-responsibilities">2. Responsibilities</h3>
+<p>The customer is responsible for:</p>
+<ul><li>Run the hosts.</li></ul>
+<p>The vendor stays responsible for:</p>
+<ul><li>Fix the faults.</li></ul>
+<h3 id="installation-and-release/handover/3-installing-a-release">3. Installing a release</h3>
+<p>Install one version.</p>
+<div class="scroll"><table class="even"><thead><tr><th>Step</th><th>Action</th><th>Check</th></tr></thead><tbody>
+<tr><td>1. Install</td><td>Install the version.</td><td>The list opens.</td></tr>
+</tbody></table></div>
+<h3 id="installation-and-release/handover/4-rolling-back">4. Rolling back</h3>
+<p>Return to the version before.</p>
+<div class="scroll"><table class="even"><thead><tr><th>Step</th><th>Action</th><th>Check</th></tr></thead><tbody>
+<tr><td>1. Return</td><td>Install the version before.</td><td>The list opens.</td></tr>
+</tbody></table></div></article>
+<article><h2 id="installation-and-release/releases/lending-release-notes">Lending: release notes</h2>
+<p>Version 1.0.0 of the specification: 0 releases are recorded beside it, newest first. Each lists what it includes, grouped as added, changed, removed and fixed, from the change and defect records in <code>records/</code>, each change with where it was raised and why the result was not what was wanted, and the changes counted by cause: omitted, wrong and unheard measure the requirements work, changed is normal change.</p>
+<p>No release is recorded.</p></article>
+<article><h2 id="installation-and-release/problems">Problems and gaps</h2>
+<p>7 problems and gaps are marked in this book, each at its entry; each number links to the mark, and the mark&#x27;s label links back here.</p>
+<ol><li id="installation-and-release/problem/1" value="1"><a href="#installation-and-release/mark/1">Lending: installation and release: Gap: version 1.0.0 is not dated: it is not approved, and no release record of it gives a date. Approve it with specarch approve, or record its release under records/releases/ with its date, and the book takes that date.</a></li>
+<li id="installation-and-release/problem/2" value="2"><a href="#installation-and-release/mark/2">Lending: deployment guide: Problem on production: warning: handover: no commissioning check runs in production, so the customer has nothing to run after installing it; add a check with environment: production [handover.b9abfad2@specarch.yaml#/environments/production/runBy]</a></li>
+<li id="installation-and-release/problem/3" value="3"><a href="#installation-and-release/mark/3">Lending: deployment guide: Problem on production: warning: handover: no monitor watches production, so the customer is not told what to watch; add a monitor with environment: production [handover.8989ec2a@specarch.yaml#/environments/production/runBy]</a></li>
+<li id="installation-and-release/problem/4" value="4"><a href="#installation-and-release/mark/4">Lending: deployment guide: Problem on production: warning: handover: production is run by the customer, and the specification has no backup and restore procedure to hand them; add backup and restore under operation [handover.f6db60c3@specarch.yaml#/environments/production/runBy]</a></li>
+<li id="installation-and-release/problem/5" value="5"><a href="#installation-and-release/mark/5">Lending: handover: Problem: warning: handover: no commissioning check runs in production, so the customer has nothing to run after installing it; add a check with environment: production [handover.b9abfad2@specarch.yaml#/environments/production/runBy]</a></li>
+<li id="installation-and-release/problem/6" value="6"><a href="#installation-and-release/mark/6">Lending: handover: Problem: warning: handover: no monitor watches production, so the customer is not told what to watch; add a monitor with environment: production [handover.8989ec2a@specarch.yaml#/environments/production/runBy]</a></li>
+<li id="installation-and-release/problem/7" value="7"><a href="#installation-and-release/mark/7">Lending: handover: Problem: warning: handover: production is run by the customer, and the specification has no backup and restore procedure to hand them; add backup and restore under operation [handover.f6db60c3@specarch.yaml#/environments/production/runBy]</a></li></ol></article>
+</section>
 <section class="book others" id="others" aria-label="Others">
 <p class="bookname">Others</p>
+<article><h2 id="others/no-books">Books that are not written</h2>
+<p>The specification holds no data for these books, so this page has no tab for them and specarch document books does not write them. Each line gives the reason and the first part to write.</p>
+<p><code>operations-guide</code>: the specification has no monitors, jobs, processes, channels or dependencies, no backup and no restore, and no implementation file has a deployment; write the first monitor under monitors</p>
+<p><code>user-manual</code>: the specification has no role that a person holds, and no menus, flows, pages or commands; write the first page under pages, or the first command under commands</p>
+<p><code>project-records</code>: no record stands beside the specification, the specification has no question, no element has an origin and no source lists its clauses; specarch log writes the first record</p></article>
 <article><h2 id="others/left">Parts that no book shows</h2>
 <p>7 parts of the specification stand in no book of this page. Each one is here with its value and its place, so that nothing of the specification is missing. A part that a book shows in other words, or in a drawing only, is here too. A part of an implementation file stands under the name of its file.</p>
 <h3 id="others/left/info">info</h3>

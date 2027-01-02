@@ -34,9 +34,15 @@ type vertex struct {
 	maskW, maskH float64
 	back         bool    // a point of an arrow that leads back
 	loop         float64 // the room a node's loops take after it across the ranks
-	// loopMain is the room a loop's label takes along the ranks: its rank
-	// is at least this long, so the mask stays clear of the channels.
+	// loopMain is the room the labels of a node's loops take along the
+	// ranks: its rank is at least this long, so the masks stay clear of
+	// the channels.
 	loopMain float64
+	loops    int // how many loops the node has
+	// loopAlong is the length of the masks of the node's loops along the
+	// ranks, one after the other; loopBeyond is the room of the largest
+	// one across the ranks, with its gap to the outermost loop.
+	loopAlong, loopBeyond float64
 }
 
 // link joins two vertices of adjacent ranks.
@@ -419,27 +425,36 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 	}
 	setPos()
 
-	// A node's loops stand beside it, after it across the ranks, with
-	// their labels beyond them.
+	// A node's loops stand beside it, after it across the ranks, one
+	// round the other, with their labels beyond the outermost one, one
+	// after the other along the ranks. Across the ranks the node keeps
+	// room for each loop and the largest label. Along them its rank keeps
+	// room for the whole row of masks, centred on the node, with a grid
+	// step on each side for the snap of the node to the grid.
+	loopLabel := func(e *Edge) (ls []string, along, beyond float64) {
+		if e.Label == "" {
+			return nil, 0, 0
+		}
+		ls = wrap(m, e.Label, labelSize, ArrowLabel, labelMax)
+		mw := grid(widestTracked(m, ls, labelSize, ArrowLabel, labelTrack) + 8)
+		mh := grid(float64(len(ls))*labelSize*lead + 4)
+		if across {
+			return ls, mw, mh
+		}
+		return ls, mh, mw
+	}
 	for _, e := range loops {
 		v := vs[of[e.From]]
-		room := loopReach + 4
-		if e.Label != "" {
-			ls := wrap(m, e.Label, labelSize, ArrowLabel, labelMax)
-			mw := grid(widestTracked(m, ls, labelSize, ArrowLabel, labelTrack) + 8)
-			mh := grid(float64(len(ls))*labelSize*lead + 4)
-			// Across the ranks the loop and its label stand after the
-			// node; along them the mask is centred on the node and its
-			// rank keeps room for its whole length, with a grid step on
-			// each side for the snap of the node to the grid.
-			along := mh
-			if across {
-				mw, along = mh, mw
+		v.loops++
+		if _, along, beyond := loopLabel(e); e.Label != "" {
+			if v.loopAlong > 0 {
+				v.loopAlong += loopGap
 			}
-			room += maskGap + mw
-			v.loopMain = math.Max(v.loopMain, along+8)
+			v.loopAlong += along
+			v.loopBeyond = math.Max(v.loopBeyond, maskGap+beyond)
+			v.loopMain = v.loopAlong + 8
 		}
-		v.loop = math.Max(v.loop, grid(room))
+		v.loop = grid(loopReach + float64(v.loops-1)*loopStep + 4 + v.loopBeyond)
 	}
 
 	// Place each rank's vertices across, each as near the mean of its
@@ -1089,31 +1104,48 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		edgeOf = append(edgeOf, c.e)
 	}
 	// A loop stands beside its node, after it across the ranks: right of
-	// it down, under it across, its label beyond it.
+	// it down, under it across. The loops of one node stand one round the
+	// other, the first of the source innermost, and each has its own two
+	// ports. Their labels stand beyond the outermost loop, in the order of
+	// the source along the ranks.
+	nth := map[*vertex]int{}
+	labelled := map[*vertex]float64{}
 	for _, e := range loops {
 		v := vs[of[e.From]]
 		cx, cy := xy(v)
-		var ls []string
-		var mw, mh float64
+		ls, along, beyond := loopLabel(e)
+		k := nth[v]
+		nth[v]++
+		// The side of the node the ports stand on, and how far from its
+		// middle a port may stand: portEdge from a corner, and for the
+		// loops of a round or pointed side, within its middle half.
+		side, box := v.h, boxLike(v.n, true)
+		if across {
+			side, box = v.w, boxLike(v.n, false)
+		}
+		limit := side/2 - portEdge
+		if v.loops > 1 && !box {
+			limit = side / 4
+		}
+		widest := math.Min(loopHalf+float64(v.loops-1)*loopWiden, math.Max(limit, 2))
+		half := widest * float64(k+1) / float64(v.loops)
+		reach := loopReach + float64(k)*loopStep
+		outer := loopReach + float64(v.loops-1)*loopStep
+		at := labelled[v] - v.loopAlong/2
 		if e.Label != "" {
-			ls = wrap(m, e.Label, labelSize, ArrowLabel, labelMax)
-			mw = grid(widestTracked(m, ls, labelSize, ArrowLabel, labelTrack) + 8)
-			mh = grid(float64(len(ls))*labelSize*lead + 4)
+			labelled[v] += along + loopGap
 		}
 		rt := &route{from: e.From, to: e.To, dashed: e.Dashed, headless: !e.Head}
 		if across {
-			half := math.Min(loopHalf, math.Max(v.w/2-portEdge, 2))
-			far := cy + v.h/2 + loopReach
+			far := cy + v.h/2 + reach
 			rt.pts = []Point{{cx - half, outline(v, false, cx, cy, 1, cx-half)}, {cx - half, far}, {cx + half, far}, {cx + half, outline(v, false, cx, cy, 1, cx+half)}}
-			rt.mask = [4]float64{cx - mw/2, far + maskGap, mw, mh}
-			rt.boxLike = [2]bool{boxLike(v.n, false), boxLike(v.n, false)}
+			rt.mask = [4]float64{cx + at, cy + v.h/2 + outer + maskGap, along, beyond}
 		} else {
-			half := math.Min(loopHalf, math.Max(v.h/2-portEdge, 2))
-			far := cx + v.w/2 + loopReach
+			far := cx + v.w/2 + reach
 			rt.pts = []Point{{outline(v, true, cx, cy, 1, cy-half), cy - half}, {far, cy - half}, {far, cy + half}, {outline(v, true, cx, cy, 1, cy+half), cy + half}}
-			rt.mask = [4]float64{far + maskGap, cy - mh/2, mw, mh}
-			rt.boxLike = [2]bool{boxLike(v.n, true), boxLike(v.n, true)}
+			rt.mask = [4]float64{cx + v.w/2 + outer + maskGap, cy + at, beyond, along}
 		}
+		rt.boxLike = [2]bool{box, box}
 		if e.Label == "" {
 			rt.mask = [4]float64{}
 		} else {

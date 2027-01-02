@@ -405,9 +405,14 @@ right of it when the ranks run down, under it when they run across. Its
 label is beyond the loop. The layout keeps room for the loop and its
 label after the node across the ranks, and along the ranks the node's
 rank is at least as long as the label's mask, so the mask is clear of the
-channels on both sides. The guide puts the loop above the state, but
-above a state is the channel where the arrows into the state run, so a
-loop there would cross them.
+channels on both sides. A state with several self-transitions has one
+loop for each, one round the other, and the first one of the source is
+the innermost. Each loop has its own two ports, and the next loop stands
+8 units further out. The labels stand beyond the outermost loop, in the
+order of the source along the ranks, 4 units apart. The layout keeps room
+for each loop and for the whole row of labels. The guide puts the loop
+above the state, but above a state is the channel where the arrows into
+the state run, so a loop there would cross them.
 
 **An entity diagram.** The guide writes the cardinality as text at each
 end, in the `arrow-label` role, 10 to 12 units from the box: `1`, `N`,

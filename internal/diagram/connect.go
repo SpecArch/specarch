@@ -19,6 +19,9 @@ const (
 	maskGap   = 6.0  // between a line and the mask of its label
 	loopReach = 20.0 // how far a loop stands out from its node
 	loopHalf  = 8.0  // half the distance between the two ends of a loop
+	loopStep  = 8.0  // between the lines of two loops of one node, across the ranks
+	loopWiden = 6.0  // how much each further loop of a node adds to the half of its widest loop
+	loopGap   = 4.0  // between the masks of two loops of one node
 )
 
 // route is an edge as the router laid it out, in drawing order: its

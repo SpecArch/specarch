@@ -3731,3 +3731,33 @@ minimatch 11.0.8 ends the two advisories, but six later ones cover it, and
 11.0.25 is the first version outside all of them. The copy 3.1.5 stays for the
 plug-ins, which cannot load minimatch 11. The accepted entry for
 GHSA-g3hv-75wg-m249 is gone from `.dependency-allowlist.json`.
+
+## BUG-148 — diagram: two loops on one node are drawn on the same line
+
+- Reported: 2026-12-30, found while checking the connector rules on random graphs
+- Closed: 2027-01-02, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-148`
+
+A node with two arrows to itself gets both loops in one place. Both lines are
+the same line, and both labels are in the same place, so a reader sees one
+loop and cannot read the labels. The connector rules say
+`open->open and open->open share a line`. The layout also keeps the room of one
+loop only.
+
+Expected: each loop of a node has its own line and its own label, and the
+layout keeps room for all of them.
+
+To repeat: draw this state diagram down or across.
+
+    stateDiagram-v2
+      [*] --> open
+      open --> open : retry
+      open --> open : timeout
+      open --> closed : close
+
+Fix: the loops of one node stand one round the other, each with its own two
+ports, and the next loop stands 8 units further out. The labels stand beyond
+the outermost loop, one after the other along the ranks. The node keeps room
+for each loop and for the row of labels. A node with one loop is drawn as
+before. `TestLoopsOfOneNodeStandApart`, `TestLoopsOnRandomGraphs` and five
+diagrams of `TestConnectorRulesUnderPressure` pin it.

@@ -1,0 +1,32 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-79
+title: Say that no role is named for a question with no decidedBy
+raisedBy: specification-author
+raised: "2026-12-30"
+phase: development
+type: perfective
+urgency: normal
+reason: gaps --next and the documents gave an empty name for a question with no decidedBy, and the decide command that gaps --next printed had an empty role. This is BUG-126.
+cause: wrong
+affects:
+  adds:
+    - "#/tests/document-brd-question-no-decider"
+    - "#/tests/document-html-question-no-decider"
+    - "#/tests/document-questions-question-no-decider"
+    - "#/tests/document-requirements-question-no-decider"
+    - "#/tests/document-techspec-question-no-decider"
+    - "#/tests/document-techspec-question-no-decider-language-id"
+    - "#/tests/gaps-next-json-no-decider"
+    - "#/tests/gaps-next-question-no-decider"
+  changes:
+    - "#/commands/document"
+    - "#/commands/gaps"
+impact: patch
+decision:
+  by: specification-author
+  date: "2027-01-02"
+  outcome: approved
+  why: BUG-126. Each line that names the role says that no role is named, and the decide command has <stakeholder> in the place of the role. With --json, decidedBy stays empty, because it is the value of the specification. No rule changes, so there is no decision record.
+release: 1.11.0
+status: released

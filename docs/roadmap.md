@@ -7,7 +7,7 @@ check the validator. The real projects check all of it.
 Each entry says where it stands in the code. It is built, with the release
 that first carried it and the file or conformance case that shows it. It is
 partly built, with what is missing, or it is not built. A release is a tag;
-1.10.0 is the latest.
+1.11.0 is the latest.
 
 ## Releases
 
@@ -40,6 +40,7 @@ partly built, with what is missing, or it is not built. A release is a tag;
 | 1.8.3, 2026-12-01 | a menu, and an entry inside it at any depth, may carry `why`, `cites`, `origin` and `decidedIn`, so the `origin_missing` warning on a menu can be followed; the technical specification writes them after the menu; a file on an earlier meta-model, whose menu cannot hold them, is not warned (SA-18, BUG-077) |
 | 1.9.0, 2026-12-14 | the two delivery modes, simplified scrum and simplified waterfall: `info.deliveryMode` in the design root, cycle and gate sign-off records, `specarch log signoff`, and the scope lock that finds a change to a locked file with no change request after its sign-off, each as a warning at its entry (ADR-259, ADR-260, SA-154 to SA-156); the writing standard, `info.writingStandard` of `ste` (Simplified Technical English, the default), `bits` (Bahasa Indonesia Teknik Sederhana) or `none`, with the warning `writing_standard` at each text that breaks it (ADR-256 to ADR-258, SA-152, SA-153); SpecArch's own texts written in its official languages; `origin_missing` and `diff` taking a section that is one object as one element (SA-18, SA-25, BUG-078, BUG-079) |
 | 1.10.0, 2026-12-31 | who verified each element and when, the key `verified`, with `specarch verify` (ADR-262, SA-157); the section `risks` with the document `risks` and `info.refusesOpenHighRisks`, and `x-risks` changed to it by `upgrade` (ADR-263, SA-158); the section `principles`, the working principles with a check for each rule (ADR-264, SA-159); `namespace`, the schema of an entity's table, in the generated SQL and in the readers (ADR-265, SA-160); one style for every diagram, with the warning `diagram_budget` (ADR-261); generated SQL that each engine accepts and that keeps each value (ADR-266 to ADR-271, ADR-273 to ADR-275, SA-161); the errors `stakeholder` at a `decidedBy` and `enum_value` at a value of the wrong type (BUG-101, BUG-119); no internal role in a document for everyone (ADR-119); the same bytes of a pdf and an SVG on each processor (BUG-081, BUG-083); one build of the command, in Go (ADR-272). The release 1.9.0 has no tag of its own, so this tag also carries it |
+| 1.11.0, 2027-01-02 | the page of `document html` with a tab for each book of `document books` and the tab Others for each value that no book shows, drawn by a Python program and a template that a project can replace, with the folder `page/` of a specification for what the project adds (ADR-276, SA-60); `document html --open`, which serves the page of one specification on this machine, where a person validates it, runs the commands that only read and ticks an element as verified (SA-162); a contents list of five levels, equal columns in a table of steps and a panel of chosen width in that page; a Markdown table of a text kept as a table in the page and in the books; a question with no `decidedBy` said as such by `gaps --next` and the documents (BUG-126) |
 
 ## 1. Validator CLI
 

@@ -1,0 +1,39 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-78
+title: Write the html page with a tab for each book, and serve it on this machine
+raisedBy: specification-author
+raised: "2026-12-31"
+phase: development
+type: perfective
+urgency: normal
+reason: The html page had an order of its own, so a reader of the books found other words there. No reader could see which parts of a specification no book shows. One project made a page with a tab for each book, and each other project had to copy it.
+cause: changed
+affects:
+  adds:
+    - "#/decisions/ADR-276"
+    - "#/requirements/SA-162"
+    - "#/tests/document-html-open-json"
+    - "#/tests/document-html-open-out"
+    - "#/tests/document-html-open-unknown-role"
+    - "#/tests/document-html-options-of-another-target"
+    - "#/tests/document-html-others"
+    - "#/tests/document-html-port-without-open"
+    - "#/tests/validate-layout-page-folder"
+  changes:
+    - "#/commands/document"
+    - "#/enums/DocumentTarget"
+    - "#/enums/Rule"
+    - "#/requirements/SA-60"
+    - "#/tests/document-html-draws-diagrams"
+    - "#/tests/document-html-marks-problems"
+    - "#/tests/document-html-principles"
+    - "#/tests/document-writes-html"
+impact: minor
+decision:
+  by: specification-author
+  date: "2027-01-02"
+  outcome: approved
+  why: ADR-276, SA-60 and SA-162. The page has a tab for each book of document books and the tab Others for each value that no book shows. document html --open serves the page of one specification on this machine, where a person can validate it and tick an element as verified. The folder page of a specification holds what the project adds to the page, and validate accepts it. The contents list of a tab has five levels, the columns of a table of steps have the same width, and a person can change the width of the panel. No key, option or exit code is removed. specarch diff counts the changed text of exit code 2 of document and of the value html as major changes. The owner decided on 2027-01-02 that the release is 1.11.0, a minor step.
+release: 1.11.0
+status: released

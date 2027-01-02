@@ -33,7 +33,7 @@ it finds. `go test ./cmd/specarch -run TestAgentsFile -update` writes it
 again after a change to facts or commands.
 
 <!-- specarch guide --agent: begin -->
-# SpecArch 1.10.0 for agents
+# SpecArch 1.11.0 for agents
 
 SpecArch is a compiler for specifications: it reads a specification written
 in YAML, lists every problem in it, and writes documents and code from it.

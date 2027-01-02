@@ -618,9 +618,9 @@ design, and the rule then says so.
 Version 2 is compared with the database itself. The `built` approval
 needs a catalogue dump when an implementation file writes tables (5.6).
 `specarch check` has both directions already. `table_not_in_database`
-is an entity whose table the database does not have. `table_not_specified` is a table of the database
-that no entity gives. The `built` baseline is approved only when `check`
-finds neither.
+is an entity whose table the database does not have.
+`table_not_specified` is a table of the database that no entity gives.
+The `built` baseline is approved only when `check` finds neither.
 
 What the checks derive today, and what is an addition:
 

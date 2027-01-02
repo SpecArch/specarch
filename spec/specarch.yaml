@@ -161,6 +161,20 @@ sources:
     edition: "2017"
     author: ISO, IEC and IEEE
     url: https://www.iso.org/standard/63712.html
+  iso-15289:
+    kind: standard
+    title: ISO/IEC/IEEE 15289, Systems and software engineering, Content of life-cycle information items (documentation)
+    edition: "2019"
+    author: ISO, IEC and IEEE
+    url: https://www.iso.org/standard/74909.html
+    description: Cited by its public summary only. The text of the standard was not read.
+  doj-sdlc-guidance:
+    kind: document
+    title: The Department of Justice Systems Development Life Cycle Guidance Document
+    edition: "2003"
+    author: United States Department of Justice, Information Resources Management
+    url: https://www.justice.gov/archive/jmd/irm/lifecycle/table.htm
+    description: An archived public guidance. Appendix C-14 is the functional requirements document, and appendix C-19 is the systems design document.
   iec-62381:
     kind: standard
     title: IEC 62381, Automation systems in the process industry, Factory acceptance test (FAT), site acceptance test (SAT) and site integration test (SIT)

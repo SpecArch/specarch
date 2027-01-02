@@ -31,7 +31,12 @@ decisions:
       path read. A package of the module that no entry holds gets no
       arrow. The reader prints one line for it. The line names the
       package, the entries that import it and the entry to add. So the
-      person sees the gap in the layout. The other
+      person sees the gap in the layout. The path of another module can
+      start with the path of this one. A later major version is one, and a
+      module in a folder below is another. A package of such a module is not
+      a package of this one, so it gets no line. The reader knows such a
+      module from the require lines of go.mod. It also knows it from a
+      go.mod in the folder. The other
       readers fill it when their code-facts dumps carry imports.
 
       The key of the root package of a module is the path ".". The go

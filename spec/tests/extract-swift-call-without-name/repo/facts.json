@@ -3,7 +3,7 @@
     "language": "swift",
     "parser": {"name": "SwiftSyntax", "version": "604.0.0"},
     "path": "app",
-    "commit": "53c016457d108ec22626d6b7cd025e0e4751c856",
+    "commit": "9eab0483eb6869ceb247cbfac848ee8e8b2afe61",
     "files": [
         {"file": "app/NoteView.swift", "syntaxErrors": 0}
     ],
@@ -11,7 +11,10 @@
         {"kind": "import", "file": "app/NoteView.swift", "line": 1, "column": 1, "name": "SwiftUI"},
         {"kind": "type", "file": "app/NoteView.swift", "line": 3, "column": 1, "declaration": "struct", "name": "NoteView", "inherits": ["View"]},
         {"kind": "property", "file": "app/NoteView.swift", "line": 4, "column": 9, "within": "NoteView", "name": "title", "declaration": "let", "type": "() -> () -> String"},
-        {"kind": "property", "file": "app/NoteView.swift", "line": 6, "column": 9, "within": "NoteView", "name": "body", "declaration": "var", "type": "some View", "computed": true},
-        {"kind": "call", "file": "app/NoteView.swift", "line": 8, "column": 14, "within": "NoteView", "member": "body", "name": "navigationTitle", "base": {"call": {"name": "Text", "arguments": [{"value": {"string": "Note"}}]}}, "arguments": [{"value": {"call": {"text": "title()()"}}}]}
+        {"kind": "property", "file": "app/NoteView.swift", "line": 5, "column": 9, "within": "NoteView", "name": "key", "declaration": "let", "type": "() -> () -> String"},
+        {"kind": "property", "file": "app/NoteView.swift", "line": 7, "column": 9, "within": "NoteView", "name": "mode", "declaration": "var", "type": "String?", "computed": true},
+        {"kind": "subscript", "file": "app/NoteView.swift", "line": 8, "column": 9, "within": "NoteView", "member": "mode", "base": {"name": "ProcessInfo.processInfo.environment"}, "key": {"call": {"text": "key()()"}}},
+        {"kind": "property", "file": "app/NoteView.swift", "line": 11, "column": 9, "within": "NoteView", "name": "body", "declaration": "var", "type": "some View", "computed": true},
+        {"kind": "call", "file": "app/NoteView.swift", "line": 13, "column": 14, "within": "NoteView", "member": "body", "name": "navigationTitle", "base": {"call": {"name": "Text", "arguments": [{"value": {"string": "Note"}}]}}, "arguments": [{"value": {"call": {"text": "title()()"}}}]}
     ]
 }

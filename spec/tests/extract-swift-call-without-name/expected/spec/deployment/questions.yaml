@@ -1,0 +1,11 @@
+questions:
+  # specarch-problem: question: open_question: (should, decision) app/NoteView.swift:8 reads a setting from the environment by a key that is not a literal (key()()). Which setting is it? It blocks configuration. Decided by system-owner. Answer with a decision record that names Q-1 under answers. [Q-1]
+  Q-1:
+    question: app/NoteView.swift:8 reads a setting from the environment by a key that is not a literal (key()()). Which setting is it?
+    kind: decision
+    priority: should
+    blocks: [configuration]
+    decidedBy: system-owner
+    why: A key computed at run time is not known by syntax.
+    cites:
+      - {source: code, clause: 'app/NoteView.swift:8', says: Reads a setting from the environment.}

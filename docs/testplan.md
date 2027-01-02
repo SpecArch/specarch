@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.11.0 of the specification: 1361 design tests, 739 golden and 622 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.11.0 of the specification: 1363 design tests, 739 golden and 624 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.11.0 of the specification: 1361 design tests, 739 golden and 622 red, 
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1357 |
+| system | 1359 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -2302,6 +2302,22 @@ Scenario: golden; level: system; verifies SA-109.
 - When: document techspec is run
 - Then: the runtime view writes a paragraph per process: how it runs, as no role, its jobs, settings, signals, exit statuses, when it is started again and never, its health and monitors, and exits 0
 
+#### document-techspec-question-decided-by-wrong-form
+
+Scenario: red; level: system; covers exit 1; verifies SA-19.
+
+- Given: a specification with four open questions about one requirement. Two ask for a decision and two ask for material. The decidedBy of Q-1 is a list of two roles. The decidedBy of Q-3 is a mapping. Neither is one role name. The other two name the clerk
+- When: document techspec is run
+- Then: the paragraph of Q-1 says that no role is named to answer it, because decidedBy is a list, not one role name. The paragraph of Q-3 says the same of a mapping. Neither calls the key missing. Each other question gives the role. Each wrong form is an error, and it exits 1
+
+#### document-techspec-question-decided-by-wrong-form-language-id
+
+Scenario: red; level: system; covers exit 1; verifies SA-159.
+
+- Given: a specification with four open questions about one requirement. Two ask for a decision and two ask for material. The decidedBy of Q-1 is a list of two roles. The decidedBy of Q-3 is a mapping. Neither is one role name. The other two name the clerk
+- When: document techspec is run with --language id
+- Then: the sentence that names the wrong form of decidedBy is in Indonesian, for the list and for the mapping. It does not call the key missing. Each wrong form is an error, and it exits 1
+
 #### document-techspec-question-no-decider
 
 Scenario: red; level: system; covers exit 1; verifies SA-19.
@@ -3668,9 +3684,9 @@ Scenario: golden; level: system; verifies SA-44.
 
 Scenario: golden; level: system; verifies SA-44.
 
-- Given: a code-facts dump that specarch facts swift wrote of a SwiftUI view whose title is the result of a call of the result of another call. That call has no plain name and no member, so the dump holds it as its text alone
+- Given: a code-facts dump that specarch facts swift wrote of a SwiftUI view. The title of the view is the result of a call of the result of another call. The key of a setting that the view reads from the environment is such a call too. Such a call has no plain name and no member, so the dump holds it as its text alone
 - When: extract swift is run on the dump
-- Then: it reads the dump and does not refuse the key text of the call. It writes the specification from the other facts, gives the call by its text where it names it, and exits 0
+- Then: it reads the dump and does not refuse the key text of the call. The question on the setting gives the call by its text, key()(). It makes no element from such a call, and it exits 0
 
 #### extract-swift-caller-checks
 

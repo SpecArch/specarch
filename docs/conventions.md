@@ -267,7 +267,9 @@ for each layout entry whose Go files it reads, the packages of the same
 module they import, test files left out (ADR-133). A file outside the folder
 of the module is left out too. An import of a package of the module that no
 entry holds gives no dependency, and one line of the output names the
-package, the entries that import it and the entry to add. The key of a module's
+package, the entries that import it and the entry to add. A package of another
+module gets no such line, also when its path starts with the path of this
+module. The key of a module's
 root package is `"."`. That entry stands for the root package alone, and not
 for a folder that has no entry.
 

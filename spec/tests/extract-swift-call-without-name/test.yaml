@@ -2,7 +2,7 @@
 command: extract
 level: system
 scenario: golden
-given: "a code-facts dump that specarch facts swift wrote of a SwiftUI view whose title is the result of a call of the result of another call. That call has no plain name and no member, so the dump holds it as its text alone"
+given: "a code-facts dump that specarch facts swift wrote of a SwiftUI view. The title of the view is the result of a call of the result of another call. The key of a setting that the view reads from the environment is such a call too. Such a call has no plain name and no member, so the dump holds it as its text alone"
 when: "extract swift is run on the dump"
-then: "it reads the dump and does not refuse the key text of the call. It writes the specification from the other facts, gives the call by its text where it names it, and exits 0"
+then: "it reads the dump and does not refuse the key text of the call. The question on the setting gives the call by its text, key()(). It makes no element from such a call, and it exits 0"
 verifies: [SA-44]

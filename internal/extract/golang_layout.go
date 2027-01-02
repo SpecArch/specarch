@@ -3,6 +3,7 @@ package extract
 import (
 	"fmt"
 	"path"
+	"regexp"
 	"sort"
 	"strings"
 
@@ -29,6 +30,57 @@ func layoutKey(keys []string, folder string) string {
 	return best
 }
 
+// goModuleVersion is a line of go.mod that gives a module path with a
+// version: one of a require directive, in a block or alone.
+var goModuleVersion = regexp.MustCompile(`(?m)^[ \t]*(?:require[ \t]+)?"?([^\s"()]+)"?[ \t]+v[0-9]`)
+
+// moduleFolder is a folder of the repository counted from the module's own,
+// "" or "." for the module's own folder. It is false for a folder outside
+// the module's.
+func (g *goReader) moduleFolder(dir string) (string, bool) {
+	if g.modRoot == "." {
+		return dir, true
+	}
+	if dir != g.modRoot && !strings.HasPrefix(dir, g.modRoot+"/") {
+		return "", false
+	}
+	return strings.TrimPrefix(strings.TrimPrefix(dir, g.modRoot), "/"), true
+}
+
+// modulesBelow lists the other modules whose path starts with the path of
+// this one, such as example.com/shelf/v2 beside example.com/shelf: those
+// that go.mod requires, and those with a go.mod of their own in a folder
+// of this one, which a go.work file can join with no require. An import of
+// one starts as an import of a package of this module does, and is none.
+func (g *goReader) modulesBelow() []string {
+	var list []string
+	for _, m := range goModuleVersion.FindAllSubmatch(g.modFile, -1) {
+		if p := string(m[1]); strings.HasPrefix(p, g.modPath+"/") {
+			list = append(list, p)
+		}
+	}
+	for _, f := range g.r.Files {
+		if path.Base(f) != "go.mod" {
+			continue
+		}
+		if folder, in := g.moduleFolder(path.Dir(f)); in && folder != "" && folder != "." {
+			list = append(list, g.modPath+"/"+folder)
+		}
+	}
+	return list
+}
+
+// inModule says whether an import path is that of one of the modules or of
+// a package in one.
+func inModule(modules []string, ip string) bool {
+	for _, m := range modules {
+		if ip == m || strings.HasPrefix(ip, m+"/") {
+			return true
+		}
+	}
+	return false
+}
+
 // layoutDependsOn reads, for each entry of the implementation file's
 // layout, the entries of the same module its files import (ADR-133): an
 // import is what the code says, so an entry whose files import none of the
@@ -37,7 +89,9 @@ func layoutKey(keys []string, folder string) string {
 // part of the package's structure. A file outside the folder of the module
 // is no part of the module, so it is left out too. An import of a package
 // of the module that no entry holds gives no dependency, and one line names
-// the package and the entries that import it.
+// the package and the entries that import it. A package of another module
+// that no entry holds gets no such line, also when its path starts with the
+// path of this module.
 func (g *goReader) layoutDependsOn() *yaml.Node {
 	if g.layout == nil || g.modPath == "" {
 		return nil
@@ -49,16 +103,14 @@ func (g *goReader) layoutDependsOn() *yaml.Node {
 	read := map[string]bool{}
 	deps := map[string]map[string]bool{}
 	gaps := map[string]map[string]bool{}
+	others := g.modulesBelow()
 	for _, f := range g.files {
 		if strings.HasSuffix(f.path, "_test.go") {
 			continue
 		}
-		rel := path.Dir(f.path)
-		if g.modRoot != "." {
-			if rel != g.modRoot && !strings.HasPrefix(rel, g.modRoot+"/") {
-				continue
-			}
-			rel = strings.TrimPrefix(strings.TrimPrefix(rel, g.modRoot), "/")
+		rel, in := g.moduleFolder(path.Dir(f.path))
+		if !in {
+			continue
 		}
 		from := layoutKey(keys, rel)
 		if from == "" {
@@ -71,6 +123,9 @@ func (g *goReader) layoutDependsOn() *yaml.Node {
 			}
 			to := layoutKey(keys, strings.TrimPrefix(strings.TrimPrefix(ip, g.modPath), "/"))
 			if to == "" {
+				if inModule(others, ip) {
+					continue
+				}
 				if gaps[ip] == nil {
 					gaps[ip] = map[string]bool{}
 				}

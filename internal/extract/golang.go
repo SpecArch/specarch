@@ -313,6 +313,7 @@ type goReader struct {
 	files     []*goFile
 	modPath   string                              // the module path go.mod names, "" when none is read
 	modRoot   string                              // go.mod's folder from the repository's root
+	modFile   []byte                              // the text of that go.mod
 	funcs     map[string]map[string]*ast.FuncDecl // folder -> function name -> declaration
 	funcFile  map[*ast.FuncDecl]*goFile
 	consts    map[string]map[string]*goConst // folder -> constant name -> the package-level constant (ADR-143)
@@ -426,7 +427,7 @@ func (g *goReader) parse() error {
 				return err
 			}
 			if m := goModule.FindSubmatch(data); m != nil {
-				g.modPath, g.modRoot = string(m[1]), path.Dir(f)
+				g.modPath, g.modRoot, g.modFile = string(m[1]), path.Dir(f), data
 			}
 		}
 	}

@@ -152,6 +152,40 @@ Expected: the line names the wrong form, as the documents do.
 To repeat: write `decidedBy: [clerk, owner]` at the open question that
 `specarch gaps --next` gives, and run it.
 
+## BUG-154 — extract go: a go.mod in a folder below can be read as the one of the module
+
+- Reported: 2027-01-03, found while fixing BUG-149
+
+`specarch extract go` takes the module path and the folder of the module from
+the first `go.mod` of the files it reads, in the order of their paths
+(`parse` in `internal/extract/golang.go`). The path `client/go.mod` comes
+before `go.mod`. So when a module has another module in the folder `client`,
+the reader takes `client` for the module, and it reads the rest as files
+outside the module. The cause is read from the code, not run.
+
+Expected: the module is the one whose folder is nearest to the root of the
+path read.
+
+To repeat: give a repository the files `go.mod` and `client/go.mod`, and run
+`specarch extract go --implementation <file> --implementation-out <new file> .`
+at its root, with a layout that names packages of the root module.
+
+## BUG-155 — extract go: of several blank imports in one file, only the last is read
+
+- Reported: 2027-01-03, found while fixing BUG-149
+
+The Go reader keeps the imports of a file by the name that each gives
+(`parse` in `internal/extract/golang.go`). Each import with the name `_` has
+the same name, so the last one replaces the others. An import with the name
+`.` has the same fault. So `dependsOn` can miss a package that a file imports
+only for its effect. The cause is read from the code, not run.
+
+Expected: each import of the file is read.
+
+To repeat: give a file of a layout entry two imports with the name `_`, of two
+packages that the layout names, and run `specarch extract go --implementation
+<file> --implementation-out <new file>`.
+
 ## BUG-157 — diagram: the label of a loop lies over the border of its subgraph
 
 - Reported: 2027-01-03, found in the review of the fix of BUG-148

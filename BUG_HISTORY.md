@@ -3787,8 +3787,8 @@ To repeat, on a Mac with Swift:
 
 Fix: `swCall` has the field `text`. The dump is read, and the reader makes no
 element from such a call. Where a question or a line names the call, it gives
-the text of the call. The case `extract-swift-call-without-name` pins it. Its
-dump is one that `specarch facts swift` wrote.
+the text of the call. The case `extract-swift-call-without-name` pins both. Its
+dump is one that the reader of `specarch facts swift` wrote.
 
 ## BUG-149 — extract go: an import of a module package with no layout entry gives no message
 
@@ -3811,8 +3811,10 @@ implementation file, and run the command above.
 Fix: the reader prints one line for each such package, after the line that
 counts the entries. The line names the import path of the package, the entries
 whose files import it, and the entry to add. No dependency is written for it,
-as before. ADR-133 and `docs/conventions.md` say this. The case
-`extract-go-layout-package-no-entry` pins it.
+as before. A package of another module whose path starts with the path of this
+one gets no line. ADR-133 and `docs/conventions.md` say this. The case
+`extract-go-layout-package-no-entry` and the test `TestGoLayoutOtherModules`
+pin it.
 
 ## BUG-150 — extract go: a file outside the folder of the module gives its imports to a layout entry
 
@@ -3862,6 +3864,9 @@ Fix: for a `decidedBy` that is a list or a mapping, the text is `no role named
 paragraph says `No role is named to answer it (decidedBy is a list, not one
 role name).` Such questions have their own row in the progress document and
 their own count in the questions document, after the roles. A question with no
-`decidedBy` keeps its text. The cases `document-questions-decided-by-wrong-form`
-and `document-progress-decided-by-wrong-form` pin it. `specarch gaps --next`
+`decidedBy` keeps its text. The cases `document-questions-decided-by-wrong-form`,
+`document-progress-decided-by-wrong-form` and
+`document-techspec-question-decided-by-wrong-form` pin it. The last one has a
+list and a mapping, and a second case gives it with `--language id`.
+`specarch gaps --next`
 still says `decidedBy missing` for such a question (BUG-152).

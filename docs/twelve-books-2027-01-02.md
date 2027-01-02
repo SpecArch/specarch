@@ -32,7 +32,7 @@ In short:
   specification gets six keys. The records get two kinds, and the approval
   record gets three keys. An implementation file gets one key. An idiom
   file gets one concern, one key and two matchers of a type row. The
-  commands get one option of `approve`, two options of `diff` and six
+  commands get two options of `approve`, two options of `diff` and six
   document targets.
 - Every new rule is a warning in the problems file. A specification that
   uses none of the new parts gets no new problem: section 14 names the
@@ -171,6 +171,7 @@ requirements specification of ISO/IEC/IEEE 29148.
 | Constraints | `constraints`: `kind`, `statement` |
 | Assumptions | `assumptions` |
 | Glossary | `glossary` |
+| Sources | Each entry of `sources` that the document cites |
 
 ### 3.2 The requirements specification
 
@@ -279,11 +280,11 @@ technical specification (section 5).
 | 2. Functions | The accepted requirements of kind `functional`: ID, `statement`, `priority`, `acceptance`; the roles, pages, flows and scenarios of each, through `satisfies` and the steps of the scenarios | `topic` of a requirement |
 | 3. Roles and rights | `roles` with each row policy in words, `permissions`, `separationOfDuties`; `session`: when a session ends | None |
 | 4. User stories and flows | `needs`, each with the keys of its stakeholders; `flows`; `scenarios`; `workflows` with the as-is beside the to-be | None |
-| 5. Pages, fields and commands | `pages` with fields, columns, actions and states; `menus`; `commands` with `summary`, `description`, `permission`, `arguments` and `options` | None |
+| 5. Pages, fields and commands | `pages` with fields, columns, actions and states; the operation that a page of kind `list` or `view` reads (`source`); each field of a page of kind `task`, from the request body of the operation that it submits to (`submit`); `menus`; `commands` with `summary`, `description`, `permission`, `arguments` and `options` | None |
 | 6. Business rules | `algorithms`: `description`, `inputs`, `output`, the decision table (`table`) and the worked examples (`examples`); the `constraints` and `validity` of an entity; the `guard` of each operation and of each command; the `fieldConditions` and `checks` of a page | None |
 | 7. Messages and refusals | `errors`: `title`, `condition`, `remedy`; the states of a page; the `standardOutput`, `standardError`, `exitCodes` and `remedies` of a command | None |
 | 8. Inputs and outputs | The fields that a page sends; the `reads` and `writes` of a command; the `description` of each entry of `dependencies` and `channels` | None |
-| 9. Reports | Each page of kind `list` or `view` that reads a view; the `description` and `properties` of that view of `views` | None |
+| 9. Reports | Each page of kind `list` or `view` that reads a view: the operation under `source` of the page, and the view that this operation answers; the `description` and `properties` of that view of `views` | None |
 | 10. States | `stateField` and `transitions` of an entity, as a state diagram; the steps of a workflow | None |
 | 11. Logical data model | `entities` and their `relations` as an entity diagram; the `description` of each entity; each attribute of `properties` with its `description`, the type name of section 7, `required` and `sensitivity`; each entry of `enums` with its values | None |
 | 12. Glossary | `glossary` | None |
@@ -343,11 +344,12 @@ section.
 | `requirements` | Of each requirement of kind `functional`: `statement`, `kind`, `topic`, `priority`, `status`, `acceptance` | 2 |
 | `roles`, `permissions`, `separationOfDuties`, `session` | Whole | 3 |
 | `needs`, `flows`, `scenarios`, `workflows` | Whole | 4; the steps of a workflow also in 10 |
-| `pages` | Each key except `route`, `source`, `submit` and `enabledBy` | 5; `fieldConditions` and `checks` in 6; the states in 7; the fields that it sends in 8; the reports in 9 |
+| `pages` | Each key except `route` and `enabledBy`. `source` counts only on a page of kind `list` or `view`. `submit` counts only on a page of kind `task` | 5; `fieldConditions` and `checks` in 6; the states in 7; the fields that it sends in 8; the reports in 9 |
 | `menus` | Whole | 5 |
 | `commands` | Each key except `algorithm`, `callers` and `enabledBy` | 5; `guard` in 6; `standardOutput`, `standardError`, `exitCodes` and `remedies` in 7; `reads` and `writes` in 8 |
 | `algorithms` | `description`, `inputs`, `output`, `table`, `examples` | 6 |
-| `paths` | The `guard` of each operation | 6 |
+| `paths` | The `guard` of each operation. Of the operation that a page of kind `list` or `view` names under `source`: `view` of `listOf`, and each `$ref` of a response that names a view. Of the operation that a page of kind `task` names under `submit`: `requestBody` | 6; the view in 9; the request body in 5 and 8 |
+| `schemas` | Each schema that such a request body reaches by `$ref` | 5 and 8 |
 | `errors` | `title`, `condition`, `remedy` | 7 |
 | `dependencies`, `channels` | `description` | 8 |
 | `views` | `description`, `properties` | 9 |
@@ -366,6 +368,28 @@ another book holds them. `qualityGoals`, `stakeholders`, `assumptions` and
 `constraints` are in the business requirements and the requirements
 specification. `signIn`, `accessibility` and `theme` say how the system
 is built, and they are in the technical specification.
+
+Two keys of a page name an operation: `source` and `submit`. They are a
+functional part only where a user sees what the operation gives.
+
+- A page of kind `list` or `view` reads its rows or its record through the
+  operation under `source`. That operation can answer a view. It names
+  the view under `view` of its `listOf`, or as a `$ref` of a response.
+  Chapter 5 names the operation of the page. Chapter 9 prints the page,
+  the operation and the view. So a page that reads another view changes
+  the digest, and so does an operation that answers another view.
+- A page of kind `task` has no entity. Its fields are properties of the
+  request body of the operation under `submit`, and that body holds the
+  rules that a person sees. Chapters 5 and 8 print each field with its
+  type name, `required` and its bounds from that body.
+
+On a page of each other kind, both keys are technical. A page of kind
+`form` shows and sends the fields of its entity, and the table has those
+under `entities`.
+The two keys have a cost. An operation of a `list`, a `view` or a `task`
+page can get another `operationId` or another path. The digest then
+changes with no change for a user, and a role approves `functional`
+again.
 
 The digest of the functional part is the SHA-256 of these values in the
 order of their pointers. Each value counts as its pointer, a zero byte, its
@@ -386,8 +410,9 @@ product of a release is version 2 and the code, and the two agree.
 
 ### 5.1 The record of a baseline
 
-`specarch approve` gets one option, `--baseline functional|designed|built`.
-The approval record gets three keys.
+`specarch approve` gets the option `--baseline functional|designed|built`.
+The approval record gets three keys. A second option, `--dump`, is for
+the `built` baseline (5.6).
 
     specarchRecord: "1.0.0"
     kind: approval
@@ -401,21 +426,23 @@ The approval record gets three keys.
     functionalDigest: sha256:2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae
     commit: 13a7741636f5c3a996cded5502e9af89aeef6161
     code:
-      commit: 7d865e959b2466918c9863afca942d0fb89d7c9a
       dumps:
         - kind: routeTable
           file: records/evidence/routes.json
+          commit: 7d865e959b2466918c9863afca942d0fb89d7c9a
           digest: sha256:fcde2b2edba56bf408601fb721fe9b5c338d10ee429ea04fae5511b68fbf8fb9
 
 - `baseline` names the version that the record approves.
 - `functionalDigest` is the digest of the functional part (4.2).
-- `code`, in a `built` record only, names the commit of the code and each
-  dump that `specarch check` compared.
+- `code`, in a `built` record only, names each dump that `specarch check`
+  compared (5.6). `commit` of a dump is the commit of the code that the
+  dump names. A register file names no commit, and its entry has none.
 
 The record is `records/approvals/<version>-<baseline>.yaml`. A later
 approval of the same version and baseline replaces it. A record without
 `baseline` is read as `designed`. It has no `functionalDigest`, so it
-keeps the rule of today: each later change of a file cancels it.
+keeps the rule of today: each later change of a file cancels it. A
+`designed` or a `built` record of the same version rules over it (5.4).
 
 The newest approval record of a version is the record with the latest
 `date` among its records that have a `functionalDigest`. On one date, the
@@ -425,6 +452,13 @@ digest, because `designed` and `built` need the functional part of the
 newest record (5.2). So on one date the `functional` record holds the
 digest that a role approved last. The rules of 5.3 and 5.4 read this
 record.
+
+An approval has the date of `--date`, or the date of today. `approve
+--baseline` refuses a date before the date of the newest approval record
+of the version. It names that record and its date, and it writes
+nothing. A date equal to that date passes, and the order of one date
+holds. So a new record is never older than the newest record, and a new
+`functional` record is the newest record of its version.
 
 A baseline needs a commit. `approve` writes no `commit` today for a
 folder with changes that are not committed. With `--baseline`, it refuses
@@ -488,7 +522,8 @@ value of the functional part. A question names what it blocks under
 questions are open then. The `designed` and the `built` baseline keep
 refusal 2 on each section, as an approval without `--baseline` does.
 
-`approve --baseline` adds the refusal of 5.1 for a folder with no commit.
+`approve --baseline` adds the two refusals of 5.1: for a folder with no
+commit, and for a date before the newest approval record of the version.
 Each baseline also has needs of its own. `approve` prints each need that
 is not met, with its entry, and writes no record.
 
@@ -496,7 +531,7 @@ is not met, with its entry, and writes no record.
 |---|---|
 | `functional` | Each accepted functional requirement has acceptance criteria. Each entity and each of its attributes has a description. |
 | `designed` | Each function has a technical part, and each technical part is needed (5.3). Each implementation file has a row for each field type, and its named standard is known (section 7). When an approval of this version exists, the functional part is the one of its newest approval record. |
-| `built` | A `designed` approval of this version exists. The functional part is the one of the newest approval record of this version. `specarch check` finds no difference between the specification and the dumps of the code. Each element that differs from the `designed` baseline has a reason (5.4). |
+| `built` | A `designed` approval of this version exists. The functional part is the one of the newest approval record of this version. `specarch check` finds no difference that fails between the specification and the dumps that `--dump` names (5.6). Each element that differs from the `designed` baseline has a reason (5.4). |
 
 A `designed` approval with no `functional` approval of the same version
 counts for both, because the role reads both books then. The record gets
@@ -531,8 +566,9 @@ gets no warning at each function.
 
 `baseline_functional_changed` ends when a role approves `functional`
 again. That record is then the newest one of the version, whatever the
-other records hold, and it has the digest of the functional part as it
-is. The rule reads no record without a `functionalDigest`.
+other records hold, because `approve` refuses an earlier date (5.1). It
+has the digest of the functional part as it is. The rule reads no record
+without a `functionalDigest`.
 
 The four other rules are silent until the specification uses baselines:
 an approval record with the key `baseline` stands beside it, for any
@@ -575,11 +611,12 @@ generator of today. It is in the design because a later option of a
 generator or of a mapping could leave an entity out of the physical
 design, and the rule then says so.
 
-Version 2 is compared with the database itself. `specarch check` has both
+Version 2 is compared with the database itself, through a catalogue dump
+among the dumps of the `built` approval. `specarch check` has both
 directions already. `table_not_in_database` is an entity whose table the
 database does not have. `table_not_specified` is a table of the database
-that no entity gives. The `built` baseline is approved only when `check`
-finds neither (5.6).
+that no entity gives. With that dump, the `built` baseline is approved
+only when `check` finds neither (5.6).
 
 What the checks derive today, and what is an addition:
 
@@ -607,12 +644,33 @@ then the code.
 3. Run `specarch validate`. It says which part changed.
 
 A change of a technical part needs no new approval before the `built`
-baseline, and `specarch generate` goes on. With an approval record that
-has a `functionalDigest`, `generate` refuses in one case only: the digest
-of the functional part is not the `functionalDigest` of the newest
-approval record of this version (5.1). After a `designed` approval, an
-element that differs from the `designed` baseline with no reason gets the
-warning `baseline_change_unexplained`.
+baseline, and `specarch generate` goes on. After a `designed` approval,
+an element that differs from the `designed` baseline with no reason gets
+the warning `baseline_change_unexplained`.
+
+`generate` needs an approval of version 1. It refuses today when the
+approval record of the version is missing, and when the digest of that
+record is not the digest of the files
+(`spec/design/commands/generate.yaml`). With baselines, it looks for
+three records of the version in this order, and the first that exists
+rules:
+
+1. `<version>-built.yaml`, then `<version>-designed.yaml`. Each has a
+   `functionalDigest`. `generate` refuses in one case only: the digest of
+   the functional part is not the `functionalDigest` of the newest
+   approval record of this version (5.1).
+2. `<version>.yaml`, a record without `baseline`. `generate` keeps the
+   rule of today: it refuses when the digest of the files is not the
+   `digest` of the record.
+
+With none of the three, `generate` refuses, because no role approved
+version 1. A `functional` record alone is this case. The refusal then
+says that version 0 is approved and version 1 is not, and it names
+`approve --baseline designed`. So no approved code is written before the
+approval of version 1 (owner, 2026-12-31). A `designed` record that
+counts for both versions (5.2) is a `designed` record, and `generate`
+goes on with it. `--unapproved` writes a marked draft in each case of a
+refusal, as today.
 
 A change of the functional part changes what a user sees. It gets
 `baseline_functional_changed`, and `generate` refuses. Both end when a
@@ -640,17 +698,44 @@ files as they are now, and the part says so.
 
 ### 5.6 The end check
 
-`specarch approve --baseline built` takes the dumps that `specarch check`
-takes. It runs the same comparison. It writes the record only when the
-comparison finds no difference. Otherwise it prints each difference and
-writes nothing.
+`specarch approve` gets a second option, `--dump`, for the `built`
+baseline only. It names one dump of the code, as the argument `dumps` of
+`specarch check` does, and a command line can have it more than one
+time.
+
+    specarch approve --baseline built --by technical-lead --session SES-9 \
+      --dump records/evidence/routes.json \
+      --dump records/evidence/catalogue.json spec
+
+`approve` runs the comparison of `check` on these dumps. It writes the
+record only when `check` passes: the comparison finds no difference that
+fails. Otherwise it prints each difference and writes nothing. A report
+of `check` is a difference that `check` cannot derive exactly, and it is
+a warning that never fails. It does not stop the record, and the chapter
+of the book lists each report.
+
+The end check takes no allowlist. An allowlist names the differences
+that a team knows of and has not settled, and version 2 has none.
+
+`check` reads one specification. So `approve --baseline built` takes one
+specification. It exits 2 and names each one when its paths hold more
+than one. `--dump` with another baseline, or with no `--baseline`, is a
+usage error too.
+
+The record lists each dump under `code` (5.1). With no `--dump`,
+`approve` warns on standard error that nothing was compared with the
+code, and it still writes the record, as it does with no `--session`.
+The record then has no `code`. A command-line program is such a case:
+`check` has no dump for its commands.
 
 Version 2 of the technical specification shows the result in a chapter
 "Agreement with the code", after chapter 13. The chapter has one row for
-each dump: its
-kind, what was compared, the number of elements, and the commit of the
-code. It also lists what `check` does not compare, such as the pages and
-the algorithms, with the tests that cover each.
+each dump: its kind, what was compared, the number of elements, and the
+commit of the code. It lists each report of `check`. It also lists what
+was not compared, with the tests that cover each: what `check` does not
+compare, such as the pages and the algorithms, and each kind of dump
+that the record does not have. With no dump, the chapter says that
+nothing was compared with the code.
 
 ### 5.7 The cover, and the next release
 
@@ -1014,7 +1099,7 @@ Taken by the owner on 2027-01-02, all as recommended:
 | Phase | What it builds |
 |---|---|
 | 1. Four books from documents that exist | `installation-and-release`, `operations-guide`, `user-manual`, `project-records`; the test runs in `test-document`; the table "Parts in other books"; a book with no data named with its reason |
-| 2. The versions | `topic`; the table of the functional part; `approve --baseline`; `diff --from` and `--to`; the documents `functional` and `differences`; the chapters Functions and "Agreement with the code"; the rules of 5.3 and 5.4 |
+| 2. The versions | `topic`; the table of the functional part; `approve --baseline` and `--dump`; the approval record that `generate` reads; `diff --from` and `--to`; the documents `functional` and `differences`; the chapters Functions and "Agreement with the code"; the rules of 5.3 and 5.4 |
 | 3. The project plan | The records `milestone` and `team`; the documents `plan` and `closing` |
 | 4. Security and privacy | `threatens`, `residual`, `protectedBy`, `whenLeaked`, `retention`; the document `security` |
 | 5. The technical implementation specification | The standard file, `standard` of an implementation file, the names of a type system; the document `implementation` |
@@ -1031,10 +1116,11 @@ code, and passes `specarch validate spec examples`.
 | A setting that is a secret | The keys `protectedBy` and `whenLeaked` | 8.2 |
 | An entity | The key `retention` | 8.3 |
 | The records | The record kinds `milestone` and `team` | 2.1, 2.2 |
-| The approval record | The keys `baseline`, `functionalDigest` and `code`; the folder of the approved books beside the record | 5.1 |
+| The approval record | The keys `baseline`, `functionalDigest` and `code`; the folder of the approved books beside the record | 5.1, 5.6 |
 | An implementation file | The key `standard` | 7.1 |
 | An idiom file | The concern `standard` and the key `standard`; a type system as a stack of the idiom `type-rendering`; the matchers `minimumAtLeast` and `sensitivity` of a type row | 7.1, 7.2 |
-| `specarch approve` | The option `--baseline` | 5.1 |
+| `specarch approve` | The options `--baseline` and `--dump`. With `--baseline`, two refusals: a folder with a file that is not committed, and a date before the newest approval record of the version | 5.1, 5.6 |
+| `specarch generate` | No option. It reads the `built` record, the `designed` record or the record without `baseline` of the version, and a `functional` record alone is not enough | 5.4 |
 | `specarch diff` | The options `--from` and `--to`; it reads a commit from git | 5.1 |
 | `specarch document` | The six targets `plan`, `functional`, `implementation`, `security`, `differences` and `closing`; eight more books of `books` | 1 |
 | The enums of the design of SpecArch | The table of the functional part | 4.2 |

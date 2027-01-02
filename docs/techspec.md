@@ -25733,18 +25733,24 @@ Decision: 1. The set has twelve books, in this order: `project-plan`,
    functional specification prints. One table of plain data in
    `spec/design/enums/` names it key by key, and the program holds
    the same table. The document `functional` is written from this
-   table, so the chapters and the table are one list. The digest of
-   the functional part is the SHA-256 of these values in the order
-   of their pointers.
+   table, so the chapters and the table are one list. The table
+   holds the keys through which a page of kind `list` or `view`
+   reads a view. It also holds the keys that give the fields of a
+   page of kind `task`. So a page that reads another view changes
+   the functional part. The digest of the functional part is the SHA-256 of these
+   values in the order of their pointers.
 5. The technical specification has three baselines of one version of
    the specification: `functional` (version 0), `designed` (version 1)
    and `built` (version 2). `specarch approve --baseline` records
    each. The approval record gets `baseline`, `functionalDigest` and,
-   for `built`, `code` with the commit of the code and the dumps that
-   were compared. A record without `baseline` is read as `designed`.
-   A baseline is read again from the git commit of its record. So
-   `approve --baseline` refuses a folder with a file that is not
-   committed. `specarch diff` gets the options `--from` and `--to`.
+   for `built`, `code`. `code` names each dump that was compared,
+   with the commit of the code that the dump names. A record without
+   `baseline` is read as `designed`. A baseline is read again from
+   the git commit of its record. So `approve --baseline` refuses a
+   folder with a file that is not committed. The newest approval
+   record of a version is the one with the latest date. So `approve
+   --baseline` also refuses a date before the date of that record.
+   `specarch diff` gets the options `--from` and `--to`.
    Each names a baseline by the base name of its record, and `diff`
    reads the files of that commit from git. `approve --baseline`
    writes the approved books into a folder beside the record.
@@ -25774,18 +25780,31 @@ Decision: 1. The set has twelve books, in this order: `project-plan`,
    reason. A change of a technical part needs no new approval before
    the `built` baseline. An element with no reason gets the warning
    `baseline_change_unexplained`. A change of the functional part
-   needs a new approval of `functional`. `generate` refuses while the
-   functional part is not the one of the newest approval record of
-   the version.
+   needs a new approval of `functional`. `generate` needs an
+   approval of version 1. It looks for the `built` record of the
+   version, then the `designed` record, then the record without
+   `baseline`. With a `built` or a `designed` record, it has one
+   refusal. The functional part is then not the one of the newest
+   approval record of the version. With a record without
+   `baseline`, it keeps the rule of today. With none of the three
+   it refuses, and a `functional` record alone is this case. A
+   `designed` record that counts for both versions is a `designed`
+   record.
 9. The document `differences` compares the baselines: the last release
    with `functional`, `functional` with `designed`, and `designed`
    with `built`. Each line is an element that was added, changed or
    dropped, with its reason. A line with no reason is a gap.
 10. `specarch approve --baseline built` runs the comparison of
-   `specarch check`. It writes the record only when the comparison
-   finds no difference. Version 2 shows the result in a chapter
-   "Agreement with the code". The next release starts from the
-   `built` baseline.
+   `specarch check`. A second option of `approve`, `--dump`, names
+   each dump of the code, for this baseline only. The command
+   writes the record only when the comparison finds no difference
+   that fails. It takes no allowlist and one specification. A
+   report of `check` never fails, and it does not stop the record.
+   With no dump, `approve` warns that nothing was compared and
+   still writes the record. Version 2 shows the result in a chapter
+   "Agreement with the code", with each report and each part that
+   was not compared. The next release starts from the `built`
+   baseline.
 11. The front matter of the two specification books gets the row
    "Technical specification version". Its values are `0: functional`,
    `1: as designed` and `2: as built`.
@@ -25868,7 +25887,7 @@ this design. The design document compares the set with the public
 summary of each standard. It lists what nobody checked against the
 text of a standard.
 
-**Insight:** A reader looks for a part in the book of the reader's own work. One book for the people who build, install and run a system makes each of them search. The twelve books follow the order in which a project needs them. A function is a requirement because the requirement has the ID, the statement, the acceptance criteria and the `satisfies` links already. A second entry for each function would be a second way to say one thing (docs/principles.md), and the two would drift. The three versions are baselines of one specification, and not three books that people keep equal. Each fact is written one time. The approval record has the version, the digest and the commit already (ADR-019, ADR-224). One option and three keys make it a baseline. The gate sign-offs of the waterfall are not the versions. A scrum project has no gate, and a gate locks whole stage folders (ADR-259, ADR-260). The functional specification is a part of the design stage. Only a change of what a user sees needs a new approval during the build. A technical detail shows while the code is written, and the `built` baseline approves each such detail with its reason. A rule that cancelled the approval at each technical change would stop `generate` many times for each release. `specarch check` compares the specification with the code already (ADR-124). So the end check needs no new comparison. It needs the rule that the `built` record is written only with no difference. The logical data model in the functional specification and the physical design in the technical specification follow a public life-cycle guidance. Its functional requirements document describes the data by a logical model and not by the physical database. Its design document gives the refined model and the physical description. The design keeps the neutral types because nothing of a stack goes into the design (docs/conventions.md). The name of a type belongs to a standard. A second standard then gives other names with no change of the design. JSON Schema and OpenAPI tools read the neutral type. Dates and names of people change often, and they are no part of the system. So milestones and the team are records, as the work packages are. ADR-242 gives this reason for the work packages, and ADR-245 builds their record. A moved date then cancels no approval. A baseline that cannot be read again is no baseline. So `approve --baseline` needs a commit, and the owner chose git as the place of each baseline. The approved books are kept beside the record, because a later SpecArch can word a book in another way. The newest approval record of a version holds the functional part that a role approved last. A rule that read the `designed` record only would warn for the rest of the version after a new approval of `functional`. The rules between the two parts start with the first baseline. A project that approves as today then gets no new warning, as `need_without_goal` is silent until a goal is written (ADR-242). One register holds risks and threats. The checks, the document `risks` and the acceptance of a risk work for a threat with no second set of rules (ADR-263). Compiler test: each new rule is a warning at the entry and in the problems file. Each rule reads a specification only when the specification uses the part that starts it, and the design document names that part for each rule. So a specification that uses none of the new parts gets no new problem. Its books change, as the consequences say. `approve` writes no record while a need of the baseline is not met, as it does today for an error, and it prints each reason. Acceptance test: a functional specification is ready before the technical design. A change that a user asks for at the acceptance test is a change of the functional part. The difference report shows it with its reason.
+**Insight:** A reader looks for a part in the book of the reader's own work. One book for the people who build, install and run a system makes each of them search. The twelve books follow the order in which a project needs them. A function is a requirement because the requirement has the ID, the statement, the acceptance criteria and the `satisfies` links already. A second entry for each function would be a second way to say one thing (docs/principles.md), and the two would drift. The three versions are baselines of one specification, and not three books that people keep equal. Each fact is written one time. The approval record has the version, the digest and the commit already (ADR-019, ADR-224). One option and three keys make it a baseline. The gate sign-offs of the waterfall are not the versions. A scrum project has no gate, and a gate locks whole stage folders (ADR-259, ADR-260). The functional specification is a part of the design stage. Only a change of what a user sees needs a new approval during the build. A technical detail shows while the code is written, and the `built` baseline approves each such detail with its reason. A rule that cancelled the approval at each technical change would stop `generate` many times for each release. `specarch check` compares the specification with the code already (ADR-124). So the end check needs no new comparison. It needs the rule that the `built` record is written only with no difference that fails. The end check takes no allowlist. An allowlist names differences that a team has not settled, and version 2 has none. The owner said that version 1 is approved before the code starts. So `generate` needs the `designed` record, and a `functional` record alone is not enough. The logical data model in the functional specification and the physical design in the technical specification follow a public life-cycle guidance. Its functional requirements document describes the data by a logical model and not by the physical database. Its design document gives the refined model and the physical description. The design keeps the neutral types because nothing of a stack goes into the design (docs/conventions.md). The name of a type belongs to a standard. A second standard then gives other names with no change of the design. JSON Schema and OpenAPI tools read the neutral type. Dates and names of people change often, and they are no part of the system. So milestones and the team are records, as the work packages are. ADR-242 gives this reason for the work packages, and ADR-245 builds their record. A moved date then cancels no approval. A baseline that cannot be read again is no baseline. So `approve --baseline` needs a commit, and the owner chose git as the place of each baseline. The approved books are kept beside the record, because a later SpecArch can word a book in another way. The newest approval record of a version holds the functional part that a role approved last. A rule that read the `designed` record only would warn for the rest of the version after a new approval of `functional`. The rules between the two parts start with the first baseline. A project that approves as today then gets no new warning, as `need_without_goal` is silent until a goal is written (ADR-242). One register holds risks and threats. The checks, the document `risks` and the acceptance of a risk work for a threat with no second set of rules (ADR-263). Compiler test: each new rule is a warning at the entry and in the problems file. Each rule reads a specification only when the specification uses the part that starts it, and the design document names that part for each rule. So a specification that uses none of the new parts gets no new problem. Its books change, as the consequences say. `approve` writes no record while a need of the baseline is not met, as it does today for an error, and it prints each reason. Acceptance test: a functional specification is ready before the technical design. A change that a user asks for at the acceptance test is a change of the functional part. The difference report shows it with its reason.
 
 **Note:** From ISO/IEC/IEEE 15289, Systems and software engineering, Content of life-cycle information items (documentation), 2019: The public summary says that the standard gives the purpose and the content of the information items of the life cycle. A project can combine or divide the items. <https://www.iso.org/standard/74909.html>
 

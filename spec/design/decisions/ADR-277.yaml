@@ -61,18 +61,24 @@ decisions:
          functional specification prints. One table of plain data in
          `spec/design/enums/` names it key by key, and the program holds
          the same table. The document `functional` is written from this
-         table, so the chapters and the table are one list. The digest of
-         the functional part is the SHA-256 of these values in the order
-         of their pointers.
+         table, so the chapters and the table are one list. The table
+         holds the keys through which a page of kind `list` or `view`
+         reads a view. It also holds the keys that give the fields of a
+         page of kind `task`. So a page that reads another view changes
+         the functional part. The digest of the functional part is the SHA-256 of these
+         values in the order of their pointers.
       5. The technical specification has three baselines of one version of
          the specification: `functional` (version 0), `designed` (version 1)
          and `built` (version 2). `specarch approve --baseline` records
          each. The approval record gets `baseline`, `functionalDigest` and,
-         for `built`, `code` with the commit of the code and the dumps that
-         were compared. A record without `baseline` is read as `designed`.
-         A baseline is read again from the git commit of its record. So
-         `approve --baseline` refuses a folder with a file that is not
-         committed. `specarch diff` gets the options `--from` and `--to`.
+         for `built`, `code`. `code` names each dump that was compared,
+         with the commit of the code that the dump names. A record without
+         `baseline` is read as `designed`. A baseline is read again from
+         the git commit of its record. So `approve --baseline` refuses a
+         folder with a file that is not committed. The newest approval
+         record of a version is the one with the latest date. So `approve
+         --baseline` also refuses a date before the date of that record.
+         `specarch diff` gets the options `--from` and `--to`.
          Each names a baseline by the base name of its record, and `diff`
          reads the files of that commit from git. `approve --baseline`
          writes the approved books into a folder beside the record.
@@ -102,18 +108,31 @@ decisions:
          reason. A change of a technical part needs no new approval before
          the `built` baseline. An element with no reason gets the warning
          `baseline_change_unexplained`. A change of the functional part
-         needs a new approval of `functional`. `generate` refuses while the
-         functional part is not the one of the newest approval record of
-         the version.
+         needs a new approval of `functional`. `generate` needs an
+         approval of version 1. It looks for the `built` record of the
+         version, then the `designed` record, then the record without
+         `baseline`. With a `built` or a `designed` record, it has one
+         refusal. The functional part is then not the one of the newest
+         approval record of the version. With a record without
+         `baseline`, it keeps the rule of today. With none of the three
+         it refuses, and a `functional` record alone is this case. A
+         `designed` record that counts for both versions is a `designed`
+         record.
       9. The document `differences` compares the baselines: the last release
          with `functional`, `functional` with `designed`, and `designed`
          with `built`. Each line is an element that was added, changed or
          dropped, with its reason. A line with no reason is a gap.
       10. `specarch approve --baseline built` runs the comparison of
-         `specarch check`. It writes the record only when the comparison
-         finds no difference. Version 2 shows the result in a chapter
-         "Agreement with the code". The next release starts from the
-         `built` baseline.
+         `specarch check`. A second option of `approve`, `--dump`, names
+         each dump of the code, for this baseline only. The command
+         writes the record only when the comparison finds no difference
+         that fails. It takes no allowlist and one specification. A
+         report of `check` never fails, and it does not stop the record.
+         With no dump, `approve` warns that nothing was compared and
+         still writes the record. Version 2 shows the result in a chapter
+         "Agreement with the code", with each report and each part that
+         was not compared. The next release starts from the `built`
+         baseline.
       11. The front matter of the two specification books gets the row
          "Technical specification version". Its values are `0: functional`,
          `1: as designed` and `2: as built`.
@@ -196,7 +215,13 @@ decisions:
 
       `specarch check` compares the specification with the code already
       (ADR-124). So the end check needs no new comparison. It needs the
-      rule that the `built` record is written only with no difference.
+      rule that the `built` record is written only with no difference
+      that fails. The end check takes no allowlist. An allowlist names
+      differences that a team has not settled, and version 2 has none.
+
+      The owner said that version 1 is approved before the code starts.
+      So `generate` needs the `designed` record, and a `functional`
+      record alone is not enough.
 
       The logical data model in the functional specification and the
       physical design in the technical specification follow a public

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 	"math/rand"
+	"sort"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -450,6 +451,11 @@ var pressure = map[string]string{
 	"loops":            "stateDiagram-v2\n  [*] --> open\n  open --> open : retry\n  open --> closed : close\n  closed --> [*]\n",
 	"long loop":        "stateDiagram-v2\n  [*] --> open\n  open --> open : retry the request after a pause\n  open --> closed : close\n  pending --> closed : expire\n  closed --> [*]\n",
 	"long loop beside": "stateDiagram-v2\n  [*] --> a\n  [*] --> b\n  a --> a : keep waiting for the next event\n  a --> c\n  b --> c\n",
+	"two loops":        "stateDiagram-v2\n  [*] --> open\n  open --> open : retry\n  open --> open : timeout\n  open --> closed : close\n  closed --> [*]\n",
+	"three loops":      "stateDiagram-v2\n  [*] --> open\n  open --> open : retry\n  open --> open\n  open --> open : timeout\n  open --> closed : close\n",
+	"two long loops":   "stateDiagram-v2\n  [*] --> open\n  open --> open : retry the request after a pause\n  open --> open : keep waiting for the next event\n  open --> closed : close\n  pending --> closed : expire\n",
+	"round loops":      "flowchart TD\n  a{\"choose\"} --> b\n  a -->|\"again\"| a\n  a -->|\"once more\"| a\n  c((\"hub\")) --> b\n  c -->|\"turn\"| c\n  c --> c\n",
+	"only loops":       "flowchart TD\n  a --> b\n  c -->|\"first\"| c\n  c -->|\"second\"| c\n  c -->|\"third\"| c\n",
 	"round ports":      "flowchart TD\n  a{\"choose\"} --> b\n  a --> c\n  a --> d\n  a --> e\n  f((\"hub\")) --> b\n  f --> c\n  f --> d\n  f --> e\n",
 	"many relations":   "erDiagram\n  A ||--o{ B : has\n  A ||--o{ C : has\n  A ||--o{ D : has\n  A ||--o{ E : has\n  A ||--o{ F : has\n  A ||--o{ G : has\n  A ||--o{ H : has\n",
 	"shapes":           "flowchart TD\n  a{\"choose\"} --> b((\"one\"))\n  a --> c[(\"two\")]\n  a --> d{{\"three\"}}\n  b --> e[/\"four\"/]\n  c --> e\n  d --> e\n  e --> f>\"five\"]\n",
@@ -470,6 +476,118 @@ func TestConnectorRulesUnderPressure(t *testing.T) {
 			g := d.graph(approx, dir, Fit{})
 			for _, problem := range connectorProblems(d, g, dir) {
 				t.Errorf("%s (%s): %s", name, dir, problem)
+			}
+		}
+	}
+}
+
+// The loops of one node each have their own line and their own label: no
+// two of them share a line, no mask lies on another mask, and each label
+// is in the drawing.
+func TestLoopsOfOneNodeStandApart(t *testing.T) {
+	for _, name := range []string{"two loops", "three loops", "two long loops", "round loops", "only loops"} {
+		d, err := Parse(pressure[name])
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		for _, dir := range []string{"TD", "LR"} {
+			g := d.graph(approx, dir, Fit{})
+			for _, problem := range loopProblems(d, g) {
+				t.Errorf("%s (%s): %s", name, dir, problem)
+			}
+		}
+	}
+}
+
+// loopProblems names each loop of the diagram that has no route, each
+// pair of loops of one node whose lines have a point of a turn in common
+// or whose masks lie on each other, and each label of a loop that is not
+// in the drawing.
+func loopProblems(d *Diagram, g *Drawing) []string {
+	var out []string
+	want := map[string]int{}
+	for _, e := range d.Edges {
+		if e.From != e.To {
+			continue
+		}
+		want[e.From]++
+		if e.Label == "" {
+			continue
+		}
+		found := false
+		for _, t := range g.Texts {
+			// A long label is wrapped: its first line starts with its
+			// first word.
+			found = found || t.Type == ArrowLabel && strings.HasPrefix(t.S, strings.Fields(e.Label)[0])
+		}
+		if !found {
+			out = append(out, fmt.Sprintf("the label %q of the loop of %s is not in the drawing", e.Label, e.From))
+		}
+	}
+	got := map[string][]*route{}
+	for _, r := range g.routes {
+		if r.from == r.to {
+			got[r.from] = append(got[r.from], r)
+		}
+	}
+	for id, n := range want {
+		if len(got[id]) != n {
+			out = append(out, fmt.Sprintf("%s has %d loops and %d routes", id, n, len(got[id])))
+		}
+	}
+	for id, rs := range got {
+		for i, a := range rs {
+			for _, b := range rs[i+1:] {
+				for _, p := range a.pts {
+					for _, q := range b.pts {
+						if near(p.X, q.X) && near(p.Y, q.Y) {
+							out = append(out, fmt.Sprintf("two loops of %s both turn at %v", id, p))
+						}
+					}
+				}
+				if a.mask[2] > 0 && b.mask[2] > 0 &&
+					a.mask[0] < b.mask[0]+b.mask[2] && b.mask[0] < a.mask[0]+a.mask[2] &&
+					a.mask[1] < b.mask[1]+b.mask[3] && b.mask[1] < a.mask[1]+a.mask[3] {
+					out = append(out, fmt.Sprintf("two labels of the loops of %s lie on each other: %v and %v", id, a.mask, b.mask))
+				}
+			}
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
+// looped is the random graph of one seed with one to three loops on each
+// of two of its nodes, some with a label.
+func looped(seed int64) string {
+	r := rand.New(rand.NewSource(seed + 7919))
+	var b strings.Builder
+	b.WriteString(randomGraph(seed))
+	for _, id := range []string{"n0", "n3"} {
+		for i := 1 + r.Intn(3); i > 0; i-- {
+			label := ""
+			if r.Intn(3) > 0 {
+				label = fmt.Sprintf("|\"loop %d of %s\"|", i, id)
+			}
+			fmt.Fprintf(&b, "  %s -->%s %s\n", id, label, id)
+		}
+	}
+	return b.String()
+}
+
+// The connector rules hold on random graphs with several loops on a node,
+// and each loop has its own line and label: the same 300 on each run.
+func TestLoopsOnRandomGraphs(t *testing.T) {
+	for seed := int64(0); seed < 300; seed++ {
+		src := looped(seed)
+		d, err := Parse(src)
+		if err != nil {
+			t.Fatalf("seed %d: %v\n%s", seed, err, src)
+		}
+		for _, dir := range []string{"TD", "LR"} {
+			g := d.graph(approx, dir, Fit{})
+			for _, problem := range append(connectorProblems(d, g, dir), loopProblems(d, g)...) {
+				t.Errorf("seed %d (%s): %s", seed, dir, problem)
 			}
 		}
 	}

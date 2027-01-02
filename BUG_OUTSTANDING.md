@@ -2,7 +2,7 @@
 
 Open bugs, one entry per bug, each as `BUG-NNN — <title>` with what was
 seen, what was expected and how to repeat it. The next free number is
-BUG-148. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
+BUG-149. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
 message, the entry moves to `BUG_HISTORY.md` with the fixing commit.
 
 ## BUG-130 — generate sql: two texts that differ only in their emoji are equal on SQL Server
@@ -155,3 +155,24 @@ for such a field that becomes required (BUG-135).
 To repeat: give a SQL Server project a required text field with
 `atRest: encrypted`, `lookup: hash` and a unique constraint. Run
 `specarch generate sql`, make the field optional, and run it again.
+
+## BUG-148 — diagram: two loops on one node are drawn on the same line
+
+- Reported: 2026-12-30, found while checking the connector rules on random graphs
+
+A node with two arrows to itself gets both loops in one place. Both lines are
+the same line, and both labels are in the same place, so a reader sees one
+loop and cannot read the labels. The connector rules say
+`open->open and open->open share a line`. The layout also keeps the room of one
+loop only.
+
+Expected: each loop of a node has its own line and its own label, and the
+layout keeps room for all of them.
+
+To repeat: draw this state diagram down or across.
+
+    stateDiagram-v2
+      [*] --> open
+      open --> open : retry
+      open --> open : timeout
+      open --> closed : close

@@ -63,8 +63,10 @@ type PageBlock struct {
 	Pointers []string   `json:"pointers,omitempty"`
 	Text     []PageSpan `json:"text,omitempty"`
 	Rows     []PageRow  `json:"rows,omitempty"`
-	Items    []PageItem `json:"items,omitempty"`
-	Ordered  bool       `json:"ordered,omitempty"`
+	// Even is true for a table of steps: its columns have the same width.
+	Even    bool       `json:"even,omitempty"`
+	Items   []PageItem `json:"items,omitempty"`
+	Ordered bool       `json:"ordered,omitempty"`
 	// Code is the text of a code block, the shapes of a diagram, an image
 	// as SVG, or a screen as HTML.
 	Code   string  `json:"code,omitempty"`
@@ -540,6 +542,7 @@ func (c *blockWriter) block(b, shadow *mdbook.Block) *PageBlock {
 				}
 			}
 		}
+		out.Even = stepTable(out.Rows)
 	case mdbook.ListBlock:
 		out.Kind, out.Ordered, out.Items = "list", b.Ordered, make([]PageItem, len(b.Items))
 		for i := range b.Items {
@@ -746,4 +749,22 @@ func plainName(s string) string {
 		}
 		return -1
 	}, s)
+}
+
+// stepTable reports whether a table has a column for the action of a step. The
+// heads are compared in the language of the page.
+func stepTable(rows []PageRow) bool {
+	if len(rows) == 0 {
+		return false
+	}
+	for _, cell := range rows[0].Cells {
+		var head strings.Builder
+		for _, span := range cell {
+			head.WriteString(span.Text)
+		}
+		if head.String() == tr("Action") || head.String() == tr("What happens") {
+			return true
+		}
+	}
+	return false
 }

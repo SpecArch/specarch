@@ -2185,6 +2185,12 @@ JavaScript, all tabs stand one after the other. The page follows the
 system's light or dark colours, with a choice of colours, size and
 width that the browser keeps. The page shows no tick (ADR-262).
 
+The contents list of a tab shows its headings in up to five levels. A
+reader opens and closes each level. Three or more headings that begin
+with the same words stand in one group with those words. In a table
+with a column for the action of a step, all columns have the same
+width. The action then stays easy to read.
+
 The page is made with Python 3.9 or later, from the files render.py,
 template.html, page.css and page.js inside the program. `--template`
 names a folder, and a file with one of these names in it is used in
@@ -2199,7 +2205,9 @@ With `--open`, the html target writes no page. It serves the page of
 one specification on 127.0.0.1, opens it in the browser, and runs
 until it is stopped. The page then has a panel at the right with
 Validate and the commands that only read. A person can tick an
-element or a line as verified. The server writes a tick on an element
+element or a line as verified. A person can change the width of the
+panel with the mouse or the arrow keys, and the browser keeps it.
+The server writes a tick on an element
 with `specarch verify`, and any other tick in `verified.txt` beside
 the root file. It writes nothing else. It makes the page again after
 a change of the specification or of the template.

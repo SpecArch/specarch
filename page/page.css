@@ -51,6 +51,8 @@ h4 { font-size: 1.15em; } h5, h6 { font-size: 1em; }
 table { border-collapse: collapse; }
 th, td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; vertical-align: top; min-width: 5em; }
 th { background: var(--card); }
+table.even { table-layout: fixed; width: 100%; }
+table.even th, table.even td { overflow-wrap: anywhere; min-width: 0; }
 pre { overflow-x: auto; margin: 0 0 1em; padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 5px; }
 td pre { margin: 0; padding: 4px; border: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 code { font: .9em ui-monospace, Menlo, Consolas, monospace; }
@@ -70,20 +72,25 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
 /* Without the script, and in print, every book stands one after the other. */
 .script, .served { display: none !important; }
 #side ul { list-style: none; margin: 0; padding: 0; }
-#side li { margin: 0; }
+#side li { margin: 0; position: relative; }
+#side .twist { position: absolute; left: 2px; top: 2px; width: 14px; padding: 0; border: 0; background: none; color: var(--muted); }
 #side a { display: block; padding: 3px 12px; text-decoration: none; overflow-wrap: anywhere; }
-#side .l1 a { font-weight: 600; margin-top: 6px; } #side .l2 a { padding-left: 24px; } #side .l3 a { padding-left: 38px; font-size: .93em; }
+#side .l1 > a { font-weight: 600; margin-top: 6px; padding-left: 18px; } #side .l2 > a { padding-left: 24px; } #side .l3 > a { padding-left: 38px; font-size: .93em; } #side .l4 > a { padding-left: 52px; font-size: .93em; } #side .l5 > a { padding-left: 66px; font-size: .9em; }
+#side .l1 > .twist { top: 8px; } #side .l2 > .twist { left: 9px; } #side .l3 > .twist { left: 23px; } #side .l4 > .twist { left: 37px; }
 #side { padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .js .script, .js[data-mode="served"] .served:not([hidden]) { display: flex !important; }
 .js[data-mode="served"] #panel:not([hidden]) { display: block !important; }
 .js body { padding-top: var(--top); }
 .js #bar { position: fixed; inset: 0 0 auto; z-index: 5; max-height: 60vh; overflow-y: auto; }
 .js #side { position: fixed; inset: var(--top) auto 0 0; width: var(--sidewidth); overflow-y: auto; border: 0; border-right: 1px solid var(--line); background: var(--card); padding: 6px 0 40px; font-size: 14px; }
-.js #side ul:not(.open) { display: none; }
+.js #side > ul:not(.open) { display: none; }
 .js #side a[aria-current="true"] { background: var(--paper); box-shadow: inset 3px 0 var(--link); }
 .js:not([data-noside]) main { margin-left: var(--sidewidth); }
 .js[data-noside] #side { display: none; }
 .js .bookname { display: none; }
+#panelgrip { position: fixed; inset: var(--top) calc(var(--panelwidth) - 4px) 0 auto; width: 8px; z-index: 5; cursor: col-resize; touch-action: none; }
+#panelgrip:hover, #panelgrip:focus-visible, #panelgrip.dragged { background: var(--link); opacity: .55; outline: none; }
+body.dragged { cursor: col-resize; user-select: none; }
 .js .book + .book { border: 0; margin: 0; }
 #panel { position: fixed; inset: var(--top) 0 0 auto; width: min(var(--panelwidth), 100vw); overflow-y: auto; z-index: 4; padding: 10px 14px 40px; background: var(--card); border-left: 1px solid var(--line); font-size: 14px; }
 #panel h2 { margin: 4px 0 8px; font-size: 17px; } #panel h3 { font-size: 15px; }
@@ -98,13 +105,14 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
   .js #side { position: static; width: auto; max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); }
   .js:not([data-noside]) main { margin-left: 0; }
   .js[data-panel] main { margin-right: 0; }
+  #panelgrip { display: none; }
   #bar { padding: 8px 12px 0; } main { padding: 8px 14px 60px; }
 }
 @media print {
   :root, :root[data-theme] { color-scheme: light; --paper: #ffffff; --card: #f5f6f8; --ink: #000000; --muted: #444444; --line: #bbbbbb; --link: #0b3d75; --mark: #8a5300; --markback: #ffffff; }
   .js body { padding-top: 0; }
   .js #bar { position: static; max-height: none; background: none; }
-  #books, .js #side, #side, .js .script, .js[data-mode="served"] .served:not([hidden]), .js[data-mode="served"] #panel:not([hidden]), .tick, #notice { display: none !important; }
+  #books, .js #side, #side, .js .script, .js[data-mode="served"] .served:not([hidden]), .js[data-mode="served"] #panel:not([hidden]), .tick, #notice, #panelgrip, #side .twist { display: none !important; }
   .js main, .js:not([data-noside]) main, .js[data-panel] main { margin: 0; max-width: none; padding: 0; }
   .js .book, .js .book[hidden] { display: block !important; content-visibility: visible !important; }
   .js .bookname { display: block; }

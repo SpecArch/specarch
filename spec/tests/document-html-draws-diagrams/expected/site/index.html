@@ -83,6 +83,8 @@ h4 { font-size: 1.15em; } h5, h6 { font-size: 1em; }
 table { border-collapse: collapse; }
 th, td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; vertical-align: top; min-width: 5em; }
 th { background: var(--card); }
+table.even { table-layout: fixed; width: 100%; }
+table.even th, table.even td { overflow-wrap: anywhere; min-width: 0; }
 pre { overflow-x: auto; margin: 0 0 1em; padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 5px; }
 td pre { margin: 0; padding: 4px; border: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 code { font: .9em ui-monospace, Menlo, Consolas, monospace; }
@@ -102,20 +104,25 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
 /* Without the script, and in print, every book stands one after the other. */
 .script, .served { display: none !important; }
 #side ul { list-style: none; margin: 0; padding: 0; }
-#side li { margin: 0; }
+#side li { margin: 0; position: relative; }
+#side .twist { position: absolute; left: 2px; top: 2px; width: 14px; padding: 0; border: 0; background: none; color: var(--muted); }
 #side a { display: block; padding: 3px 12px; text-decoration: none; overflow-wrap: anywhere; }
-#side .l1 a { font-weight: 600; margin-top: 6px; } #side .l2 a { padding-left: 24px; } #side .l3 a { padding-left: 38px; font-size: .93em; }
+#side .l1 > a { font-weight: 600; margin-top: 6px; padding-left: 18px; } #side .l2 > a { padding-left: 24px; } #side .l3 > a { padding-left: 38px; font-size: .93em; } #side .l4 > a { padding-left: 52px; font-size: .93em; } #side .l5 > a { padding-left: 66px; font-size: .9em; }
+#side .l1 > .twist { top: 8px; } #side .l2 > .twist { left: 9px; } #side .l3 > .twist { left: 23px; } #side .l4 > .twist { left: 37px; }
 #side { padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .js .script, .js[data-mode="served"] .served:not([hidden]) { display: flex !important; }
 .js[data-mode="served"] #panel:not([hidden]) { display: block !important; }
 .js body { padding-top: var(--top); }
 .js #bar { position: fixed; inset: 0 0 auto; z-index: 5; max-height: 60vh; overflow-y: auto; }
 .js #side { position: fixed; inset: var(--top) auto 0 0; width: var(--sidewidth); overflow-y: auto; border: 0; border-right: 1px solid var(--line); background: var(--card); padding: 6px 0 40px; font-size: 14px; }
-.js #side ul:not(.open) { display: none; }
+.js #side > ul:not(.open) { display: none; }
 .js #side a[aria-current="true"] { background: var(--paper); box-shadow: inset 3px 0 var(--link); }
 .js:not([data-noside]) main { margin-left: var(--sidewidth); }
 .js[data-noside] #side { display: none; }
 .js .bookname { display: none; }
+#panelgrip { position: fixed; inset: var(--top) calc(var(--panelwidth) - 4px) 0 auto; width: 8px; z-index: 5; cursor: col-resize; touch-action: none; }
+#panelgrip:hover, #panelgrip:focus-visible, #panelgrip.dragged { background: var(--link); opacity: .55; outline: none; }
+body.dragged { cursor: col-resize; user-select: none; }
 .js .book + .book { border: 0; margin: 0; }
 #panel { position: fixed; inset: var(--top) 0 0 auto; width: min(var(--panelwidth), 100vw); overflow-y: auto; z-index: 4; padding: 10px 14px 40px; background: var(--card); border-left: 1px solid var(--line); font-size: 14px; }
 #panel h2 { margin: 4px 0 8px; font-size: 17px; } #panel h3 { font-size: 15px; }
@@ -130,13 +137,14 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
   .js #side { position: static; width: auto; max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); }
   .js:not([data-noside]) main { margin-left: 0; }
   .js[data-panel] main { margin-right: 0; }
+  #panelgrip { display: none; }
   #bar { padding: 8px 12px 0; } main { padding: 8px 14px 60px; }
 }
 @media print {
   :root, :root[data-theme] { color-scheme: light; --paper: #ffffff; --card: #f5f6f8; --ink: #000000; --muted: #444444; --line: #bbbbbb; --link: #0b3d75; --mark: #8a5300; --markback: #ffffff; }
   .js body { padding-top: 0; }
   .js #bar { position: static; max-height: none; background: none; }
-  #books, .js #side, #side, .js .script, .js[data-mode="served"] .served:not([hidden]), .js[data-mode="served"] #panel:not([hidden]), .tick, #notice { display: none !important; }
+  #books, .js #side, #side, .js .script, .js[data-mode="served"] .served:not([hidden]), .js[data-mode="served"] #panel:not([hidden]), .tick, #notice, #panelgrip, #side .twist { display: none !important; }
   .js main, .js:not([data-noside]) main, .js[data-panel] main { margin: 0; max-width: none; padding: 0; }
   .js .book, .js .book[hidden] { display: block !important; content-visibility: visible !important; }
   .js .bookname { display: block; }
@@ -162,51 +170,36 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
 </nav>
 </header>
 <nav id="side" aria-label="Contents">
-<ul data-book="business-requirements"><li class="l1"><a href="#business-requirements/front/case-business-requirements-document">Case: business requirements document</a></li>
-<li class="l2"><a href="#business-requirements/front/change-history">Change history</a></li>
-<li class="l1"><a href="#business-requirements/brd/case-business-requirements-document">Case: business requirements document</a></li>
-<li class="l2"><a href="#business-requirements/brd/1-purpose-and-scope">1. Purpose and scope</a></li>
+<ul data-book="business-requirements"><li class="l1"><a href="#business-requirements/front/case-business-requirements-document">Case: business requirements document</a><ul class="open"><li class="l2"><a href="#business-requirements/front/change-history">Change history</a></li></ul></li>
+<li class="l1"><a href="#business-requirements/brd/case-business-requirements-document">Case: business requirements document</a><ul class="open"><li class="l2"><a href="#business-requirements/brd/1-purpose-and-scope">1. Purpose and scope</a></li>
 <li class="l2"><a href="#business-requirements/brd/2-problem">2. Problem</a></li>
 <li class="l2"><a href="#business-requirements/brd/3-goals">3. Goals</a></li>
 <li class="l2"><a href="#business-requirements/brd/4-out-of-scope">4. Out of scope</a></li>
 <li class="l2"><a href="#business-requirements/brd/5-quality-goals">5. Quality goals</a></li>
 <li class="l2"><a href="#business-requirements/brd/6-stakeholders">6. Stakeholders</a></li>
-<li class="l2"><a href="#business-requirements/brd/7-business-requirements">7. Business requirements</a></li>
+<li class="l2"><a href="#business-requirements/brd/7-business-requirements">7. Business requirements</a></li></ul></li>
 <li class="l1"><a href="#business-requirements/problems">Problems and gaps</a></li></ul>
-<ul data-book="requirements-specification"><li class="l1"><a href="#requirements-specification/front/case-requirements-specification">Case: requirements specification</a></li>
-<li class="l2"><a href="#requirements-specification/front/change-history">Change history</a></li>
-<li class="l1"><a href="#requirements-specification/requirements/case-requirements-specification">Case: requirements specification</a></li>
-<li class="l2"><a href="#requirements-specification/requirements/1-purpose-and-scope">1. Purpose and scope</a></li>
+<ul data-book="requirements-specification"><li class="l1"><a href="#requirements-specification/front/case-requirements-specification">Case: requirements specification</a><ul class="open"><li class="l2"><a href="#requirements-specification/front/change-history">Change history</a></li></ul></li>
+<li class="l1"><a href="#requirements-specification/requirements/case-requirements-specification">Case: requirements specification</a><ul class="open"><li class="l2"><a href="#requirements-specification/requirements/1-purpose-and-scope">1. Purpose and scope</a></li>
 <li class="l2"><a href="#requirements-specification/requirements/2-stakeholders">2. Stakeholders</a></li>
-<li class="l2"><a href="#requirements-specification/requirements/3-requirements">3. Requirements</a></li>
-<li class="l3"><a href="#requirements-specification/requirements/case-1">CASE-1</a></li>
-<li class="l1"><a href="#requirements-specification/traceability/case-traceability-matrix">Case: traceability matrix</a></li>
-<li class="l2"><a href="#requirements-specification/traceability/1-requirements-to-design-and-verification">1. Requirements to design and verification</a></li>
-<li class="l2"><a href="#requirements-specification/traceability/2-gaps">2. Gaps</a></li>
+<li class="l2"><a href="#requirements-specification/requirements/3-requirements">3. Requirements</a><ul class="open"><li class="l3"><a href="#requirements-specification/requirements/case-1">CASE-1</a></li></ul></li></ul></li>
+<li class="l1"><a href="#requirements-specification/traceability/case-traceability-matrix">Case: traceability matrix</a><ul class="open"><li class="l2"><a href="#requirements-specification/traceability/1-requirements-to-design-and-verification">1. Requirements to design and verification</a></li>
+<li class="l2"><a href="#requirements-specification/traceability/2-gaps">2. Gaps</a></li></ul></li>
 <li class="l1"><a href="#requirements-specification/problems">Problems and gaps</a></li></ul>
-<ul data-book="technical-specification"><li class="l1"><a href="#technical-specification/front/case-technical-specification">Case: technical specification</a></li>
-<li class="l2"><a href="#technical-specification/front/change-history">Change history</a></li>
-<li class="l1"><a href="#technical-specification/techspec/case-technical-specification">Case: technical specification</a></li>
-<li class="l2"><a href="#technical-specification/techspec/1-introduction-and-goals">1. Introduction and goals</a></li>
-<li class="l3"><a href="#technical-specification/techspec/stakeholders">Stakeholders</a></li>
-<li class="l2"><a href="#technical-specification/techspec/3-context">3. Context</a></li>
-<li class="l3"><a href="#technical-specification/techspec/http-operations">HTTP operations</a></li>
-<li class="l2"><a href="#technical-specification/techspec/5-building-blocks">5. Building blocks</a></li>
-<li class="l3"><a href="#technical-specification/techspec/member">Member</a></li>
-<li class="l3"><a href="#technical-specification/techspec/waiver">Waiver</a></li>
-<li class="l2"><a href="#technical-specification/techspec/6-runtime-view">6. Runtime view</a></li>
-<li class="l3"><a href="#technical-specification/techspec/askwaiver-post-waivers">askWaiver (POST /waivers)</a></li>
+<ul data-book="technical-specification"><li class="l1"><a href="#technical-specification/front/case-technical-specification">Case: technical specification</a><ul class="open"><li class="l2"><a href="#technical-specification/front/change-history">Change history</a></li></ul></li>
+<li class="l1"><a href="#technical-specification/techspec/case-technical-specification">Case: technical specification</a><ul class="open"><li class="l2"><a href="#technical-specification/techspec/1-introduction-and-goals">1. Introduction and goals</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/stakeholders">Stakeholders</a></li></ul></li>
+<li class="l2"><a href="#technical-specification/techspec/3-context">3. Context</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/http-operations">HTTP operations</a></li></ul></li>
+<li class="l2"><a href="#technical-specification/techspec/5-building-blocks">5. Building blocks</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/member">Member</a></li>
+<li class="l3"><a href="#technical-specification/techspec/waiver">Waiver</a></li></ul></li>
+<li class="l2"><a href="#technical-specification/techspec/6-runtime-view">6. Runtime view</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/askwaiver-post-waivers">askWaiver (POST /waivers)</a></li>
 <li class="l3"><a href="#technical-specification/techspec/grantwaiver-post-waiverswaiveridgrant">grantWaiver (POST /waivers/{waiverId}/grant)</a></li>
-<li class="l3"><a href="#technical-specification/techspec/workflow-waiver">Workflow waiver</a></li>
-<li class="l2"><a href="#technical-specification/techspec/8-cross-cutting-concepts">8. Cross-cutting concepts</a></li>
-<li class="l3"><a href="#technical-specification/techspec/permissions">Permissions</a></li>
+<li class="l3"><a href="#technical-specification/techspec/workflow-waiver">Workflow waiver</a></li></ul></li>
+<li class="l2"><a href="#technical-specification/techspec/8-cross-cutting-concepts">8. Cross-cutting concepts</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/permissions">Permissions</a></li></ul></li>
 <li class="l2"><a href="#technical-specification/techspec/10-quality-requirements">10. Quality requirements</a></li>
-<li class="l2"><a href="#technical-specification/techspec/13-requirements">13. Requirements</a></li>
-<li class="l3"><a href="#technical-specification/techspec/requirements">Requirements</a></li>
-<li class="l3"><a href="#technical-specification/techspec/traceability">Traceability</a></li>
+<li class="l2"><a href="#technical-specification/techspec/13-requirements">13. Requirements</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/requirements">Requirements</a></li>
+<li class="l3"><a href="#technical-specification/techspec/traceability">Traceability</a></li></ul></li></ul></li>
 <li class="l1"><a href="#technical-specification/deployment/case-deployment-guide">Case: deployment guide</a></li>
-<li class="l1"><a href="#technical-specification/operations/case-operations-guide">Case: operations guide</a></li>
-<li class="l2"><a href="#technical-specification/operations/1-where-it-runs">1. Where it runs</a></li>
+<li class="l1"><a href="#technical-specification/operations/case-operations-guide">Case: operations guide</a><ul class="open"><li class="l2"><a href="#technical-specification/operations/1-where-it-runs">1. Where it runs</a></li>
 <li class="l2"><a href="#technical-specification/operations/2-daily-checklist">2. Daily checklist</a></li>
 <li class="l2"><a href="#technical-specification/operations/3-monitors">3. Monitors</a></li>
 <li class="l2"><a href="#technical-specification/operations/4-jobs">4. Jobs</a></li>
@@ -217,28 +210,22 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
 <li class="l2"><a href="#technical-specification/operations/9-settings">9. Settings</a></li>
 <li class="l2"><a href="#technical-specification/operations/10-backing-up">10. Backing up</a></li>
 <li class="l2"><a href="#technical-specification/operations/11-restoring">11. Restoring</a></li>
-<li class="l2"><a href="#technical-specification/operations/12-rolling-back">12. Rolling back</a></li>
+<li class="l2"><a href="#technical-specification/operations/12-rolling-back">12. Rolling back</a></li></ul></li>
 <li class="l1"><a href="#technical-specification/problems">Problems and gaps</a></li></ul>
-<ul data-book="test-document"><li class="l1"><a href="#test-document/front/case-test-document">Case: test document</a></li>
-<li class="l2"><a href="#test-document/front/change-history">Change history</a></li>
-<li class="l1"><a href="#test-document/testplan/case-test-plan">Case: test plan</a></li>
-<li class="l2"><a href="#test-document/testplan/1-levels-and-how-the-tests-run">1. Levels and how the tests run</a></li>
-<li class="l2"><a href="#test-document/testplan/2-test-cases">2. Test cases</a></li>
-<li class="l3"><a href="#test-document/testplan/workflow-waiver">Workflow waiver</a></li>
-<li class="l2"><a href="#test-document/testplan/3-derived-cases-left-out">3. Derived cases left out</a></li>
-<li class="l1"><a href="#test-document/traceability/case-traceability-matrix">Case: traceability matrix</a></li>
-<li class="l2"><a href="#test-document/traceability/1-requirements-to-design-and-verification">1. Requirements to design and verification</a></li>
-<li class="l2"><a href="#test-document/traceability/2-gaps">2. Gaps</a></li>
+<ul data-book="test-document"><li class="l1"><a href="#test-document/front/case-test-document">Case: test document</a><ul class="open"><li class="l2"><a href="#test-document/front/change-history">Change history</a></li></ul></li>
+<li class="l1"><a href="#test-document/testplan/case-test-plan">Case: test plan</a><ul class="open"><li class="l2"><a href="#test-document/testplan/1-levels-and-how-the-tests-run">1. Levels and how the tests run</a></li>
+<li class="l2"><a href="#test-document/testplan/2-test-cases">2. Test cases</a><ul class="open"><li class="l3"><a href="#test-document/testplan/workflow-waiver">Workflow waiver</a><ul class="open"><li class="l4"><a href="#test-document/testplan/waiver-requester-approves-own-request">waiver-requester-approves-own-request</a></li></ul></li></ul></li>
+<li class="l2"><a href="#test-document/testplan/3-derived-cases-left-out">3. Derived cases left out</a></li></ul></li>
+<li class="l1"><a href="#test-document/traceability/case-traceability-matrix">Case: traceability matrix</a><ul class="open"><li class="l2"><a href="#test-document/traceability/1-requirements-to-design-and-verification">1. Requirements to design and verification</a></li>
+<li class="l2"><a href="#test-document/traceability/2-gaps">2. Gaps</a></li></ul></li>
 <li class="l1"><a href="#test-document/problems">Problems and gaps</a></li></ul>
-<ul data-book="others"><li class="l1"><a href="#others/left">Parts that no book shows</a></li>
-<li class="l2"><a href="#others/left/specarch">specarch</a></li>
+<ul data-book="others"><li class="l1"><a href="#others/left">Parts that no book shows</a><ul class="open"><li class="l2"><a href="#others/left/specarch">specarch</a></li>
 <li class="l2"><a href="#others/left/permissions">permissions</a></li>
 <li class="l2"><a href="#others/left/roles">roles</a></li>
 <li class="l2"><a href="#others/left/workflows">workflows</a></li>
-<li class="l2"><a href="#others/left/questions">questions</a></li>
+<li class="l2"><a href="#others/left/questions">questions</a></li></ul></li>
 <li class="l1"><a href="#others/problems">All problems and open questions</a></li>
-<li class="l1"><a href="#others/workflows">Workflow diagrams</a></li>
-<li class="l2"><a href="#others/workflows/waiver">waiver</a></li></ul>
+<li class="l1"><a href="#others/workflows">Workflow diagrams</a><ul class="open"><li class="l2"><a href="#others/workflows/waiver">waiver</a></li></ul></li></ul>
 </nav>
 <main>
 <p id="notice" role="status" hidden></p>
@@ -807,7 +794,8 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
 </section>
 </main>
 <aside id="panel" class="served" aria-label="Checks of the specification" hidden><h2>Checks of the specification</h2><div id="result" role="status"></div><h3>Other commands that only read</h3><div id="tools"></div><div id="answer" role="status"></div><section id="lost" hidden><h3>Marks that match no line now</h3><p>Each mark is in its file as it was written. The page has no line with its name now, so it shows no tick for it.</p><div class="scroll"><table><thead><tr><th>Time</th><th>Role</th><th>Person</th><th>Digest of the text</th><th>Line</th></tr></thead><tbody id="lostlist"></tbody></table></div></section></aside>
-<script type="application/json" id="data">{"elements": {"/entities/Member": ["/entities/Member", "d7ed8005c79b"], "/entities/Waiver": ["/entities/Waiver", "1cf7d493abb2"], "/info": ["/info", "f390eba85892"], "/paths/~1waivers/post": ["/paths/~1waivers/post", "84774441f467"], "/paths/~1waivers~1%7BwaiverId%7D~1grant/post": ["/paths/~1waivers~1{waiverId}~1grant/post", "65f7960850e9"], "/permissions/waivers.approve": ["/permissions/waivers.approve", "e00b1615394c"], "/permissions/waivers.ask": ["/permissions/waivers.ask", "b9bea9a428c9"], "/permissions/waivers.decide": ["/permissions/waivers.decide", "21913326b285"], "/questions/Q-1": ["/questions/Q-1", "e2cd76c11ecd"], "/requirements/CASE-1": ["/requirements/CASE-1", "7fb4809f53a7"], "/roles/desk": ["/roles/desk", "401751916944"], "/roles/lead": ["/roles/lead", "85229a68dd02"], "/roles/manager": ["/roles/manager", "9e71eabddfb5"], "/stakeholders/manager": ["/stakeholders/manager", "f9ba028c76a6"], "/tests/waiver-requester-approves-own-request": ["/tests/waiver-requester-approves-own-request", "5b475baeb0e0"], "/workflows/waiver": ["/workflows/waiver", "14a91632ee03"]}, "lines": {"brd/1-purpose-and-scope": "d3deca46aa0a", "brd/2-problem": "a34f5664b97e", "brd/3-goals": "96d095bc610e", "brd/4-out-of-scope": "3e4566b5a6ee", "brd/5-quality-goals": "17dbbc0699e3", "brd/6-stakeholders": "6be79540db5f", "brd/7-business-requirements": "cd723aa4af11", "brd/case-business-requirements-document": "883a0fc0757e", "business-requirements/front/change-history": "13f28993f317", "business-requirements/problems": "e38d56ade9a4", "deployment/case-deployment-guide": "10010b7ba1d0", "drawing-1a6d1201e02b": "1a6d1201e02b", "drawing-3fe550afcd34": "3fe550afcd34", "drawing-9d0bbb15bbf8": "9d0bbb15bbf8", "drawing-a2664d1f7eec": "a2664d1f7eec", "drawing-cf82a3e190b8": "cf82a3e190b8", "operations/1-where-it-runs": "a7adc49b68fd", "operations/10-backing-up": "43cce55fc1b1", "operations/11-restoring": "c595700710d6", "operations/12-rolling-back": "b6fc6541030b", "operations/2-daily-checklist": "9e16a334359f", "operations/3-monitors": "ae7b0949f0c4", "operations/4-jobs": "aeb9457d0096", "operations/5-processes": "c716ccf016bd", "operations/6-channels": "98972c7a1c6e", "operations/7-dependencies": "996e62704076", "operations/8-endpoints": "9568d30e069e", "operations/9-settings": "00ddd17ec7bd", "operations/case-operations-guide": "b092feaad8fd", "others/left": "d21e992ba697", "others/left/permissions": "9388910ff619", "others/left/questions": "ab067e193e84", "others/left/roles": "9992b54cbad4", "others/left/specarch": "3bc923d63882", "others/left/workflows": "5f1fcf94a072", "others/problems": "b771741c75c6", "others/workflows/waiver": "019e0b7e2ff3", "requirements-specification/front/case-requirements-specification": "380d5f12f48c", "requirements-specification/front/change-history": "13f28993f317", "requirements-specification/problems": "13d40ddde9c2", "requirements/1-purpose-and-scope": "593c29d155e1", "requirements/2-stakeholders": "17d58c56092f", "requirements/3-requirements": "8ba81117beb6", "requirements/case-requirements-specification": "5941a036759a", "technical-specification/front/case-technical-specification": "10f56da77a2f", "technical-specification/front/change-history": "13f28993f317", "technical-specification/problems": "5bb511115432", "techspec/1-introduction-and-goals": "ea967ea0a0bf", "techspec/10-quality-requirements": "df43f961fbbf", "techspec/13-requirements": "da7eb4bde6d7", "techspec/3-context": "4a19662ce070", "techspec/5-building-blocks": "37ce4d1e4a6a", "techspec/6-runtime-view": "a19ef08a7ed4", "techspec/8-cross-cutting-concepts": "38929621ca8c", "techspec/case-technical-specification": "85468202538d", "techspec/http-operations": "cb8d0a09aa56", "techspec/permissions": "d0456295d336", "techspec/requirements": "bfee278a431c", "techspec/stakeholders": "6871584b7ddc", "techspec/traceability": "213fa4151714", "test-document/front/case-test-document": "906a5e9f2195", "test-document/front/change-history": "13f28993f317", "test-document/problems": "dd78ea3e4f57", "testplan/1-levels-and-how-the-tests-run": "bc3e304eea83", "testplan/2-test-cases": "6af4db39a22e", "testplan/3-derived-cases-left-out": "53319c1f17ea", "testplan/case-test-plan": "68c4147fa620", "testplan/workflow-waiver": "bed7d5b131cc", "traceability/1-requirements-to-design-and-verification": "d11596f751e6", "traceability/2-gaps": "1ece2c5245d6", "traceability/case-traceability-matrix": "059b14ca14e7"}, "words": {"books": "Books", "changed": "The text changed after the check by %s on %s", "checked": "Checked by %s on %s", "clean": "No error and no warning.", "commands": "Other commands that only read", "contents": "Contents", "counts": "Errors: %d. Warnings: %d.", "dark": "Dark", "found": "%d of %d", "hidePanel": "Hide panel", "larger": "Larger text", "left": "%d parts that no book shows", "light": "Light", "lostAt": "Time", "lostBy": "Role", "lostLine": "Line", "lostMarks": "Marks that match no line now", "lostName": "Person", "lostText": "Digest of the text", "lostWhy": "Each mark is in its file as it was written. The page has no line with its name now, so it shows no tick for it.", "mark": "to the list of this book", "next": "Next", "nextOpen": "Next not checked", "noAnswer": "The local service does not answer: %s. Start it again with specarch document html --open.", "none": "nothing found", "notSaved": "The mark is not saved: %s", "oldMarks": "Marks that match no line now: %d. They stay in the file %s, and the panel lists them.", "panel": "Checks of the specification", "previous": "Previous", "progress": "%d of %d checked", "run": "Run it", "running": "Running %s…", "search": "Search every book", "showPanel": "Show panel", "side": "Contents list", "smaller": "Smaller text", "stale": "The page could not be made again. The last good page stands below. The reason: %s", "system": "As the system", "theme": "Colours", "tick": "Mark as checked", "validate": "Validate", "version": "version %s", "wide": "Full width"}}</script>
+<div id="panelgrip" role="separator" aria-orientation="vertical" aria-valuemin="240" aria-valuemax="900" aria-label="Width of the panel" title="Drag to change the width. Double-click for the normal width." tabindex="0" hidden></div>
+<script type="application/json" id="data">{"elements": {"/entities/Member": ["/entities/Member", "d7ed8005c79b"], "/entities/Waiver": ["/entities/Waiver", "1cf7d493abb2"], "/info": ["/info", "f390eba85892"], "/paths/~1waivers/post": ["/paths/~1waivers/post", "84774441f467"], "/paths/~1waivers~1%7BwaiverId%7D~1grant/post": ["/paths/~1waivers~1{waiverId}~1grant/post", "65f7960850e9"], "/permissions/waivers.approve": ["/permissions/waivers.approve", "e00b1615394c"], "/permissions/waivers.ask": ["/permissions/waivers.ask", "b9bea9a428c9"], "/permissions/waivers.decide": ["/permissions/waivers.decide", "21913326b285"], "/questions/Q-1": ["/questions/Q-1", "e2cd76c11ecd"], "/requirements/CASE-1": ["/requirements/CASE-1", "7fb4809f53a7"], "/roles/desk": ["/roles/desk", "401751916944"], "/roles/lead": ["/roles/lead", "85229a68dd02"], "/roles/manager": ["/roles/manager", "9e71eabddfb5"], "/stakeholders/manager": ["/stakeholders/manager", "f9ba028c76a6"], "/tests/waiver-requester-approves-own-request": ["/tests/waiver-requester-approves-own-request", "5b475baeb0e0"], "/workflows/waiver": ["/workflows/waiver", "14a91632ee03"]}, "lines": {"brd/1-purpose-and-scope": "d3deca46aa0a", "brd/2-problem": "a34f5664b97e", "brd/3-goals": "96d095bc610e", "brd/4-out-of-scope": "3e4566b5a6ee", "brd/5-quality-goals": "17dbbc0699e3", "brd/6-stakeholders": "6be79540db5f", "brd/7-business-requirements": "cd723aa4af11", "brd/case-business-requirements-document": "883a0fc0757e", "business-requirements/front/change-history": "13f28993f317", "business-requirements/problems": "e38d56ade9a4", "deployment/case-deployment-guide": "10010b7ba1d0", "drawing-1a6d1201e02b": "1a6d1201e02b", "drawing-3fe550afcd34": "3fe550afcd34", "drawing-9d0bbb15bbf8": "9d0bbb15bbf8", "drawing-a2664d1f7eec": "a2664d1f7eec", "drawing-cf82a3e190b8": "cf82a3e190b8", "operations/1-where-it-runs": "a7adc49b68fd", "operations/10-backing-up": "43cce55fc1b1", "operations/11-restoring": "c595700710d6", "operations/12-rolling-back": "b6fc6541030b", "operations/2-daily-checklist": "9e16a334359f", "operations/3-monitors": "ae7b0949f0c4", "operations/4-jobs": "aeb9457d0096", "operations/5-processes": "c716ccf016bd", "operations/6-channels": "98972c7a1c6e", "operations/7-dependencies": "996e62704076", "operations/8-endpoints": "9568d30e069e", "operations/9-settings": "00ddd17ec7bd", "operations/case-operations-guide": "b092feaad8fd", "others/left": "d21e992ba697", "others/left/permissions": "9388910ff619", "others/left/questions": "ab067e193e84", "others/left/roles": "9992b54cbad4", "others/left/specarch": "3bc923d63882", "others/left/workflows": "5f1fcf94a072", "others/problems": "b771741c75c6", "others/workflows/waiver": "019e0b7e2ff3", "requirements-specification/front/case-requirements-specification": "380d5f12f48c", "requirements-specification/front/change-history": "13f28993f317", "requirements-specification/problems": "13d40ddde9c2", "requirements/1-purpose-and-scope": "593c29d155e1", "requirements/2-stakeholders": "17d58c56092f", "requirements/3-requirements": "8ba81117beb6", "requirements/case-requirements-specification": "5941a036759a", "technical-specification/front/case-technical-specification": "10f56da77a2f", "technical-specification/front/change-history": "13f28993f317", "technical-specification/problems": "5bb511115432", "techspec/1-introduction-and-goals": "ea967ea0a0bf", "techspec/10-quality-requirements": "df43f961fbbf", "techspec/13-requirements": "da7eb4bde6d7", "techspec/3-context": "4a19662ce070", "techspec/5-building-blocks": "37ce4d1e4a6a", "techspec/6-runtime-view": "a19ef08a7ed4", "techspec/8-cross-cutting-concepts": "38929621ca8c", "techspec/case-technical-specification": "85468202538d", "techspec/http-operations": "cb8d0a09aa56", "techspec/permissions": "d0456295d336", "techspec/requirements": "bfee278a431c", "techspec/stakeholders": "6871584b7ddc", "techspec/traceability": "213fa4151714", "test-document/front/case-test-document": "906a5e9f2195", "test-document/front/change-history": "13f28993f317", "test-document/problems": "dd78ea3e4f57", "testplan/1-levels-and-how-the-tests-run": "bc3e304eea83", "testplan/2-test-cases": "6af4db39a22e", "testplan/3-derived-cases-left-out": "53319c1f17ea", "testplan/case-test-plan": "68c4147fa620", "testplan/workflow-waiver": "bed7d5b131cc", "traceability/1-requirements-to-design-and-verification": "d11596f751e6", "traceability/2-gaps": "1ece2c5245d6", "traceability/case-traceability-matrix": "059b14ca14e7"}, "words": {"books": "Books", "changed": "The text changed after the check by %s on %s", "checked": "Checked by %s on %s", "clean": "No error and no warning.", "commands": "Other commands that only read", "contents": "Contents", "counts": "Errors: %d. Warnings: %d.", "dark": "Dark", "dragPanel": "Drag to change the width. Double-click for the normal width.", "found": "%d of %d", "hidePanel": "Hide panel", "larger": "Larger text", "left": "%d parts that no book shows", "light": "Light", "lostAt": "Time", "lostBy": "Role", "lostLine": "Line", "lostMarks": "Marks that match no line now", "lostName": "Person", "lostText": "Digest of the text", "lostWhy": "Each mark is in its file as it was written. The page has no line with its name now, so it shows no tick for it.", "mark": "to the list of this book", "next": "Next", "nextOpen": "Next not checked", "noAnswer": "The local service does not answer: %s. Start it again with specarch document html --open.", "none": "nothing found", "notSaved": "The mark is not saved: %s", "oldMarks": "Marks that match no line now: %d. They stay in the file %s, and the panel lists them.", "panel": "Checks of the specification", "panelWidth": "Width of the panel", "previous": "Previous", "progress": "%d of %d checked", "run": "Run it", "running": "Running %s…", "search": "Search every book", "showPanel": "Show panel", "side": "Contents list", "smaller": "Smaller text", "stale": "The page could not be made again. The last good page stands below. The reason: %s", "system": "As the system", "theme": "Colours", "tick": "Mark as checked", "validate": "Validate", "version": "version %s", "wide": "Full width"}}</script>
 <script>// The page of specarch document html: the tabs, the search and the view. The
 // text of the page is complete without this file. When the page comes from
 // specarch document html --open, it also has the ticks and the panel.
@@ -841,7 +829,7 @@ const show = (book) => {
     if (one === book) one.removeAttribute('hidden'); else one.setAttribute('hidden', 'until-found');
   }
   for (const tab of document.querySelectorAll('#books a')) tab.setAttribute('aria-current', String(tab.dataset.book === book.id));
-  for (const list of document.querySelectorAll('#side ul')) list.classList.toggle('open', list.dataset.book === book.id);
+  for (const list of document.querySelectorAll('#side > ul')) list.classList.toggle('open', list.dataset.book === book.id);
 };
 const aim = (line, className) => {
   document.querySelectorAll(`.${className}`).forEach((one) => one.classList.remove(className));
@@ -871,13 +859,32 @@ part('tabs', () => {
   go(location.hash.slice(1));
 });
 
+// Each entry with entries below it gets a button that opens and closes them.
+const openList = (list, on) => {
+  list.hidden = !on;
+  const twist = list.parentElement.querySelector(':scope > .twist');
+  if (twist) { twist.setAttribute('aria-expanded', String(on)); twist.textContent = on ? '▾' : '▸'; }
+};
+part('levels', () => {
+  for (const list of document.querySelectorAll('#side li > ul')) {
+    const entry = list.parentElement, name = entry.querySelector(':scope > a');
+    const twist = make('button', { type: 'button', className: 'twist' });
+    twist.setAttribute('aria-label', name.textContent);
+    twist.addEventListener('click', () => openList(list, list.hidden));
+    entry.prepend(twist);
+    openList(list, entry.classList.contains('l1'));
+  }
+});
+
 part('contents', () => {
   const links = new Map([...document.querySelectorAll('#side a')].map((link) => [link.getAttribute('href').slice(1), link]));
   const seen = new IntersectionObserver((entries) => {
     const first = entries.filter((one) => one.isIntersecting)[0];
     if (!first) return;
     document.querySelectorAll('#side a[aria-current]').forEach((one) => one.removeAttribute('aria-current'));
-    links.get(first.target.id)?.setAttribute('aria-current', 'true');
+    const here = links.get(first.target.id);
+    here?.setAttribute('aria-current', 'true');
+    for (let list = here?.closest('li > ul'); list; list = list.parentElement.closest('li > ul')) openList(list, true);
   }, { rootMargin: '-15% 0px -75% 0px' });
   for (const id of links.keys()) { const heading = byId(id); if (heading) seen.observe(heading); }
 });
@@ -914,13 +921,18 @@ part('search', () => {
 // The view is kept in the browser of the reader, never in the project.
 part('view', () => {
   const kept = () => { try { return JSON.parse(localStorage.getItem('specarch-view')) || {}; } catch { return {}; } };
-  const view = { theme: '', size: 15, wide: false, side: true, ...kept() };
+  const view = { theme: '', size: 15, wide: false, side: true, panel: 380, ...kept() };
   const apply = (keep) => {
     if (view.theme === 'light' || view.theme === 'dark') root.dataset.theme = view.theme; else delete root.dataset.theme;
     view.size = Math.min(24, Math.max(11, Number(view.size) || 15));
     root.style.setProperty('--size', `${view.size}px`);
     root.toggleAttribute('data-wide', Boolean(view.wide));
     root.toggleAttribute('data-noside', !view.side);
+    view.panel = Math.round(Math.min(900, Math.max(240, Number(view.panel) || 380)));
+    // A narrow window shows a narrower panel and leaves room for the text; the kept width stays.
+    const shown = Math.round(Math.max(240, Math.min(view.panel, innerWidth * 0.7, innerWidth - (view.side ? 300 : 0) - 320)));
+    root.style.setProperty('--panelwidth', `${shown}px`);
+    byId('panelgrip')?.setAttribute('aria-valuenow', shown);
     byId('theme').value = root.dataset.theme || '';
     byId('wide').setAttribute('aria-pressed', String(Boolean(view.wide)));
     byId('sidebutton').setAttribute('aria-pressed', String(Boolean(view.side)));
@@ -931,6 +943,19 @@ part('view', () => {
   byId('larger').addEventListener('click', () => { view.size += 1; apply(true); });
   byId('wide').addEventListener('click', () => { view.wide = !view.wide; apply(true); });
   byId('sidebutton').addEventListener('click', () => { view.side = !view.side; apply(true); });
+  const grip = byId('panelgrip'); // a template of a person may have none
+  if (grip) {
+    const wide = (width) => { view.panel = width; apply(true); };
+    grip.addEventListener('pointerdown', (event) => {
+      if (event.button) return;
+      grip.setPointerCapture(event.pointerId);
+      document.body.classList.add('dragged'); grip.classList.add('dragged');
+    });
+    grip.addEventListener('pointermove', (event) => { if (grip.classList.contains('dragged')) wide(innerWidth - event.clientX); });
+    for (const end of ['pointerup', 'pointercancel']) grip.addEventListener(end, () => { document.body.classList.remove('dragged'); grip.classList.remove('dragged'); });
+    grip.addEventListener('dblclick', () => wide(380));
+    grip.addEventListener('keydown', (event) => { const step = { ArrowLeft: 16, ArrowRight: -16 }[event.key]; if (step) { event.preventDefault(); wide(view.panel + step); } });
+  }
   apply(false);
 });
 
@@ -1015,6 +1040,7 @@ if (root.dataset.mode === 'served') part('service', () => {
 
   const panel = (on) => {
     byId('panel').hidden = !on;
+    if (byId('panelgrip')) byId('panelgrip').hidden = !on;
     root.toggleAttribute('data-panel', on);
     byId('panelbutton').setAttribute('aria-expanded', String(on));
     byId('panelbutton').textContent = on ? WORDS.hidePanel : WORDS.showPanel;

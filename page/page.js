@@ -31,7 +31,7 @@ const show = (book) => {
     if (one === book) one.removeAttribute('hidden'); else one.setAttribute('hidden', 'until-found');
   }
   for (const tab of document.querySelectorAll('#books a')) tab.setAttribute('aria-current', String(tab.dataset.book === book.id));
-  for (const list of document.querySelectorAll('#side ul')) list.classList.toggle('open', list.dataset.book === book.id);
+  for (const list of document.querySelectorAll('#side > ul')) list.classList.toggle('open', list.dataset.book === book.id);
 };
 const aim = (line, className) => {
   document.querySelectorAll(`.${className}`).forEach((one) => one.classList.remove(className));
@@ -61,13 +61,32 @@ part('tabs', () => {
   go(location.hash.slice(1));
 });
 
+// Each entry with entries below it gets a button that opens and closes them.
+const openList = (list, on) => {
+  list.hidden = !on;
+  const twist = list.parentElement.querySelector(':scope > .twist');
+  if (twist) { twist.setAttribute('aria-expanded', String(on)); twist.textContent = on ? '▾' : '▸'; }
+};
+part('levels', () => {
+  for (const list of document.querySelectorAll('#side li > ul')) {
+    const entry = list.parentElement, name = entry.querySelector(':scope > a');
+    const twist = make('button', { type: 'button', className: 'twist' });
+    twist.setAttribute('aria-label', name.textContent);
+    twist.addEventListener('click', () => openList(list, list.hidden));
+    entry.prepend(twist);
+    openList(list, entry.classList.contains('l1'));
+  }
+});
+
 part('contents', () => {
   const links = new Map([...document.querySelectorAll('#side a')].map((link) => [link.getAttribute('href').slice(1), link]));
   const seen = new IntersectionObserver((entries) => {
     const first = entries.filter((one) => one.isIntersecting)[0];
     if (!first) return;
     document.querySelectorAll('#side a[aria-current]').forEach((one) => one.removeAttribute('aria-current'));
-    links.get(first.target.id)?.setAttribute('aria-current', 'true');
+    const here = links.get(first.target.id);
+    here?.setAttribute('aria-current', 'true');
+    for (let list = here?.closest('li > ul'); list; list = list.parentElement.closest('li > ul')) openList(list, true);
   }, { rootMargin: '-15% 0px -75% 0px' });
   for (const id of links.keys()) { const heading = byId(id); if (heading) seen.observe(heading); }
 });
@@ -104,13 +123,18 @@ part('search', () => {
 // The view is kept in the browser of the reader, never in the project.
 part('view', () => {
   const kept = () => { try { return JSON.parse(localStorage.getItem('specarch-view')) || {}; } catch { return {}; } };
-  const view = { theme: '', size: 15, wide: false, side: true, ...kept() };
+  const view = { theme: '', size: 15, wide: false, side: true, panel: 380, ...kept() };
   const apply = (keep) => {
     if (view.theme === 'light' || view.theme === 'dark') root.dataset.theme = view.theme; else delete root.dataset.theme;
     view.size = Math.min(24, Math.max(11, Number(view.size) || 15));
     root.style.setProperty('--size', `${view.size}px`);
     root.toggleAttribute('data-wide', Boolean(view.wide));
     root.toggleAttribute('data-noside', !view.side);
+    view.panel = Math.round(Math.min(900, Math.max(240, Number(view.panel) || 380)));
+    // A narrow window shows a narrower panel and leaves room for the text; the kept width stays.
+    const shown = Math.round(Math.max(240, Math.min(view.panel, innerWidth * 0.7, innerWidth - (view.side ? 300 : 0) - 320)));
+    root.style.setProperty('--panelwidth', `${shown}px`);
+    byId('panelgrip')?.setAttribute('aria-valuenow', shown);
     byId('theme').value = root.dataset.theme || '';
     byId('wide').setAttribute('aria-pressed', String(Boolean(view.wide)));
     byId('sidebutton').setAttribute('aria-pressed', String(Boolean(view.side)));
@@ -121,6 +145,19 @@ part('view', () => {
   byId('larger').addEventListener('click', () => { view.size += 1; apply(true); });
   byId('wide').addEventListener('click', () => { view.wide = !view.wide; apply(true); });
   byId('sidebutton').addEventListener('click', () => { view.side = !view.side; apply(true); });
+  const grip = byId('panelgrip'); // a template of a person may have none
+  if (grip) {
+    const wide = (width) => { view.panel = width; apply(true); };
+    grip.addEventListener('pointerdown', (event) => {
+      if (event.button) return;
+      grip.setPointerCapture(event.pointerId);
+      document.body.classList.add('dragged'); grip.classList.add('dragged');
+    });
+    grip.addEventListener('pointermove', (event) => { if (grip.classList.contains('dragged')) wide(innerWidth - event.clientX); });
+    for (const end of ['pointerup', 'pointercancel']) grip.addEventListener(end, () => { document.body.classList.remove('dragged'); grip.classList.remove('dragged'); });
+    grip.addEventListener('dblclick', () => wide(380));
+    grip.addEventListener('keydown', (event) => { const step = { ArrowLeft: 16, ArrowRight: -16 }[event.key]; if (step) { event.preventDefault(); wide(view.panel + step); } });
+  }
   apply(false);
 });
 
@@ -205,6 +242,7 @@ if (root.dataset.mode === 'served') part('service', () => {
 
   const panel = (on) => {
     byId('panel').hidden = !on;
+    if (byId('panelgrip')) byId('panelgrip').hidden = !on;
     root.toggleAttribute('data-panel', on);
     byId('panelbutton').setAttribute('aria-expanded', String(on));
     byId('panelbutton').textContent = on ? WORDS.hidePanel : WORDS.showPanel;

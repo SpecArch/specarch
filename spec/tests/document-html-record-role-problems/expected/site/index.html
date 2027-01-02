@@ -83,6 +83,8 @@ h4 { font-size: 1.15em; } h5, h6 { font-size: 1em; }
 table { border-collapse: collapse; }
 th, td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; vertical-align: top; min-width: 5em; }
 th { background: var(--card); }
+table.even { table-layout: fixed; width: 100%; }
+table.even th, table.even td { overflow-wrap: anywhere; min-width: 0; }
 pre { overflow-x: auto; margin: 0 0 1em; padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 5px; }
 td pre { margin: 0; padding: 4px; border: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 code { font: .9em ui-monospace, Menlo, Consolas, monospace; }
@@ -102,20 +104,25 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
 /* Without the script, and in print, every book stands one after the other. */
 .script, .served { display: none !important; }
 #side ul { list-style: none; margin: 0; padding: 0; }
-#side li { margin: 0; }
+#side li { margin: 0; position: relative; }
+#side .twist { position: absolute; left: 2px; top: 2px; width: 14px; padding: 0; border: 0; background: none; color: var(--muted); }
 #side a { display: block; padding: 3px 12px; text-decoration: none; overflow-wrap: anywhere; }
-#side .l1 a { font-weight: 600; margin-top: 6px; } #side .l2 a { padding-left: 24px; } #side .l3 a { padding-left: 38px; font-size: .93em; }
+#side .l1 > a { font-weight: 600; margin-top: 6px; padding-left: 18px; } #side .l2 > a { padding-left: 24px; } #side .l3 > a { padding-left: 38px; font-size: .93em; } #side .l4 > a { padding-left: 52px; font-size: .93em; } #side .l5 > a { padding-left: 66px; font-size: .9em; }
+#side .l1 > .twist { top: 8px; } #side .l2 > .twist { left: 9px; } #side .l3 > .twist { left: 23px; } #side .l4 > .twist { left: 37px; }
 #side { padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .js .script, .js[data-mode="served"] .served:not([hidden]) { display: flex !important; }
 .js[data-mode="served"] #panel:not([hidden]) { display: block !important; }
 .js body { padding-top: var(--top); }
 .js #bar { position: fixed; inset: 0 0 auto; z-index: 5; max-height: 60vh; overflow-y: auto; }
 .js #side { position: fixed; inset: var(--top) auto 0 0; width: var(--sidewidth); overflow-y: auto; border: 0; border-right: 1px solid var(--line); background: var(--card); padding: 6px 0 40px; font-size: 14px; }
-.js #side ul:not(.open) { display: none; }
+.js #side > ul:not(.open) { display: none; }
 .js #side a[aria-current="true"] { background: var(--paper); box-shadow: inset 3px 0 var(--link); }
 .js:not([data-noside]) main { margin-left: var(--sidewidth); }
 .js[data-noside] #side { display: none; }
 .js .bookname { display: none; }
+#panelgrip { position: fixed; inset: var(--top) calc(var(--panelwidth) - 4px) 0 auto; width: 8px; z-index: 5; cursor: col-resize; touch-action: none; }
+#panelgrip:hover, #panelgrip:focus-visible, #panelgrip.dragged { background: var(--link); opacity: .55; outline: none; }
+body.dragged { cursor: col-resize; user-select: none; }
 .js .book + .book { border: 0; margin: 0; }
 #panel { position: fixed; inset: var(--top) 0 0 auto; width: min(var(--panelwidth), 100vw); overflow-y: auto; z-index: 4; padding: 10px 14px 40px; background: var(--card); border-left: 1px solid var(--line); font-size: 14px; }
 #panel h2 { margin: 4px 0 8px; font-size: 17px; } #panel h3 { font-size: 15px; }
@@ -130,13 +137,14 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
   .js #side { position: static; width: auto; max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); }
   .js:not([data-noside]) main { margin-left: 0; }
   .js[data-panel] main { margin-right: 0; }
+  #panelgrip { display: none; }
   #bar { padding: 8px 12px 0; } main { padding: 8px 14px 60px; }
 }
 @media print {
   :root, :root[data-theme] { color-scheme: light; --paper: #ffffff; --card: #f5f6f8; --ink: #000000; --muted: #444444; --line: #bbbbbb; --link: #0b3d75; --mark: #8a5300; --markback: #ffffff; }
   .js body { padding-top: 0; }
   .js #bar { position: static; max-height: none; background: none; }
-  #books, .js #side, #side, .js .script, .js[data-mode="served"] .served:not([hidden]), .js[data-mode="served"] #panel:not([hidden]), .tick, #notice { display: none !important; }
+  #books, .js #side, #side, .js .script, .js[data-mode="served"] .served:not([hidden]), .js[data-mode="served"] #panel:not([hidden]), .tick, #notice, #panelgrip, #side .twist { display: none !important; }
   .js main, .js:not([data-noside]) main, .js[data-panel] main { margin: 0; max-width: none; padding: 0; }
   .js .book, .js .book[hidden] { display: block !important; content-visibility: visible !important; }
   .js .bookname { display: block; }
@@ -162,40 +170,28 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
 </nav>
 </header>
 <nav id="side" aria-label="Contents">
-<ul data-book="business-requirements"><li class="l1"><a href="#business-requirements/front/lending-business-requirements-document">Lending: business requirements document</a></li>
-<li class="l2"><a href="#business-requirements/front/change-history">Change history</a></li>
-<li class="l1"><a href="#business-requirements/brd/lending-business-requirements-document">Lending: business requirements document</a></li>
-<li class="l2"><a href="#business-requirements/brd/1-purpose-and-scope">1. Purpose and scope</a></li>
+<ul data-book="business-requirements"><li class="l1"><a href="#business-requirements/front/lending-business-requirements-document">Lending: business requirements document</a><ul class="open"><li class="l2"><a href="#business-requirements/front/change-history">Change history</a></li></ul></li>
+<li class="l1"><a href="#business-requirements/brd/lending-business-requirements-document">Lending: business requirements document</a><ul class="open"><li class="l2"><a href="#business-requirements/brd/1-purpose-and-scope">1. Purpose and scope</a></li>
 <li class="l2"><a href="#business-requirements/brd/2-problem">2. Problem</a></li>
 <li class="l2"><a href="#business-requirements/brd/3-goals">3. Goals</a></li>
 <li class="l2"><a href="#business-requirements/brd/4-out-of-scope">4. Out of scope</a></li>
 <li class="l2"><a href="#business-requirements/brd/5-quality-goals">5. Quality goals</a></li>
 <li class="l2"><a href="#business-requirements/brd/6-stakeholders">6. Stakeholders</a></li>
-<li class="l2"><a href="#business-requirements/brd/7-business-requirements">7. Business requirements</a></li>
+<li class="l2"><a href="#business-requirements/brd/7-business-requirements">7. Business requirements</a></li></ul></li>
 <li class="l1"><a href="#business-requirements/problems">Problems and gaps</a></li></ul>
-<ul data-book="requirements-specification"><li class="l1"><a href="#requirements-specification/front/lending-requirements-specification">Lending: requirements specification</a></li>
-<li class="l2"><a href="#requirements-specification/front/change-history">Change history</a></li>
-<li class="l1"><a href="#requirements-specification/requirements/lending-requirements-specification">Lending: requirements specification</a></li>
-<li class="l2"><a href="#requirements-specification/requirements/1-purpose-and-scope">1. Purpose and scope</a></li>
-<li class="l2"><a href="#requirements-specification/requirements/2-stakeholders">2. Stakeholders</a></li>
-<li class="l1"><a href="#requirements-specification/traceability/lending-traceability-matrix">Lending: traceability matrix</a></li>
-<li class="l2"><a href="#requirements-specification/traceability/1-requirements-to-design-and-verification">1. Requirements to design and verification</a></li>
-<li class="l2"><a href="#requirements-specification/traceability/2-gaps">2. Gaps</a></li>
+<ul data-book="requirements-specification"><li class="l1"><a href="#requirements-specification/front/lending-requirements-specification">Lending: requirements specification</a><ul class="open"><li class="l2"><a href="#requirements-specification/front/change-history">Change history</a></li></ul></li>
+<li class="l1"><a href="#requirements-specification/requirements/lending-requirements-specification">Lending: requirements specification</a><ul class="open"><li class="l2"><a href="#requirements-specification/requirements/1-purpose-and-scope">1. Purpose and scope</a></li>
+<li class="l2"><a href="#requirements-specification/requirements/2-stakeholders">2. Stakeholders</a></li></ul></li>
+<li class="l1"><a href="#requirements-specification/traceability/lending-traceability-matrix">Lending: traceability matrix</a><ul class="open"><li class="l2"><a href="#requirements-specification/traceability/1-requirements-to-design-and-verification">1. Requirements to design and verification</a></li>
+<li class="l2"><a href="#requirements-specification/traceability/2-gaps">2. Gaps</a></li></ul></li>
 <li class="l1"><a href="#requirements-specification/problems">Problems and gaps</a></li></ul>
-<ul data-book="technical-specification"><li class="l1"><a href="#technical-specification/front/lending-technical-specification">Lending: technical specification</a></li>
-<li class="l2"><a href="#technical-specification/front/change-history">Change history</a></li>
-<li class="l1"><a href="#technical-specification/techspec/lending-technical-specification">Lending: technical specification</a></li>
-<li class="l2"><a href="#technical-specification/techspec/1-introduction-and-goals">1. Introduction and goals</a></li>
-<li class="l3"><a href="#technical-specification/techspec/stakeholders">Stakeholders</a></li>
-<li class="l2"><a href="#technical-specification/techspec/5-building-blocks">5. Building blocks</a></li>
-<li class="l3"><a href="#technical-specification/techspec/loan">Loan</a></li>
-<li class="l2"><a href="#technical-specification/techspec/7-deployment-and-implementation">7. Deployment and implementation</a></li>
-<li class="l3"><a href="#technical-specification/techspec/environments">Environments</a></li>
-<li class="l3"><a href="#technical-specification/techspec/commissioning-checks">Commissioning checks</a></li>
-<li class="l1"><a href="#technical-specification/deployment/lending-deployment-guide">Lending: deployment guide</a></li>
-<li class="l2"><a href="#technical-specification/deployment/1-environments">1. Environments</a></li>
-<li class="l1"><a href="#technical-specification/operations/lending-operations-guide">Lending: operations guide</a></li>
-<li class="l2"><a href="#technical-specification/operations/1-where-it-runs">1. Where it runs</a></li>
+<ul data-book="technical-specification"><li class="l1"><a href="#technical-specification/front/lending-technical-specification">Lending: technical specification</a><ul class="open"><li class="l2"><a href="#technical-specification/front/change-history">Change history</a></li></ul></li>
+<li class="l1"><a href="#technical-specification/techspec/lending-technical-specification">Lending: technical specification</a><ul class="open"><li class="l2"><a href="#technical-specification/techspec/1-introduction-and-goals">1. Introduction and goals</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/stakeholders">Stakeholders</a></li></ul></li>
+<li class="l2"><a href="#technical-specification/techspec/5-building-blocks">5. Building blocks</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/loan">Loan</a></li></ul></li>
+<li class="l2"><a href="#technical-specification/techspec/7-deployment-and-implementation">7. Deployment and implementation</a><ul class="open"><li class="l3"><a href="#technical-specification/techspec/environments">Environments</a></li>
+<li class="l3"><a href="#technical-specification/techspec/commissioning-checks">Commissioning checks</a><ul class="open"><li class="l4"><a href="#technical-specification/techspec/list-opens-smoke-in-production">list-opens (smoke, in production)</a></li></ul></li></ul></li></ul></li>
+<li class="l1"><a href="#technical-specification/deployment/lending-deployment-guide">Lending: deployment guide</a><ul class="open"><li class="l2"><a href="#technical-specification/deployment/1-environments">1. Environments</a></li></ul></li>
+<li class="l1"><a href="#technical-specification/operations/lending-operations-guide">Lending: operations guide</a><ul class="open"><li class="l2"><a href="#technical-specification/operations/1-where-it-runs">1. Where it runs</a></li>
 <li class="l2"><a href="#technical-specification/operations/2-daily-checklist">2. Daily checklist</a></li>
 <li class="l2"><a href="#technical-specification/operations/3-monitors">3. Monitors</a></li>
 <li class="l2"><a href="#technical-specification/operations/4-jobs">4. Jobs</a></li>
@@ -206,20 +202,16 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
 <li class="l2"><a href="#technical-specification/operations/9-settings">9. Settings</a></li>
 <li class="l2"><a href="#technical-specification/operations/10-backing-up">10. Backing up</a></li>
 <li class="l2"><a href="#technical-specification/operations/11-restoring">11. Restoring</a></li>
-<li class="l2"><a href="#technical-specification/operations/12-rolling-back">12. Rolling back</a></li>
+<li class="l2"><a href="#technical-specification/operations/12-rolling-back">12. Rolling back</a></li></ul></li>
 <li class="l1"><a href="#technical-specification/problems">Problems and gaps</a></li></ul>
-<ul data-book="test-document"><li class="l1"><a href="#test-document/front/lending-test-document">Lending: test document</a></li>
-<li class="l2"><a href="#test-document/front/change-history">Change history</a></li>
-<li class="l1"><a href="#test-document/testplan/lending-test-plan">Lending: test plan</a></li>
-<li class="l2"><a href="#test-document/testplan/1-levels-and-how-the-tests-run">1. Levels and how the tests run</a></li>
-<li class="l1"><a href="#test-document/traceability/lending-traceability-matrix">Lending: traceability matrix</a></li>
-<li class="l2"><a href="#test-document/traceability/1-requirements-to-design-and-verification">1. Requirements to design and verification</a></li>
-<li class="l2"><a href="#test-document/traceability/2-gaps">2. Gaps</a></li>
+<ul data-book="test-document"><li class="l1"><a href="#test-document/front/lending-test-document">Lending: test document</a><ul class="open"><li class="l2"><a href="#test-document/front/change-history">Change history</a></li></ul></li>
+<li class="l1"><a href="#test-document/testplan/lending-test-plan">Lending: test plan</a><ul class="open"><li class="l2"><a href="#test-document/testplan/1-levels-and-how-the-tests-run">1. Levels and how the tests run</a></li></ul></li>
+<li class="l1"><a href="#test-document/traceability/lending-traceability-matrix">Lending: traceability matrix</a><ul class="open"><li class="l2"><a href="#test-document/traceability/1-requirements-to-design-and-verification">1. Requirements to design and verification</a></li>
+<li class="l2"><a href="#test-document/traceability/2-gaps">2. Gaps</a></li></ul></li>
 <li class="l1"><a href="#test-document/problems">Problems and gaps</a></li></ul>
-<ul data-book="others"><li class="l1"><a href="#others/left">Parts that no book shows</a></li>
-<li class="l2"><a href="#others/left/info">info</a></li>
+<ul data-book="others"><li class="l1"><a href="#others/left">Parts that no book shows</a><ul class="open"><li class="l2"><a href="#others/left/info">info</a></li>
 <li class="l2"><a href="#others/left/sources">sources</a></li>
-<li class="l2"><a href="#others/left/stakeholdersComplete">stakeholdersComplete</a></li>
+<li class="l2"><a href="#others/left/stakeholdersComplete">stakeholdersComplete</a></li></ul></li>
 <li class="l1"><a href="#others/problems">All problems and open questions</a></li></ul>
 </nav>
 <main>
@@ -368,7 +360,7 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
 <p>Run on the installed system before it is handed over. The results of each run are records kept outside the specification.</p>
 <h5 id="technical-specification/techspec/list-opens-smoke-in-production"><span class="at" id="/checks/list-opens"></span>list-opens (smoke, in production)</h5>
 <p>The list opens.</p>
-<div class="scroll"><table><thead><tr><th>Step</th><th>Action</th><th>Check</th></tr></thead><tbody>
+<div class="scroll"><table class="even"><thead><tr><th>Step</th><th>Action</th><th>Check</th></tr></thead><tbody>
 <tr><td><span class="at" id="/checks/list-opens/steps/0"></span><span class="at" id="/checks/list-opens/steps"></span>1. Open</td><td>Open the list.</td><td>The list opens.</td></tr>
 </tbody></table></div></article>
 <article><h2 id="technical-specification/deployment/lending-deployment-guide">Lending: deployment guide</h2>
@@ -490,7 +482,8 @@ figure.screen iframe { width: 100%; height: 420px; border: 1px solid var(--line)
 </section>
 </main>
 <aside id="panel" class="served" aria-label="Checks of the specification" hidden><h2>Checks of the specification</h2><div id="result" role="status"></div><h3>Other commands that only read</h3><div id="tools"></div><div id="answer" role="status"></div><section id="lost" hidden><h3>Marks that match no line now</h3><p>Each mark is in its file as it was written. The page has no line with its name now, so it shows no tick for it.</p><div class="scroll"><table><thead><tr><th>Time</th><th>Role</th><th>Person</th><th>Digest of the text</th><th>Line</th></tr></thead><tbody id="lostlist"></tbody></table></div></section></aside>
-<script type="application/json" id="data">{"elements": {}, "lines": {}, "words": {"books": "Books", "changed": "The text changed after the check by %s on %s", "checked": "Checked by %s on %s", "clean": "No error and no warning.", "commands": "Other commands that only read", "contents": "Contents", "counts": "Errors: %d. Warnings: %d.", "dark": "Dark", "found": "%d of %d", "hidePanel": "Hide panel", "larger": "Larger text", "left": "%d parts that no book shows", "light": "Light", "lostAt": "Time", "lostBy": "Role", "lostLine": "Line", "lostMarks": "Marks that match no line now", "lostName": "Person", "lostText": "Digest of the text", "lostWhy": "Each mark is in its file as it was written. The page has no line with its name now, so it shows no tick for it.", "mark": "to the list of this book", "next": "Next", "nextOpen": "Next not checked", "noAnswer": "The local service does not answer: %s. Start it again with specarch document html --open.", "none": "nothing found", "notSaved": "The mark is not saved: %s", "oldMarks": "Marks that match no line now: %d. They stay in the file %s, and the panel lists them.", "panel": "Checks of the specification", "previous": "Previous", "progress": "%d of %d checked", "run": "Run it", "running": "Running %s…", "search": "Search every book", "showPanel": "Show panel", "side": "Contents list", "smaller": "Smaller text", "stale": "The page could not be made again. The last good page stands below. The reason: %s", "system": "As the system", "theme": "Colours", "tick": "Mark as checked", "validate": "Validate", "version": "version %s", "wide": "Full width"}}</script>
+<div id="panelgrip" role="separator" aria-orientation="vertical" aria-valuemin="240" aria-valuemax="900" aria-label="Width of the panel" title="Drag to change the width. Double-click for the normal width." tabindex="0" hidden></div>
+<script type="application/json" id="data">{"elements": {}, "lines": {}, "words": {"books": "Books", "changed": "The text changed after the check by %s on %s", "checked": "Checked by %s on %s", "clean": "No error and no warning.", "commands": "Other commands that only read", "contents": "Contents", "counts": "Errors: %d. Warnings: %d.", "dark": "Dark", "dragPanel": "Drag to change the width. Double-click for the normal width.", "found": "%d of %d", "hidePanel": "Hide panel", "larger": "Larger text", "left": "%d parts that no book shows", "light": "Light", "lostAt": "Time", "lostBy": "Role", "lostLine": "Line", "lostMarks": "Marks that match no line now", "lostName": "Person", "lostText": "Digest of the text", "lostWhy": "Each mark is in its file as it was written. The page has no line with its name now, so it shows no tick for it.", "mark": "to the list of this book", "next": "Next", "nextOpen": "Next not checked", "noAnswer": "The local service does not answer: %s. Start it again with specarch document html --open.", "none": "nothing found", "notSaved": "The mark is not saved: %s", "oldMarks": "Marks that match no line now: %d. They stay in the file %s, and the panel lists them.", "panel": "Checks of the specification", "panelWidth": "Width of the panel", "previous": "Previous", "progress": "%d of %d checked", "run": "Run it", "running": "Running %s…", "search": "Search every book", "showPanel": "Show panel", "side": "Contents list", "smaller": "Smaller text", "stale": "The page could not be made again. The last good page stands below. The reason: %s", "system": "As the system", "theme": "Colours", "tick": "Mark as checked", "validate": "Validate", "version": "version %s", "wide": "Full width"}}</script>
 <script>// The page of specarch document html: the tabs, the search and the view. The
 // text of the page is complete without this file. When the page comes from
 // specarch document html --open, it also has the ticks and the panel.
@@ -524,7 +517,7 @@ const show = (book) => {
     if (one === book) one.removeAttribute('hidden'); else one.setAttribute('hidden', 'until-found');
   }
   for (const tab of document.querySelectorAll('#books a')) tab.setAttribute('aria-current', String(tab.dataset.book === book.id));
-  for (const list of document.querySelectorAll('#side ul')) list.classList.toggle('open', list.dataset.book === book.id);
+  for (const list of document.querySelectorAll('#side > ul')) list.classList.toggle('open', list.dataset.book === book.id);
 };
 const aim = (line, className) => {
   document.querySelectorAll(`.${className}`).forEach((one) => one.classList.remove(className));
@@ -554,13 +547,32 @@ part('tabs', () => {
   go(location.hash.slice(1));
 });
 
+// Each entry with entries below it gets a button that opens and closes them.
+const openList = (list, on) => {
+  list.hidden = !on;
+  const twist = list.parentElement.querySelector(':scope > .twist');
+  if (twist) { twist.setAttribute('aria-expanded', String(on)); twist.textContent = on ? '▾' : '▸'; }
+};
+part('levels', () => {
+  for (const list of document.querySelectorAll('#side li > ul')) {
+    const entry = list.parentElement, name = entry.querySelector(':scope > a');
+    const twist = make('button', { type: 'button', className: 'twist' });
+    twist.setAttribute('aria-label', name.textContent);
+    twist.addEventListener('click', () => openList(list, list.hidden));
+    entry.prepend(twist);
+    openList(list, entry.classList.contains('l1'));
+  }
+});
+
 part('contents', () => {
   const links = new Map([...document.querySelectorAll('#side a')].map((link) => [link.getAttribute('href').slice(1), link]));
   const seen = new IntersectionObserver((entries) => {
     const first = entries.filter((one) => one.isIntersecting)[0];
     if (!first) return;
     document.querySelectorAll('#side a[aria-current]').forEach((one) => one.removeAttribute('aria-current'));
-    links.get(first.target.id)?.setAttribute('aria-current', 'true');
+    const here = links.get(first.target.id);
+    here?.setAttribute('aria-current', 'true');
+    for (let list = here?.closest('li > ul'); list; list = list.parentElement.closest('li > ul')) openList(list, true);
   }, { rootMargin: '-15% 0px -75% 0px' });
   for (const id of links.keys()) { const heading = byId(id); if (heading) seen.observe(heading); }
 });
@@ -597,13 +609,18 @@ part('search', () => {
 // The view is kept in the browser of the reader, never in the project.
 part('view', () => {
   const kept = () => { try { return JSON.parse(localStorage.getItem('specarch-view')) || {}; } catch { return {}; } };
-  const view = { theme: '', size: 15, wide: false, side: true, ...kept() };
+  const view = { theme: '', size: 15, wide: false, side: true, panel: 380, ...kept() };
   const apply = (keep) => {
     if (view.theme === 'light' || view.theme === 'dark') root.dataset.theme = view.theme; else delete root.dataset.theme;
     view.size = Math.min(24, Math.max(11, Number(view.size) || 15));
     root.style.setProperty('--size', `${view.size}px`);
     root.toggleAttribute('data-wide', Boolean(view.wide));
     root.toggleAttribute('data-noside', !view.side);
+    view.panel = Math.round(Math.min(900, Math.max(240, Number(view.panel) || 380)));
+    // A narrow window shows a narrower panel and leaves room for the text; the kept width stays.
+    const shown = Math.round(Math.max(240, Math.min(view.panel, innerWidth * 0.7, innerWidth - (view.side ? 300 : 0) - 320)));
+    root.style.setProperty('--panelwidth', `${shown}px`);
+    byId('panelgrip')?.setAttribute('aria-valuenow', shown);
     byId('theme').value = root.dataset.theme || '';
     byId('wide').setAttribute('aria-pressed', String(Boolean(view.wide)));
     byId('sidebutton').setAttribute('aria-pressed', String(Boolean(view.side)));
@@ -614,6 +631,19 @@ part('view', () => {
   byId('larger').addEventListener('click', () => { view.size += 1; apply(true); });
   byId('wide').addEventListener('click', () => { view.wide = !view.wide; apply(true); });
   byId('sidebutton').addEventListener('click', () => { view.side = !view.side; apply(true); });
+  const grip = byId('panelgrip'); // a template of a person may have none
+  if (grip) {
+    const wide = (width) => { view.panel = width; apply(true); };
+    grip.addEventListener('pointerdown', (event) => {
+      if (event.button) return;
+      grip.setPointerCapture(event.pointerId);
+      document.body.classList.add('dragged'); grip.classList.add('dragged');
+    });
+    grip.addEventListener('pointermove', (event) => { if (grip.classList.contains('dragged')) wide(innerWidth - event.clientX); });
+    for (const end of ['pointerup', 'pointercancel']) grip.addEventListener(end, () => { document.body.classList.remove('dragged'); grip.classList.remove('dragged'); });
+    grip.addEventListener('dblclick', () => wide(380));
+    grip.addEventListener('keydown', (event) => { const step = { ArrowLeft: 16, ArrowRight: -16 }[event.key]; if (step) { event.preventDefault(); wide(view.panel + step); } });
+  }
   apply(false);
 });
 
@@ -698,6 +728,7 @@ if (root.dataset.mode === 'served') part('service', () => {
 
   const panel = (on) => {
     byId('panel').hidden = !on;
+    if (byId('panelgrip')) byId('panelgrip').hidden = !on;
     root.toggleAttribute('data-panel', on);
     byId('panelbutton').setAttribute('aria-expanded', String(on));
     byId('panelbutton').textContent = on ? WORDS.hidePanel : WORDS.showPanel;

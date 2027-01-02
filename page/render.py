@@ -91,7 +91,8 @@ def table(block, words):
     for row in rows[1:]:
         cells = [cell("td", one, places(row.get("pointers")) if i == 0 else "") for i, one in enumerate(row["cells"])]
         body.append(f"<tr{identity(row)}>{''.join(cells)}</tr>")
-    return f'<div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>\n' + "\n".join(body) + "\n</tbody></table></div>"
+    even = ' class="even"' if block.get("even") else ""  # a table of steps
+    return f'<div class="scroll"><table{even}><thead><tr>{head}</tr></thead><tbody>\n' + "\n".join(body) + "\n</tbody></table></div>"
 
 
 def items(block, words):
@@ -188,14 +189,71 @@ def lines_of(content):
     return out
 
 
-def side(tab):
-    """The list of the headings of a tab."""
-    out = []
+# The contents list of a tab has up to five levels: the headings, and above three
+# or more that share their first words, a group with those words.
+DEPTH = 5
+
+
+def shared(text):
+    """The words in front that headings share, and what is left: "Decisions ADR-1: x", "States of the order"."""
+    found = re.fullmatch(r"(\S.*?) ((?:[A-Z]+-)\d+: .*|[A-Z]{2,}: .*)", text)
+    if found:
+        return found[1], found[2]
+    found = re.fullmatch(r"(.+?) of (?:the )?(.+)", text)
+    return (f"{found[1]} of", found[2][:1].upper() + found[2][1:]) if found else None
+
+
+def tree(tab):
+    """The headings of a tab, each one under the heading of a higher rank before it."""
+    top = []
+    above = [(0, top)]
     for part in tab["parts"]:
         for block in part["blocks"] or []:
-            if block["kind"] == "heading" and block.get("level", 1) <= 3 and block.get("id"):
-                out.append(f'<li class="l{block.get("level", 1)}"><a href="#{esc(block["id"])}">{esc(plain(block["text"]))}</a></li>')
-    return f'<ul data-book="{esc(tab["id"])}">' + "\n".join(out) + "</ul>"
+            if block["kind"] != "heading" or not block.get("id"):
+                continue
+            level = block.get("level", 1)
+            while above[-1][0] >= level:
+                above.pop()
+            node = {"id": block["id"], "text": plain(block["text"]), "kids": []}
+            above[-1][1].append(node)
+            above.append((level, node["kids"]))
+    return top
+
+
+def grouped(nodes, level, parent=""):
+    """Three or more neighbours with the same first words stand as one group."""
+    out, i = [], 0
+    while i < len(nodes):
+        head, end = shared(nodes[i]["text"]), i + 1
+        while head and end < len(nodes) and (shared(nodes[end]["text"]) or ("",))[0] == head[0]:
+            end += 1
+        if end - i < 3 or level >= DEPTH:  # a group at the last level would hide its headings
+            out += nodes[i:end]
+        else:
+            short = [dict(one, text=shared(one["text"])[1]) for one in nodes[i:end]]
+            word = head[0].removesuffix(" of")
+            if re.search(rf"\b{re.escape(word)}\b", parent, re.IGNORECASE):  # the heading above names the group already
+                out += short
+            else:
+                out.append({"id": nodes[i]["id"], "text": f"{head[0]} …" if head[0].endswith(" of") else word, "kids": short, "group": True})
+        i = end
+    return out
+
+
+def entries(nodes, level, parent=""):
+    out = []
+    for one in grouped(nodes, level, parent):
+        inside = ""
+        if level < DEPTH and one["kids"]:
+            inside = f'<ul class="open">{entries(one["kids"], level + 1, one["text"])}</ul>'
+        kind = f"l{level} group" if one.get("group") else f"l{level}"
+        out.append(f'<li class="{kind}"><a href="#{esc(one["id"])}">{esc(one["text"])}</a>{inside}</li>')
+    return "\n".join(out)
+
+
+def side(tab):
+    """The list of the headings of a tab."""
+    return f'<ul data-book="{esc(tab["id"])}">' + entries(tree(tab), 1) + "</ul>"
 
 
 def book(tab, words):
